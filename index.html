@@ -4081,6 +4081,39 @@ body.ss-nuevo #app{position:relative;z-index:1}
 .lgr-back{margin-top:20px;text-align:center}
 .lgr-btn{color:var(--pres);text-decoration:none;font-weight:600}
 @media (max-width:560px){ .lgr-avg-l{font-size:48px;min-width:70px} .lgr-tp{display:none} }
+/* ── 10 cosas que te gustan (g10-) ── */
+.g10{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.g10-intro{font-size:15px;color:var(--bone-dim);margin:0}
+.g10-top{display:flex;gap:8px}
+.g10-inp{flex:1;min-width:0;background:var(--ink);border:2px solid var(--line);border-radius:12px;padding:13px 15px;font-size:17px;color:var(--bone);font-family:inherit}
+.g10-inp:focus{outline:none;border-color:var(--pres)}
+.g10-inp:disabled{opacity:.5}
+.g10-add{background:var(--pres);color:#0a1820;border:0;border-radius:12px;padding:0 18px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+.g10-add:disabled{opacity:.4;cursor:default}
+.g10-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:28px}
+.g10-count{font-family:"Space Mono",monospace;font-size:13px;font-weight:700;color:var(--pres);background:rgba(103,232,249,.1);border-radius:99px;padding:3px 11px}
+.g10-fb{font-size:14.5px;color:var(--bone-dim)}
+.g10-fb.ok{color:#4ade80}
+.g10-fb.warn{color:var(--accent)}
+.g10-reset{margin-left:auto;background:none;border:1px solid var(--line);color:var(--bone-dim);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.g10-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g10-col{border-radius:14px;padding:12px;min-height:150px;border:1.5px dashed;background:rgba(255,255,255,.02)}
+.g10-verbo{border-color:rgba(103,232,249,.45)} .g10-verbo .g10-h b{color:var(--pres)}
+.g10-sing{border-color:rgba(226,162,76,.5)} .g10-sing .g10-h b{color:var(--accent)}
+.g10-plural{border-color:rgba(244,114,182,.5)} .g10-plural .g10-h b{color:#f472b6}
+.g10-h{margin-bottom:10px}
+.g10-h b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:15.5px;line-height:1.2}
+.g10-h small{display:block;font-size:12px;color:var(--bone-dim);margin-top:2px}
+.g10-list{display:flex;flex-direction:column;gap:7px}
+.g10-chip{display:flex;align-items:flex-start;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px;color:var(--bone);cursor:pointer;line-height:1.35}
+.g10-chip span{flex:1;min-width:0;overflow-wrap:break-word}
+.g10-chip small{display:block;font-size:12.5px;color:var(--accent);margin-top:3px}
+.g10-chip.pop{animation:g10Pop .45s ease}
+@keyframes g10Pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+.g10-x{background:none;border:0;color:var(--bone-dim);font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.g10-x:hover{color:#f472b6}
+.g10.done .g10-top{opacity:.6}
+@media (max-width:720px){ .g10-cols{grid-template-columns:1fr} .g10-col{min-height:0} .g10-top{flex-direction:column} .g10-add{padding:12px} }
 </style>
 <script>
 /* ══════════ 🎆 AÑO NUEVO (26 dic – 3 ene): cuenta regresiva + fuegos artificiales ══════════
@@ -4790,9 +4823,9 @@ const EXERCISES = {
         instr:'Habla en voz alta.', instrIc:'🗣️',
         hint:'Responde estas preguntas en español. Habla en voz alta.',
         questions:[
-          {q:'¿Cómo está el clima hoy?', ic:'🌤️', prompt:'Está soleado / despejado / nublado / nevando / agradable… / Hace calor / frío / viento…'},
+          {q:'¿Cómo está el clima hoy?', ic:'🌤️', prompt:'Está soleado / despejado / nublado / nevando… / Hace calor / frío / viento…'},
           {q:'¿Qué hora es ahora?', ic:'🕐', prompt:'Son las… / Es la…'},
-          {q:'¿A cuántos grados está?', ic:'🌡️', prompt:'Está a … grados.'},
+          {q:'¿A cuántos grados está?', ic:'🌡️', prompt:'Está a … grados. / Está agradable.'},
           {q:'¿Dónde estás ahora?', ic:'📍', prompt:'Estoy en… / Estoy en… en…'},
           {q:'¿Cómo está el clima en la CDMX ahora?', ic:'🇲🇽', prompt:'En la CDMX está… / hace…'},
           {q:'¿Qué hora es en tu país ahora?', ic:'🌍', prompt:'En mi país son las…'},
@@ -6124,7 +6157,10 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
            options:['Me','Te','Le','Nos','Les'], why:'También puedes preguntarte a ti mismo → ¿Me gustan…?'}
         ]
       },
-      { id:'g05', num:'05', title:'Verbos similares a gustar', type:'similarverbs',
+      { id:'g_10cosas', num:'05', title:'10 cosas que te gustan', type:'gustos10',
+        instr:'Escribe 10 cosas que te gustan. Presiona Enter y mira en qué grupo cae cada una: verbo, una cosa (singular) o varias cosas (plural).', instrIc:'💛',
+        max:10 },
+      { id:'g05', num:'06', title:'Verbos similares a gustar', type:'similarverbs',
         instr:'Toca un verbo y escribe tu ejemplo.', instrIc:'👆',
         hint:'Todos funcionan igual que gustar: cambian entre <b>singular</b> y <b>plural</b> según la cosa.',
         verbs:[
@@ -6160,7 +6196,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
            ex:'Me <b>falta</b> un libro. · Me <b>faltan</b> dos días de vacaciones.'}
         ]
       },
-      { id:'g06', num:'06', title:'Preséntate y habla de tus gustos', type:'modelpresent',
+      { id:'g06', num:'07', title:'Preséntate y habla de tus gustos', type:'modelpresent',
         instr:'Lee el modelo y escribe el tuyo.', instrIc:'✍️',
         hint:'Junta todo lo que sabes: presentarte + tus gustos.',
         avatar:'👩',
@@ -6175,7 +6211,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
         ],
         placeholder:'¡Hola! Me llamo…'
       },
-      { id:'g07', num:'07', title:'¿A mí también, tampoco, sí o no?', type:'gustaragree',
+      { id:'g07', num:'08', title:'¿A mí también, tampoco, sí o no?', type:'gustaragree',
         instr:'Lee la oración y escribe tu reacción, según tu propia realidad.', instrIc:'💬',
         hint:'Si <b>estás de acuerdo</b>: usa <b>también</b> con una oración afirmativa ("Me gusta…") o <b>tampoco</b> con una negativa ("No me gusta…"). Si <b>NO estás de acuerdo</b>: usa <b>no</b> con una afirmativa o <b>sí</b> con una negativa. Cualquiera de las dos formas correctas para esa oración cuenta como correcta — depende de tu propio gusto.',
         items:[
@@ -15034,7 +15070,7 @@ const LQE_KINDS = {
   juego:   ['difer','flashq','navalbattle','jeopardy','nevergame','simondice','mimica','truthgame','truthwrite','adivina',
             'genguess','horoscopo','guessverb','irgame','guesshouse','scramble','dragclassify','artdraw',
             'signfix','aparatos','clasifica','countsort','gendersort','escenario','prepanim','timecards'],
-  habla:   ['opener','ficha','ficha3','gustos','gustos5','citycard','cities','vida','speaking','sendwrite','directwrite','contwrite','haywrite','artwrite','dualwrite','reflgerwrite',
+  habla:   ['opener','gustos10','ficha','ficha3','gustos','gustos5','citycard','cities','vida','speaking','sendwrite','directwrite','contwrite','haywrite','artwrite','dualwrite','reflgerwrite',
             'beforeafterwrite','beforeafter','familyread','rutinapreg','closingquestion','qapairs','qapairs3',
             'pedirfavores','cityactivity','genera','aichat','chat','livetext','housetour','roomreel','videoreel',
             'forecast','shopping','healthtips','reading','gustaragree'],
@@ -15064,10 +15100,101 @@ function lqeFillName(t){
   try{ const p=JSON.parse(localStorage.getItem('lqe_progress')||'null'); if(p&&p.name) n=p.name; }catch(e){}
   return t.replace('____', n||'…');
 }
+/* ── 10 cosas que te gustan (gustos10): se escribe la oración, Enter, y se clasifica sola ──
+   Me gusta + verbo · Me gusta + sustantivo singular · Me gustan + sustantivo plural.
+   Si la forma no concuerda (me gusta los perros) se clasifica bien y se muestra la corrección. */
+const G10_COLS=[
+  {k:'verbo',  t:'Me gusta + verbo',               s:'infinitivo: bailar, comer, leer…'},
+  {k:'sing',   t:'Me gusta + sustantivo singular', s:'una cosa: el café, la música…'},
+  {k:'plural', t:'Me gustan + sustantivo plural',  s:'varias cosas: los perros, las películas…'}
+];
+function g10HTML(id, max, intro){
+  return `<div class="g10" data-g10="${id}" data-max="${max||10}">
+    ${intro?`<p class="g10-intro">${intro}</p>`:''}
+    <div class="g10-top"><input class="g10-inp" placeholder="Ej.: Me gusta bailar · Me gusta el café · Me gustan los perros" maxlength="90" autocomplete="off" aria-label="Escribe algo que te gusta">
+      <button class="g10-add" type="button">Agregar ↵</button></div>
+    <div class="g10-bar"><span class="g10-count">0 / ${max||10}</span><span class="g10-fb"></span><button class="g10-reset" type="button" hidden>🔄 Empezar de nuevo</button></div>
+    <div class="g10-cols">${G10_COLS.map(c=>`<div class="g10-col g10-${c.k}" data-k="${c.k}"><div class="g10-h"><b>${c.t}</b><small>${c.s}</small></div><div class="g10-list"></div></div>`).join('')}</div>
+    <textarea class="g10-log" hidden aria-hidden="true"></textarea>
+  </div>`;
+}
+function g10Classify(raw){
+  const clean=String(raw||'').trim().replace(/[.!¡¿?]+/g,'').replace(/\s+/g,' ');
+  if(!clean) return null;
+  const norm=w=>w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const words=clean.split(' '), low=words.map(norm);
+  const gi=low.findIndex(w=>w==='gusta'||w==='gustan');
+  let rest=gi>=0?words.slice(gi+1):words.slice(), restL=gi>=0?low.slice(gi+1):low.slice();
+  if(gi<0){ while(restL.length && ['a','mi','me','te','le','nos','les','no','yo'].includes(restL[0])){ rest.shift(); restL.shift(); } }
+  // adverbios que no cambian la forma: me gusta mucho bailar
+  while(restL.length>1 && ['mucho','muchisimo','bastante','tambien','tampoco','mas','demasiado','tanto','realmente','siempre'].includes(restL[0])){ rest.shift(); restL.shift(); }
+  if(restL[0]==='un' && restL[1]==='poco'){ rest.splice(0,2); restL.splice(0,2); }
+  const first=restL[0]||'';
+  const PL=['los','las','mis','tus','sus','nuestros','nuestras','estos','estas','esos','esas','aquellos','aquellas','unos','unas','muchos','muchas','todos','todas','varios','varias'];
+  const SG=['el','la','mi','tu','su','nuestro','nuestra','este','esta','ese','esa','aquel','aquella','un','una','lo','todo','toda'];
+  const INF=/^[a-zñ]{2,}(ar|er|ir)(me|te|se|lo|la|los|las|le|les|nos)?$/;
+  let k;
+  if(SG.includes(first)) k='sing';
+  else if(PL.includes(first)) k='plural';
+  else if(INF.test(first)) k='verbo';
+  else if(/s$/.test(first) && restL.length<=2) k='plural';
+  else k='sing';
+  const want=k==='plural'?'gustan':'gusta';
+  let text, fix=null;
+  if(gi>=0){
+    text=clean.charAt(0).toUpperCase()+clean.slice(1);
+    if(low[gi]!==want){ const w2=words.slice(); w2[gi]=want; fix=w2.join(' '); fix=fix.charAt(0).toUpperCase()+fix.slice(1); }
+  }else{
+    text='Me '+want+' '+rest.join(' ');
+  }
+  return {k, text, fix};
+}
+function g10Paint(box){
+  const items=box.__g10||[], max=+box.dataset.max||10;
+  G10_COLS.forEach(c=>{
+    box.querySelector(`.g10-col[data-k="${c.k}"] .g10-list`).innerHTML=items.map((it,i)=>it.k!==c.k?'':
+      `<div class="g10-chip" data-i="${i}" title="Toca para cambiar de grupo"><span>${it.text.replace(/</g,'&lt;')}${it.fix?`<small>✏️ Se dice: <b>${it.fix.replace(/</g,'&lt;')}</b></small>`:''}</span><button class="g10-x" type="button" aria-label="Quitar">×</button></div>`).join('');
+  });
+  box.querySelector('.g10-count').textContent=items.length+' / '+max;
+  const done=items.length>=max, inp=box.querySelector('.g10-inp');
+  inp.disabled=done; box.querySelector('.g10-add').disabled=done;
+  box.querySelector('.g10-reset').hidden=!items.length;
+  box.classList.toggle('done',done);
+  box.querySelector('.g10-log').value=items.map(it=>it.text).join(' · ');
+  if(done){ const fb=box.querySelector('.g10-fb'); fb.className='g10-fb ok'; fb.textContent='🎉 ¡Listo! '+max+' cosas que te gustan.'; }
+}
+function g10Add(box){
+  const inp=box.querySelector('.g10-inp'), fb=box.querySelector('.g10-fb');
+  const r=g10Classify(inp.value); if(!r){ inp.focus(); return; }
+  box.__g10=box.__g10||[];
+  if(box.__g10.length>=(+box.dataset.max||10)) return;
+  box.__g10.push(r); inp.value=''; inp.focus();
+  const col=G10_COLS.find(c=>c.k===r.k);
+  fb.className='g10-fb '+(r.fix?'warn':'ok');
+  fb.innerHTML=r.fix?`Va en <b>${col.t}</b> · ✏️ ojo: <b>${r.k==='plural'?'gustan':'gusta'}</b>`:`✅ Va en <b>${col.t}</b>`;
+  g10Paint(box);
+  const chip=box.querySelector(`.g10-chip[data-i="${box.__g10.length-1}"]`); if(chip){ chip.classList.add('pop'); }
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return; const inp=e.target.closest&&e.target.closest('.g10-inp'); if(!inp) return;
+  e.preventDefault(); g10Add(inp.closest('.g10'));
+});
+document.addEventListener('click',e=>{
+  const box=e.target.closest&&e.target.closest('.g10'); if(!box) return;
+  if(e.target.closest('.g10-add')) return g10Add(box);
+  if(e.target.closest('.g10-reset')){ box.__g10=[]; const fb=box.querySelector('.g10-fb'); fb.textContent=''; fb.className='g10-fb'; g10Paint(box); box.querySelector('.g10-inp').focus(); return; }
+  const x=e.target.closest('.g10-x'); const chip=e.target.closest('.g10-chip'); if(!chip) return;
+  const i=+chip.dataset.i, it=(box.__g10||[])[i]; if(!it) return;
+  if(x){ box.__g10.splice(i,1); g10Paint(box); return; }
+  // cambiar de grupo a mano (por si la clasificación automática se equivoca)
+  const order=G10_COLS.map(c=>c.k); it.k=order[(order.indexOf(it.k)+1)%order.length]; it.fix=null; g10Paint(box);
+});
+
 function sectionBlock(sec,idx){
   const delay=`animation-delay:${(idx||0)*80}ms`;
   const instr=sec.instr?`<p class="est-instr"><span class="ei-ico">${sec.instrIc||'👉'}</span>${sec.instr}</p>`:'';
-  const inner=sec.type==='ficha'?renderFicha(sec)
+  const inner=sec.type==='gustos10'?g10HTML(sec.id, sec.max||10, '')
+    :sec.type==='ficha'?renderFicha(sec)
     :sec.type==='ficha3'?renderFicha3(sec)
     :sec.type==='gustos'?renderGustos(sec)
     :sec.type==='gustos5'?renderGustos5(sec)
@@ -19312,8 +19439,8 @@ function initTopic(id){
         const r=rounds[ci]; doneCount=0; activeChip=null;
         if(progEl) progEl.textContent=`Ronda ${ci+1} de ${rounds.length}`;
         if(chipsEl){
-          chipsEl.innerHTML=[r.partA,r.partB].map((p,i)=>
-            `<div class="rtm-chip spf-chip" data-key="${p.answer}" data-i="${i}">${p.text}</div>`
+          chipsEl.innerHTML=(Math.random()<.5?[r.partA,r.partB]:[r.partB,r.partA]).map((p,i)=>
+            `<div class="rtm-chip spf-chip" data-key="${p.answer}" data-i="${i}">${p.text.charAt(0).toLowerCase()+p.text.slice(1)}</div>`
           ).join('');
         }
         fbEl.textContent=''; fbEl.className='cd-fb';

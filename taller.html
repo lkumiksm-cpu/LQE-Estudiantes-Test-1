@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller de conjugación</title>
+<style>
+:root{
+  --bg:#0A2421;--bg2:#0F3A36;--card:#0F2E2B;--card2:#143B37;--line:#1F5049;--ink:#EFFFFA;--muted:#A8D5CB;--mint:#34E0B0;--mint2:#5CEBC0;--mintInk:#062420;
+  --f0:#F06292;--f1:#26C6DA;--f2:#B5AEA8;--f3:#E6B93F;--f4:#A98BFF;--skin:#E9BE98;--ok:#34E0B0;--bad:#FF6B6B;--glove:#F2761B;--gink:#1E1612;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(rgba(92,235,192,.06) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(92,235,192,.06) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(160deg,var(--bg2),var(--bg));min-height:100vh}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.02em}
+.dots{display:inline-flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.sp{flex:1}
+.icon-btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 11px;cursor:pointer}
+.route{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:thin}
+.gl{flex:none;display:flex;align-items:center;gap:9px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px 12px 8px 8px;cursor:pointer;text-align:left;min-width:150px}
+.gl .sw{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;font-weight:800;font-size:13px}
+.gl b{display:block;font-size:14px;line-height:1.15}.gl small{font-size:12px;color:var(--muted)}
+.gl.on{border-color:var(--mint);box-shadow:0 0 0 3px rgba(52,224,176,.18)}
+.gl.lock{opacity:.5;cursor:not-allowed}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 2px}
+.step{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 4px;text-align:center;font-size:13px;font-weight:700;cursor:pointer;position:relative}
+.step .n{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.step.on{border-color:var(--mint);background:var(--card2)}
+.step.done::after{content:"✓";position:absolute;top:-8px;right:-6px;background:var(--mint);color:var(--mintInk);border-radius:50%;width:22px;height:22px;font-size:13px;display:grid;place-items:center;font-weight:800}
+.step.lock{opacity:.45;cursor:not-allowed}
+.step.final{border-style:dashed}
+main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}
+.handbox{position:sticky;top:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 10px 6px;text-align:center}
+.handbox svg{width:100%;max-width:280px;height:auto}
+.hcap{font-size:13px;color:var(--muted);padding:0 6px 4px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:520px;position:relative;overflow:hidden}
+@media (max-width:780px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .handbox{top:0;z-index:5;border-radius:0 0 18px 18px;padding:4px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+  .handbox svg{max-width:150px}.hcap{display:none}
+  .stage{padding:14px;min-height:0}
+  .step{font-size:11px;padding:6px 2px}.step .n{font-size:10px}
+}
+/* mano */
+.skin{fill:var(--skin);stroke:#0B1F1C;stroke-width:2.5}
+.glv{fill:var(--glove);stroke:#0B1F1C;stroke-width:2.5;transition:fill .5s}
+.st{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:5 5;opacity:0}
+svg.rev .st{opacity:.85}
+.cuffshade{fill:#000;opacity:.2}
+.fg{transition:transform .25s;transform-box:fill-box}
+.fg.up{transform:translateY(-12px)}
+.fg.hint .skin{stroke:var(--fc);stroke-width:5;animation:blink .6s ease-in-out infinite alternate}
+@keyframes blink{from{stroke-opacity:.25}to{stroke-opacity:1}}
+.tat{font-weight:800;text-anchor:middle;fill:var(--fc);transform-box:fill-box;transform-origin:center}
+.gl-t{font-weight:800;text-anchor:middle;fill:var(--gink)}
+svg.hide .tat,svg.hide .gl-t{fill:#5F6B69}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.8)}100%{transform:scale(1)}}
+.plab{font-size:13px;font-weight:700;text-anchor:middle;fill:var(--muted)}
+.ring{fill:#D9A514;stroke:#0B1F1C;stroke-width:2}
+.palmtxt{fill:var(--gink);font-weight:800;font-size:15px;text-anchor:middle;letter-spacing:.06em}
+.palmsub{fill:var(--gink);font-weight:700;font-size:12px;text-anchor:middle}
+.flip{animation:flip .8s ease}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+/* formas */
+.gv{background:var(--glove);color:var(--gink);border-radius:7px;padding:0 4px;margin:0 1px}
+.fl{color:var(--fc);font-weight:800;border-bottom:3px solid var(--fc)}
+.rt{color:var(--ink)}
+.fly{position:fixed;z-index:50;pointer-events:none;font-weight:800;font-size:20px;background:var(--card2);color:var(--ink);border:2px solid var(--mint);border-radius:10px;padding:2px 8px;box-shadow:0 6px 16px rgba(0,0,0,.35);white-space:nowrap}
+.dot{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--fc);color:#0A1513;font-size:13px;font-weight:800;flex:none}
+/* comunes */
+.big{font-size:clamp(20px,3vw,26px);font-weight:800;margin:6px 0}
+.center{text-align:center}.muted{color:var(--muted)}
+.cta{display:inline-block;border:0;border-radius:14px;padding:12px 20px;background:var(--mint);color:var(--mintInk);font-weight:800;font-size:17px;cursor:pointer;margin-top:6px}
+.cta.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.cta[disabled]{opacity:.4;cursor:not-allowed}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mint2)}
+/* chat */
+.chat{height:440px;overflow-y:auto;padding:4px 2px;display:flex;flex-direction:column;gap:10px}
+@media (max-width:780px){.chat{height:50vh}}
+.msg{display:flex;gap:8px;align-items:flex-end;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;color:#0A1513}
+.bub{background:var(--card2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px;max-width:82%;font-size:17px}
+.bub .who{font-size:12px;font-weight:700;color:var(--muted);display:block}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin:0 2px;animation:tp 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.3}50%{opacity:1;transform:translateY(-4px)}}
+.sys{align-self:center;background:var(--mint);color:var(--mintInk);border-radius:999px;padding:6px 14px;font-weight:800;animation:rise .35s ease}
+.end.glow{box-shadow:0 0 0 3px var(--glove);border-radius:6px}
+.pattern{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 14px;align-items:center;font-size:20px;margin:8px 0 12px}
+.pattern .h{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.note{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;margin:10px 0}
+/* arma */
+.prompt{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:18px;font-weight:700;margin-bottom:10px}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.who2{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px}
+.slots{display:flex;gap:6px;justify-content:center;margin:16px 0 6px;min-height:66px;flex-wrap:wrap}
+.slot{min-width:70px;padding:0 12px;height:62px;border:3px dashed var(--line);border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:800;cursor:pointer}
+.slot.f{border-style:solid;border-color:var(--ink)}
+.slot.ok{background:rgba(52,224,176,.16);border-color:var(--ok)}
+.slot.no{background:rgba(255,107,107,.16);border-color:var(--bad);animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.slab{display:flex;gap:6px;justify-content:center;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.slab span{min-width:70px;text-align:center}
+.result{text-align:center;min-height:40px;font-size:26px;font-weight:800}
+.tray{display:grid;gap:10px;margin-top:8px}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grp b{width:86px;font-size:12px;color:var(--muted);text-transform:uppercase}
+@media (max-width:780px){.grp b{width:100%}}
+.pc{border:0;border-radius:12px;padding:9px 15px;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.pc:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.pc.used{opacity:.25;pointer-events:none}
+.pc.r{background:var(--ink);color:#0A1513}
+.pc.g{background:var(--glove);color:var(--gink)}
+.pc.t{background:var(--fc);color:#0A1513}
+.prog{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.prog i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.prog i.ok{background:var(--ok)}.prog i.mid{background:#E6B93F}.prog i.cur{outline:2px solid var(--ink);outline-offset:2px}
+/* adivina / prueba */
+.morph{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(22px,4vw,32px);font-weight:800;margin:8px 0 4px;flex-wrap:wrap}
+.en{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:6px 14px}
+.ar{color:var(--mint2)}
+.sent{font-size:20px;line-height:2.1;text-align:center}
+.sent input,.fill input{font:inherit;font-weight:800;width:170px;max-width:52vw;text-align:center;border:0;border-bottom:3px solid var(--mint);background:var(--card2);border-radius:8px 8px 0 0;padding:0 6px;color:var(--ink)}
+.blocks{display:inline-flex}
+.blocks span{display:inline-block;animation:drop .45s cubic-bezier(.3,1.6,.6,1) both}
+.blocks span:nth-child(2){animation-delay:.12s}.blocks span:nth-child(3){animation-delay:.24s}
+@keyframes drop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+.row{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.fb{text-align:center;min-height:28px;margin-top:10px;font-size:17px;font-weight:700}
+.acc{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.acc button{border:1px solid var(--line);background:var(--card2);border-radius:10px;width:40px;height:40px;font-size:18px;font-weight:800;cursor:pointer}
+.fill{display:grid;gap:8px;max-width:420px;margin:10px auto}
+.fill label{display:flex;align-items:center;gap:10px;font-size:18px}
+.fill label span.p{width:110px;color:var(--muted);font-size:15px}
+.fill input{width:auto;flex:1;text-align:left;font-size:20px}
+.fill input.ok{border-bottom-color:var(--ok)}.fill input.no{border-bottom-color:var(--bad)}
+.fix{font-size:14px;color:var(--bad);font-weight:700;margin-left:6px}
+/* cinta */
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;margin-bottom:10px}
+.belt{position:relative;height:90px;border-radius:14px;background:repeating-linear-gradient(90deg,#08201D 0 28px,#163F3A 28px 32px);background-size:32px 100%;animation:belt .6s linear infinite;overflow:hidden;border:3px solid var(--line)}
+@keyframes belt{from{background-position:0 0}to{background-position:32px 0}}
+.item{position:absolute;top:50%;left:0;transform:translateY(-50%);background:var(--ink);color:#0A1513;border-radius:12px;padding:8px 14px;font-size:23px;font-weight:800;white-space:nowrap;box-shadow:0 5px 0 rgba(0,0,0,.45)}
+.item.no{animation:shake .35s}
+.fbtns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.fbtn{border:0;border-radius:14px;padding:12px 2px 10px;background:var(--fc);color:#0A1513;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.35);font-size:13px}
+.fbtn span{display:block;font-size:22px}
+.fbtn.flash{animation:fl .25s 4 alternate}
+@keyframes fl{to{filter:brightness(1.5)}}
+/* guardarropa */
+.ward{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.gw{border-radius:16px;padding:12px 8px;text-align:center;border:2px solid var(--line);font-weight:800;font-size:13px}
+.gw .gi{width:42px;height:42px;border-radius:13px;margin:0 auto 6px;display:grid;place-items:center}
+.gw.got{animation:pop .7s ease .2s}
+.gw.lock{opacity:.45}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer button{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="icon-btn" href="index.html" style="text-decoration:none;color:var(--ink);font-weight:800">← Mi portal</a>
+    <h1>Taller de conjugación</h1>
+    <span class="dots" aria-hidden="true"><i style="background:var(--f0)"></i><i style="background:var(--f1)"></i><i style="background:var(--f2)"></i><i style="background:var(--f3)"></i><i style="background:var(--f4)"></i></span>
+    <span class="sp"></span>
+    <button class="icon-btn" id="mute" aria-label="Sonido">🔊</button>
+  </header>
+  <div class="route" id="route" aria-label="Tus guantes"></div>
+  <nav class="steps" id="steps" aria-label="Estaciones"></nav>
+  <main>
+    <aside class="handbox"><div id="hw"><svg id="hand" viewBox="0 0 340 400" aria-label="La mano conjugadora"></svg></div><div class="hcap" id="hcap"></div></aside>
+    <section class="stage" id="stage"></section>
+  </main>
+</div>
+<footer><span>Prototipo LQE · el avance se guarda en este navegador.</span><button id="unlock">Modo maestro: desbloquear todo</button><button id="reset">Reiniciar avance</button></footer>
+
+<script>
+/* ======================= DATOS ======================= */
+const PRON=['yo','tú','él / ella','nosotros','ellos'];
+const SUBJ=['yo','tú','mi hermano','nosotros','mis amigos'];
+const TENSES=[
+ {id:'pres',name:'Presente',glove:'Guante naranja',color:'#F2761B',ink:'#1E1612',cue:'{S} ___ {c} todos los días.',
+  end:{ar:[['o',''],['a','s'],['a',''],['a','mos'],['a','n']],er:[['o',''],['e','s'],['e',''],['e','mos'],['e','n']]},
+  d:[['chec','checar','ar'],['com','comer','er']], extra:[['like','likear','ar'],['beb','beber','er']], noIr:true,
+  chat:[
+   ['Ana','Yo {v} mi celular cada cinco minutos 😅',0],['Beto','¿Y tú qué {v} tanto, Sofi?',1],['Sofi','Mi hermano {v} el clima todos los días ☀️',2],['Ana','¡Nosotros {v} la tarea juntos!',3],['Beto','Mis papás {v} mis calificaciones 😬',4],
+   ['Beto','Yo {v} tacos todos los viernes 🌮',0],['Sofi','¿Y tú dónde {v} los viernes?',1],['Ana','Mi abuela {v} muy temprano.',2],['Beto','Nosotros {v} juntos los domingos.',3],['Sofi','Mis primos {v} en la escuela.',4]],
+  note:'Mismas puntas: <b>-s, -mos, -n</b>. El guante cambia: <b>-ar</b> se pone <b>a</b>, <b>-er</b> se pone <b>e</b>. El pulgar siempre dice <b>o</b>.'},
+ {id:'pret',name:'Pretérito',glove:'Guante rojo',color:'#D93A3A',ink:'#FFFFFF',cue:'Ayer {s} ___ {c}.',
+  end:{ar:[['é',''],['a','ste'],['ó',''],['a','mos'],['aro','n']],er:[['í',''],['i','ste'],['ió',''],['i','mos'],['iero','n']]},
+  d:[['poste','postear','ar'],['escrib','escribir','ir']], extra:[['chec','checar','ar'],['abr','abrir','ir']],
+  chat:[
+   ['Ana','Ayer yo {v} una foto de la playa 🏖️',0],['Beto','¿Tú también {v} algo?',1],['Sofi','Mi hermano {v} un video muy chistoso 😂',2],['Ana','Nosotros {v} el meme del maestro… ups 🙈',3],['Beto','Mis amigos {v} fotos de la fiesta.',4],
+   ['Sofi','Anoche yo {v} un cuento corto ✍️',0],['Ana','¿Tú qué le {v} a tu abuela?',1],['Beto','Mi mamá me {v} una carta.',2],['Sofi','Nosotros {v} la tarea en español.',3],['Ana','Ellos {v} un mensaje muy largo.',4]],
+  note:'¡Trampas! El pulgar y el medio llevan <b>acento</b>: posteé, posteó. En tú, la <b>-s se esconde</b>: postea<b>ste</b>. Ellos se pone <b>aro-n</b> / <b>iero-n</b>. Y ojo: antes de <b>é</b> la c se disfraza de <b>qu</b>: che<b>qu</b>é.'},
+ {id:'imp',name:'Imperfecto',glove:'Guante azul',color:'#2F6FE4',ink:'#FFFFFF',cue:'Antes {s} siempre ___ {c}.',
+  end:{ar:[['aba',''],['aba','s'],['aba',''],['ába','mos'],['aba','n']],er:[['ía',''],['ía','s'],['ía',''],['ía','mos'],['ía','n']]},
+  d:[['chate','chatear','ar'],['viv','vivir','ir']], extra:[['wach','wachar','ar'],['com','comer','er']],
+  chat:[
+   ['Ana','De niña yo {v} con mis primos por horas 💬',0],['Beto','¿Y tú con quién {v}?',1],['Sofi','Mi papá {v} con sus amigos todas las noches 😂',2],['Ana','Nosotros {v} hasta muy tarde.',3],['Beto','Mis hermanos {v} en inglés.',4],
+   ['Sofi','Cuando era niña, yo {v} en Puebla 🏡',0],['Ana','¿Dónde {v} tú?',1],['Beto','Mi abuelo {v} cerca del mar.',2],['Sofi','Nosotros {v} en una casa azul.',3],['Ana','Mis tíos {v} en el rancho.',4]],
+  note:'<b>-ar</b> se pone <b>aba</b>, <b>-er/-ir</b> se ponen <b>ía</b>. El pulgar y el medio son <b>gemelos</b> (yo chateaba = él chateaba). Nosotros lleva acento: chate<b>ába</b>mos.'},
+ {id:'fut',name:'Futuro simple',glove:'Guante verde',color:'#7CB342',ink:'#10200A',inf:true,cue:'Mañana {s} ___ {c}.',
+  end:{ar:[['é',''],['á','s'],['á',''],['e','mos'],['á','n']],er:[['é',''],['á','s'],['á',''],['e','mos'],['á','n']]},
+  d:[['texte','textear','ar'],['aprend','aprender','er']], extra:[['cach','cachar','ar'],['escrib','escribir','ir']],
+  chat:[
+   ['Ana','Mañana te {v} cuando salga 📱',0],['Beto','¿Me {v} tú también?',1],['Sofi','Mi hermana te {v} la dirección.',2],['Ana','Nosotros {v} desde el aeropuerto ✈️',3],['Beto','Ellos nos {v} el horario.',4],
+   ['Sofi','Este año yo {v} a cocinar 👩‍🍳',0],['Ana','¿Qué {v} tú?',1],['Beto','Mi hermano {v} a manejar.',2],['Sofi','Nosotros {v} español en México 🇲🇽',3],['Ana','Mis amigos {v} a bailar salsa.',4]],
+  note:'¡Aquí no se corta el verbo! El guante va sobre el <b>verbo completo</b>: textear + é. Y es <b>igual</b> para -ar, -er e -ir.'},
+ {id:'cond',name:'Condicional',glove:'Guante morado',color:'#8E5BD6',ink:'#FFFFFF',inf:true,cue:'Con más tiempo, {s} ___ {c}.',
+  end:{ar:[['ía',''],['ía','s'],['ía',''],['ía','mos'],['ía','n']],er:[['ía',''],['ía','s'],['ía',''],['ía','mos'],['ía','n']]},
+  d:[['surfe','surfear','ar'],['viv','vivir','ir']], extra:[['lonch','lonchar','ar'],['vend','vender','er']],
+  chat:[
+   ['Ana','Con dinero, yo {v} en Hawái 🏄',0],['Beto','¿Tú {v} conmigo?',1],['Sofi','Mi novio {v} todos los días.',2],['Ana','Nosotros {v} en Puerto Escondido.',3],['Beto','Mis primos {v} hasta la noche.',4],
+   ['Sofi','Si pudiera, yo {v} en Oaxaca.',0],['Ana','¿Dónde {v} tú?',1],['Beto','Mi mamá {v} cerca del mar 🌊',2],['Sofi','Nosotros {v} en una casa con jardín.',3],['Ana','Mis abuelos {v} en el campo.',4]],
+  note:'<b>Verbo completo + ía</b>, igual para todos. ¿Te suena? Es el mismo guante del imperfecto de -er/-ir, pero sobre el verbo entero: viv<b>ía</b> → vivir<b>ía</b>.'},
+ {id:'subp',name:'Presente de subjuntivo',glove:'Guante rosa al revés',color:'#E0447A',ink:'#FFFFFF',rev:true,cue:'Ojalá que {s} ___ {c}.',
+  end:{ar:[['e',''],['e','s'],['e',''],['e','mos'],['e','n']],er:[['a',''],['a','s'],['a',''],['a','mos'],['a','n']]},
+  d:[['chate','chatear','ar'],['escrib','escribir','ir']], extra:[['chec','checar','ar'],['com','comer','er']],
+  chat:[
+   ['Ana','Mi mamá no quiere que yo {v} tan tarde 😅',0],['Beto','Ojalá que tú {v} conmigo hoy.',1],['Sofi','Es raro que él {v} en clase.',2],['Ana','El maestro quiere que nosotros {v} en español.',3],['Beto','Espero que ellos {v} menos y estudien más.',4],
+   ['Sofi','Mi abuela quiere que yo le {v} más seguido 💌',0],['Ana','Es importante que tú {v} claro.',1],['Beto','Ojalá que el maestro {v} los resultados pronto.',2],['Sofi','Quieren que nosotros {v} un poema.',3],['Ana','Espero que ellos me {v} desde México.',4]],
+  note:'¡El guante se pone <b>al revés</b>! Las vocales se cambian: <b>-ar</b> se pone <b>e</b>, <b>-er/-ir</b> se ponen <b>a</b>. Las puntas siguen igual. Y la c se disfraza de <b>qu</b> antes de e: che<b>qu</b>e, che<b>qu</b>emos.'},
+ {id:'subi',name:'Imperfecto de subjuntivo',glove:'Guante índigo al revés',color:'#5C6BC0',ink:'#FFFFFF',rev:true,cue:'Mi mamá quería que {s} ___ {c}.',
+  end:{ar:[['ara',''],['ara','s'],['ara',''],['ára','mos'],['ara','n']],er:[['iera',''],['iera','s'],['iera',''],['iéra','mos'],['iera','n']]},
+  d:[['google','googlear','ar'],['com','comer','er']], extra:[['texte','textear','ar'],['viv','vivir','ir']],
+  chat:[
+   ['Ana','Si yo {v} más, sabría todo 🔎',0],['Beto','Si tú {v} la respuesta, la sabrías.',1],['Sofi','El maestro no quería que nadie {v} en el examen.',2],['Ana','Si nosotros {v} la receta, cocinaríamos mejor.',3],['Beto','Me sorprendió que ellos no lo {v}.',4],
+   ['Sofi','Mi mamá quería que yo {v} más verduras 🥦',0],['Ana','Si tú {v} picante, te encantaría México 🌶️',1],['Beto','Era raro que mi hermano {v} tan poco.',2],['Sofi','El doctor pidió que nosotros {v} mejor.',3],['Ana','Si ellos {v} tacos al pastor, no volverían a casa 😂',4]],
+  note:'Raíz + <b>ara</b> (-ar) o <b>iera</b> (-er/-ir). Pulgar y medio son gemelos otra vez. Nosotros lleva acento: com<b>iéra</b>mos.'}
+];
+/* verbos nuevos (-ar: llegan del inglés) */
+const NEWAR=[['cach','cachar','catch','⚾','la pelota'],['lonch','lonchar','lunch','🥪','en la oficina'],['parque','parquear','park','🚗','enfrente'],['texte','textear','text','📱','a mi mamá'],['stalke','stalkear','stalk','👀','a sus amigos'],['google','googlear','google','🔎','la receta'],['surfe','surfear','surf','🏄','en la playa'],['wach','wachar','watch','📺','la serie'],['like','likear','like','❤️','tus fotos'],['poste','postear','post','📸','una foto'],['chate','chatear','chat','💬','con mis primos'],['chec','checar','check','✅','el correo']];
+const ERIR=[['com','comer','er','tacos'],['beb','beber','er','agua'],['aprend','aprender','er','español'],['vend','vender','er','pan'],['corr','correr','er','en el parque'],['viv','vivir','ir','en México'],['escrib','escribir','ir','una carta'],['abr','abrir','ir','la puerta'],['compart','compartir','ir','la comida'],['sub','subir','ir','la montaña']];
+const PEOPLE={Ana:['A','#F06292'],Beto:['B','#26C6DA'],Sofi:['S','#E6B93F']};
+
+/* ======================= UTILIDADES ======================= */
+const $=s=>document.querySelector(s), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fc=i=>`var(--f${i})`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const dot=i=>`<span class="dot" style="--fc:${fc(i)}">${i+1}</span>`;
+const cls=c=>c==='ar'?'ar':'er';
+let SOUND=true,AC=null,RUN=0;
+function tone(f,d,type='sine',v=.07){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sOk=()=>{tone(660,.12);setTimeout(()=>tone(990,.2),90)},sBad=()=>tone(170,.28,'square',.04),sSnap=()=>tone(1300,.05,'triangle',.05),sWin=()=>[523,659,784,1046].forEach((f,k)=>setTimeout(()=>tone(f,.22),k*110));
+function say(t){if(!SOUND)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+$('#mute').onclick=()=>{SOUND=!SOUND;$('#mute').textContent=SOUND?'🔊':'🔇'};
+
+/* forma: raíz + guante + punta */
+function F(T,root,inf,c,i){const e=T.end[cls(c)][i];let r=T.inf?inf:root;if(!T.inf&&/^[eé]/.test(e[0]))r=r.replace(/c$/,'qu').replace(/g$/,'gu').replace(/z$/,'c');return {r,g:e[0],t:e[1]}}
+const W=f=>f.r+f.g+f.t;
+function html(f,i,extra=''){return `<span class="rt">${f.r}</span><span class="end ${extra}"><span class="gv">${f.g}</span>${f.t?`<span class="fl" style="--fc:${fc(i)}">${f.t}</span>`:''}</span>`}
+
+/* ======================= ESTADO ======================= */
+const LS='lqe_taller_v2';
+let ST={passed:[],steps:{}};
+try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.passed)ST=s}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
+const unlocked=k=>k===0||ST.passed.includes(TENSES[k-1].id);
+const passed=k=>ST.passed.includes(TENSES[k].id);
+const stepsOf=k=>ST.steps[TENSES[k].id]||(ST.steps[TENSES[k].id]=[false,false,false,false]);
+let cur=Math.max(0,TENSES.findIndex((t,k)=>unlocked(k)&&!passed(k)));if(cur<0)cur=TENSES.length-1;
+let step=0;
+const T=()=>TENSES[cur];
+
+/* ======================= LA MANO ======================= */
+const FG=[{x:60,y:200,w:50,h:130,rot:'rotate(-38 100 300)',lab:[24,212]},{x:86,y:78,w:48,h:170,lab:[110,68]},{x:140,y:46,w:50,h:200,lab:[165,36]},{x:196,y:66,w:48,h:180,lab:[220,56]},{x:250,y:118,w:42,h:130,lab:[271,108]}];
+function buildHand(){
+  let s='',labs='';
+  FG.forEach((f,i)=>{
+    const gt=f.y+f.h*.42,cx=f.x+f.w/2,ly=i===0?gt+30:gt+Math.min(24,(196-gt)/2+6);
+    const g=`<g class="fg" id="fg${i}" style="--fc:${fc(i)}"><rect class="skin" x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="${f.w/2}"/>
+      <rect class="glv" x="${f.x}" y="${gt}" width="${f.w}" height="${f.y+f.h-gt}"/><rect class="st" x="${f.x+6}" y="${gt+6}" width="${f.w-12}" height="${f.y+f.h-gt-8}"/>
+      <text class="gl-t" id="gl${i}" x="${cx}" y="${ly}"></text><text class="tat" id="tat${i}" x="${cx}" y="${f.y+f.h*.27}"></text></g>`;
+    s+=f.rot?`<g transform="${f.rot}">${g}</g>`:g;
+    labs+=`<text class="plab" x="${f.lab[0]}" y="${f.lab[1]}">${['yo','tú','él','nosotros','ellos'][i]}</text>`;
+  });
+  s+=`<rect class="glv" x="80" y="196" width="216" height="168" rx="58"/><rect class="st" x="92" y="208" width="192" height="146" rx="48"/>
+   <rect class="glv" x="112" y="344" width="152" height="46" rx="10"/><rect class="cuffshade" x="112" y="344" width="152" height="46" rx="10"/>
+   <text class="palmtxt" id="ptx" x="188" y="276"></text><text class="palmsub" id="psb" x="188" y="298"></text>
+   <rect class="ring" x="193" y="184" width="54" height="11" rx="5"/>`;
+  $('#hand').innerHTML=s+labs;
+}
+function paintHand(c='ar',hide=false){
+  const t=T(),h=$('#hand');
+  document.documentElement.style.setProperty('--glove',t.color);document.documentElement.style.setProperty('--gink',t.ink);
+  h.classList.toggle('rev',!!t.rev);h.classList.toggle('hide',hide);
+  const ends=t.end[cls(c)];
+  for(let i=0;i<5;i++){
+    const g=ends[i][0],tip=ends[i][1],gl=$('#gl'+i),tt=$('#tat'+i);
+    gl.textContent=hide?'?':g;gl.setAttribute('font-size',g.length>3?10:g.length>2?12:15);
+    tt.textContent=hide?'?':(tip?'-'+tip:'•');tt.setAttribute('font-size',tip.length>2?12:15);
+  }
+  $('#ptx').textContent={pres:'PRESENTE',pret:'PRETÉRITO',imp:'IMPERFECTO',fut:'FUTURO',cond:'CONDICIONAL',subp:'SUBJ. PRESENTE',subi:'SUBJ. IMPERFECTO'}[t.id];
+  $('#psb').textContent=t.inf?'sobre el verbo completo':(c==='ar'?'verbos -ar':(t.id==='pres'?'verbos -er':'verbos -er / -ir'));
+  $('#hcap').innerHTML=hide?'La mano está tapada: ¡de memoria!':`${t.glove} · ${$('#psb').textContent}`;
+}
+function popF(i){const t=$('#tat'+i);t.classList.remove('pop');void t.getBBox();t.classList.add('pop');const g=$('#fg'+i);g.classList.add('up');setTimeout(()=>g.classList.remove('up'),600)}
+function hint(i,on){document.querySelectorAll('.fg').forEach(g=>g.classList.remove('hint'));if(on)$('#fg'+i).classList.add('hint')}
+function flipHand(){const w=$('#hw');w.classList.remove('flip');void w.offsetWidth;w.classList.add('flip')}
+function fly(h,from,to,dur=600){return new Promise(res=>{const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),d=document.createElement('div');d.className='fly';d.innerHTML=h;document.body.appendChild(d);const w=d.offsetWidth,hh=d.offsetHeight,x0=a.left+a.width/2-w/2,y0=a.top+a.height/2-hh/2,x1=b.left+b.width/2-w/2,y1=b.top+b.height/2-hh/2;d.style.left=x0+'px';d.style.top=y0+'px';const an=d.animate([{transform:'translate(0,0)'},{transform:`translate(${(x1-x0)/2}px,${(y1-y0)/2-60}px) scale(1.2)`},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.7)`,opacity:.9}],{duration:dur,easing:'cubic-bezier(.5,0,.3,1)'});an.onfinish=()=>{d.remove();res()}})}
+
+/* ======================= NAVEGACIÓN ======================= */
+const STEPS=[['Descubre','1'],['Arma','2'],['Adivina','3'],['Cinta','4'],['Prueba final','5']];
+function renderRoute(){
+  $('#route').innerHTML=TENSES.map((t,k)=>{const u=unlocked(k),p=passed(k);
+    return `<button class="gl${k===cur?' on':''}${u?'':' lock'}" data-k="${k}" ${u?'':'aria-disabled="true"'}><span class="sw" style="background:${t.color};color:${t.ink}">${p?'✓':u?k+1:'🔒'}</span><span><b>${t.name}</b><small>${p?'¡dominado!':u?t.glove.toLowerCase():'se abre al pasar el anterior'}</small></span></button>`}).join('');
+  document.querySelectorAll('.gl').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(!unlocked(k))return;cur=k;go(0)});
+}
+function renderSteps(){
+  const s=stepsOf(cur),finalOk=s.every(Boolean);
+  $('#steps').innerHTML=STEPS.map((x,k)=>{const lock=k===4&&!finalOk,done=k<4?s[k]:passed(cur);
+    return `<button class="step${k===step?' on':''}${done?' done':''}${lock?' lock':''}${k===4?' final':''}" data-k="${k}"><span class="n">${k===4?'🔒 '.repeat(lock?1:0)+'final':'estación '+x[1]}</span>${x[0]}</button>`}).join('');
+  document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===4&&!stepsOf(cur).every(Boolean))return;go(k)});
+}
+function go(k){step=k;RUN++;hint(0,false);try{speechSynthesis.cancel()}catch(e){}renderRoute();renderSteps();paintHand('ar');if(T().rev)flipHand();[s1,s2,s3,s4,s5][k]();if(innerWidth<780)scrollTo({top:0,behavior:'smooth'})}
+function doneStep(k){const s=stepsOf(cur);s[k]=true;save();renderSteps()}
+function nextBtn(k){return k<3?`<button class="cta" id="nx">Siguiente estación →</button>`:(stepsOf(cur).every(Boolean)?`<button class="cta" id="nx">¡A la prueba final! →</button>`:'')}
+function bindNext(k){const b=$('#nx');if(b)b.onclick=()=>go(k+1)}
+
+/* ======================= 1. DESCUBRE ======================= */
+async function s1(){
+  const run=RUN,t=T(),[A,B]=t.d;
+  $('#stage').innerHTML=`<div class="kicker">${t.name} · ${t.glove.toLowerCase()}</div><div class="chat" id="chat"></div>`;
+  const chat=$('#chat');let second=false;
+  const seq=t.chat.slice(0,5).map(m=>({m,v:A})).concat([{sys:true}],t.chat.slice(5).map(m=>({m,v:B})));
+  for(const it of seq){
+    if(run!==RUN)return;
+    if(it.sys){second=true;paintHand(B[2]);const s=document.createElement('div');s.className='sys';s.textContent=`🤔 ¿Y con un verbo -${B[2]}?`;chat.appendChild(s);chat.scrollTop=chat.scrollHeight;await wait(1300);continue}
+    const [who,txt,i]=it.m,[ini,col]=PEOPLE[who],f=F(t,it.v[0],it.v[1],it.v[2],i),row=document.createElement('div');row.className='msg';
+    if(!second&&i===0)paintHand(A[2]);
+    row.innerHTML=`<div class="av" style="background:${col}">${ini}</div><div class="bub"><span class="who">${who}</span><span class="typing"><span></span><span></span><span></span></span></div>`;
+    chat.appendChild(row);chat.scrollTop=chat.scrollHeight;await wait(750);if(run!==RUN)return;
+    row.querySelector('.bub').innerHTML=`<span class="who">${who}</span>${txt.replace('{v}',`<b>${html(f,i)}</b>`)}`;chat.scrollTop=chat.scrollHeight;
+    await wait(550);if(run!==RUN)return;
+    const end=row.querySelector('.end');end.classList.add('glow');say(W(f));
+    await fly(end.innerHTML,end,$('#tat'+i),650);if(run!==RUN)return;
+    popF(i);sSnap();await wait(550);
+  }
+  if(run!==RUN)return;
+  const rows=[0,1,2,3,4].map(i=>`<div>${dot(i)}</div><div>${html(F(t,A[0],A[1],A[2],i),i)}</div><div>${html(F(t,B[0],B[1],B[2],i),i)}</div>`).join('');
+  $('#stage').innerHTML=`<div class="center"><div class="kicker">${t.name}</div><div class="big">Mismas puntas. Mira el guante.</div></div>
+    <div class="pattern"><div></div><div class="h">${A[1]}</div><div class="h">${B[1]}</div>${rows}</div>
+    <div class="note">${t.note}</div><div class="center">${nextBtn(0)} <button class="cta alt" id="again">Ver otra vez</button></div>`;
+  sWin();doneStep(0);bindNext(0);$('#again').onclick=()=>go(0);
+}
+
+/* ======================= 2. ARMA ======================= */
+function pool(t,withNew){let v=[...t.d,...t.extra];if(withNew)v=v.concat(NEWAR.map(x=>[x[0],x[1],'ar']),ERIR.map(x=>[x[0],x[1],x[2]]));
+  return v.filter(x=>!(t.noIr&&x[2]==='ir')&&!(t.noCar&&/car$/.test(x[1])))}
+function s2(){
+  const run=RUN,t=T(),verbs=pool(t,false);
+  const ppl=shuffle([0,1,2,3,4].concat(shuffle([0,1,2,3,4]).slice(0,3))),rounds=ppl.map((p,k)=>({p,v:verbs[k%verbs.length]}));
+  const allG=[...new Set([...t.end.ar,...t.end.er].map(e=>e[0]))],tips=['•','s','mos','n'].concat(t.id==='pret'?['ste']:[]);
+  let n=0,score=[];
+  function round(){
+    if(run!==RUN)return;if(n>=rounds.length)return end();
+    const {p,v}=rounds[n],[root,inf,c]=v,want=F(t,root,inf,c,p),wt=want.t||'•';let tries=0;const sel={r:null,g:null,t:null};
+    paintHand(c);
+    const roots=shuffle([want.r,t.inf?root:inf.slice(0,-1)]);
+    const gOpts=[want.g,...shuffle(allG.filter(x=>x!==want.g)).slice(0,2)],extraG=shuffle(['a','e','aba','é','ía','á','ara','iera'].filter(x=>!allG.includes(x)));
+    while(gOpts.length<3)gOpts.push(extraG.shift());
+    const gs=shuffle(gOpts);
+    $('#stage').innerHTML=`<div class="prompt"><span class="who2">${dot(p)} ${PRON[p]}</span><span class="muted">+</span><span class="pill">${inf} <small class="muted">· ${t.name.toLowerCase()}</small></span></div>
+      <div class="slab"><span>raíz</span><span>guante</span><span>punta</span></div>
+      <div class="slots"><div class="slot" data-k="r"></div><div class="slot" data-k="g"></div><div class="slot" data-k="t"></div></div>
+      <div class="result" id="res"></div>
+      <div class="tray"><div class="grp"><b>Raíz</b>${roots.map(x=>`<button class="pc r" data-k="r" data-v="${x}">${x}</button>`).join('')}</div>
+      <div class="grp"><b>Guante</b>${gs.map(x=>`<button class="pc g" data-k="g" data-v="${x}">${x}</button>`).join('')}</div>
+      <div class="grp"><b>Punta</b>${tips.map(x=>{const i=x==='s'?1:x==='mos'?3:x==='n'?4:x==='ste'?1:2;return `<button class="pc t" style="--fc:${fc(i)}" data-k="t" data-v="${x}">${x}</button>`}).join('')}</div></div>
+      <div class="prog">${rounds.map((_,k)=>`<i class="${score[k]===2?'ok':score[k]===1?'mid':''}${k===n?' cur':''}"></i>`).join('')}</div>`;
+    const slot=k=>document.querySelector(`.slot[data-k="${k}"]`);
+    const paint=()=>{['r','g','t'].forEach(k=>{const s=slot(k);s.classList.toggle('f',!!sel[k]);s.classList.remove('ok','no');s.textContent=sel[k]||''});document.querySelectorAll('.pc').forEach(b=>b.classList.toggle('used',sel[b.dataset.k]===b.dataset.v))};
+    document.querySelectorAll('.pc').forEach(b=>b.onclick=async()=>{const k=b.dataset.k;sSnap();await fly(b.textContent,b,slot(k),350);if(run!==RUN)return;sel[k]=b.dataset.v;paint();if(sel.r&&sel.g&&sel.t)check()});
+    document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{sel[s.dataset.k]=null;paint()});
+    async function check(){
+      const w={r:want.r,g:want.g,t:wt},good=['r','g','t'].every(k=>sel[k]===w[k]);
+      if(good){['r','g','t'].forEach(k=>slot(k).classList.add('ok'));$('#res').innerHTML=`¡${html(want,p)}!`;sOk();say(W(want));popF(p);hint(p,false);score[n]=tries===0?2:1;n++;await wait(1400);round()}
+      else{tries++;sBad();['r','g','t'].forEach(k=>{if(sel[k]!==w[k])slot(k).classList.add('no')});hint(p,true);await wait(700);if(run!==RUN)return;['r','g','t'].forEach(k=>{if(sel[k]!==w[k])sel[k]=null});paint()}
+    }
+  }
+  function end(){const first=score.filter(x=>x===2).length;
+    $('#stage').innerHTML=`<div class="center"><div class="kicker">${t.name}</div><div class="big">¡Estación completa!</div><p class="muted">${first} de ${rounds.length} al primer intento</p>${nextBtn(1)} <button class="cta alt" id="again">Otra vez</button></div>`;
+    sWin();doneStep(1);bindNext(1);$('#again').onclick=()=>go(1)}
+  round();
+}
+
+/* ======================= 3. ADIVINA ======================= */
+function sentence(t,p,comp){const s=t.cue.replace('{S}',SUBJ[p][0].toUpperCase()+SUBJ[p].slice(1)).replace('{s}',SUBJ[p]).replace('{c}',comp);return s[0].toUpperCase()+s.slice(1)}
+function inputRow(id){return `<div class="acc" data-for="${id}">${['á','é','í','ó','ú'].map(a=>`<button type="button" data-a="${a}">${a}</button>`).join('')}</div>`}
+function bindAcc(){document.querySelectorAll('.acc').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const inp=document.activeElement&&document.activeElement.tagName==='INPUT'?document.activeElement:document.getElementById(r.dataset.for);if(!inp)return;const s=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,s)+b.dataset.a+inp.value.slice(inp.selectionEnd??s);inp.focus();inp.setSelectionRange(s+1,s+1)}))}
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.acc button'))e.preventDefault()});
+const noAcc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+function s3(){
+  const run=RUN,t=T(),used=new Set([...t.d,...t.extra].map(x=>x[1]));
+  const list=shuffle(NEWAR.filter(x=>!used.has(x[1])&&!(t.noCar&&/car$/.test(x[1])))).slice(0,6);let n=0,ok=0;
+  async function item(){
+    if(run!==RUN)return;if(n>=list.length)return end();
+    const [root,inf,en,emo,comp]=list[n],p=n%5===0&&n?Math.floor(Math.random()*5):[0,1,2,3,4,1][n],f=F(t,root,inf,'ar',p);paintHand('ar');
+    $('#stage').innerHTML=`<div class="center muted" style="font-weight:700">Verbo ${n+1} de ${list.length} · nunca lo has practicado</div>
+      <div class="morph"><span class="en">${emo} ${en}</span><span class="muted">➜</span><span id="es" style="min-width:140px;text-align:left"></span></div>
+      <div class="center muted" id="tag" style="font-size:13px;font-weight:700">&nbsp;</div>
+      <div class="sent" id="sent" style="opacity:0;transition:opacity .4s"></div>${inputRow('ans')}
+      <div class="row"><button class="cta" id="chk">Comprobar</button><button class="cta alt" id="hnt">💡 Pista</button></div><div class="fb" id="fb"></div>`;
+    bindAcc();const es=$('#es');
+    for(let k=1;k<=inf.length;k++){if(run!==RUN)return;es.innerHTML=k>inf.length-2?inf.slice(0,inf.length-2)+`<span class="ar">${inf.slice(inf.length-2,k)}</span>`:inf.slice(0,k);sSnap();await wait(80)}
+    $('#tag').textContent='🆕 verbo nuevo = -ar regular';await wait(300);if(run!==RUN)return;
+    const [a,b]=sentence(t,p,comp).split('___');
+    $('#sent').innerHTML=`${dot(p)} ${a}<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escribe el verbo">${b}`;$('#sent').style.opacity=1;
+    const inp=$('#ans');inp.focus({preventScroll:true});let answered=false;
+    $('#hnt').onclick=()=>{hint(p,true);inp.placeholder=f.r+'…'};
+    const chk=()=>{if(answered){n++;hint(p,false);item();return}const v=inp.value.trim().toLowerCase();if(!v)return;answered=true;const right=v===W(f);
+      inp.outerHTML=`<span class="blocks"><span class="rt">${f.r}</span><span class="gv">${f.g}</span>${f.t?`<span class="fl" style="--fc:${fc(p)}">${f.t}</span>`:''}</span>`;
+      if(right){ok++;sOk();popF(p);$('#fb').innerHTML='✅ ¡Lo adivinaste!'}else{sBad();hint(p,true);$('#fb').innerHTML=noAcc(v)===noAcc(W(f))?'<span style="color:#E6B93F">Casi: revisa la tilde 👆</span>':`<span style="color:var(--bad)">Escribiste «${v.replace(/[<>&]/g,'')}»</span> · así va 👆`}
+      say((a+W(f)+b).replace(/[¡!¿?.,]/g,''));$('#chk').textContent=n+1>=list.length?'Ver resultado':'Siguiente →';$('#hnt').style.display='none';document.querySelector('.acc').style.visibility='hidden'};
+    $('#chk').onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
+  }
+  function end(){$('#stage').innerHTML=`<div class="center"><div class="kicker">${t.name}</div><div class="big">${ok} de ${list.length}</div><p class="muted">Verbos que nunca habías visto… y la mano ya sabía qué hacer.</p>${nextBtn(2)} <button class="cta alt" id="again">Otra vez</button></div>`;sWin();doneStep(2);bindNext(2);$('#again').onclick=()=>go(2)}
+  item();
+}
+
+/* ======================= 4. CINTA ======================= */
+function s4(){
+  const run=RUN,t=T(),GOAL=15,verbs=pool(t,true);
+  $('#stage').innerHTML=`<div class="center"><div class="kicker">${t.name}</div><div class="big">Cinta rápida</div><p class="muted" style="max-width:440px;margin:0 auto 14px">Manda cada verbo al dedo correcto antes de que caiga. Si dos dedos se parecen (gemelos), cualquiera de los dos vale. Junta ${GOAL}.</p><button class="cta" id="go4">¡Empezar!</button></div>`;
+  $('#go4').onclick=play;
+  function play(){
+    let score=0,lives=3,streak=0,speed=6200,curI=null,anim=null,busy=false;
+    $('#stage').innerHTML=`<div class="hud"><span id="lv"></span><span id="sc"></span><span id="sk"></span></div><div class="belt" id="belt"></div>
+      <div class="fbtns">${[0,1,2,3,4].map(i=>`<button class="fbtn" style="--fc:${fc(i)}" data-i="${i}"><span>${i+1}</span>${['yo','tú','él','nosotros','ellos'][i]}</button>`).join('')}</div>`;
+    const belt=$('#belt'),hud=()=>{$('#lv').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);$('#sc').textContent=`${score} / ${GOAL}`;$('#sk').textContent='🔥 '+streak};
+    function next(){if(run!==RUN)return;if(score>=GOAL)return win();if(lives<=0)return lose();
+      const v=pick(verbs),p=Math.floor(Math.random()*5),w=W(F(t,v[0],v[1],v[2],p)),okSet=[0,1,2,3,4].filter(i=>W(F(t,v[0],v[1],v[2],i))===w);
+      paintHand(v[2]);const el=document.createElement('div');el.className='item';el.textContent=w;belt.appendChild(el);curI={el,ok:okSet};busy=false;
+      anim=el.animate([{left:'8px',opacity:0},{left:'40px',opacity:1,offset:.08},{left:(belt.clientWidth-60)+'px',opacity:1}],{duration:speed,easing:'linear',fill:'forwards'});
+      anim.onfinish=()=>{if(curI&&curI.el===el)miss(el,okSet)}}
+    const flash=ps=>ps.forEach(p=>{const b=document.querySelector(`.fbtn[data-i="${p}"]`);b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')});
+    async function miss(el,ps){busy=true;curI=null;sBad();lives--;streak=0;hud();flash(ps);el.style.opacity=.3;await wait(700);el.remove();next()}
+    document.querySelectorAll('.fbtn').forEach(b=>b.onclick=async()=>{if(!curI||busy)return;const i=+b.dataset.i,{el,ok}=curI;
+      if(ok.includes(i)){busy=true;curI=null;anim.pause();score++;streak++;speed=Math.max(2600,speed-230);hud();sOk();const tx=el.textContent;el.style.visibility='hidden';await fly(tx,el,$('#tat'+i),420);popF(i);el.remove();next()}
+      else{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');sBad();lives--;streak=0;hud();flash(ok);busy=true;curI=null;anim.pause();await wait(800);el.remove();next()}});
+    function win(){sWin();doneStep(3);$('#stage').innerHTML=`<div class="center"><div class="kicker">${t.name}</div><div class="big">¡Cinta completada!</div><p class="muted">Ya casi: falta la prueba final para ganar el ${t.glove.toLowerCase()}.</p>${nextBtn(3)} <button class="cta alt" id="again">Jugar otra vez</button></div>`;bindNext(3);$('#again').onclick=()=>go(3)}
+    function lose(){$('#stage').innerHTML=`<div class="center"><div class="big">${score} de ${GOAL}</div><p class="muted">¡Casi! Mira la punta del verbo y el guante.</p><button class="cta" id="r4">Otra vez</button></div>`;$('#r4').onclick=play}
+    hud();next();
+  }
+}
+
+/* ======================= 5. PRUEBA FINAL ======================= */
+function s5(){
+  const run=RUN,t=T(),NEED=9;
+  $('#stage').innerHTML=`<div class="center"><div class="kicker">${t.name} · prueba final</div><div class="big">¿Ya lo memorizaste?</div>
+    <p class="muted" style="max-width:460px;margin:0 auto 12px">La mano se tapa: ahora todo es de memoria. Son <b>10 respuestas</b>: llena la mano de un verbo y luego completa 5 frases. Con <b>${NEED} de 10</b> ganas el ${t.glove.toLowerCase()}${TENSES[cur+1]?` y se abre el <b>${TENSES[cur+1].name.toLowerCase()}</b>`:''}.</p>
+    <button class="cta" id="go5">Tapar la mano y empezar</button></div>`;
+  $('#go5').onclick=start;
+  function start(){
+    let pts=0;const vA=pick(pool(t,true).filter(v=>!t.d.some(d=>d[1]===v[1]))),cA=vA[2];
+    paintHand(cA,true);
+    $('#stage').innerHTML=`<div class="kicker">Parte 1 de 2 · la mano completa</div><div class="big">${vA[1]} <span class="muted" style="font-size:16px">· ${t.name.toLowerCase()}</span></div>
+      <form class="fill" id="fillF">${[0,1,2,3,4].map(i=>`<label>${dot(i)}<span class="p">${PRON[i]}</span><input id="fa${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`).join('')}</form>
+      ${inputRow('fa0')}<div class="row"><button class="cta" id="chkA">Revisar la mano</button></div><div class="fb" id="fbA"></div>`;
+    bindAcc();$('#fa0').focus({preventScroll:true});
+    $('#fillF').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const k=+e.target.id.slice(2);if(k<4)$('#fa'+(k+1)).focus();else $('#chkA').click()}});
+    $('#chkA').onclick=()=>{
+      if($('#chkA').dataset.done){partB();return}
+      let a=0;[0,1,2,3,4].forEach(i=>{const inp=$('#fa'+i),f=F(t,vA[0],vA[1],cA,i),ok=inp.value.trim().toLowerCase()===W(f);inp.classList.add(ok?'ok':'no');inp.readOnly=true;if(ok)a++;else inp.insertAdjacentHTML('afterend',`<span class="fix">${W(f)}</span>`)});
+      pts+=a;a===5?sOk():sBad();$('#fbA').innerHTML=`${a} de 5 en la mano`;$('#chkA').textContent='Parte 2 →';$('#chkA').dataset.done='1';say(vA[1]);
+    };
+    function partB(){
+      const items=shuffle([0,1,2,3,4]).map(p=>{const v=Math.random()<.5?pick(NEWAR.filter(x=>!(t.noCar&&/car$/.test(x[1])))):pick(ERIR.filter(x=>!(t.noIr&&x[2]==='ir')));return v.length===5?{p,root:v[0],inf:v[1],c:'ar',comp:v[4]}:{p,root:v[0],inf:v[1],c:v[2],comp:v[3]}});
+      let n=0;
+      function q(){
+        if(run!==RUN)return;if(n>=items.length)return result();
+        const it=items[n],f=F(t,it.root,it.inf,it.c,it.p),[a,b]=sentence(t,it.p,it.comp).split('___');paintHand(it.c,true);
+        $('#stage').innerHTML=`<div class="kicker">Parte 2 de 2 · frase ${n+1} de 5</div><div class="center muted" style="margin-top:6px">Verbo: <b style="color:var(--ink)">${it.inf}</b></div>
+          <div class="sent">${dot(it.p)} ${a}<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escribe el verbo">${b}</div>${inputRow('ans')}
+          <div class="row"><button class="cta" id="chk">Comprobar</button></div><div class="fb" id="fb"></div><div class="center muted" style="font-size:14px">Llevas ${pts} de ${5+n}</div>`;
+        bindAcc();const inp=$('#ans');inp.focus({preventScroll:true});let ans=false;
+        const chk=()=>{if(ans){n++;q();return}const v=inp.value.trim().toLowerCase();if(!v)return;ans=true;const ok=v===W(f);if(ok){pts++;sOk()}else sBad();
+          inp.outerHTML=`<span class="blocks"><span class="rt">${f.r}</span><span class="gv">${f.g}</span>${f.t?`<span class="fl" style="--fc:${fc(it.p)}">${f.t}</span>`:''}</span>`;
+          $('#fb').innerHTML=ok?'✅':(noAcc(v)===noAcc(W(f))?'<span style="color:#E6B93F">La tilde también cuenta 👆</span>':'<span style="color:var(--bad)">Así va 👆</span>');$('#chk').textContent=n+1>=5?'Ver resultado':'Siguiente →'};
+        $('#chk').onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
+      }
+      q();
+    }
+    function result(){
+      paintHand('ar');
+      if(pts>=NEED){
+        if(!ST.passed.includes(t.id))ST.passed.push(t.id);save();sWin();renderRoute();renderSteps();
+        const nx=TENSES[cur+1];
+        $('#stage').innerHTML=`<div class="center"><div class="kicker">${pts} de 10 · ¡memorizado!</div><div class="big">Ganaste el ${t.glove.toLowerCase()}</div>
+          <div class="ward">${TENSES.map((x,k)=>`<div class="gw${passed(k)?(k===cur?' got':''):' lock'}"><div class="gi" style="background:${passed(k)?x.color:'#1C4A44'};color:${x.ink}">${passed(k)?'✓':'🔒'}</div>${x.name}</div>`).join('')}</div>
+          ${nx?`<p class="muted">Se abrió: <b style="color:var(--ink)">${nx.name}</b></p><button class="cta" id="nxT">Empezar ${nx.name.toLowerCase()} →</button>`:'<p class="big">¡Terminaste todo el taller! 🎉</p>'}</div>`;
+        if(nx)$('#nxT').onclick=()=>{cur++;go(0)};
+      }else{
+        $('#stage').innerHTML=`<div class="center"><div class="kicker">${pts} de 10</div><div class="big">Todavía no… ¡pero casi!</div><p class="muted" style="max-width:420px;margin:0 auto 12px">Necesitas ${NEED} de 10. Repasa la cinta o el armado y vuelve: la prueba cambia de verbos cada vez.</p>
+          <button class="cta" id="re5">Intentar otra vez</button> <button class="cta alt" id="rep">Repasar en Arma</button></div>`;
+        sBad();$('#re5').onclick=()=>go(4);$('#rep').onclick=()=>go(1);
+      }
+    }
+  }
+}
+
+/* ======================= INICIO ======================= */
+$('#unlock').onclick=()=>{TENSES.forEach((t,k)=>{if(k<TENSES.length-1&&!ST.passed.includes(t.id))ST.passed.push(t.id);ST.steps[t.id]=[true,true,true,true]});save();go(step)};
+$('#reset').onclick=()=>{ST={passed:[],steps:{}};save();cur=0;go(0)};
+buildHand();go(0);
+</script>
+<script>
+/* ⏱️ LQE · tiempo de práctica (para la Liga): cuenta los segundos con la pestaña visible y actividad
+   en los últimos 90 s. Se guarda por día (hora de la Cd. de México) en localStorage "lqe_tiempo". */
+(function(){
+  if(window.LQETiempo) return;
+  const LS='lqe_tiempo', TZ='America/Mexico_City', STEP=15;
+  const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
+  const teacher=()=>{ try{ return localStorage.getItem('lqe_teacher_preview')==='1'; }catch(e){ return false; } };
+  let last=Date.now(), filter=()=>true;
+  ['pointerdown','keydown','scroll','touchstart','input','mousemove'].forEach(ev=>addEventListener(ev,()=>{ last=Date.now(); },{passive:true,capture:true}));
+  function read(){ try{ return JSON.parse(localStorage.getItem(LS)||'{}')||{}; }catch(e){ return {}; } }
+  setInterval(()=>{
+    if(document.hidden || Date.now()-last>90000 || teacher()) return;
+    try{ if(!filter()) return; }catch(e){ return; }
+    const d=read(); d.d=d.d||{}; const k=fmt.format(new Date()); d.d[k]=(d.d[k]||0)+STEP;
+    const ks=Object.keys(d.d).sort(); while(ks.length>21) delete d.d[ks.shift()];   // solo las últimas 3 semanas
+    try{ localStorage.setItem(LS,JSON.stringify(d)); }catch(e){}
+  },STEP*1000);
+  window.LQETiempo={ setFilter:f=>{ filter=f; }, read };
+})();
+</script>
+</body>
+</html>

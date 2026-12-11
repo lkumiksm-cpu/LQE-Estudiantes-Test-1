@@ -1,0 +1,22 @@
+{
+ "name": "LQE · Panel del maestro",
+ "short_name": "LQE Maestro",
+ "start_url": "panel-maestro-q7x4.html#/panel",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#14102a",
+ "theme_color": "#14102a",
+ "icons": [
+  {
+   "src": "panel-maestro-q7x4-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "panel-maestro-q7x4-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

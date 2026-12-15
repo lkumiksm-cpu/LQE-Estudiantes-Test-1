@@ -4489,6 +4489,24 @@ html[data-vt="back"]::view-transition-new(root){animation:vtInL .3s cubic-bezier
 .az-go{background:#f2c14e;color:#1d1330;border:0;border-radius:14px;padding:11px 20px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
 @media (max-width:340px){.az-stage{transform:scale(.9);transform-origin:top center;height:207px}}
 
+/* 🔔 campanita de novedades */
+.bell-btn{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line,#2a4a42);background:transparent;color:inherit;font-size:17px;cursor:pointer;padding:0}
+.bell-btn.on{border-color:#f472b6}
+.bell-btn:hover{background:rgba(255,255,255,.06)}
+.bell-n{position:absolute;top:-6px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#f472b6;color:#1d1330;font:800 11.5px/19px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--ss-bar,#0b1b17)}
+.bell-btn.on{animation:bellWig 1.4s ease 1}
+@keyframes bellWig{10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}50%{transform:none}}
+.bell-pop{position:fixed;z-index:9400;background:var(--ss-card,#16302a);border:1px solid var(--ss-line,#2a4a42);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);padding:10px;color:var(--ss-text,#f3f1e8);max-height:min(70vh,520px);overflow:auto}
+.bell-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 4px 6px}.bell-h b{font:800 15px "Bricolage Grotesque",system-ui,sans-serif}
+.bell-h button{background:none;border:0;color:#a5f0ff;font:600 12.5px system-ui,sans-serif;cursor:pointer;padding:4px}
+.bell-it{display:flex;gap:10px;align-items:center;width:100%;padding:9px 8px;border:0;border-radius:12px;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}.bell-it:hover{background:rgba(255,255,255,.06)}
+.bell-ic{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(167,139,250,.18);display:grid;place-items:center;font-size:18px}
+.bell-t{flex:1;min-width:0;font-size:14px;line-height:1.3}.bell-t b{display:block;font-size:14.5px}.bell-t small{opacity:.72;font-size:12.5px}
+.bell-c{flex:none;font:800 12px system-ui,sans-serif;background:rgba(244,114,182,.18);color:#f9a8d4;border-radius:99px;padding:3px 8px}
+.bell-more{display:block;width:100%;margin-top:4px;padding:10px;border:0;background:none;color:inherit;opacity:.85;font:600 13.5px system-ui,sans-serif;cursor:pointer;border-radius:10px}.bell-more:hover{background:rgba(255,255,255,.06)}
+.bell-empty{padding:16px 8px;text-align:center;opacity:.75;font-size:14px}
+@media (prefers-reduced-motion: reduce){.bell-btn.on{animation:none}}
+
 /* ===== Tarjeta del juego · Language Quest: Español ===== */
 .lqq-card{
   --rosa:#E4007C; --oro:#FFC02E; --noche:#25073F;
@@ -24963,6 +24981,9 @@ window.LQENav=(function(){
       ['.pn-ms-ta','Taller de conjugación','La mano conjugadora: cada tiempo verbal es un guante (regulares). Con 9 de 10 en la prueba final lo ganas y se abre el siguiente. Los irregulares se ganan aparte: un anillo de rebeldes por tiempo (8 de 10).'],
       ac?['.pn-ms-ac','Acelerador de vocabulario','Tu velocidad en km/s mide qué tan bien dominas las familias que ya practicaste: la meta es 11.2 (A+). Cada familia con A+ en práctica y repaso es un planeta conquistado: hay 80.']
         :['.pn-gp','Una sorpresa','Un premio secreto. Se revela al completar las 25 puertas del calendario.'],
+      document.querySelector('.lqq-card.lqq-mys')
+        ?['.lqq-card','Regalo de Reyes','Otra sorpresa secreta 👑. Se revela el Día de Reyes, al completar las 37 puertas del calendario (hasta el 6 de enero). Mientras más puertas abras, más cerca estás.']
+        :['.lqq-card','Regalo de Reyes','¡Tu Regalo de Reyes ya es tuyo! Toca la tarjeta para jugar.'],
       ['.pn-go-ws','Worksheets','Hojas de trabajo de cada clase para imprimir o descargar. Practica también en papel.'],
       ['.pn-lg','Liga de la semana','Cada minuto que practicas de verdad te sube en el Templo Mayor, de Xólotl hasta Quetzalcóatl. Tu meta es 10 minutos al día. Tus compañeros te ven con tu nickname y tu nahual. La tabla se reinicia cada lunes.'],
       ['.pn-so','Canción de la semana','Escucha la canción, completa la letra con las palabras del banco (ojo: hay palabras extra que no van), vota y deja un comentario. Tu maestro lo lee antes de publicarlo.'],
@@ -25397,6 +25418,132 @@ window.LQENav=(function(){
     }catch(e){}
   }
   setInterval(actPush,60000); setTimeout(actPush,6000);
+
+  /* 🔔 Campanita de novedades (barra de arriba, en todas las pantallas)
+     · Clases: actividades nuevas en clases desbloqueadas (window.LQENew)
+     · Gimnasio: tu maestro te asignó una rutina (/gym/rutinas/<CÓDIGO>.fecha) — solo si el gimnasio ya está abierto (los premios siguen secretos)
+     · Viajes: se publicó una salida nueva (adviento_config.viaje_titulo + viaje_inicio)
+     Lo «visto» se guarda en localStorage "lqe_bell". */
+  const BELL_KEY='lqe_bell';
+  const bellSeen=()=>pnRead(BELL_KEY)||{};
+  const bellSave=o=>{ try{ localStorage.setItem(BELL_KEY,JSON.stringify(Object.assign(bellSeen(),o))); }catch(e){} };
+  let bellGym=null, bellGymAt=0;
+  async function bellFetchGym(){
+    if(teacher() || Date.now()-bellGymAt<120000) return; bellGymAt=Date.now();
+    const a=loadAccess(); if(!a||!a.code) return;
+    const c=String(a.code).toUpperCase().replace(/[.#$\[\]\/]/g,'-');
+    try{ const r=await fetch(`${FB}/gym/rutinas/${encodeURIComponent(c)}.json`); const d=r.ok?await r.json():null; bellGym=(d&&!d.error&&d.maquinas)?d:null; }catch(e){}
+  }
+  const tripSig=()=>[config.viaje_titulo||'Equinoccio de primavera',config.viaje_inicio||'2027-03-19'].join('|');
+  /* fuentes extra: 🎵 canción nueva · 💬📝 avisos personales (/notif) · 🏆 resultado de la liga · 🎁 sorpresas · ⏳ código por vencer · 📣 avisos del maestro */
+  let bellNotif={}, bellAvisos={}, bellCode=null, bellNetAt=0;
+  async function bellFetchNet(){
+    if(teacher() || Date.now()-bellNetAt<110000) return; bellNetAt=Date.now();
+    const a=loadAccess(), k=fbKey();
+    const get=async p=>{ try{ const r=await fetch(`${FB}/${p}.json`); const d=r.ok?await r.json():null; return d&&!d.error?d:null; }catch(e){ return undefined; } };
+    const [n,av,cd]=await Promise.all([k?get('notif/'+encodeURIComponent(k)):null, get('avisos'), a&&a.code?get('access/codes/'+encodeURIComponent(String(a.code).toUpperCase())):null]);
+    if(n!==undefined) bellNotif=n||{}; if(av!==undefined) bellAvisos=av||{}; if(cd!==undefined) bellCode=cd;
+  }
+  function bellLigaSnap(r){ try{ if(teacher()||!r||!r.m||!(r.m.sem>0)) return; localStorage.setItem('lqe_liga_snap',JSON.stringify({w:r.m.w,pos:r.pos,n:r.rows.length,min:r.m.sem})); }catch(e){} }
+  const BELL_HITOS=[['gimnasio','🎁','¡Se abrió tu primera sorpresa!','El Gimnasio gramatical y el Taller de conjugación ya son tuyos.'],
+    ['cupon','🎁','¡Se abrió tu Gran Premio!','Entra a verlo: es tuyo.'],['maleta','🧳','¡Ganaste la sorpresa de Año Nuevo!','Completaste los retos hasta el 31 de diciembre.'],['juego','👑','¡Se abrió tu Regalo de Reyes!','Terminaste el calendario completo.']];
+  function bellExtra(out,seen){
+    // 🎵 canción nueva (la primera vez solo se guarda la actual)
+    try{ const c=songCfg(), sk=c?songKey(c):''; if(sk){ if(seen.song==null) bellSave({song:sk}); else if(seen.song!==sk) out.push({k:'song',ic:'🎵',t:'Nueva canción de la semana',s:`${c.titulo}${c.artista?' · '+c.artista:''}`,n:1,sk}); } }catch(e){}
+    // 💬📝 avisos personales del maestro
+    Object.entries(bellNotif||{}).forEach(([id,x])=>{ if(!x||!x.t||(seen.n||{})[id]) return; if(Date.now()-(+x.ts||0)>30*864e5) return;
+      out.push({k:'n:'+id,ic:x.ic||'🔔',t:x.t,s:x.s||'',n:1,go:x.go||'',nid:id}); });
+    // 📣 avisos generales (30 días)
+    Object.entries(bellAvisos||{}).forEach(([id,x])=>{ if(!x||!x.txt||(seen.av||{})[id]) return; if(Date.now()-(+x.ts||0)>30*864e5) return;
+      out.push({k:'av:'+id,ic:'📣',t:'Aviso de tu maestro',s:x.txt,n:1,link:x.link||'',aid:id}); });
+    // 🏆 resultado de la semana pasada (con lo último que vio el alumno esa semana)
+    try{ const sn=pnRead('lqe_liga_snap'), m=myTime(); if(sn && sn.w && sn.w!==m.w && sn.min>0 && seen.liga!==sn.w){ const L=ligaOf(sn.min);
+      out.push({k:'liga',ic:'🏆',t:sn.pos?`Terminaste la semana en el lugar #${sn.pos}`:'Resultado de la semana',s:`Liga ${L.n} · ${sn.min} min${sn.n>1?` · ${sn.n} participantes`:''}`,n:1,w:sn.w}); } }catch(e){}
+    // 🎁 sorpresas que se abrieron (las que ya estaban abiertas no cuentan)
+    try{ const st=load(), ok=BELL_HITOS.filter(x=>hitoOk(st,x[0])).map(x=>x[0]);
+      if(seen.hitos==null) bellSave({hitos:ok});
+      else ok.filter(id=>!seen.hitos.includes(id)).forEach(id=>{ const x=BELL_HITOS.find(y=>y[0]===id); out.push({k:'hito:'+id,ic:x[1],t:x[2],s:x[3],n:1,hito:id}); }); }catch(e){}
+    // ⏳ código por vencer (5 días antes)
+    try{ const ex=+(bellCode&&bellCode.expires)||0, d=Math.ceil((ex-Date.now())/864e5);
+      if(ex && d>=0 && d<=5 && seen.exp!==ex) out.push({k:'exp',ic:'⏳',t:d<=0?'Tu acceso vence hoy':`Tu acceso vence en ${d} ${d===1?'día':'días'}`,s:`Pídele a tu maestro tu código nuevo para seguir practicando (${new Date(ex).toLocaleDateString('es-MX',{day:'numeric',month:'long'})}).`,n:1,ex}); }catch(e){}
+  }
+  function bellItems(){
+    const out=[], seen=bellSeen();
+    bellExtra(out,seen);
+    // viajes: la primera vez solo se guarda la salida actual (no avisa de algo que ya estaba)
+    if(seen.viaje==null){ bellSave({viaje:tripSig()}); }
+    else if(seen.viaje!==tripSig()) out.push({k:'viaje',ic:'✈️',t:'Nueva salida de inmersión',s:`${config.viaje_titulo||''}${config.viaje_fechas?' · '+config.viaje_fechas:''}`,n:1});
+    // gimnasio: rutina nueva del maestro
+    let gymOpen=false; try{ const st=load(); gymOpen=upTo(st,12)||allOpen(); }catch(e){}
+    if(gymOpen && bellGym){ const f=+bellGym.fecha||0, sg=seen.gym||0;
+      if(f>sg && (sg || Date.now()-f<14*864e5)) out.push({k:'gym',ic:'🏋️',t:'Tu maestro te asignó una rutina',s:bellGym.nota?String(bellGym.nota).slice(0,80):`${(bellGym.maquinas||[]).length} máquinas en el gimnasio`,n:1,f}); }
+    // clases: actividades nuevas
+    let L=[]; try{ L=window.LQENew?LQENew.all():[]; }catch(e){}
+    L.forEach(x=>out.push({k:'cl:'+x.id,ic:'✨',t:x.n,s:x.secs.length===1?'1 actividad nueva':`${x.secs.length} actividades nuevas`,n:x.secs.length,id:x.id,secs:x.secs}));
+    return out;
+  }
+  function bellMount(){
+    if(document.getElementById('bellBtn')) return document.getElementById('bellBtn');
+    const brand=document.getElementById('brand'); if(!brand) return null;
+    brand.insertAdjacentHTML('afterend','<button class="bell-btn" id="bellBtn" type="button" aria-label="Novedades" aria-haspopup="true" aria-expanded="false" hidden>🔔<span class="bell-n" hidden></span></button>');
+    const b=document.getElementById('bellBtn'); b.addEventListener('click',e=>{ e.stopPropagation(); bellToggle(); }); return b;
+  }
+  function bellPaint(){
+    const b=bellMount(); if(!b) return;
+    const logged=!!(loadAccess()||{}).code || teacher(); b.hidden=!logged; if(!logged) return;
+    const it=bellItems(), n=it.reduce((a,x)=>a+x.n,0), bn=b.querySelector('.bell-n');
+    bn.hidden=!n; bn.textContent=n>99?'99+':n; b.classList.toggle('on',!!n);
+    b.setAttribute('aria-label',n?`Novedades: ${n}`:'Novedades');
+    const pop=document.getElementById('bellPop'); if(pop) bellFill(pop,it);
+  }
+  function bellFill(pop,it){
+    const cl=it.filter(x=>x.k.indexOf('cl:')===0), other=it.filter(x=>x.k.indexOf('cl:')!==0), MAX=5;
+    const row=x=>`<button class="bell-it" type="button" data-bell="${h(x.k)}"><span class="bell-ic">${x.ic}</span><span class="bell-t"><b>${h(x.t)}</b><small>${h(x.s)}</small></span>${x.n>1?`<span class="bell-c">${x.n}</span>`:''}</button>`;
+    pop.innerHTML=`<div class="bell-h"><b>🔔 Novedades</b>${it.length?'<button type="button" data-bell-all>Marcar todo como visto</button>':''}</div>`
+      +(it.length?other.map(row).join('')+cl.slice(0,MAX).map(row).join('')
+        +(cl.length>MAX?`<button class="bell-more" type="button" data-bell-more>Ver las ${cl.length} clases con novedades →</button>`:'')
+        :'<div class="bell-empty">No tienes novedades por ahora. 🙂</div>');
+  }
+  function bellClose(){ const p=document.getElementById('bellPop'); if(p) p.remove(); const b=document.getElementById('bellBtn'); if(b) b.setAttribute('aria-expanded','false'); }
+  function bellToggle(){
+    if(document.getElementById('bellPop')){ bellClose(); return; }
+    const b=document.getElementById('bellBtn'); if(!b) return;
+    const pop=document.createElement('div'); pop.id='bellPop'; pop.className='bell-pop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Novedades');
+    bellFill(pop,bellItems()); document.body.appendChild(pop); b.setAttribute('aria-expanded','true');
+    const r=b.getBoundingClientRect(), w=Math.min(360,innerWidth-24);
+    pop.style.top=(r.bottom+8)+'px'; pop.style.left=Math.max(12,Math.min(r.right-w,innerWidth-12-w))+'px'; pop.style.width=w+'px';
+    pop.addEventListener('click',e=>{ e.stopPropagation();
+      const all=e.target.closest('[data-bell-all]'), more=e.target.closest('[data-bell-more]'), one=e.target.closest('[data-bell]');
+      if(all){ bellMarkAll(); bellClose(); bellPaint(); return; }
+      if(more){ bellClose(); location.hash='#/clases'; return; }
+      if(!one) return; const k=one.dataset.bell, x=bellItems().find(y=>y.k===k); bellClose(); if(!x) return;
+      const sn=bellSeen();
+      if(x.sk){ bellSave({song:x.sk}); location.hash='#/cancion'; }
+      else if(x.nid){ bellSave({n:Object.assign({},sn.n||{},{[x.nid]:1})}); if(x.go) location.hash=x.go; }
+      else if(x.aid){ bellSave({av:Object.assign({},sn.av||{},{[x.aid]:1})}); if(x.link) window.open(x.link,'_blank','noopener'); else bellNote(x.s); }
+      else if(x.w){ bellSave({liga:x.w}); location.hash='#/liga'; }
+      else if(x.ex){ bellSave({exp:x.ex}); bellNote(x.s); }
+      else if(x.hito){ bellSave({hitos:(sn.hitos||[]).concat([x.hito])}); if(x.hito==='gimnasio'&&newHome()){ location.hash='#/'; setTimeout(()=>{ try{ openApp('gy'); }catch(e){} },250); } else if(x.hito==='cupon'&&newHome()){ location.hash='#/'; setTimeout(()=>{ try{ openApp('ac'); }catch(e){} },250); } else location.hash='#/'; }
+      else if(k==='viaje'){ bellSave({viaje:tripSig()}); const ex=document.querySelector('[data-hm-exp]')||document.getElementById('expLinkHeader'); if(ex) ex.click(); }
+      else if(k==='gym'){ bellSave({gym:x.f}); if(newHome()){ location.hash='#/'; setTimeout(()=>{ try{ openApp('gy'); }catch(e){} },250); } }
+      else if(x.id){ location.hash='#/'+x.id; }
+      setTimeout(bellPaint,400);
+    });
+  }
+  function bellMarkAll(){
+    const it=bellItems(), sn=bellSeen(), o={viaje:tripSig(), n:Object.assign({},sn.n||{}), av:Object.assign({},sn.av||{})};
+    it.forEach(x=>{ if(x.k==='gym') o.gym=x.f; if(x.sk) o.song=x.sk; if(x.nid) o.n[x.nid]=1; if(x.aid) o.av[x.aid]=1; if(x.w) o.liga=x.w; if(x.ex) o.exp=x.ex; if(x.hito) o.hitos=(sn.hitos||[]).concat(o.hitos||[],[x.hito]); });
+    bellSave(o);
+    try{ const s=JSON.parse(localStorage.getItem('lqe_new_seen')||'{}')||{}; it.forEach(x=>(x.secs||[]).forEach(sec=>{ s[x.id+'/'+sec.id]=Date.now(); })); localStorage.setItem('lqe_new_seen',JSON.stringify(s)); }catch(e){}
+    try{ window.LQENew&&LQENew.decorate(); }catch(e){}
+  }
+  document.addEventListener('click',e=>{ if(!e.target.closest||(!e.target.closest('#bellPop')&&!e.target.closest('#bellBtn'))) bellClose(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') bellClose(); });
+  window.addEventListener('resize',bellClose);
+  window.addEventListener('hashchange',()=>{ bellClose(); setTimeout(bellPaint,300); });
+  function bellNote(t){ try{ toast(String(t).slice(0,200)); }catch(e){} }
+  const bellTick=()=>{ Promise.all([bellFetchGym(),bellFetchNet()]).then(bellPaint); };
+  setTimeout(bellTick,1500); setInterval(bellTick,60000);
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) actPush(); });
   const dayStr=()=>MXF.format(new Date(nowMX()));
   function weekStart(f){ const p=f.split('-').map(Number), d=new Date(Date.UTC(p[0],p[1]-1,p[2])); d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7); return d.toISOString().slice(0,10); }
@@ -25576,7 +25723,7 @@ window.LQENav=(function(){
     root.querySelectorAll('[data-pn-cover]').forEach(el=>{ const src=el.dataset.pnCover, im=new Image();
       im.onload=()=>{ el.style.backgroundImage=`url("${src.replace(/"/g,'%22')}")`; el.closest('.pn-t')?.classList.add('has-cover'); }; im.src=src; });
     ligaPush();
-    ligaFetch().then(d=>{ const r=ligaModel(d), lg=root.querySelector('[data-pn-lg-big]');
+    ligaFetch().then(d=>{ const r=ligaModel(d), lg=root.querySelector('[data-pn-lg-big]'); bellLigaSnap(r);
       if(lg && r.rows.length>1){ const top=r.pos<=10; lg.textContent=top?`#${r.pos} · ${ligaOf(r.m.sem).n}`:`Liga ${ligaOf(r.m.sem).n}`; root.querySelector('[data-pn-lg-sub]').textContent=top?`🏆 top 10 · ${r.m.sem} min`:`${r.m.sem} min esta semana`; }   // la posición solo se muestra dentro del top 10
       const box=root.querySelector('[data-lgs-list]'); if(!box) return;
       box.innerHTML=ligaListHTML(r,'lgs-row')+(r.rows.length===1?'<li class="lg-empty">Todavía nadie más ha practicado esta semana. ¡Ponte a la cabeza!</li>':''); ligaAnimate(box);
@@ -25667,7 +25814,7 @@ window.LQENav=(function(){
         <div class="lg-tiers">${LIGAS.map((L,k)=>`<div class="lg-tier${k===lg.i?' on':''}" style="--lg:${L.c}">${glyphSVG(k,34)}<b>${L.n}</b><span>${L.min}${LIGAS[k+1]?'–'+(LIGAS[k+1].min-1):'+'} min</span><small>${L.d}</small></div>`).join('')}</div></div>
     </div>`;
     wireStrip(app); ligaPush(true); ligaAt=0;
-    ligaFetch().then(d=>{ const box=app.querySelector('[data-lg-list]'); if(!box) return; const r=ligaModel(d); box.innerHTML=ligaListHTML(r,'lg-row'); ligaAnimate(box);
+    ligaFetch().then(d=>{ const box=app.querySelector('[data-lg-list]'); if(!box) return; const r=ligaModel(d); bellLigaSnap(r); box.innerHTML=ligaListHTML(r,'lg-row'); ligaAnimate(box);
       app.querySelector('[data-lg-chart]').innerHTML=ligaChartSVG(r); setTimeout(()=>ligaUp(r.m),700);
       const nx=app.querySelector('[data-lg-next]');
       if(r.rows.length>3 && r.pos>3){ const f=r.rows[2].min-r.m.sem+1; nx.insertAdjacentHTML('beforeend',` <span>Y <b>${f} min</b> para entrar al top 3.</span>`); }
@@ -25729,7 +25876,7 @@ window.LQENav=(function(){
       const k=fbKey(); if(!k){ msg.textContent='⚠️ Entra con tu código para comentar.'; return; }
       msg.textContent='Enviando…';
       try{ const r=await fetch(`${FB}/rocola_pend/${encodeURIComponent(key)}.json`,{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({n:ligaName()||'Alumno',av:myAvatar()||null,txt,v:s.voto||0,t:{'.sv':'timestamp'}})});
+          body:JSON.stringify({n:ligaName()||'Alumno',av:myAvatar()||null,txt,v:s.voto||0,k:fbKey()||null,t:{'.sv':'timestamp'}})});
         if(!r.ok) throw 0; s.com=(s.com||0)+1; songSave(c,s); songReport(c,s); ta.value=''; msg.textContent='✅ ¡Enviado! Tu maestro lo leerá antes de publicarlo.';
       }catch(e){ msg.textContent='⚠️ No se pudo enviar. Inténtalo más tarde.'; }
     });
@@ -26773,14 +26920,7 @@ route();
       const k=[...br.querySelectorAll('.topic[data-id]')].filter(t=>map[t.dataset.id]).length;
       if(k){ const bn=hd.querySelector('.bname'); if(bn) bn.insertAdjacentHTML('beforeend','<span class="nv-badge">✨ '+k+'</span>'); }
     });
-    // aviso arriba (menú de clases y página de inicio)
-    if(L.length && !app.querySelector('.nv-banner')){
-      const b=document.createElement('div'); b.className='nv-banner';
-      b.innerHTML='<b class="nv-h">✨ Hay nuevas actividades en clases que ya estudiaste</b><div class="nv-list">'
-        +L.map(x=>'<a class="nv-go" href="#/'+x.id+'">'+x.n+' · '+x.secs.length+'</a>').join('')+'</div>';
-      const anchor=app.querySelector('.lqe-prog-wrap')||app.firstElementChild;
-      if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(b,anchor); else app.prepend(b);
-    }
+    // (el aviso grande de arriba ahora vive en la campanita 🔔 de la barra)
     // punto en el botón «Clases» de la barra de navegación
     document.querySelectorAll('.pn-n-cl').forEach(a=>{ if(L.length&&!a.querySelector('.nv-dot')){ const s=a.querySelector('span'); (s||a).insertAdjacentHTML('beforeend','<i class="nv-dot" aria-label="nuevas actividades"></i>'); } if(!L.length) a.querySelectorAll('.nv-dot').forEach(d=>d.remove()); });
   }

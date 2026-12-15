@@ -2090,6 +2090,11 @@
   .gr-maq input{accent-color:#ff5a1f}
   .gr-maq small{font-family:"Space Mono";font-size:11px;color:var(--bone-dim)}
   /* ── Acceso mensual de los alumnos (prefijo ac-) ── */
+  .av-box{background:rgba(244,114,182,.06);border:1px solid rgba(244,114,182,.35);border-radius:18px;padding:22px;margin-top:18px}
+  .av-box textarea,.av-box input{width:100%;box-sizing:border-box;margin-top:10px;font:inherit;background:rgba(0,0,0,.28);color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px}
+  .av-row.old{opacity:.55}
+  .txl-rev{margin-top:12px;background:none;border:1.5px solid #4ade80;color:#4ade80;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer;font:inherit}
+  .txl-rev[disabled]{opacity:.7;cursor:default}
   .ac-box{background:rgba(103,232,249,.06);border:1px solid rgba(103,232,249,.3);
     border-radius:16px;padding:20px 22px;margin-bottom:26px}
   .ac-t{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;color:var(--pres)}
@@ -16131,7 +16136,7 @@ async function lqeSyncFechas(){
 
 /* ── Reglas de Firebase ── */
 const LSG_OPEN=['chats','sessions','presence','gato','batalla_naval'];      // chat, gato y batalla naval: se quedan como estaban
-const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad'].concat(LSG_OPEN);
+const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif'].concat(LSG_OPEN);
 function lsgRules(extra){
   const A="auth != null && root.child('admins').child(auth.uid).val() === true";
   const r={
@@ -16161,6 +16166,8 @@ function lsgRules(extra){
     "rocola_pend": { ".write": A, "$c": { "$id": { ".write": "!data.exists()", ".validate": "newData.child('txt').isString() && newData.child('txt').val().length <= 280" } } },
     "rocola_pub": { ".read": true, ".write": A },
     "actividad": { "$k": { ".write": true } },
+    "avisos": { ".read": true, ".write": A },
+    "notif": { ".write": A, "$k": { ".read": true } },
     "gym": { ".write": A,
       "rutinas":     { "$c": { ".read": true } },
       "historial":   { "$c": { ".read": true, ".write": true } },
@@ -16406,7 +16413,7 @@ async function rkLoadPend(){
       :'<div class="nvp-empty">No hay comentarios nuevos.</div>';
     box.querySelectorAll('[data-rk-ok],[data-rk-no]').forEach(b=>b.addEventListener('click',async()=>{
       const row=b.closest('[data-rk-id]'), song=row.dataset.rkSong, id=row.dataset.rkId, x=list.find(v=>v.song===song&&v.id===id); b.disabled=true;
-      try{ if(b.hasAttribute('data-rk-ok')){ const r1=await fetch(`${KEYS_DB}/rocola_pub/${encodeURIComponent(song)}/${encodeURIComponent(id)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:x.n||'Alumno',av:x.av||null,txt:x.txt,v:x.v||0,t:x.t||Date.now()})}); if(!r1.ok) throw 0; }
+      try{ if(b.hasAttribute('data-rk-ok')){ const r1=await fetch(`${KEYS_DB}/rocola_pub/${encodeURIComponent(song)}/${encodeURIComponent(id)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:x.n||'Alumno',av:x.av||null,txt:x.txt,v:x.v||0,t:x.t||Date.now()})}); if(!r1.ok) throw 0; if(x.k) fetch(`${KEYS_DB}/notif/${encodeURIComponent(x.k)}/c_${encodeURIComponent(id)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({ic:'💬',t:'Tu comentario fue publicado',s:'«'+String(x.txt||'').slice(0,70)+'»',go:'#/cancion',ts:{'.sv':'timestamp'}})}).catch(()=>{}); }
         const r2=await fetch(`${KEYS_DB}/rocola_pend/${encodeURIComponent(song)}/${encodeURIComponent(id)}.json`,{method:'DELETE'}); if(!r2.ok) throw 0; row.remove();
         if(!box.querySelector('[data-rk-id]')) box.innerHTML='<div class="nvp-empty">No hay comentarios nuevos.</div>';
       }catch(e){ b.disabled=false; alert('Firebase no dejó guardar. Revisa tu sesión de maestro en 🛡️ Seguridad.'); }
@@ -16806,7 +16813,7 @@ const LQEDash=(function(){
     const root=document.getElementById('app'); if(!root) return;
     const tag=(sel,s)=>root.querySelectorAll('section.les > '+sel).forEach(el=>el.dataset.lcpSec=s);
     tag('.lsg-box','seguridad'); tag('.kp-api','seguridad');
-    tag('.ac-box','alumnos'); tag('.nvp-box','navidad'); tag('.gr-box','gimnasio');
+    tag('.ac-box','alumnos'); tag('.av-box','alumnos'); tag('.nvp-box','navidad'); tag('.gr-box','gimnasio');
     tag('.kp-full','claves'); tag('.kp-bar','claves'); tag('.kp-table','claves'); tag('.kp-note','claves');
     root.querySelectorAll('[data-lcp-sec]').forEach(el=>{ el.hidden = el.dataset.lcpSec!==sec; });
     const hero=HERO[sec], hd=root.querySelector('.hero');
@@ -16985,6 +16992,48 @@ function acFilasHTML(){
     <thead><tr><th>Código</th><th>Alumno</th><th>Vence el</th><th>Estado</th><th></th></tr></thead>
     <tbody>${filas}</tbody></table></div>`;
 }
+/* 📣 Avisos para tus alumnos: /avisos/<id> {txt, link, ts}. Les aparecen en la campanita 🔔 del portal (30 días). */
+function avSlug(n){ return (n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,40); }
+function avNotif(code,name,id,o){   // aviso personal para un alumno (lo ve en su campanita)
+  const k=String(code||'').toUpperCase().replace(/[.#$\[\]\/]/g,'-')+'__'+avSlug(name); if(!code||!name) return Promise.resolve(null);
+  return fetch(`${KEYS_DB}/notif/${encodeURIComponent(k)}/${encodeURIComponent(id)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({ts:{'.sv':'timestamp'}},o))}).catch(()=>null);
+}
+function avBoxHTML(){
+  return `<div class="av-box">
+    <div class="ac-t">📣 Avisos para tus alumnos</div>
+    <div class="ac-s">Lo que publiques aquí les aparece a todos tus alumnos en la campanita 🔔 del portal durante 30 días. Por ejemplo: «No hay clase el lunes», «Ya está la worksheet nueva» o «¡Felicidades a todos!».</div>
+    <textarea id="avTxt" maxlength="200" rows="2" placeholder="Escribe el aviso (máximo 200 letras)"></textarea>
+    <input id="avLink" placeholder="Enlace (opcional): https://…">
+    <div class="ac-tools"><button class="ac-btn save" id="avSave">📣 Publicar aviso</button><span class="ac-st" id="avSt"></span></div>
+    <div id="avList" class="nvp-rows"></div>
+  </div>`;
+}
+async function avLoad(){
+  const box=document.getElementById('avList'); if(!box) return;
+  try{ const r=await fetch(`${KEYS_DB}/avisos.json`); const d=(await r.json())||{}; if(d.error) throw 0;
+    const L=Object.entries(d).map(([id,v])=>Object.assign({id},v)).sort((a,b)=>(b.ts||0)-(a.ts||0));
+    box.innerHTML=L.length?L.map(x=>{ const old=Date.now()-(x.ts||0)>30*864e5;
+      return `<div class="nvp-row av-row${old?' old':''}"><div class="nvp-who"><b>${nvpEsc(x.txt)}</b><span>${x.ts?new Date(x.ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'}):''}${old?' · ya no se muestra':''}${x.link?' · 🔗 '+nvpEsc(x.link):''}</span></div><button class="ac-btn" data-av-del="${nvpEsc(x.id)}">🗑️ Quitar</button></div>`; }).join('')
+      :'<div class="nvp-empty">No has publicado avisos.</div>';
+    box.querySelectorAll('[data-av-del]').forEach(b=>b.addEventListener('click',async()=>{ b.disabled=true;
+      try{ const r=await fetch(`${KEYS_DB}/avisos/${encodeURIComponent(b.dataset.avDel)}.json`,{method:'DELETE'}); if(!r.ok) throw 0; avLoad(); }catch(e){ b.disabled=false; alert('Firebase no dejó borrarlo. Revisa tu sesión de maestro en 🛡️ Seguridad.'); } }));
+  }catch(e){ box.innerHTML=`<div class="nvp-empty bad">${nvpRulesMsg('leer los avisos')}</div>`; }
+}
+function avInit(){
+  const btn=document.getElementById('avSave'); if(!btn||btn.dataset.w) return; btn.dataset.w='1';
+  const st=document.getElementById('avSt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('avTxt').value.trim(), link=document.getElementById('avLink').value.trim();
+    if(txt.length<3){ st.className='ac-st bad'; st.textContent='Escribe el aviso'; return; }
+    if(link && !/^https?:\/\//.test(link)){ st.className='ac-st bad'; st.textContent='El enlace debe empezar con https://'; return; }
+    st.className='ac-st'; st.textContent='Publicando…';
+    try{ const r=await fetch(`${KEYS_DB}/avisos.json`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({txt:txt.slice(0,200),link:link||null,ts:{'.sv':'timestamp'}})}); const j=await r.json().catch(()=>null);
+      if(!r.ok||(j&&j.error)){ st.className='ac-st bad'; st.innerHTML=nvpRulesMsg('publicar el aviso'); return; }
+      st.className='ac-st good'; st.textContent='✅ Publicado: tus alumnos lo verán en la campanita 🔔'; document.getElementById('avTxt').value=''; document.getElementById('avLink').value=''; avLoad();
+    }catch(e){ st.className='ac-st bad'; st.textContent='⚠️ Sin conexión'; }
+  });
+  avLoad();
+}
 function acBoxHTML(){
   return `<div class="ac-box">
     <div class="ac-t">🗓️ Acceso mensual</div>
@@ -17144,6 +17193,7 @@ function keysHTML(){
     <section class="les wrap">
       ${lsgBoxHTML()}
       ${acBoxHTML()}
+      ${avBoxHTML()}
       ${navPanelHTML()}
       ${grBoxHTML()}
       <div class="kp-full">
@@ -17199,7 +17249,7 @@ async function initKeys(sec){
   CODES_MAP = codesPre===null?{}:Object.fromEntries(Object.entries(codesPre)
     .map(([k,v])=>[k, (v&&typeof v==='object')?Object.assign({},v):{active:true,name:'',expires:0}]));
   app.innerHTML=keysHTML();
-  navPanelInit();
+  navPanelInit(); try{ avInit(); }catch(e){}
   lsgInit();
   LQEDash.keysSection(window.__lcpSec);
   window.scrollTo(0,0);
@@ -18201,6 +18251,14 @@ function initLesson(l){
               const reg=d[btn.dataset.k]||{};
               bodyEl.textContent=reg.texto||'(vacío)';
               if(h2) h2.textContent=(h2.dataset.tpl||'').replace('____', reg.name||reg.code||'tu alumno');
+              let rv=live.querySelector('.txl-rev'); if(!rv){ rv=document.createElement('button'); rv.type='button'; rv.className='txl-rev'; bodyEl.after(rv); }
+              const tit=(h2&&h2.textContent)||((live.closest('section.les')||live).querySelector('.sec-head h2')||{}).textContent||'tu texto';
+              const nid='t_'+nodo+'_'+btn.dataset.k.replace(/[.#$\[\]\/]/g,'-');
+              rv.disabled=!!reg.rev; rv.textContent=reg.rev?'✓ Ya le avisaste que lo revisaron':'✅ Ya lo revisamos · avisarle';
+              rv.onclick=async()=>{ rv.disabled=true; rv.textContent='Avisando…';
+                const ok=await avNotif(reg.code,reg.name,nid,{ic:'📝',t:'Tu maestro revisó tu texto',s:String(tit).slice(0,80)});
+                if(ok&&ok.ok){ reg.rev=1; fetch(FB+'/juego/'+nodo+'/'+encodeURIComponent(btn.dataset.k)+'/rev.json',{method:'PUT',body:'1'}).catch(()=>{}); rv.textContent='✓ Listo: le llegará a su campanita 🔔'; }
+                else { rv.disabled=false; rv.textContent='⚠️ No se pudo avisar · reintentar'; } };
             });
           });
           stuEl.querySelector('.txl-stu').click();

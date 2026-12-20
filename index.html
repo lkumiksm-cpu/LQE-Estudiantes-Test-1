@@ -1730,6 +1730,8 @@
   .qa-card{border-radius:10px;padding:10px 13px;cursor:pointer;font-size:15px;border:2px solid var(--line);background:var(--panel);transition:border-color .15s,background .15s;user-select:none;display:flex;align-items:center}
   .qa-q-card{font-family:"Bricolage Grotesque";font-weight:700;color:var(--bone)}
   .qa-a-card{color:var(--accent);font-style:italic}
+  .fc-blank{display:inline-block;min-width:2.2em;border-bottom:3px solid currentColor;opacity:.6;margin-right:.25em}
+  .fc-art{margin-top:8px;font-size:18px;opacity:.85}
   .qa-card.selected{border-color:var(--past);background:rgba(226,162,76,.12)}
   .qa-card.matched{border-color:var(--pres);background:rgba(103,232,249,.1);opacity:.7;cursor:default;pointer-events:none}
   .qa-card.wrong{border-color:#f472b6;animation:qaShake .3s ease}
@@ -6058,10 +6060,10 @@ const EXERCISES = {
         instr:'Empareja los continentes.', instrIc:'🔗',
         hint:'Empareja cada continente con su descripción.',
         pairs:[
-          {q:'🌎 América',    a:'Es el continente donde está México y Brasil.'},
+          {q:'🌎 América',    a:'Es el continente donde están México y Brasil.'},
           {q:'🌍 Europa',     a:'Es el continente donde están España y Francia.'},
-          {q:'🌏 Asia',       a:'Es el continente donde está Japón y China.'},
-          {q:'🌍 África',     a:'Es el continente donde está Egipto y Nigeria.'},
+          {q:'🌏 Asia',       a:'Es el continente donde están Japón y China.'},
+          {q:'🌍 África',     a:'Es el continente donde están Egipto y Nigeria.'},
           {q:'🌏 Oceanía',    a:'Es el continente donde está Australia.'},
           {q:'🏔️ Los Andes',  a:'Es la cordillera que está en América del Sur.'},
           {q:'🏜️ El Sahara',  a:'Es el desierto que está en el norte de África.'},
@@ -6383,7 +6385,7 @@ const EXERCISES = {
            options:['Ayer','El fin de semana','Ahora mismo','Antes'], answer:'El fin de semana', cue:'futuro'},
           {sentence:'Ella va a llamarme _____.', ic:'📞',
            options:['ayer','en un rato','nunca','antes'], answer:'en un rato', cue:'futuro cercano'},
-          {sentence:'Van a publicar los resultados _____.', ic:'�📋',
+          {sentence:'Van a publicar los resultados _____.', ic:'📋',
            options:['ayer','pronto','antes','ya'], answer:'pronto', cue:'futuro'},
           {sentence:'_____ voy a empezar el proyecto.', ic:'🚀',
            options:['Ayer','La próxima semana','Antes de','Ya'], answer:'La próxima semana', cue:'futuro'},
@@ -6589,9 +6591,9 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
           {q:'👟 zapatos',     a:'los (masc. plural)'},
           {q:'🌸 flores',      a:'las (fem. plural)'},
           {q:'📗 libro',       a:'el (masc. singular)'},
-          {q:'🪑 silla',      a:'la silla'},
-          {q:'🚗 coches',     a:'los coches'},
-          {q:'🌸 flores',     a:'las flores'}
+          {q:'🪑 silla',      a:'la (fem. singular)'},
+          {q:'🚗 coches',     a:'los (masc. plural)'},
+          {q:'🍽️ mesas',      a:'las (fem. plural)'}
         ]
       },
       { id:'a04', num:'05', title:'Agrega un adjetivo', type:'artadj',
@@ -6803,10 +6805,10 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
           {before:'Recoge', verb:'artículo', after:'libros del suelo.', tense:'acc', answer:'los', person:'libros'},
           {before:'Riega', verb:'artículo', after:'plantas del jardín.', tense:'acc', answer:'las', person:'plantas'},
           {before:'Tengo', verb:'artículo', after:'perro muy grande.', tense:'acc', answer:'un', person:'perro'},
-          {before:'Quiero comprar', verb:'artículo', after:'manzana roja.', tense:'acc', answer:'una', person:'manzana'},
-          {before:'Vi', verb:'artículo', after:'pájaros en el árbol.', tense:'acc', answer:'unos', person:'pájaros'},
-          {before:'Compré', verb:'artículo', after:'flores para mi mamá.', tense:'acc', answer:'unas', person:'flores'},
-          {before:'Conozco', verb:'artículo', after:'hospital nuevo en el centro.', tense:'acc', answer:'el', person:'hospital'},
+          {before:'Quiero comprar', verb:'artículo', after:'manzana roja.', tense:'acc', answer:'una', person:'manzana', alt:['la']},
+          {before:'Vi', verb:'artículo', after:'pájaros en el árbol.', tense:'acc', answer:'unos', person:'pájaros', alt:['los']},
+          {before:'Compré', verb:'artículo', after:'flores para mi mamá.', tense:'acc', answer:'unas', person:'flores', alt:['las']},
+          {before:'Conozco', verb:'artículo', after:'hospital nuevo en el centro.', tense:'acc', answer:'el', person:'hospital', alt:['un']},
           {before:'Me encanta', verb:'artículo', after:'ciudad de Madrid.', tense:'acc', answer:'la', person:'ciudad'},
           {before:'Necesitamos', verb:'artículo', after:'hospital cerca de aquí.', tense:'acc', answer:'un', person:'hospital'},
           {before:'Bebo', verb:'artículo', after:'agua fría todos los días.', tense:'acc', answer:'el', person:'agua'},
@@ -7170,26 +7172,26 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
         ]
       },
       { id:'h_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
-        instr:'Completa las oraciones.', expl:'Existencia → hay. Posesión → tener. Revisa también la concordancia del adjetivo.', instrIc:'🎯',
+        instr:'Completa las oraciones.', expl:'Existencia → hay. Posesión → tener.', instrIc:'🎯',
         quiz:[
-          {before:'Yo', verb:'tener', after:'dos hermanos.', tense:'acc', answer:'tengo', person:'yo'},
-          {before:'Tú', verb:'tener', after:'una bicicleta nueva.', tense:'acc', answer:'tienes', person:'tú'},
-          {before:'Mi hermano', verb:'tener', after:'una computadora nueva.', tense:'acc', answer:'tiene', person:'él'},
-          {before:'Nosotros', verb:'tener', after:'mucho tiempo hoy.', tense:'acc', answer:'tenemos', person:'nosotros'},
-          {before:'Mis amigos', verb:'tener', after:'un jardín muy grande.', tense:'acc', answer:'tienen', person:'ellos'},
-          {before:'¿Cuántas ventanas', verb:'tener', after:'tu habitación?', tense:'acc', answer:'tiene', person:'tu habitación'},
-          {before:'La casa es', verb:'adjetivo', after:'.', tense:'acc', answer:'grande', person:'la casa', hintText:'big'},
-          {before:'Los libros son', verb:'adjetivo', after:'.', tense:'acc', answer:'interesantes', person:'los libros', hintText:'interesting'},
-          {before:'La habitación es', verb:'adjetivo', after:'.', tense:'acc', answer:'pequeña', person:'la habitación', hintText:'small'},
-          {before:'El jardín es', verb:'adjetivo', after:'.', tense:'acc', answer:'bonito', person:'el jardín', hintText:'pretty'},
-          {before:'Las ventanas son', verb:'adjetivo', after:'.', tense:'acc', answer:'nuevas', person:'las ventanas', hintText:'new'},
-          {before:'El sofá es', verb:'adjetivo', after:'.', tense:'acc', answer:'cómodo', person:'el sofá', hintText:'comfortable'},
-          {before:'Las flores son', verb:'adjetivo', after:'.', tense:'acc', answer:'bonitas', person:'las flores', hintText:'pretty'},
-          {before:'El espejo es', verb:'adjetivo', after:'.', tense:'acc', answer:'viejo', person:'el espejo', hintText:'old'},
-          {before:'', verb:'hay', after:'dos parques cerca de mi casa.', tense:'acc', answer:'Hay', person:'tú decides'},
-          {before:'Mi hermana', verb:'tener', after:'tres gatos.', tense:'acc', answer:'tiene', person:'ella'},
-          {before:'En el centro de la ciudad', verb:'hay', after:'un mercado grande.', tense:'acc', answer:'hay', person:'tú decides'},
-          {before:'Nosotros', verb:'tener', after:'una casa con jardín.', tense:'acc', answer:'tenemos', person:'nosotros'}
+          {ic:'👨‍👩‍👦', before:'Yo', verb:'hay o tener', after:'dos hermanos.', tense:'acc', answer:'tengo', person:'yo'},
+          {ic:'🚲', before:'Tú', verb:'hay o tener', after:'una bicicleta nueva.', tense:'acc', answer:'tienes', person:'tú'},
+          {ic:'💻', before:'Mi hermano', verb:'hay o tener', after:'una computadora nueva.', tense:'acc', answer:'tiene', person:'él'},
+          {ic:'⏰', before:'Nosotros', verb:'hay o tener', after:'mucho tiempo hoy.', tense:'acc', answer:'tenemos', person:'nosotros'},
+          {ic:'🌳', before:'Mis amigos', verb:'hay o tener', after:'un jardín muy grande.', tense:'acc', answer:'tienen', person:'ellos'},
+          {ic:'🪟', before:'¿Cuántas ventanas', verb:'hay o tener', after:'tu habitación?', tense:'acc', answer:'tiene', person:'tu habitación'},
+          {ic:'🛏️', before:'En mi cuarto', verb:'hay o tener', after:'una cama y un escritorio.', tense:'acc', answer:'hay', person:'tú decides'},
+          {ic:'🏠', before:'Mi casa', verb:'hay o tener', after:'tres recámaras.', tense:'acc', answer:'tiene', person:'mi casa'},
+          {ic:'🏦', before:'¿', verb:'hay o tener', after:'un banco cerca de aquí?', tense:'acc', answer:'Hay', person:'tú decides'},
+          {ic:'📚', before:'Ellas', verb:'hay o tener', after:'mucha tarea hoy.', tense:'acc', answer:'tienen', person:'ellas'},
+          {ic:'🥛', before:'En la cocina no', verb:'hay o tener', after:'leche.', tense:'acc', answer:'hay', person:'tú decides'},
+          {ic:'🚗', before:'Yo no', verb:'hay o tener', after:'coche.', tense:'acc', answer:'tengo', person:'yo'},
+          {ic:'🏛️', before:'En mi ciudad', verb:'hay o tener', after:'muchos museos.', tense:'acc', answer:'hay', person:'tú decides'},
+          {ic:'👧', before:'¿Tú', verb:'hay o tener', after:'hermanos?', tense:'acc', answer:'tienes', person:'tú'},
+          {ic:'🌲', before:'', verb:'hay o tener', after:'dos parques cerca de mi casa.', tense:'acc', answer:'Hay', person:'tú decides'},
+          {ic:'🐱', before:'Mi hermana', verb:'hay o tener', after:'tres gatos.', tense:'acc', answer:'tiene', person:'ella'},
+          {ic:'🛒', before:'En el centro de la ciudad', verb:'hay o tener', after:'un mercado grande.', tense:'acc', answer:'hay', person:'tú decides'},
+          {ic:'🏡', before:'Nosotros', verb:'hay o tener', after:'una casa con jardín.', tense:'acc', answer:'tenemos', person:'nosotros'}
         ]
       }
     ]
@@ -7638,7 +7640,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
           {es:'plátano',  ic:'🍌', type:'cont', why:'Puedes contarlos: un plátano, tres plátanos.'},
           {es:'agua',     ic:'💧', type:'inc',  why:'Se mide o se sirve: una botella de agua.'},
           {es:'tomate',   ic:'🍅', type:'cont', why:'Puedes contarlos: dos tomates.'},
-          {es:'azúcar',   ic:'🧂', type:'inc',  why:'Se mide: un paquete de azúcar.'},
+          {es:'azúcar',   ic:'🍬', type:'inc',  why:'Se mide: un paquete de azúcar.'},
           {es:'galleta',  ic:'🍪', type:'cont', why:'Puedes contarlas: cinco galletas.'},
           {es:'aceite',   ic:'🫒', type:'inc',  why:'Es líquido, se mide: una botella de aceite.'},
           {es:'naranja',  ic:'🍊', type:'cont', why:'Puedes contarlas: cuatro naranjas.'},
@@ -7712,7 +7714,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
           {ic:'🥚', q:'huevos',     qty:'×12',    a:'Una docena de…'},
           {ic:'🥛', q:'leche',      cont:'🗃️',    a:'Una caja de…'},
           {ic:'🧀', q:'queso',      cont:'📦',    a:'Un paquete de…'},
-          {ic:'🥥', q:'crema',      cont:'🫙',    a:'Un frasco de…'},
+          {ic:'🥛', q:'crema',      cont:'🫙',    a:'Un frasco de…'},
           {ic:'🍓', q:'fresas',     cont:'🍱',    a:'Una bandeja de…'},
           {ic:'🍗', q:'pollo',      qty:'1 kg',   a:'Un kilo de…'},
           {ic:'🧃', q:'jugo',       cont:'🍾',    a:'Una botella de…'},
@@ -7796,7 +7798,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
           {ic:'🫘', es:'frijoles',en:'beans',    frase:'frijoles'},
           {ic:'🌾', es:'harina',   en:'flour',    frase:'harina'},
           {ic:'🧂', es:'sal',      en:'salt',     frase:'sal'},
-          {ic:'🧂', es:'azúcar',   en:'sugar',    frase:'azúcar'},
+          {ic:'🍬', es:'azúcar',   en:'sugar',    frase:'azúcar'},
           {ic:'🫒', es:'aceite',   en:'oil',      frase:'una botella de aceite'},
           {ic:'🍝', es:'pasta',    en:'pasta',    frase:'pasta'},
           {ic:'🥫', es:'latas',   en:'cans',     frase:'unas latas'},
@@ -7931,7 +7933,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
             foods:[
               {ic:'🥛', es:'leche', en:'milk'}, {ic:'🧀', es:'queso', en:'cheese'},
               {ic:'🥣', es:'yogur', en:'yogurt'}, {ic:'🧈', es:'mantequilla', en:'butter'},
-              {ic:'🥥', es:'crema', en:'cream'}, {ic:'🥚', es:'huevos', en:'eggs'}
+              {ic:'🥛', es:'crema', en:'cream'}, {ic:'🥚', es:'huevos', en:'eggs'}
             ]},
           { ic:'🌾', name:'Harinas y granos', en:'flour & grains',
             foods:[
@@ -8733,7 +8735,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
           { en:'Where is my phone? <s>It</s> is on the table.', es:'¿Dónde está mi celular? Está en la mesa.', nada:true },
           { en:'<s>It</s> is cold today.',               es:'Hace frío hoy.', nada:true }
         ],
-        regla1:'<b>La regla:</b> si el «it» es el <b>sujeto</b>, desaparece. Si tu alumno escribe <i>«Ello llueve»</i> o <i>«Eso es importante»</i> para traducir <i>It rains</i> / <i>It is important</i>, está poniendo un sujeto que el español no necesita.',
+        regla1:'<b>La regla:</b> si el «it» es el <b>sujeto</b>, desaparece. Si escribes <i>«Ello llueve»</i> o <i>«Eso es importante»</i> para traducir <i>It rains</i> / <i>It is important</i>, estás poniendo un sujeto que el español no necesita.',
         lead2:'Aquí es al revés: cuando el «it» es el <b>objeto</b> del verbo (lo que recibe la acción), en español <b>sí</b> tiene que aparecer — y además cambia de forma según el género y el número del sustantivo al que sustituye.',
         objeto:[
           { en:'I have the book. I read <b>it</b> every day.',        es:'Tengo el libro. <b>Lo</b> leo todos los días.' },
@@ -8748,7 +8750,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
           { n:'las tortillas', p:'las' }
         ],
         regla2:'<b>Dos diferencias con el inglés:</b> (1) el inglés usa <i>it</i> para todo y <i>them</i> para el plural; el español tiene <b>cuatro</b> formas, porque concuerdan con el sustantivo. (2) En inglés el pronombre va <b>después</b> del verbo (<i>I read it</i>); en español va <b>antes</b>: <i>Lo leo</i>. Nunca <span style="color:#f472b6">«Leo lo»</span>.',
-        lead3:'Esta es la parte que confunde. La posición del pronombre depende de si el verbo que lo acompaña <b>está conjugado o está en infinitivo</b>. Compáralo con el futuro compuesto (ir a + infinitivo) y con gustar, que tu alumno ya conoce.',
+        lead3:'Esta es la parte que confunde. La posición del pronombre depende de si el verbo que lo acompaña <b>está conjugado o está en infinitivo</b>. Compáralo con el futuro compuesto (ir a + infinitivo) y con gustar, que ya conoces.',
         casos:[
           { t:'Un solo verbo conjugado → el pronombre va ANTES',
             ex:['<b>Lo</b> leo todos los días.','<b>La</b> escucho en el coche.'],
@@ -8906,7 +8908,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
           {tag:'Reflexivo', html:'Ana <span class="rx-pron">se</span> <b>baña</b>. <i>(Ana bathes herself)</i>'}
         ],
         pairs:[
-          { verbInf:'bañar', verbRefl:'bañarse', label:'peinar / peinarse',
+          { verbInf:'peinar', verbRefl:'peinarse', label:'peinar / peinarse',
             sentenceNoRefl:'La mamá <b>peina</b> a su hija.',
             sentenceRefl:'La mujer <span class="rx-pron">se</span> <b>peina</b> frente al espejo.',
             photoNoRefl:{ic:'💇', cap:'La mamá peina a su hija; la niña lee un libro', src:'img/3b43734e4b2dce.jpg'},
@@ -9290,6 +9292,42 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
             why:'Aquí el <b>se</b> no va de una amiga a la otra: cada una se protege <b>a sí misma</b> de la lluvia. Es reflexivo aunque el sujeto sea plural. Sería recíproco si se protegieran <i>la una a la otra</i>, y aquí de quien se protegen es del agua.' }
         ]
       },
+      { id:'r_vocab', num:'📋', title:'Vocabulario de la lección', type:'summary',
+        instr:'Repasa el vocabulario.', instrIc:'📋',
+        categories:[
+          { icon:'🌅', title:'La rutina diaria', label:'RUTINA', color:'#a78bfa',
+            items:[
+              {ic:'⏰',es:'despertarse',en:'to wake up'},
+              {ic:'🛏️',es:'levantarse',en:'to get up'},
+              {ic:'🚿',es:'bañarse',en:'to take a shower / bathe'},
+              {ic:'🪥',es:'lavarse los dientes',en:'to brush one’s teeth'},
+              {ic:'💇',es:'peinarse',en:'to comb one’s hair'},
+              {ic:'👕',es:'vestirse',en:'to get dressed'},
+              {ic:'🪒',es:'afeitarse',en:'to shave'},
+              {ic:'💄',es:'maquillarse',en:'to put on makeup'},
+              {ic:'🪑',es:'sentarse',en:'to sit down'},
+              {ic:'🌙',es:'acostarse',en:'to go to bed'},
+              {ic:'😴',es:'dormirse',en:'to fall asleep'}
+            ] },
+          { icon:'🪞', title:'Pronombres reflexivos', label:'PRONOMBRES', color:'#4ade80',
+            items:[
+              {ic:'🙋',es:'me',en:'myself'},
+              {ic:'👉',es:'te',en:'yourself'},
+              {ic:'🧍',es:'se',en:'himself / herself / yourself (formal)'},
+              {ic:'👨‍👩‍👧',es:'nos',en:'ourselves'},
+              {ic:'👥',es:'se',en:'themselves / yourselves'}
+            ] },
+          { icon:'🧴', title:'En el baño', label:'OBJETOS', color:'#e2a24c',
+            items:[
+              {ic:'🧼',es:'el jabón',en:'soap'},
+              {ic:'🧴',es:'el champú',en:'shampoo'},
+              {ic:'🪮',es:'el peine',en:'comb'},
+              {ic:'🪞',es:'el espejo',en:'mirror'},
+              {ic:'🛁',es:'la toalla',en:'towel'},
+              {ic:'🚿',es:'la regadera',en:'shower'}
+            ] }
+        ]
+      },
       { id:'p12', num:'🎯', title:'Quiz final', type:'quizmarkers',
         instr:'Completa las oraciones.', expl:'Decide si es reflexivo o recíproco.', instrIc:'🎯',
         quiz:[
@@ -9516,11 +9554,11 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
           { en:'He is going to bed.', hint:'Sujeto: él · Verbo: acostarse' },
           { en:'We are helping each other.', hint:'Sujeto: nosotros · Verbo: ayudarse (recíproco)' },
           { en:'They are hugging each other.', hint:'Sujeto: ellos · Verbo: abrazarse (recíproco)' },
-          { en:'You all are kissing each other.', hint:'Sujeto: ustedes · Verbo: besarse (recíproco)' }
+          { en:'You all are kissing each other.', hint:'Sujeto: ustedes · Verbo: besarse (recíproco)' }, {"en": "Mom and Dad are looking at each other.", "hint": "Sujeto: mamá y papá · Verbo: mirarse (recíproco)"}
         ]
       },
       { id:'p08', num:'11', title:'Para cerrar: ¿qué estás haciendo?', type:'directwrite',
-        instr:'Responde usando el presente continuo: "estar" + gerundio.', instrIc:'🖥️',
+        instr:'Responde las preguntas.', expl:'Usa el presente continuo: "estar" + gerundio.', instrIc:'🖥️',
         question:'¿Qué estás haciendo en LQE - Portal de estudiante?',
         qEmoji:'🖥️',
         qSub:'Describe qué estás haciendo AHORA MISMO mientras usas la plataforma (leyendo, escribiendo, escuchando, practicando, aprendiendo…).',
@@ -9759,14 +9797,14 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
             {t:'ciencias',v:false},{t:'y',v:false},{t:'durante',v:false},{t:'el',v:false},{t:'receso',v:false},{t:'siempre',v:false},
             {t:'jugaba',v:true},{t:'básquetbol.',v:false},{t:'También',v:false},{t:'jugaba',v:true},{t:'videojuegos',v:false},{t:'con',v:false},
             {t:'mis',v:false},{t:'hermanas',v:false},{t:'y',v:false},{t:'veía',v:true},{t:'caricaturas',v:false},{t:'japonesas',v:false},
-            {t:'como',v:false},{t:'"Dragon',v:false},{t:'ball"',v:false},{t:'y',v:false},{t:'"Pokémon".',v:false},{t:'Cada',v:false},
-            {t:'navidad,',v:false},{t:'mí',v:false},{t:'familia',v:false},{t:'y',v:false},{t:'yo',v:false},{t:'visitábamos',v:true},
+            {t:'como',v:false},{t:'"Dragon',v:false},{t:'Ball"',v:false},{t:'y',v:false},{t:'"Pokémon".',v:false},{t:'Cada',v:false},
+            {t:'Navidad,',v:false},{t:'mi',v:false},{t:'familia',v:false},{t:'y',v:false},{t:'yo',v:false},{t:'visitábamos',v:true},
             {t:'a',v:false},{t:'mis',v:false},{t:'abuelas.',v:false},{t:'Mi',v:false},{t:'abuela',v:false},{t:'materna',v:false},
             {t:'siempre',v:false},{t:'cocinaba',v:true},{t:'enchiladas',v:false},{t:'y',v:false},{t:'mi',v:false},{t:'abuela',v:false},
             {t:'paterna',v:false},{t:'tamales.',v:false},{t:'Cuando',v:false},{t:'tenía',v:true},{t:'10',v:false},{t:'años,',v:false},
             {t:'mi',v:false},{t:'papá',v:false},{t:'me',v:false},{t:'regaló',v:false},{t:'un',v:false},{t:'reproductor',v:false},
             {t:'de',v:false},{t:'música.',v:false},{t:'Siempre',v:false},{t:'escuchaba',v:true},{t:'música',v:false},{t:'de',v:false},
-            {t:'Daft',v:false},{t:'punk',v:false},{t:'y',v:false},{t:'Kylie',v:false},{t:'Minogue.',v:false},{t:'¡Qué',v:false},
+            {t:'Daft',v:false},{t:'Punk',v:false},{t:'y',v:false},{t:'Kylie',v:false},{t:'Minogue.',v:false},{t:'¡Qué',v:false},
             {t:'tiempos',v:false},{t:'aquellos!',v:false}
         ]
       },
@@ -10415,6 +10453,46 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
           {inf:'pagar la renta', q:'¿Ya {pagaste} la renta?'}
         ]
       },
+      { id:'pt_vocab', num:'📋', title:'Vocabulario de la lección', type:'summary',
+        instr:'Repasa el vocabulario.', instrIc:'📋',
+        categories:[
+          { icon:'⭐', title:'Irregulares del pretérito', label:'IRREGULARES', color:'#a78bfa',
+            items:[
+              {ic:'🚶',es:'ir / ser → fui',en:'I went / I was'},
+              {ic:'🎒',es:'tener → tuve',en:'I had'},
+              {ic:'🛠️',es:'hacer → hice',en:'I did / I made'},
+              {ic:'📍',es:'estar → estuve',en:'I was (state, place)'},
+              {ic:'💪',es:'poder → pude',en:'I could / I managed to'},
+              {ic:'📦',es:'poner → puse',en:'I put'},
+              {ic:'🗣️',es:'decir → dije',en:'I said / I told'},
+              {ic:'🏃',es:'venir → vine',en:'I came'},
+              {ic:'💡',es:'saber → supe',en:'I found out'},
+              {ic:'🎁',es:'dar → di',en:'I gave'},
+              {ic:'🛍️',es:'traer → traje',en:'I brought'}
+            ] },
+          { icon:'🕰️', title:'Marcadores de tiempo', label:'TIEMPO', color:'#e2a24c',
+            items:[
+              {ic:'📅',es:'ayer',en:'yesterday'},
+              {ic:'🌙',es:'anoche',en:'last night'},
+              {ic:'⏪',es:'anteayer',en:'the day before yesterday'},
+              {ic:'🗓️',es:'la semana pasada',en:'last week'},
+              {ic:'📆',es:'el año pasado',en:'last year'},
+              {ic:'⌛',es:'hace dos días',en:'two days ago'},
+              {ic:'🔙',es:'el lunes pasado',en:'last Monday'}
+            ] },
+          { icon:'🎨', title:'Las biografías', label:'BIOGRAFÍA', color:'#4ade80',
+            items:[
+              {ic:'👶',es:'nacer',en:'to be born'},
+              {ic:'💍',es:'casarse',en:'to get married'},
+              {ic:'🕊️',es:'morir',en:'to die'},
+              {ic:'🖌️',es:'pintar',en:'to paint'},
+              {ic:'✈️',es:'viajar',en:'to travel'},
+              {ic:'🖼️',es:'el cuadro',en:'painting'},
+              {ic:'🧱',es:'el mural',en:'mural'},
+              {ic:'🏛️',es:'la exposición',en:'exhibition'}
+            ] }
+        ]
+      },
 { id:'p_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
         instr:'Completa con el pretérito.', expl:'Las pistas de tiempo resaltadas (o el sujeto) te ayudan.', instrIc:'🎯',
         quiz:[
@@ -10565,8 +10643,8 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
             nota:'Con verbos reflexivos el pronombre va antes de haber: me he mudado, se ha levantado.' },
           { ic:'📞', mx:'¿Hablaste con tu mamá hoy?',           es:'¿Has hablado con tu madre hoy?',
             nota:'"Hoy" otra vez. De paso, en España se dice madre más que mamá.' },
-          { ic:'😴', mx:'No dormí bien esta noche.',            es:'No he dormido bien esta noche.',
-            nota:'"Esta noche" también entra en el hoy. Dormir es regular en participio: dormido.' },
+          { ic:'😴', mx:'No dormí bien anoche.',                es:'No he dormido bien esta noche.',
+            nota:'En México decimos "anoche"; en España, por la mañana, dicen "esta noche" y entra en el hoy. Dormir es regular en participio: dormido.' },
           { ic:'🛒', mx:'Hoy fui al súper y compré fruta.',     es:'Hoy he ido al súper y he comprado fruta.',
             nota:'Cada verbo lleva su propio haber: he ido, he comprado. No se dice "he ido y comprado".' },
           { ic:'🗾', mx:'Nunca he estado en Japón.',            es:'Nunca he estado en Japón.', igual:true,
@@ -10637,13 +10715,13 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
         instr:'Completa las oraciones.', expl:'El marcador de tiempo resaltado te dice qué pasado usar (uso mexicano).', instrIc:'🎯',
         quiz:[
           {before:'{Ayer} yo', verb:'comer', after:'paella.', tense:'past', answer:'comí', person:'yo', options:['comí','he comido','como']},
-          {before:'{Hoy} yo', verb:'comer', after:'demasiado.', tense:'past', answer:'comí', person:'yo', options:['comí','he comido','comía']},
+          {before:'{Hoy} yo', verb:'comer', after:'demasiado.', tense:'past', answer:'comí', person:'yo', options:['comí','he comido','comía'], alt:['he comido']},
           {before:'{El año pasado} nosotros', verb:'viajar', after:'a España.', tense:'past', answer:'viajamos', person:'nosotros', options:['viajamos','hemos viajado','viajábamos']},
-          {before:'{Esta semana} ella', verb:'trabajar', after:'mucho.', tense:'past', answer:'trabajó', person:'ella', options:['trabajó','ha trabajado','trabaja']},
+          {before:'{Esta semana} ella', verb:'trabajar', after:'mucho.', tense:'past', answer:'trabajó', person:'ella', options:['trabajó','ha trabajado','trabaja'], alt:['ha trabajado']},
           {before:'¿{Alguna vez} tú', verb:'estar', after:'en Perú?', tense:'pres', answer:'has estado', person:'tú', options:['has estado','estuviste','estás']},
           {before:'{En 2019} ellos', verb:'terminar', after:'la carrera.', tense:'past', answer:'terminaron', person:'ellos', options:['terminaron','han terminado','terminan']},
           {before:'{Nunca} yo', verb:'ver', after:'una ballena.', tense:'pres', answer:'he visto', person:'yo', options:['he visto','vi','veo']},
-          {before:'{Ya} nosotros', verb:'hacer', after:'la tarea.', tense:'past', answer:'hicimos', person:'nosotros', options:['hicimos','hemos hecho','hacemos']},
+          {before:'{Ya} nosotros', verb:'hacer', after:'la tarea.', tense:'past', answer:'hicimos', person:'nosotros', options:['hicimos','hemos hecho','hacemos'], alt:['hemos hecho']},
           {before:'{Todavía no} tú', verb:'leer', after:'ese libro.', tense:'pres', answer:'has leído', person:'tú', options:['has leído','leíste','lees']},
           {before:'{Anoche} yo', verb:'dormir', after:'muy mal.', tense:'past', answer:'dormí', person:'yo', options:['dormí','he dormido','duermo']}
         ]
@@ -10665,21 +10743,57 @@ REGLAS ESTRICTAS:
 INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has probado una comida que no te gustó nada?"`,
         greeting:'¡Hola! Vamos a jugar a las preguntas — nos turnamos para preguntarnos cosas con "¿Alguna vez has...?" 😊 Empiezo yo: ¿Alguna vez has probado una comida que no te gustó nada?'
       },
+      { id:'pi_vocab', num:'📋', title:'Vocabulario de la lección', type:'summary',
+        instr:'Repasa el vocabulario.', instrIc:'📋',
+        categories:[
+          { icon:'🧩', title:'Haber + participio', label:'FÓRMULA', color:'#a78bfa',
+            items:[
+              {ic:'🙋',es:'he hablado',en:'I have spoken'},
+              {ic:'👉',es:'has comido',en:'you have eaten'},
+              {ic:'🧍',es:'ha vivido',en:'he / she has lived'},
+              {ic:'👨‍👩‍👧',es:'hemos viajado',en:'we have traveled'},
+              {ic:'👥',es:'han salido',en:'they have left'}
+            ] },
+          { icon:'⭐', title:'Participios irregulares', label:'IRREGULARES', color:'#e2a24c',
+            items:[
+              {ic:'🛠️',es:'hacer → hecho',en:'done / made'},
+              {ic:'🗣️',es:'decir → dicho',en:'said / told'},
+              {ic:'👀',es:'ver → visto',en:'seen'},
+              {ic:'✍️',es:'escribir → escrito',en:'written'},
+              {ic:'📦',es:'poner → puesto',en:'put'},
+              {ic:'🔙',es:'volver → vuelto',en:'come back'},
+              {ic:'🚪',es:'abrir → abierto',en:'opened'},
+              {ic:'💔',es:'romper → roto',en:'broken'},
+              {ic:'🕊️',es:'morir → muerto',en:'died'}
+            ] },
+          { icon:'🕰️', title:'Marcadores de tiempo', label:'TIEMPO', color:'#4ade80',
+            items:[
+              {ic:'✅',es:'ya',en:'already'},
+              {ic:'⏳',es:'todavía no',en:'not yet'},
+              {ic:'❓',es:'alguna vez',en:'ever'},
+              {ic:'🚫',es:'nunca',en:'never'},
+              {ic:'🔁',es:'siempre',en:'always'},
+              {ic:'☀️',es:'hoy',en:'today'},
+              {ic:'🗓️',es:'esta semana',en:'this week'},
+              {ic:'📆',es:'este año',en:'this year'}
+            ] }
+        ]
+      },
       { id:'pi_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
         instr:'Completa las oraciones.', expl:'El marcador de tiempo resaltado te dice si necesitas presente perfecto o pretérito.', instrIc:'🎯',
         quiz:[
           {before:'{Nunca} yo', verb:'comer', after:'sushi.', tense:'pres', answer:'he comido', person:'yo', options:['he comido','comí','como']},
           {before:'¿{Alguna vez} tú', verb:'viajar', after:'a otro país?', tense:'pres', answer:'has viajado', person:'tú', options:['has viajado','viajaste','viajas']},
           {before:'{Todavía no} mi hermano', verb:'hacer', after:'la tarea.', tense:'pres', answer:'ha hecho', person:'él', options:['ha hecho','hizo','hace']},
-          {before:'{Ya} nosotros', verb:'ver', after:'esa película.', tense:'past', answer:'vimos', person:'nosotros', options:['vimos','hemos visto','vemos']},
+          {before:'{Ya} nosotros', verb:'ver', after:'esa película.', tense:'past', answer:'vimos', person:'nosotros', options:['vimos','hemos visto','vemos'], alt:['hemos visto']},
           {before:'{Nunca} mis papás', verb:'romper', after:'una promesa.', tense:'pres', answer:'han roto', person:'ellos', options:['han roto','rompieron','rompen']},
           {before:'{Nunca} yo', verb:'decir', after:'una mentira.', tense:'pres', answer:'he dicho', person:'yo', options:['he dicho','dije','digo']},
           {before:'¿{Alguna vez} tú', verb:'escribir', after:'un poema?', tense:'pres', answer:'has escrito', person:'tú', options:['has escrito','escribiste','escribes']},
-          {before:'{Ya} nosotros', verb:'poner', after:'la mesa.', tense:'past', answer:'pusimos', person:'nosotros', options:['pusimos','hemos puesto','ponemos']},
+          {before:'{Ya} nosotros', verb:'poner', after:'la mesa.', tense:'past', answer:'pusimos', person:'nosotros', options:['pusimos','hemos puesto','ponemos'], alt:['hemos puesto']},
           {before:'{Todavía no} ella', verb:'abrir', after:'su regalo.', tense:'pres', answer:'ha abierto', person:'ella', options:['ha abierto','abrió','abre']},
-          {before:'{Ya} yo', verb:'volver', after:'a casa.', tense:'past', answer:'volví', person:'yo', options:['volví','he vuelto','vuelvo']},
+          {before:'{Ya} yo', verb:'volver', after:'a casa.', tense:'past', answer:'volví', person:'yo', options:['volví','he vuelto','vuelvo'], alt:['he vuelto']},
           {before:'{Ayer} yo', verb:'comer', after:'tacos.', tense:'past', answer:'comí', person:'yo', options:['comí','he comido','como']},
-          {before:'{Esta semana} yo', verb:'trabajar', after:'mucho.', tense:'past', answer:'trabajé', person:'yo', options:['trabajé','he trabajado','trabajo']}
+          {before:'{Esta semana} yo', verb:'trabajar', after:'mucho.', tense:'past', answer:'trabajé', person:'yo', options:['trabajé','he trabajado','trabajo'], alt:['he trabajado']}
         ]
       },
     ]
@@ -10746,7 +10860,8 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🪟', q:'Abrí las ventanas.', a:'Las ventanas están abiertas.'},
           {ic:'🔑', q:'Perdí mis llaves otra vez.', a:'Mis llaves están perdidas.'},
           {ic:'💡', q:'Encendí la luz.', a:'La luz está encendida.'},
-          {ic:'🛏️', q:'Hice la cama.', a:'La cama está hecha.'}
+          {ic:'🛏️', q:'Hice la cama.', a:'La cama está hecha.'},
+          {ic:'🍽️', q:'Lavé los platos.', a:'Los platos están lavados.'}
         ]
       },
       { id:'pe05', num:'05', title:'Estados comunes', type:'match',
@@ -10860,7 +10975,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🏛️', q:'Los aztecas fundaron Tenochtitlan.', a:'Tenochtitlan fue fundada por los aztecas.'},
           {ic:'🎵', q:'Un compositor mexicano compuso esa canción.', a:'Esa canción fue compuesta por un compositor mexicano.'},
           {ic:'🌉', q:'Los romanos construyeron ese acueducto.', a:'Ese acueducto fue construido por los romanos.'},
-          {ic:'📜', q:'Benito Juárez firmó las Leyes de Reforma.', a:'Las Leyes de Reforma fueron firmadas por Benito Juárez.'}
+          {ic:'📜', q:'Benito Juárez firmó las Leyes de Reforma.', a:'Las Leyes de Reforma fueron firmadas por Benito Juárez.'},
+          {ic:'🔭', q:'Galileo descubrió las lunas de Júpiter.', a:'Las lunas de Júpiter fueron descubiertas por Galileo.'},
+          {ic:'🎬', q:'Guillermo del Toro dirigió esa película.', a:'Esa película fue dirigida por Guillermo del Toro.'}
         ]
       },
       { id:'vp04', num:'05', title:'Datos culturales en voz pasiva', type:'match',
@@ -10872,7 +10989,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🌶️', q:'El mole fue creado en Puebla, según la tradición.', a:'created in Puebla, according to tradition'},
           {ic:'💀', q:'El Día de Muertos fue declarado Patrimonio de la Humanidad por la UNESCO.', a:'declared a World Heritage by UNESCO'},
           {ic:'🎨', q:'Frida Kahlo fue admirada en todo el mundo por su arte.', a:'admired around the world for her art'},
-          {ic:'🏔️', q:'Chichén Itzá fue elegida una de las siete maravillas del mundo moderno.', a:'chosen one of the seven wonders of the modern world'},
+          {ic:'🏛️', q:'Chichén Itzá fue elegida una de las siete maravillas del mundo moderno.', a:'chosen one of the seven wonders of the modern world'},
           {ic:'👼', q:'El Ángel de la Independencia fue inaugurado en 1910.', a:'inaugurated in 1910'},
           {ic:'🗣️', q:'Muchas palabras del español fueron tomadas del náhuatl.', a:'taken from Nahuatl'}
         ]
@@ -10965,6 +11082,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'ia03', num:'03', title:'Empareja el mandato con la situación', type:'match',
+        instr:'Empareja los pares.', instrIc:'🧩',
         hint:'¿Qué comando le darías a cada situación? Solo verbos regulares.',
         pairs:[
           {q:'🌙 Tu hermanito no puede dormir.', a:'Cuéntale un cuento.'},
@@ -10972,7 +11090,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {q:'🍽️ La mesa está sucia después de comer.', a:'Limpia la mesa.'},
           {q:'🚪 Hace mucho frío afuera.', a:'Cierra la puerta.'},
           {q:'🎂 Es el cumpleaños de tu amiga.', a:'Llámala por teléfono.'},
-          {q:'😴 Son las once de la noche y tienes clase temprano.', a:'Acuéstate temprano.'}
+          {q:'😴 Son las once de la noche y tienes clase temprano.', a:'Acuéstate temprano.'},
+          {q:'🌱 Las plantas están secas.', a:'Riega las plantas.'},
+          {q:'🎵 Tu canción favorita está en la radio.', a:'Sube el volumen.'}
         ]
       },
       { id:'ia04', num:'04', title:'Simón dice — irregulares', type:'simondice',
@@ -11060,6 +11180,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'ia08', num:'09', title:'Empareja el consejo con la situación', type:'match',
+        instr:'Empareja los pares.', instrIc:'🧩',
         hint:'¿Qué consejo le darías a cada situación? Solo verbos irregulares.',
         pairs:[
           {q:'😰 Tu amigo está muy estresado por el trabajo.', a:'Ten paciencia y tómate un descanso.'},
@@ -11067,7 +11188,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {q:'😔 Alguien te trata mal y no te gusta.', a:'Dile cómo te sientes.'},
           {q:'🏋️ Quieres estar más en forma este año.', a:'Haz una rutina de ejercicio que te guste.'},
           {q:'📵 Pasas demasiado tiempo en el celular.', a:'Pon un límite de tiempo para las redes sociales.'},
-          {q:'🎉 Tu amigo se siente solo últimamente.', a:'Ven a visitarlo más seguido.'}
+          {q:'🎉 Tu amigo se siente solo últimamente.', a:'Ven a visitarlo más seguido.'},
+          {q:'🧳 Mañana sales de viaje muy temprano.', a:'Pon la alarma a las cinco.'},
+          {q:'🍳 Tienes mucha hambre y no hay comida lista.', a:'Haz unos huevos revueltos.'}
         ]
       },
       { id:'ia09', num:'10', title:'Imperativo con objeto indirecto', type:'conjtable',
@@ -11078,16 +11201,17 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           { title:'Objeto indirecto — todas las personas', tag:'A QUIÉN', color:'pres', hint:'El pronombre indica a quién le haces la acción:',
             head:['A quién','Objeto indirecto','Ejemplo'],
             rows:[
-              ['a mí','{me}','{Me} das la mano.'],
-              ['a ti','{te}','{Te} doy las gracias.'],
-              ['a él / ella / usted','{le}','{Le} pido un favor.'],
-              ['a nosotros/as','{nos}','{Nos} explica todo.'],
-              ['a ellos / ellas / ustedes','{les}','{Les} doy el reporte.']
+              ['a mí','{me}','Da{me} la mano.'],
+              ['a ti','{te}','Cómpra{te} algo bonito.'],
+              ['a él / ella / usted','{le}','Píde{le} un favor.'],
+              ['a nosotros/as','{nos}','Explíca{nos} todo.'],
+              ['a ellos / ellas / ustedes','{les}','Da{les} el reporte.']
             ]
           }
         ]
       },
       { id:'ia10', num:'11', title:'Empareja a quién con el objeto indirecto', type:'match',
+        instr:'Empareja los pares.', instrIc:'🧩',
         hint:'¿Qué pronombre de objeto indirecto corresponde a cada persona?',
         pairs:[
           {ic:'🙋', q:'A mí', a:'Me'},
@@ -11095,7 +11219,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'👨', q:'A mi papá', a:'Le'},
           {ic:'👵', q:'A mi abuela', a:'Le'},
           {ic:'👨‍👩‍👧', q:'A nosotros', a:'Nos'},
-          {ic:'👫', q:'A mis amigos', a:'Les'}
+          {ic:'👫', q:'A mis amigos', a:'Les'},
+          {ic:'👩‍🏫', q:'A la maestra', a:'Le'},
+          {ic:'🧑‍🤝‍🧑', q:'A ustedes', a:'Les'}
         ]
       },
       { id:'ia12', num:'12', title:'Pedir favores', type:'pedirfavores',
@@ -11112,11 +11238,12 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'📱', situation:'Tu teléfono se quedó sin batería.', favor:'¿{Me} prestas tu cargador?'},
           {ic:'🍽️', situation:'No alcanzas el plato en la alacena.', favor:'¿Puedes pasar{me} el plato, por favor?'},
           {ic:'📦', situation:'Cargas muchas cajas pesadas.', favor:'¿{Me} ayudas con las cajas?'},
-          {ic:'🗺️', situation:'Estás perdido en una ciudad nueva.', favor:'¿Podrías decir{me} cómo llegar?'}
+          {ic:'🗺️', situation:'Estás perdido en una ciudad nueva.', favor:'¿Podrías decir{me} cómo llegar?'}, {"ic": "🔑", "situation": "Olvidaste tus llaves en casa de tu amigo.", "favor": "¿{Me} traes mis llaves?"}, {"ic": "🍲", "situation": "Tu tía cocina tu platillo favorito.", "favor": "¿{Me} das la receta?"}
         ],
         discussQ:'¿Qué tipo de favores pides normalmente? ¿A quién?'
       },
       { id:'ia13', num:'13', title:'Imperativo con objeto indirecto y directo', type:'conjtable',
+        instr:'Estudia la regla.', instrIc:'📘',
         tip:{label:'💡 El orden de los dos pronombres', html:'Cuando un mandato lleva DOS pronombres juntos, el objeto INDIRECTO siempre va PRIMERO y el DIRECTO después, los dos pegados al final del verbo: da + me + lo = <b>dámelo</b>. Si el indirecto es "le" o "les" y el directo empieza con "l" (lo, la, los, las), "le/les" cambia a <b>"se"</b>: no se dice "dálelo", se dice <b>dáselo</b>.'},
         centerTables:true,
         tables:[
@@ -11133,7 +11260,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
             head:['Objeto indirecto','+ directo','Se combinan así'],
             rows:[
               ['me','lo / la / los / las','Dá{melo}. (dame + lo)'],
-              ['te','lo / la / los / las','Cuénta{telo}. (te + lo)'],
+              ['te','lo / la / los / las','Pón{telo}. (te + lo)'],
               ['le → se','lo / la / los / las','Dá{selo}. (le vuelve "se")'],
               ['nos','lo / la / los / las','Explíca{noslo}. (nos + lo)'],
               ['les → se','lo / la / los / las','Muéstra{selo}. (les vuelve "se")']
@@ -11142,6 +11269,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'ia14', num:'14', title:'Empareja el objeto directo con lo que reemplaza', type:'match',
+        instr:'Empareja los pares.', instrIc:'🧩',
         hint:'¿Qué pronombre directo corresponde a cada cosa?',
         pairs:[
           {ic:'📖', q:'El libro', a:'Lo'},
@@ -11149,7 +11277,41 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'📚', q:'Los libros', a:'Los'},
           {ic:'🪑', q:'Las sillas', a:'Las'},
           {ic:'🍎', q:'La manzana', a:'La'},
-          {ic:'🚗', q:'El carro', a:'Lo'}
+          {ic:'🚗', q:'El carro', a:'Lo'},
+          {ic:'🍪', q:'Las galletas', a:'Las'},
+          {ic:'👟', q:'Los zapatos', a:'Los'}
+        ]
+      },
+      { id:'ia_vocab', num:'📋', title:'Vocabulario de la lección', type:'summary',
+        instr:'Repasa el vocabulario.', instrIc:'📋',
+        categories:[
+          { icon:'⭐', title:'Los 8 irregulares (tú)', label:'IRREGULARES', color:'#a78bfa',
+            items:[
+              {ic:'🗣️',es:'decir → di',en:'say / tell'},
+              {ic:'🛠️',es:'hacer → haz',en:'do / make'},
+              {ic:'🚶',es:'ir → ve',en:'go'},
+              {ic:'📦',es:'poner → pon',en:'put'},
+              {ic:'🚪',es:'salir → sal',en:'leave / go out'},
+              {ic:'😇',es:'ser → sé',en:'be'},
+              {ic:'🤲',es:'tener → ten',en:'have / take'},
+              {ic:'🏃',es:'venir → ven',en:'come'}
+            ] },
+          { icon:'✅', title:'Mandatos regulares', label:'REGULARES', color:'#4ade80',
+            items:[
+              {ic:'💬',es:'hablar → habla',en:'speak'},
+              {ic:'🍽️',es:'comer → come',en:'eat'},
+              {ic:'✍️',es:'escribir → escribe',en:'write'},
+              {ic:'🚪',es:'abrir → abre',en:'open'},
+              {ic:'👂',es:'escuchar → escucha',en:'listen'}
+            ] },
+          { icon:'🔗', title:'Con pronombres', label:'PRONOMBRES', color:'#e2a24c',
+            items:[
+              {ic:'🗣️',es:'dime',en:'tell me'},
+              {ic:'🤝',es:'ayúdame',en:'help me'},
+              {ic:'🎁',es:'dámelo',en:'give it to me'},
+              {ic:'🪑',es:'siéntate',en:'sit down'},
+              {ic:'🧥',es:'póntelo',en:'put it on'}
+            ] }
         ]
       },
       { id:'ia15', num:'15', title:'Practica', type:'quizmarkers',
@@ -11251,6 +11413,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🎬', scene:'Cine', wrong:'No usas el celular.', options:['No uses el celular.','No usa el celular.','No usar el celular.'], correctIndex:0, note:'usar (-ar) → no uses.'}]
       },
       { id:'in04', num:'05', title:'Afirmativo vs. negativo', type:'match',
+        instr:'Empareja los pares.', instrIc:'🧩',
         hint:'Empareja el mandato afirmativo con su contraparte negativa del mismo verbo.',
         pairs:[
           {q:'🛏️ Siéntate aquí.', a:'No te sientes allá.'},
@@ -11258,10 +11421,13 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {q:'🗣️ Di la verdad.', a:'No digas mentiras.'},
           {q:'🏃 Corre rápido.', a:'No corras en el pasillo.'},
           {q:'🧹 Haz la tarea.', a:'No hagas ruido.'},
-          {q:'🚶 Ve a la tienda.', a:'No vayas solo.'}
+          {q:'🚶 Ve a la tienda.', a:'No vayas solo.'},
+          {q:'📞 Llama a tu abuela.', a:'No llames después de las diez.'},
+          {q:'🍪 Come fruta.', a:'No comas tantos dulces.'}
         ]
       },
       { id:'in05', num:'06', title:'Empareja la situación con la prohibición', type:'match',
+        instr:'Empareja los pares.', instrIc:'🧩',
         hint:'Piensa qué le dirías a alguien en cada momento. Todas las respuestas usan el imperativo negativo.',
         pairs:[
           {ic:'🔥', q:'Tu hermanito va a tocar el horno caliente.', a:'¡No lo toques!'},
@@ -11269,7 +11435,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'📔', q:'Alguien va a leer tu diario personal.', a:'¡No lo leas!'},
           {ic:'📝', q:'Tu compañero va a copiar en el examen.', a:'¡No copies!'},
           {ic:'🌳', q:'Un niño va a subirse a un árbol muy alto.', a:'¡No te subas!'},
-          {ic:'🥪', q:'Tu amigo va a comer algo caducado.', a:'¡No lo comas!'}
+          {ic:'🥪', q:'Tu amigo va a comer algo caducado.', a:'¡No lo comas!'},
+          {ic:'📱', q:'Tu amigo va a usar el celular mientras maneja.', a:'¡No lo uses!'},
+          {ic:'🐕', q:'Tu primo va a darle chocolate al perro.', a:'¡No se lo des!'}
         ]
       },
       { id:'in06', num:'07', title:'Reglas y consecuencias', type:'pedirfavores',
@@ -11280,7 +11448,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🚫', situation:'No hables con extraños.', favor:'Puede ser peligroso.'},
           {ic:'🚫', situation:'No dejes la puerta abierta.', favor:'Puede entrar alguien.'},
           {ic:'🚫', situation:'No comas eso caducado.', favor:'Te puedes enfermar.'},
-          {ic:'🚫', situation:'No corras en la alberca.', favor:'Te puedes resbalar.'}
+          {ic:'🚫', situation:'No corras en la alberca.', favor:'Te puedes resbalar.'}, {"ic": "🚫", "situation": "No juegues con cerillos.", "favor": "Te puedes quemar."}, {"ic": "🚫", "situation": "No te subas a la mesa.", "favor": "Te puedes caer."}
         ]
       },
       { id:'in08', num:'08', title:'Lo que no debes hacer cuando...', type:'horoscopo',
@@ -11295,7 +11463,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
             'No debes dejar la estufa prendida sin vigilancia.',
             'Nunca cocines con el celular en la mano cerca del fuego.'
           ]},
-          {key:'conducir', ic:'🚗', label:'Cuando conduces', predictions:[
+          {key:'conducir', ic:'🚗', label:'Cuando manejas', predictions:[
             'No debes usar el teléfono mientras manejas.',
             'Nunca manejes si has tomado alcohol.'
           ]},
@@ -11323,6 +11491,33 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
             'No debes dejar todo para el último día.',
             'Nunca copies en un examen: puede tener consecuencias serias.'
           ]}
+        ]
+      },
+      { id:'in_vocab', num:'📋', title:'Vocabulario de la lección', type:'summary',
+        instr:'Repasa el vocabulario.', instrIc:'📋',
+        categories:[
+          { icon:'🚫', title:'No + subjuntivo (tú)', label:'NEGATIVO', color:'#a78bfa',
+            items:[
+              {ic:'💬',es:'no hables',en:'don’t speak'},
+              {ic:'🍽️',es:'no comas',en:'don’t eat'},
+              {ic:'✍️',es:'no escribas',en:'don’t write'},
+              {ic:'🚶',es:'no vayas',en:'don’t go'},
+              {ic:'🛠️',es:'no hagas',en:'don’t do / make'},
+              {ic:'🗣️',es:'no digas',en:'don’t say'},
+              {ic:'📦',es:'no pongas',en:'don’t put'},
+              {ic:'😇',es:'no seas',en:'don’t be'},
+              {ic:'🚪',es:'no salgas',en:'don’t leave / go out'},
+              {ic:'🏃',es:'no vengas',en:'don’t come'}
+            ] },
+          { icon:'🔗', title:'Con pronombres', label:'PRONOMBRES', color:'#e2a24c',
+            items:[
+              {ic:'🙅',es:'no lo hagas',en:'don’t do it'},
+              {ic:'🤐',es:'no me digas',en:'don’t tell me'},
+              {ic:'😌',es:'no te preocupes',en:'don’t worry'},
+              {ic:'🧍',es:'no te vayas',en:'don’t leave'},
+              {ic:'🤫',es:'no se lo digas',en:'don’t tell him / her'},
+              {ic:'😨',es:'no tengas miedo',en:'don’t be afraid'}
+            ] }
         ]
       },
       { id:'in07', num:'09', title:'Practica', type:'quizmarkers',
@@ -11362,7 +11557,8 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         instr:'Mira la línea del tiempo.', expl:'Son todos los tiempos del indicativo del curso, en orden. El pluscuamperfecto es el más lejano de todos.', instrIc:'⏮️',
         items:[
           {icon:'⏮️', name:'Pluscuamperfecto', formula:'hab{ía} habl{ado}', tag:'El pasado del pasado', current:true},
-          {icon:'📅', name:'Pretérito', formula:'habl{é} · habl{aba}', tag:'El pasado simple'},
+          {icon:'📅', name:'Pretérito', formula:'habl{é}', tag:'El pasado simple'},
+          {icon:'🔁', name:'Imperfecto', formula:'habl{aba}', tag:'El pasado habitual'},
           {icon:'⏱️', name:'Presente perfecto', formula:'he habl{ado}', tag:'El pasado conectado con hoy'},
           {icon:'🔤', name:'Presente', formula:'habl{o}', tag:'Ahora mismo'},
           {icon:'🔮', name:'Futuro compuesto', formula:'voy a habl{ar}', tag:'El futuro cercano'},
@@ -11449,7 +11645,8 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'👣', q:'Había huellas de lodo en el piso.', a:'Alguien ya había caminado por el jardín.'},
           {ic:'📦', q:'La caja fuerte estaba vacía.', a:'El ladrón ya se había llevado el dinero.'},
           {ic:'☕', q:'Había una taza de café todavía caliente.', a:'Alguien ya había estado ahí hacía muy poco tiempo.'},
-          {ic:'🔒', q:'La cerradura estaba forzada.', a:'Alguien ya había intentado entrar por la fuerza.'}
+          {ic:'🔒', q:'La cerradura estaba forzada.', a:'Alguien ya había intentado entrar por la fuerza.'},
+          {ic:'🕯️', q:'Las velas estaban apagadas.', a:'Alguien ya las había apagado.'}
         ]
       },
       { id:'pq04', num:'06', title:'Antes de cumplir 18 años...', type:'match',
@@ -11461,7 +11658,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'👋', q:'Antes de conocerte, ya había escuchado hablar de ti.', a:'Before meeting you, I had already heard about you.'},
           {ic:'🌶️', q:'Antes de este año, nunca había probado el mole.', a:'Before this year, I had never tried mole.'},
           {ic:'✈️', q:'Antes de mudarme a Xalapa, ya había visitado México una vez.', a:'Before moving to Xalapa, I had already visited Mexico once.'},
-          {ic:'💍', q:'Antes de casarse, ya se habían conocido por diez años.', a:'Before getting married, they had already known each other for ten years.'}
+          {ic:'💍', q:'Antes de casarse, ya se habían conocido por diez años.', a:'Before getting married, they had already known each other for ten years.'},
+          {ic:'🚗', q:'Antes de comprar el coche, ya había ahorrado mucho dinero.', a:'Before buying the car, I had already saved a lot of money.'},
+          {ic:'🎸', q:'Antes de este concierto, nunca había tocado en público.', a:'Before this concert, I had never played in public.'}
         ]
       },
       { id:'pq05', num:'07', title:'Mi línea de vida: antes de los…', type:'vida', liveKey:'vida',
@@ -11581,6 +11780,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'fs02', num:'03', title:'Empareja: "ir a + infinitivo" con el futuro simple', type:'match',
+        instr:'Empareja los pares.', instrIc:'🧩',
         hint:'Las dos formas hablan del futuro, pero "ir a + infinitivo" es más informal/inmediato y el futuro simple es más formal. Empareja cada oración con su versión en futuro simple.',
         pairs:[
           {ic:'✈️', q:'Voy a viajar a México.', a:'Viajaré a México.'},
@@ -11588,7 +11788,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🌧️', q:'Va a llover mañana.', a:'Lloverá mañana.'},
           {ic:'🎉', q:'Van a tener una fiesta.', a:'Tendrán una fiesta.'},
           {ic:'📚', q:'Vas a hacer la tarea.', a:'Harás la tarea.'},
-          {ic:'🗣️', q:'Voy a decir la verdad.', a:'Diré la verdad.'}
+          {ic:'🗣️', q:'Voy a decir la verdad.', a:'Diré la verdad.'},
+          {ic:'🏠', q:'Van a salir temprano.', a:'Saldrán temprano.'},
+          {ic:'⚽', q:'Vamos a poder jugar.', a:'Podremos jugar.'}
         ]
       },
       { id:'fs03', num:'04', title:'Horóscopo del futuro', type:'horoscopo',
@@ -11638,6 +11840,41 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           ]}
         ],
         systemPrompt:'Eres un tutor de español paciente y amable, como un buen adivino/a, que revisa estudiantes de nivel A2-B1 escribiendo su propia predicción del futuro con el FUTURO SIMPLE. El estudiante escribió una predicción sobre su propio futuro.\n\nResponde SIEMPRE en español sencillo y con esta estructura exacta:\n1) Una línea de ánimo breve (como un buen adivino/a).\n2) "Tu predicción corregida:" seguido de la oración completa ya corregida.\n3) "Correcciones:" una lista corta (máximo 6) con el formato: ❌ lo que escribió → ✅ lo correcto — explicación muy breve.\nSi no hay errores, dilo y felicítalo.\nRevisa especialmente: (a) que el verbo esté conjugado en FUTURO SIMPLE (terminaciones -é, -ás, -á, -emos, -án agregadas al infinitivo completo) y no en presente o "ir a + infinitivo"; (b) los verbos irregulares frecuentes (tendré, pondré, saldré, vendré, haré, diré, podré, querré, sabré, habrá) — que use la raíz irregular correcta; (c) que la oración tenga sentido como predicción sobre el futuro. No inventes errores que no existen. Sé breve.\n\nADEMÁS, SIEMPRE incluye, después de "Correcciones:", una sección aparte en una línea nueva llamada exactamente "🔤 Ortografía:" donde listes cualquier tilde faltante/sobrante, mayúscula incorrecta o palabra mal escrita, con el formato ❌ <como lo escribió> → ✅ <forma correcta>. Si no hay ningún error ortográfico, escribe exactamente "🔤 Ortografía: sin errores ✅". Esta sección es obligatoria en TODAS tus respuestas, sin excepción.'
+      },
+      { id:'fs_vocab', num:'📋', title:'Vocabulario de la lección', type:'summary',
+        instr:'Repasa el vocabulario.', instrIc:'📋',
+        categories:[
+          { icon:'🧩', title:'Infinitivo + terminación', label:'FÓRMULA', color:'#a78bfa',
+            items:[
+              {ic:'🙋',es:'hablaré',en:'I will speak'},
+              {ic:'👉',es:'hablarás',en:'you will speak'},
+              {ic:'🧍',es:'hablará',en:'he / she will speak'},
+              {ic:'👨‍👩‍👧',es:'hablaremos',en:'we will speak'},
+              {ic:'👥',es:'hablarán',en:'they will speak'}
+            ] },
+          { icon:'⭐', title:'Raíces irregulares', label:'IRREGULARES', color:'#e2a24c',
+            items:[
+              {ic:'🎒',es:'tener → tendré',en:'I will have'},
+              {ic:'💪',es:'poder → podré',en:'I will be able to'},
+              {ic:'🚪',es:'salir → saldré',en:'I will leave'},
+              {ic:'🏃',es:'venir → vendré',en:'I will come'},
+              {ic:'📦',es:'poner → pondré',en:'I will put'},
+              {ic:'🛠️',es:'hacer → haré',en:'I will do / make'},
+              {ic:'🗣️',es:'decir → diré',en:'I will say'},
+              {ic:'💡',es:'saber → sabré',en:'I will know'},
+              {ic:'❤️',es:'querer → querré',en:'I will want'},
+              {ic:'📍',es:'haber → habrá',en:'there will be'}
+            ] },
+          { icon:'🔮', title:'Marcadores de futuro', label:'TIEMPO', color:'#4ade80',
+            items:[
+              {ic:'🌅',es:'mañana',en:'tomorrow'},
+              {ic:'⏩',es:'pasado mañana',en:'the day after tomorrow'},
+              {ic:'🗓️',es:'la próxima semana',en:'next week'},
+              {ic:'📆',es:'el próximo año',en:'next year'},
+              {ic:'⌛',es:'dentro de un mes',en:'in a month'},
+              {ic:'✨',es:'algún día',en:'someday'}
+            ] }
+        ]
       },
       { id:'fs04', num:'05', title:'Practica', type:'quizmarkers',
         instr:'Completa con el futuro.', expl:'La pista de tiempo resaltada te ayuda.', instrIc:'🎯',
@@ -11796,7 +12033,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         instr:'Completa las oraciones.', instrIc:'🎯',
         quiz:[
           {ic:'📞', before:'Te', after:'llamar, pero se me olvidó.', tense:'acc', hintText:'I was going to', answer:'iba a'},
-          {ic:'🏖️', before:'Nosotros', after:'la playa cuando empezó a llover.', tense:'acc', hintText:'we were going to', answer:'íbamos a'},
+          {ic:'🏖️', before:'Nosotros', after:'la playa cuando empezó a llover.', tense:'acc', hintText:'we were going to', answer:'íbamos a', alt:['íbamos a ir a']},
           {ic:'🍳', before:'Cuando llegaste, yo', after:'.', tense:'acc', hintText:'estar + cocinar', answer:'estaba cocinando'},
           {ic:'⚽', before:'De niño,', after:'futbol todos los días.', tense:'acc', hintText:'jugar, costumbre', answer:'jugaba'},
           {ic:'💍', before:'Ellos se', after:'casar en diciembre.', tense:'acc', hintText:'they were going to', answer:'iban a'},
@@ -11831,15 +12068,15 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
       },
       { id:'ie02', num:'02', title:'¿Ser o estar?', type:'modquiz',
         instr:'Elige ser o estar.', instrIc:'⚖️',
-        hint:'Ser = la causa (boring, tiring). Estar = la persona que siente (bored, tired).',
+        hint:'Ser = la causa (boring, exhausting). Estar = la persona que siente (bored, tired).',
         items:[
           {ic:'🎬', sentence:'La película _____ aburrida.', cue:'is boring', options:['es','está'], answer:'es'},
           {ic:'🥱', sentence:'Yo _____ aburrido.', cue:'I’m bored', options:['estoy','soy'], answer:'estoy'},
           {ic:'😅', sentence:'Yo _____ aburrido: ¡nadie quiere hablar conmigo!', cue:'I’m boring', options:['soy','estoy'], answer:'soy'},
-          {ic:'💼', sentence:'Este trabajo _____ muy cansado.', cue:'is tiring', options:['es','está'], answer:'es'},
+          {ic:'💼', sentence:'Este trabajo _____ muy agotador.', cue:'is exhausting', options:['es','está'], answer:'es'},
           {ic:'😴', sentence:'Nosotros _____ cansados.', cue:'we are tired', options:['estamos','somos'], answer:'estamos'},
           {ic:'🧒', sentence:'Los niños _____ aburridos.', cue:'are bored', options:['están','son'], answer:'están'},
-          {ic:'🏃', sentence:'Correr _____ cansado.', cue:'is tiring', options:['es','está'], answer:'es'},
+          {ic:'📰', sentence:'Esta noticia _____ preocupante.', cue:'is worrying', options:['es','está'], answer:'es'},
           {ic:'😤', sentence:'Mi jefe _____ molesto conmigo.', cue:'is annoyed', options:['está','es'], answer:'está'},
           {ic:'🐝', sentence:'Ese ruido _____ molesto.', cue:'is annoying', options:['es','está'], answer:'es'},
           {ic:'🎉', sentence:'La fiesta _____ divertida.', cue:'is fun', options:['es','está'], answer:'es'}
@@ -12104,10 +12341,11 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'⚖️', q:'Es mejor que salgamos ya.', a:'JUICIO — opinión de valor sobre lo correcto.'},
           {ic:'🗣️', q:'Te aconsejo que descanses.', a:'CONSEJO — se sugiere una acción a otra persona.'},
           {ic:'🍀', q:'Ojalá gane mi equipo.', a:'DESEO especial — el único disparador que no lleva "que".'},
-          {ic:'🚫', q:'No es verdad que sea difícil.', a:'NEGACIÓN de certeza — al negar el hecho aparece la duda.'}
+          {ic:'🚫', q:'No es verdad que sea difícil.', a:'NEGACIÓN de certeza — al negar el hecho aparece la duda.'},
+          {ic:'🎯', q:'Te llamo para que vengas.', a:'FINALIDAD — "para que" siempre lleva subjuntivo.'}
         ]
       },
-      { id:'tg06', num:'07', title:'Las cinco familias de disparadores', type:'match',
+      { id:'tg06', num:'07', title:'Los disparadores más comunes', type:'match',
         instr:'Empareja los pares.', expl:'Son los disparadores que más vas a usar.', instrIc:'📚',
         hint:'Todos estos piden subjuntivo después de "que".',
         pairs:[
@@ -12163,8 +12401,8 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
             ] },
           { icon:'🧍', title:'La regla de los dos sujetos', label:'ESTRUCTURA', color:'#4ade80',
             items:[
-              {ic:'🧍',es:'mismo sujeto → infinitivo',en:'Quiero salir.'},
-              {ic:'🧍🧑',es:'sujetos distintos → que + subjuntivo',en:'Quiero que salgas.'},
+              {ic:'🧍',es:'mismo sujeto → infinitivo',en:'same subject → infinitive (I want to leave)'},
+              {ic:'🧍🧑',es:'sujetos distintos → que + subjuntivo',en:'different subjects → que + subjunctive (I want you to leave)'},
               {ic:'🔗',es:'que',en:'the connector that opens the subjunctive'}
             ] }
         ]
@@ -12286,7 +12524,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
            note:'Él necesita y él sabe → infinitivo.'},
           {subjA:'él', subjB:'nosotros', icA:'👨', icB:'👥', verbA:'necesita', verbB:'sabe',
            before:'Él necesita', after:'la verdad.', options:['saber','que sepamos'], answer:'que sepamos',
-           note:'Él necesita, pero quienes sabemos somos nosotros → que + subjuntivo (saber es irregular: sepamos).'}
+           note:'Él necesita, pero quienes sabemos somos nosotros → que + subjuntivo (saber es irregular: sepamos).'}, {"subjA": "yo", "subjB": "yo", "icA": "🙋", "icB": "🙋", "verbA": "quiero", "verbB": "viajo", "before": "Yo quiero", "after": "a Oaxaca.", "options": ["viajar", "que viaje"], "answer": "viajar", "note": "Yo quiero y yo viajo → infinitivo."}, {"subjA": "mis papás", "subjB": "yo", "icA": "👨‍👩", "icB": "🙋", "verbA": "quieren", "verbB": "estudio", "before": "Mis papás quieren", "after": "medicina.", "options": ["estudiar", "que yo estudie"], "answer": "que yo estudie", "note": "Ellos quieren, pero quien estudia soy yo → que + subjuntivo."}
         ]
       },
       { id:'sp05', num:'06', title:'¿De dónde sale esta forma?', type:'dragclassify',
@@ -12529,9 +12767,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
             ] },
           { icon:'✏️', title:'Cambios de escritura', label:'ORTOGRAFÍA', color:'#f472b6',
             items:[
-              {ic:'🔍',es:'buscar → busque',en:'c → qu'},
-              {ic:'🚩',es:'llegar → llegue',en:'g → gu'},
-              {ic:'▶️',es:'empezar → empiece',en:'z → c'}
+              {ic:'🔍',es:'buscar → busque',en:'to look for (c → qu)'},
+              {ic:'🚩',es:'llegar → llegue',en:'to arrive (g → gu)'},
+              {ic:'▶️',es:'empezar → empiece',en:'to start (z → c)'}
             ] }
         ]
       }
@@ -12549,7 +12787,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
             rows:[['yo','hablar{ía}','comer{ía}','vivir{ía}'],['tú','hablar{ías}','comer{ías}','vivir{ías}'],['él / ella','hablar{ía}','comer{ía}','vivir{ía}'],
                   ['nosotros','hablar{íamos}','comer{íamos}','vivir{íamos}'],['ustedes','hablar{ían}','comer{ían}','vivir{ían}'],['ellos / ellas','hablar{ían}','comer{ían}','vivir{ían}']] }
         ],
-        irregulars:{ note:'Los mismos doce irregulares del futuro simple — cambia la raíz, nunca la terminación:',
+        irregulars:{ note:'Los mismos irregulares del futuro simple — cambia la raíz, nunca la terminación:',
           items:[{inf:'tener',f:'tendría'},{inf:'poder',f:'podría'},{inf:'hacer',f:'haría'},{inf:'decir',f:'diría'},{inf:'salir',f:'saldría'},{inf:'venir',f:'vendría'},{inf:'poner',f:'pondría'},{inf:'querer',f:'querría'},{inf:'saber',f:'sabría'},{inf:'haber',f:'habría'}] }
       },
       { id:'cn01m', nuevo:'2026-12-14', num:'02', title:'Empareja la conjugación', type:'conjmatch',
@@ -12630,7 +12868,8 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'📅', q:'Dijo que vendría a las ocho.', a:'FUTURO DEL PASADO — algo futuro visto desde el pasado.'},
           {ic:'🤔', q:'Serían las tres cuando llegó.', a:'PROBABILIDAD EN EL PASADO — una suposición sobre el pasado.'},
           {ic:'🎁', q:'Me gustaría un té, gracias.', a:'DESEO SUAVE — pedir algo sin sonar exigente.'},
-          {ic:'⚖️', q:'Deberías dormir más.', a:'RECOMENDACIÓN — un consejo amable, no una orden.'}
+          {ic:'⚖️', q:'Deberías dormir más.', a:'RECOMENDACIÓN — un consejo amable, no una orden.'},
+          {ic:'🗣️', q:'Yo diría que es buena idea.', a:'OPINIÓN SUAVE — dar tu opinión sin sonar tajante.'}
         ]
       },
       { id:'cn05', num:'06', title:'Frases modelo', type:'match',
@@ -12643,20 +12882,21 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🍳', q:'Me gustaría aprender a cocinar.', a:'I would like to learn to cook.'},
           {ic:'⏰', q:'Ella dijo que vendría más tarde.', a:'She said she would come later.'},
           {ic:'🚪', q:'Deberíamos salir más temprano.', a:'We should leave earlier.'},
-          {ic:'🙏', q:'¿Te importaría esperar cinco minutos?', a:'Would you mind waiting five minutes?'}
+          {ic:'🙏', q:'¿Te importaría esperar cinco minutos?', a:'Would you mind waiting five minutes?'},
+          {ic:'📚', q:'Yo leería más si tuviera tiempo.', a:'I would read more if I had time.'}
         ]
       },
-      {"id": "cn06", "num": "07", "title": "Los rebeldes del condicional", "type": "dragclassify", "instr": "Los irregulares del condicional son los mismos del futuro simple, y solo hay tres familias. Clasifica cada verbo según lo que le pasa a su raíz. La terminación -ía nunca cambia.", "instrIc": "👹", "choices": [{"key": "pierde", "ic": "✂️", "label": "Pierde la vocal", "hint": "poder → podr-ía"}, {"key": "d", "ic": "🔧", "label": "La vocal se vuelve «d»", "hint": "tener → tendr-ía"}, {"key": "raro", "ic": "🌀", "label": "Los raros", "hint": "hacer → har-ía · decir → dir-ía"}], "rounds": [{"sentence": "Yo podría ayudarte mañana. (poder)", "answer": "pierde", "note": "poder → podr- + ía. Se cae la «e» del infinitivo: podría, no podería."}, {"sentence": "Tú tendrías más tiempo. (tener)", "answer": "d", "note": "tener → tendr- + ía. La «e» se convierte en «d»: tendría."}, {"sentence": "Ella haría la cena. (hacer)", "answer": "raro", "note": "hacer → har- + ía. Es un rebelde de verdad: pierde la «ce»."}, {"sentence": "¿Sabrías la respuesta? (saber)", "answer": "pierde", "note": "saber → sabr- + ía. Se cae la «e»: sabría."}, {"sentence": "Nosotros saldríamos temprano. (salir)", "answer": "d", "note": "salir → saldr- + íamos. La «i» se convierte en «d»."}, {"sentence": "¿Qué le dirías a tu jefe? (decir)", "answer": "raro", "note": "decir → dir- + ías. El otro rebelde de verdad."}, {"sentence": "Ellos querrían venir. (querer)", "answer": "pierde", "note": "querer → querr- + ían. Ojo: dos «r» (querría), no una."}, {"sentence": "¿Vendrías a mi fiesta? (venir)", "answer": "d", "note": "venir → vendr- + ías. La «i» se vuelve «d»."}, {"sentence": "Habría mucha gente. (haber)", "answer": "pierde", "note": "haber → habr- + ía. «Habría» = there would be."}, {"sentence": "¿Dónde pondrías el sofá? (poner)", "answer": "d", "note": "poner → pondr- + ías. La «e» se vuelve «d»."}, {"sentence": "No cabría todo en la maleta. (caber)", "answer": "pierde", "note": "caber → cabr- + ía. Poco común, pero muy útil al viajar."}, {"sentence": "Valdría la pena intentarlo. (valer)", "answer": "d", "note": "valer → valdr- + ía. «Valdría la pena» = it would be worth it."}]},
-      {"id": "cn07", "num": "08", "title": "De mandón a amable", "type": "signfix", "instr": "Cada persona dijo su petición de forma muy directa. Escoge la versión amable con el condicional bien escrito.", "instrIc": "🙏", "signs": [{"ic": "🍽️", "scene": "Restaurante · al mesero", "wrong": "¡Dame la cuenta!", "options": ["¿Me podría dar la cuenta, por favor?", "¿Me podería dar la cuenta, por favor?", "¿Me poderá dar la cuenta, por favor?"], "correctIndex": 0, "note": "poder → podr-: ¿Me podría…? Con el mesero se usa usted."}, {"ic": "🏨", "scene": "Hotel · en la recepción", "wrong": "Quiero otra toalla.", "options": ["Me gustara otra toalla, por favor.", "Me gustaría otra toalla, por favor.", "Me gustaba otra toalla, por favor."], "correctIndex": 1, "note": "Me gustaría = I would like. «Me gustaba» es imperfecto: I used to like."}, {"ic": "☕", "scene": "Cafetería · a tu amigo", "wrong": "Hazme un café.", "options": ["¿Me hacerías un café?", "¿Me harás un café?", "¿Me harías un café?"], "correctIndex": 2, "note": "hacer → har- (rebelde): ¿Me harías…? «¿Me harás?» es futuro."}, {"ic": "🚌", "scene": "Autobús · a un desconocido", "wrong": "Muévete.", "options": ["¿Le importaría moverse un poquito?", "¿Le importara moverse un poquito?", "¿Le importaba moverse un poquito?"], "correctIndex": 0, "note": "Would you mind…? = ¿Le / Te importaría + infinitivo?"}, {"ic": "🏢", "scene": "Oficina · a tu compañera", "wrong": "Mándame el reporte hoy.", "options": ["¿Poderías mandarme el reporte hoy?", "¿Podrías mandarme el reporte hoy?", "¿Pudrías mandarme el reporte hoy?"], "correctIndex": 1, "note": "poder → podr- + ías: ¿Podrías…? = Could you…?"}, {"ic": "📚", "scene": "Biblioteca · al de al lado", "wrong": "¡Cállate!", "options": ["¿Te importaría hablar más bajito?", "¿Te importarías hablar más bajito?", "¿Te importaría a hablar más bajito?"], "correctIndex": 0, "note": "importar funciona como gustar: (a ti) te importaría. Sin «a» antes del infinitivo."}, {"ic": "🏠", "scene": "Casa de un amigo", "wrong": "Dime la contraseña del wifi.", "options": ["¿Me decirías la contraseña del wifi?", "¿Me dirías la contraseña del wifi?", "¿Me dicerías la contraseña del wifi?"], "correctIndex": 1, "note": "decir → dir- (rebelde): diría, dirías, diríamos…"}, {"ic": "🛍️", "scene": "Tienda · al vendedor", "wrong": "Ponlo en una bolsa.", "options": ["¿Lo ponería en una bolsa, por favor?", "¿Lo pondrá en una bolsa, por favor?", "¿Lo pondría en una bolsa, por favor?"], "correctIndex": 2, "note": "poner → pondr- + ía. Con usted: ¿Lo pondría…?"}]},
-      {"id": "cn08", "num": "09", "title": "La trampa del «would»", "type": "dragclassify", "instr": "En inglés, «would» hace tres trabajos distintos. Si es algo imaginario, cortés, un consejo o «dijo que…» → condicional. Si es algo que se repetía en el pasado (= used to) → imperfecto. Si alguien se negó (wouldn’t) → no quiso.", "instrIc": "🪤", "choices": [{"key": "cond", "ic": "💭", "label": "Condicional (-ría)", "hint": "imaginario, cortés, consejo o «dijo que…»"}, {"key": "imp", "ic": "🕰️", "label": "Imperfecto (costumbre)", "hint": "would = used to: algo que se repetía"}, {"key": "neg", "ic": "🙅", "label": "No quiso", "hint": "wouldn’t = se negó una vez"}], "rounds": [{"sentence": "When I was a kid, I would play outside every afternoon.", "answer": "imp", "note": "Jugaba afuera todas las tardes. Era una costumbre: would = used to → imperfecto."}, {"sentence": "I would play more if I had time.", "answer": "cond", "note": "Jugaría más si tuviera tiempo. Es algo imaginario → condicional."}, {"sentence": "She wouldn’t open the door.", "answer": "neg", "note": "No quiso abrir la puerta. Se negó: ni condicional ni imperfecto."}, {"sentence": "Would you like some coffee?", "answer": "cond", "note": "¿Te gustaría un café? Cortesía → condicional."}, {"sentence": "Every summer we would visit my grandparents.", "answer": "imp", "note": "Visitábamos a mis abuelos. Se repetía cada verano → imperfecto."}, {"sentence": "I would never lie to you.", "answer": "cond", "note": "Nunca te mentiría. Una promesa sobre algo imaginario → condicional."}, {"sentence": "My dad would read to us every night.", "answer": "imp", "note": "Mi papá nos leía cada noche. Costumbre → imperfecto."}, {"sentence": "The car wouldn’t start this morning.", "answer": "neg", "note": "El carro no quiso arrancar. Se negó a funcionar."}, {"sentence": "If I were you, I would call her.", "answer": "cond", "note": "Yo que tú, la llamaría. Un consejo → condicional."}, {"sentence": "He said he would help us.", "answer": "cond", "note": "Dijo que nos ayudaría. Futuro visto desde el pasado → condicional."}, {"sentence": "On Sundays, we would eat at my aunt’s house.", "answer": "imp", "note": "Comíamos en casa de mi tía. Ojo: comíamos (imperfecto) ≠ comeríamos (condicional)."}, {"sentence": "I asked him, but he wouldn’t tell me.", "answer": "neg", "note": "Le pregunté, pero no me lo quiso decir."}]},
-      {"id": "cn09", "num": "10", "title": "Could, should, would like", "type": "modquiz", "instr": "«Could» puede ser podría, pude o podía. Lee la pista en inglés y escoge la forma correcta.", "instrIc": "🧭", "hint": "podría = posibilidad o petición · pude = pasó una vez · podía = habilidad en el pasado · debería = should · me gustaría = I would like.", "items": [{"sentence": "¿_____ ayudarme con la tarea?", "ic": "🤝", "options": ["Podrías", "Pudiste", "Podías"], "answer": "Podrías", "cue": "Could you help me…? · petición"}, {"sentence": "Anoche no _____ dormir por el ruido.", "ic": "😵", "options": ["podría", "pude", "podrías"], "answer": "pude", "cue": "I couldn’t sleep · pasó una vez"}, {"sentence": "De niño, _____ correr muy rápido.", "ic": "🏃", "options": ["podría", "podía", "pude"], "answer": "podía", "cue": "I could run · habilidad en el pasado"}, {"sentence": "Mañana _____ llover. Lleva paraguas.", "ic": "🌧️", "options": ["podría", "podía", "pudo"], "answer": "podría", "cue": "It could rain · posibilidad"}, {"sentence": "Tienes fiebre. _____ ir al doctor.", "ic": "🤒", "options": ["Deberías", "Debías", "Deberás"], "answer": "Deberías", "cue": "You should · consejo"}, {"sentence": "_____ un vaso de agua, por favor.", "ic": "🥛", "options": ["Me gustaría", "Me gustaba", "Me gustara"], "answer": "Me gustaría", "cue": "I would like · pedir con cortesía"}, {"sentence": "No _____ comer tanta azúcar.", "ic": "🍭", "options": ["deberíamos", "debíamos", "deberemos"], "answer": "deberíamos", "cue": "We shouldn’t · consejo"}, {"sentence": "Con más dinero, yo _____ un carro nuevo.", "ic": "🚗", "options": ["compraría", "compraba", "compré"], "answer": "compraría", "cue": "I would buy · hipótesis"}]},
-      {"id": "cn10", "num": "11", "title": "Lo que dijo: el futuro visto desde el pasado", "type": "modquiz", "instr": "Cuando cuentas lo que alguien dijo, su futuro se vuelve condicional: «Vendré» → Dijo que vendría.", "instrIc": "💬", "hint": "futuro (vendré) o ir a + infinitivo (voy a llamar) → condicional (vendría, llamaría).", "items": [{"sentence": "Ana: «Voy a llamarte.» → Ana dijo que me _____.", "ic": "📞", "options": ["llamaría", "llamará", "llamó"], "answer": "llamaría", "cue": "ir a + infinitivo → condicional"}, {"sentence": "Luis: «Vendré a la fiesta.» → Luis dijo que _____ a la fiesta.", "ic": "🎉", "options": ["vendría", "vendrá", "venía"], "answer": "vendría", "cue": "vendré → vendría"}, {"sentence": "Mis papás: «Te compraremos un celular.» → Mis papás dijeron que me _____ un celular.", "ic": "📱", "options": ["comprarían", "comprarán", "compraban"], "answer": "comprarían", "cue": "compraremos → comprarían"}, {"sentence": "Mi jefe: «Habrá una reunión el lunes.» → Mi jefe dijo que _____ una reunión el lunes.", "ic": "🗓️", "options": ["habría", "habrá", "hubo"], "answer": "habría", "cue": "habrá → habría"}, {"sentence": "Sofía: «Te lo diré después.» → Sofía me prometió que me lo _____ después.", "ic": "🤫", "options": ["diría", "dirá", "decía"], "answer": "diría", "cue": "diré → diría"}, {"sentence": "El doctor: «Saldrás del hospital el viernes.» → El doctor me dijo que _____ del hospital el viernes.", "ic": "🏥", "options": ["saldría", "saldré", "salía"], "answer": "saldría", "cue": "saldrás → (yo) saldría"}, {"sentence": "Yo: «Haré la tarea.» → Le dije a mi maestro que _____ la tarea.", "ic": "📝", "options": ["haría", "haré", "hacía"], "answer": "haría", "cue": "haré → haría"}]},
-      {"id": "cn11", "num": "12", "title": "El detective: ¿qué habrá pasado?", "type": "modquiz", "instr": "Anoche alguien se comió el pastel de cumpleaños de la abuela. 🕵️ Lee cada pista y escoge la hipótesis. El condicional también sirve para adivinar lo que PROBABLEMENTE pasó: «Serían las diez» = It was probably about ten.", "instrIc": "🕵️", "hint": "Adivinar sobre el pasado → condicional (estaría). Adivinar sobre el presente → futuro (estará).", "items": [{"sentence": "Nadie vio la hora, pero ya estaba oscuro. _____ las diez.", "ic": "🕙", "options": ["Serían", "Serán", "Son"], "answer": "Serían", "cue": "I guess it was about ten"}, {"sentence": "La ventana de la cocina estaba abierta. El culpable _____ por la ventana.", "ic": "🪟", "options": ["entraría", "entrará", "entra"], "answer": "entraría", "cue": "probably came in"}, {"sentence": "Hay huellas pequeñas de lodo en el piso. _____ Firulais, el perro.", "ic": "🐾", "options": ["Sería", "Será", "Es"], "answer": "Sería", "cue": "it was probably…"}, {"sentence": "Del pastel solo quedan migajas. El culpable _____ mucha hambre.", "ic": "🍰", "options": ["tendría", "tendrá", "tiene"], "answer": "tendría", "cue": "he must have been hungry"}, {"sentence": "Tu primo tiene chocolate en la cara. _____ un poco de pastel también.", "ic": "🧒", "options": ["Comería", "Comerá", "Come"], "answer": "Comería", "cue": "he probably ate"}, {"sentence": "La abuela no contestó el teléfono anoche. _____ dormida.", "ic": "📵", "options": ["Estaría", "Estará", "Está"], "answer": "Estaría", "cue": "she was probably asleep"}, {"sentence": "La puerta no estaba forzada. El culpable _____ la llave.", "ic": "🔑", "options": ["tendría", "tendrá", "tiene"], "answer": "tendría", "cue": "he probably had the key"}]},
+      {"id": "cn06", "num": "07", "title": "Los rebeldes del condicional", "type": "dragclassify", "instr": "Clasifica cada verbo.", "expl": "Los irregulares del condicional son los mismos del futuro simple, y solo hay tres familias. Clasifica cada verbo según lo que le pasa a su raíz. La terminación -ía nunca cambia.", "instrIc": "👹", "choices": [{"key": "pierde", "ic": "✂️", "label": "Pierde la vocal", "hint": "poder → podr-ía"}, {"key": "d", "ic": "🔧", "label": "La vocal se vuelve «d»", "hint": "tener → tendr-ía"}, {"key": "raro", "ic": "🌀", "label": "Los raros", "hint": "hacer → har-ía · decir → dir-ía"}], "rounds": [{"sentence": "Yo podría ayudarte mañana. (poder)", "answer": "pierde", "note": "poder → podr- + ía. Se cae la «e» del infinitivo: podría, no podería."}, {"sentence": "Tú tendrías más tiempo. (tener)", "answer": "d", "note": "tener → tendr- + ía. La «e» se convierte en «d»: tendría."}, {"sentence": "Ella haría la cena. (hacer)", "answer": "raro", "note": "hacer → har- + ía. Es un rebelde de verdad: pierde la «ce»."}, {"sentence": "¿Sabrías la respuesta? (saber)", "answer": "pierde", "note": "saber → sabr- + ía. Se cae la «e»: sabría."}, {"sentence": "Nosotros saldríamos temprano. (salir)", "answer": "d", "note": "salir → saldr- + íamos. La «i» se convierte en «d»."}, {"sentence": "¿Qué le dirías a tu jefe? (decir)", "answer": "raro", "note": "decir → dir- + ías. El otro rebelde de verdad."}, {"sentence": "Ellos querrían venir. (querer)", "answer": "pierde", "note": "querer → querr- + ían. Ojo: dos «r» (querría), no una."}, {"sentence": "¿Vendrías a mi fiesta? (venir)", "answer": "d", "note": "venir → vendr- + ías. La «i» se vuelve «d»."}, {"sentence": "Habría mucha gente. (haber)", "answer": "pierde", "note": "haber → habr- + ía. «Habría» = there would be."}, {"sentence": "¿Dónde pondrías el sofá? (poner)", "answer": "d", "note": "poner → pondr- + ías. La «e» se vuelve «d»."}, {"sentence": "No cabría todo en la maleta. (caber)", "answer": "pierde", "note": "caber → cabr- + ía. Poco común, pero muy útil al viajar."}, {"sentence": "Valdría la pena intentarlo. (valer)", "answer": "d", "note": "valer → valdr- + ía. «Valdría la pena» = it would be worth it."}]},
+      {"id": "cn07", "num": "08", "title": "De mandón a amable", "type": "signfix", "instr": "Escoge la versión amable.", "expl": "Cada persona dijo su petición de forma muy directa. Escoge la versión amable con el condicional bien escrito.", "instrIc": "🙏", "signs": [{"ic": "🍽️", "scene": "Restaurante · al mesero", "wrong": "¡Dame la cuenta!", "options": ["¿Me podría dar la cuenta, por favor?", "¿Me podería dar la cuenta, por favor?", "¿Me poderá dar la cuenta, por favor?"], "correctIndex": 0, "note": "poder → podr-: ¿Me podría…? Con el mesero se usa usted."}, {"ic": "🏨", "scene": "Hotel · en la recepción", "wrong": "Quiero otra toalla.", "options": ["Me gustara otra toalla, por favor.", "Me gustaría otra toalla, por favor.", "Me gustaba otra toalla, por favor."], "correctIndex": 1, "note": "Me gustaría = I would like. «Me gustaba» es imperfecto: I used to like."}, {"ic": "☕", "scene": "Cafetería · a tu amigo", "wrong": "Hazme un café.", "options": ["¿Me hacerías un café?", "¿Me harás un café?", "¿Me harías un café?"], "correctIndex": 2, "note": "hacer → har- (rebelde): ¿Me harías…? «¿Me harás?» es futuro."}, {"ic": "🚌", "scene": "Autobús · a un desconocido", "wrong": "Muévete.", "options": ["¿Le importaría moverse un poquito?", "¿Le importara moverse un poquito?", "¿Le importaba moverse un poquito?"], "correctIndex": 0, "note": "Would you mind…? = ¿Le / Te importaría + infinitivo?"}, {"ic": "🏢", "scene": "Oficina · a tu compañera", "wrong": "Mándame el reporte hoy.", "options": ["¿Poderías mandarme el reporte hoy?", "¿Podrías mandarme el reporte hoy?", "¿Pudrías mandarme el reporte hoy?"], "correctIndex": 1, "note": "poder → podr- + ías: ¿Podrías…? = Could you…?"}, {"ic": "📚", "scene": "Biblioteca · al de al lado", "wrong": "¡Cállate!", "options": ["¿Te importaría hablar más bajito?", "¿Te importarías hablar más bajito?", "¿Te importaría a hablar más bajito?"], "correctIndex": 0, "note": "importar funciona como gustar: (a ti) te importaría. Sin «a» antes del infinitivo."}, {"ic": "🏠", "scene": "Casa de un amigo", "wrong": "Dime la contraseña del wifi.", "options": ["¿Me decirías la contraseña del wifi?", "¿Me dirías la contraseña del wifi?", "¿Me dicerías la contraseña del wifi?"], "correctIndex": 1, "note": "decir → dir- (rebelde): diría, dirías, diríamos…"}, {"ic": "🛍️", "scene": "Tienda · al vendedor", "wrong": "Ponlo en una bolsa.", "options": ["¿Lo ponería en una bolsa, por favor?", "¿Lo pondrá en una bolsa, por favor?", "¿Lo pondría en una bolsa, por favor?"], "correctIndex": 2, "note": "poner → pondr- + ía. Con usted: ¿Lo pondría…?"}]},
+      {"id": "cn08", "num": "09", "title": "La trampa del «would»", "type": "dragclassify", "instr": "Clasifica cada oración.", "expl": "En inglés, «would» hace tres trabajos distintos. Si es algo imaginario, cortés, un consejo o «dijo que…» → condicional. Si es algo que se repetía en el pasado (= used to) → imperfecto. Si alguien se negó (wouldn’t) → no quiso.", "instrIc": "🪤", "choices": [{"key": "cond", "ic": "💭", "label": "Condicional (-ría)", "hint": "imaginario, cortés, consejo o «dijo que…»"}, {"key": "imp", "ic": "🕰️", "label": "Imperfecto (costumbre)", "hint": "would = used to: algo que se repetía"}, {"key": "neg", "ic": "🙅", "label": "No quiso", "hint": "wouldn’t = se negó una vez"}], "rounds": [{"sentence": "When I was a kid, I would play outside every afternoon.", "answer": "imp", "note": "Jugaba afuera todas las tardes. Era una costumbre: would = used to → imperfecto."}, {"sentence": "I would play more if I had time.", "answer": "cond", "note": "Jugaría más si tuviera tiempo. Es algo imaginario → condicional."}, {"sentence": "She wouldn’t open the door.", "answer": "neg", "note": "No quiso abrir la puerta. Se negó: ni condicional ni imperfecto."}, {"sentence": "Would you like some coffee?", "answer": "cond", "note": "¿Te gustaría un café? Cortesía → condicional."}, {"sentence": "Every summer we would visit my grandparents.", "answer": "imp", "note": "Visitábamos a mis abuelos. Se repetía cada verano → imperfecto."}, {"sentence": "I would never lie to you.", "answer": "cond", "note": "Nunca te mentiría. Una promesa sobre algo imaginario → condicional."}, {"sentence": "My dad would read to us every night.", "answer": "imp", "note": "Mi papá nos leía cada noche. Costumbre → imperfecto."}, {"sentence": "The car wouldn’t start this morning.", "answer": "neg", "note": "El carro no quiso arrancar. Se negó a funcionar."}, {"sentence": "If I were you, I would call her.", "answer": "cond", "note": "Yo que tú, la llamaría. Un consejo → condicional."}, {"sentence": "He said he would help us.", "answer": "cond", "note": "Dijo que nos ayudaría. Futuro visto desde el pasado → condicional."}, {"sentence": "On Sundays, we would eat at my aunt’s house.", "answer": "imp", "note": "Comíamos en casa de mi tía. Ojo: comíamos (imperfecto) ≠ comeríamos (condicional)."}, {"sentence": "I asked him, but he wouldn’t tell me.", "answer": "neg", "note": "Le pregunté, pero no me lo quiso decir."}]},
+      {"id": "cn09", "num": "10", "title": "Could, should, would like", "type": "modquiz", "instr": "Escoge la forma correcta.", "expl": "«Could» puede ser podría, pude o podía. Lee la pista en inglés y escoge la forma correcta.", "instrIc": "🧭", "hint": "podría = posibilidad o petición · pude = pasó una vez · podía = habilidad en el pasado · debería = should · me gustaría = I would like.", "items": [{"sentence": "¿_____ ayudarme con la tarea?", "ic": "🤝", "options": ["Podrías", "Pudiste", "Podías"], "answer": "Podrías", "cue": "Could you help me…? · petición"}, {"sentence": "Anoche no _____ dormir por el ruido.", "ic": "😵", "options": ["podría", "pude", "podrías"], "answer": "pude", "cue": "I couldn’t sleep · pasó una vez"}, {"sentence": "De niño, _____ correr muy rápido.", "ic": "🏃", "options": ["podría", "podía", "pude"], "answer": "podía", "cue": "I could run · habilidad en el pasado"}, {"sentence": "Mañana _____ llover. Lleva paraguas.", "ic": "🌧️", "options": ["podría", "podía", "pudo"], "answer": "podría", "cue": "It could rain · posibilidad"}, {"sentence": "Tienes fiebre. _____ ir al doctor.", "ic": "🤒", "options": ["Deberías", "Debías", "Deberás"], "answer": "Deberías", "cue": "You should · consejo"}, {"sentence": "_____ un vaso de agua, por favor.", "ic": "🥛", "options": ["Me gustaría", "Me gustaba", "Me gustara"], "answer": "Me gustaría", "cue": "I would like · pedir con cortesía"}, {"sentence": "No _____ comer tanta azúcar.", "ic": "🍭", "options": ["deberíamos", "debíamos", "deberemos"], "answer": "deberíamos", "cue": "We shouldn’t · consejo"}, {"sentence": "Con más dinero, yo _____ un carro nuevo.", "ic": "🚗", "options": ["compraría", "compraba", "compré"], "answer": "compraría", "cue": "I would buy · hipótesis"}]},
+      {"id": "cn10", "num": "11", "title": "Lo que dijo: el futuro visto desde el pasado", "type": "modquiz", "instr": "Escoge la forma correcta.", "expl": "Cuando cuentas lo que alguien dijo, su futuro se vuelve condicional: «Vendré» → Dijo que vendría.", "instrIc": "💬", "hint": "futuro (vendré) o ir a + infinitivo (voy a llamar) → condicional (vendría, llamaría).", "items": [{"sentence": "Ana: «Voy a llamarte.» → Ana dijo que me _____.", "ic": "📞", "options": ["llamaría", "llamará", "llamó"], "answer": "llamaría", "cue": "ir a + infinitivo → condicional"}, {"sentence": "Luis: «Vendré a la fiesta.» → Luis dijo que _____ a la fiesta.", "ic": "🎉", "options": ["vendría", "vendrá", "venía"], "answer": "vendría", "cue": "vendré → vendría"}, {"sentence": "Mis papás: «Te compraremos un celular.» → Mis papás dijeron que me _____ un celular.", "ic": "📱", "options": ["comprarían", "comprarán", "compraban"], "answer": "comprarían", "cue": "compraremos → comprarían"}, {"sentence": "Mi jefe: «Habrá una reunión el lunes.» → Mi jefe dijo que _____ una reunión el lunes.", "ic": "🗓️", "options": ["habría", "habrá", "hubo"], "answer": "habría", "cue": "habrá → habría"}, {"sentence": "Sofía: «Te lo diré después.» → Sofía me prometió que me lo _____ después.", "ic": "🤫", "options": ["diría", "dirá", "decía"], "answer": "diría", "cue": "diré → diría"}, {"sentence": "El doctor: «Saldrás del hospital el viernes.» → El doctor me dijo que _____ del hospital el viernes.", "ic": "🏥", "options": ["saldría", "saldré", "salía"], "answer": "saldría", "cue": "saldrás → (yo) saldría"}, {"sentence": "Yo: «Haré la tarea.» → Le dije a mi maestro que _____ la tarea.", "ic": "📝", "options": ["haría", "haré", "hacía"], "answer": "haría", "cue": "haré → haría"}, {"sentence": "Mi amiga: «Te llamaré mañana.» → Mi amiga me dijo que me _____ al día siguiente.", "ic": "📞", "options": ["llamaría", "llamaré", "llamaba"], "answer": "llamaría", "cue": "llamaré → llamaría"}]},
+      {"id": "cn11", "num": "12", "title": "El detective: ¿qué habrá pasado?", "type": "modquiz", "instr": "Lee cada pista y escoge la hipótesis.", "expl": "Anoche alguien se comió el pastel de cumpleaños de la abuela. 🕵️ Lee cada pista y escoge la hipótesis. El condicional también sirve para adivinar lo que PROBABLEMENTE pasó: «Serían las diez» = It was probably about ten.", "instrIc": "🕵️", "hint": "Adivinar sobre el pasado → condicional (estaría). Adivinar sobre el presente → futuro (estará).", "items": [{"sentence": "Nadie vio la hora, pero ya estaba oscuro. _____ las diez.", "ic": "🕙", "options": ["Serían", "Serán", "Son"], "answer": "Serían", "cue": "I guess it was about ten"}, {"sentence": "La ventana de la cocina estaba abierta. El culpable _____ por la ventana.", "ic": "🪟", "options": ["entraría", "entrará", "entra"], "answer": "entraría", "cue": "probably came in"}, {"sentence": "Hay huellas pequeñas de lodo en el piso. _____ Firulais, el perro.", "ic": "🐾", "options": ["Sería", "Será", "Es"], "answer": "Sería", "cue": "it was probably…"}, {"sentence": "Del pastel solo quedan migajas. El culpable _____ mucha hambre.", "ic": "🍰", "options": ["tendría", "tendrá", "tiene"], "answer": "tendría", "cue": "he must have been hungry"}, {"sentence": "Tu primo tiene chocolate en la cara. _____ un poco de pastel también.", "ic": "🧒", "options": ["Comería", "Comerá", "Come"], "answer": "Comería", "cue": "he probably ate"}, {"sentence": "La abuela no contestó el teléfono anoche. _____ dormida.", "ic": "📵", "options": ["Estaría", "Estará", "Está"], "answer": "Estaría", "cue": "she was probably asleep"}, {"sentence": "La puerta no estaba forzada. El culpable _____ la llave.", "ic": "🔑", "options": ["tendría", "tendrá", "tiene"], "answer": "tendría", "cue": "he probably had the key"}, {"sentence": "Había migajas en la mochila de mi hermano. Él se _____ el pastel.", "ic": "🎒", "options": ["comería", "comerá", "come"], "answer": "comería", "cue": "he probably ate the cake"}]},
       {"id": "cn12", "num": "13", "title": "Yo que tú…: el consultorio", "type": "sendwrite", "liveKey": "yo-que-tu", "instr": "Hoy eres el consejero de «Pregúntale a LQE».", "instrIc": "💡", "prompt": "Lee los problemas y responde por lo menos <b>tres</b>. Usa <b>Yo que tú…</b>, <b>Yo en tu lugar…</b>, <b>Deberías…</b> o <b>Te recomendaría…</b> con el condicional.", "guide": ["😩 Mi compañero de cuarto nunca lava los platos y la cocina está horrible.", "📱 Paso seis horas al día en el celular y ya no puedo dormir.", "💸 Gasto todo mi dinero en comida rápida y no ahorro nada.", "🗣️ Quiero practicar español, pero me da vergüenza hablar.", "💔 Mi mejor amiga se cambió de ciudad y me siento solo.", "🐶 Mi perro ladra toda la noche y mis vecinos están enojados."], "ph": "Problema 1: Yo que tú, hablaría con tu compañero y le pediría que…", "aiPrompt": "Eres un tutor de español de nivel B1. El estudiante practica el CONDICIONAL (hablaría, comería, viviría; rebeldes: podría, tendría, haría, diría, saldría, vendría, pondría, sabría, querría, habría).\n\nRevisa SOLO la gramática y la ortografía, una línea por oración:\n✅ <oración> — correcta\nó\n❌ <lo que escribió> → ✅ <corregida> — <explicación de MÁXIMO 10 palabras>\n\nRevisa con especial atención:\n1. Las terminaciones -ía, -ías, -ía, -íamos, -ían pegadas al infinitivo completo, CON tilde.\n2. Las raíces irregulares (podría, no podería; haría, no hacería; diría, no deciría).\n3. Que no confunda el condicional (comería) con el imperfecto (comía).\n4. Las fórmulas de consejo: «Yo que tú + condicional», «Yo en tu lugar + condicional», «Deberías + infinitivo», «Te recomendaría + infinitivo».\n\nTermina SIEMPRE con una línea de ánimo breve y un problema nuevo para que dé otro consejo."},
       {"id": "cn13", "num": "14", "title": "¿Qué harías si…? La ruleta", "type": "sendwrite", "liveKey": "que-harias", "instr": "Gira la ruleta y te saldrá una situación imaginaria.", "instrIc": "🎡", "prompt": "Escribe qué harías tú, con por lo menos <b>tres verbos en condicional</b> (iría, compraría, le diría…). Gira otra vez y escribe otra: mínimo tres situaciones. El «si…» ya viene escrito; ese tiempo lo verás en la siguiente lección.", "ruleta": ["💰 Si ganaras la lotería…", "👻 Si fueras invisible por un día…", "🐶 Si pudieras hablar con los animales…", "⏳ Si pudieras viajar en el tiempo…", "🏝️ Si vivieras solo en una isla desierta…", "🦸 Si tuvieras un superpoder…", "🏛️ Si fueras presidente de tu país por un día…", "🎬 Si fueras una estrella de cine…", "🌎 Si pudieras vivir en cualquier país…", "🧞 Si encontraras una lámpara mágica…", "📵 Si no existieran los celulares…", "🗣️ Si hablaras español perfectamente…", "🍕 Si solo pudieras comer una comida toda la vida…", "🚀 Si pudieras viajar al espacio…", "🦖 Si vieras un dinosaurio en la calle…", "🏫 Si fueras el maestro de tu clase por un día…", "🧳 Si pudieras irte de viaje mañana…", "🐉 Si tuvieras un dragón como mascota…", "🌙 Si pudieras no dormir nunca…", "🎁 Si pudieras darle un regalo a cualquier persona…"], "ph": "Si ganara la lotería, yo compraría una casa para mi mamá, viajaría a…", "aiPrompt": "Eres un tutor de español de nivel B1. El estudiante practica el CONDICIONAL (hablaría, comería, viviría; rebeldes: podría, tendría, haría, diría, saldría, vendría, pondría, sabría, querría, habría).\n\nRevisa SOLO la gramática y la ortografía, una línea por oración:\n✅ <oración> — correcta\nó\n❌ <lo que escribió> → ✅ <corregida> — <explicación de MÁXIMO 10 palabras>\n\nRevisa con especial atención:\n1. Las terminaciones -ía, -ías, -ía, -íamos, -ían pegadas al infinitivo completo, CON tilde.\n2. Las raíces irregulares (podría, no podería; haría, no hacería; diría, no deciría).\n3. Que no confunda el condicional (comería) con el imperfecto (comía).\n4. La parte con «si» (si ganara, si fuera, si pudiera) es subjuntivo pasado, que el estudiante todavía no estudia: si la escribe mal, corrígela con amabilidad, pero NO la cuentes como error.\n\nTermina SIEMPRE con una línea de ánimo breve y una pregunta del tipo «¿Y qué harías si…?» para que siga escribiendo."},
       {"id": "cn14", "num": "15", "title": "Mi viaje soñado: Cuetzalan y El Tajín", "type": "sendwrite", "liveKey": "viaje-sonado", "instr": "Imagina que vas al próximo viaje de inmersión de LQE.", "instrIc": "🧳", "prompt": "¿Qué harías en Cuetzalan, el pueblo mágico de la sierra de Puebla, y en El Tajín? Escribe tu plan soñado con por lo menos <b>seis verbos en condicional</b>.", "guide": ["🌧️ ¿Qué ropa llevarías? En la sierra llueve mucho y hay neblina.", "💦 ¿Qué lugares visitarías? Las cascadas, las grutas, la zona arqueológica de Yohualichan…", "🌮 ¿Qué comerías? Tlayoyos, café de la sierra, pan de Cuetzalan…", "🛍️ ¿Qué comprarías en el mercado del domingo? ¿Para quién?", "🪶 ¿Te atreverías a ver a los voladores de cerca? ¿Qué sentirías?", "🗣️ En Cuetzalan mucha gente habla náhuatl. ¿Qué palabras te gustaría aprender? ¿Con quién platicarías?", "🏛️ En El Tajín, ¿qué foto tomarías? ¿Qué le preguntarías al guía?"], "ph": "En Cuetzalan, yo llevaría un impermeable porque… Visitaría las cascadas y comería…", "aiPrompt": "Eres un tutor de español de nivel B1. El estudiante practica el CONDICIONAL (hablaría, comería, viviría; rebeldes: podría, tendría, haría, diría, saldría, vendría, pondría, sabría, querría, habría).\n\nRevisa SOLO la gramática y la ortografía, una línea por oración:\n✅ <oración> — correcta\nó\n❌ <lo que escribió> → ✅ <corregida> — <explicación de MÁXIMO 10 palabras>\n\nRevisa con especial atención:\n1. Las terminaciones -ía, -ías, -ía, -íamos, -ían pegadas al infinitivo completo, CON tilde.\n2. Las raíces irregulares (podría, no podería; haría, no hacería; diría, no deciría).\n3. Que no confunda el condicional (comería) con el imperfecto (comía).\n4. Vocabulario del viaje: si usa una palabra en inglés, sugiere la palabra en español.\n\nTermina SIEMPRE con una línea de ánimo breve y una pregunta sobre su viaje para que siga escribiendo."},
       { id:'cn_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
-        instr:'Completa con el condicional.', expl:'Cuidado: varias opciones son el imperfecto, que se parece mucho.', instrIc:'🎯',
+        instr:'Completa con el condicional.', expl:'Cuidado: no lo confundas con el imperfecto, que se parece mucho.', instrIc:'🎯',
         quiz:[
           {before:'Yo', verb:'viajar', after:'por todo el mundo si pudiera.', tense:'acc', answer:'viajaría', person:'yo', options:['viajaría','viajaba','viajaré']},
           {before:'¿Tú me', verb:'ayudar', after:'con esto?', tense:'acc', answer:'ayudarías', person:'tú', options:['ayudarías','ayudabas','ayudarás']},
@@ -12695,9 +12935,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
             ] },
           { icon:'⚠️', title:'No confundir', label:'TRAMPAS', color:'#f472b6',
             items:[
-              {ic:'🎭',es:'comería',en:'would eat (condicional)'},
-              {ic:'📅',es:'comía',en:'used to eat (imperfecto)'},
-              {ic:'🔮',es:'comeré',en:'will eat (futuro)'}
+              {ic:'🎭',es:'comería',en:'would eat (conditional)'},
+              {ic:'📅',es:'comía',en:'used to eat (imperfect)'},
+              {ic:'🔮',es:'comeré',en:'will eat (future)'}
             ] }
         ]
       }
@@ -12794,7 +13034,8 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🙋', q:'Me pidieron que llegara temprano.', a:'PETICIÓN REPORTADA — alguien pidió algo en el pasado.'},
           {ic:'💭', q:'Si tuviera dinero, viajaría.', a:'CONDICIÓN IRREAL — la mitad del "si" en una hipótesis.'},
           {ic:'😔', q:'No creía que fuera tan difícil.', a:'DUDA EN PASADO — negación de certeza, movida al pasado.'},
-          {ic:'🎭', q:'Actuaba como si fuera el jefe.', a:'COMO SI — siempre lleva subjuntivo pasado, sin excepción.'}
+          {ic:'🎭', q:'Actuaba como si fuera el jefe.', a:'COMO SI — siempre lleva subjuntivo pasado, sin excepción.'},
+          {ic:'😲', q:'Me sorprendió que no llamaras.', a:'EMOCIÓN EN PASADO — reacción a algo que ya pasó.'}
         ]
       },
       { id:'sx04g', nuevo:'2026-12-14', num:'06', title:'Gato: subjuntivo pasado', type:'irgame',
@@ -12959,7 +13200,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         wheel:{"triggers": [{"ic": "🙏", "t": "Quiero que", "no": ["yo"], "past": false}, {"ic": "🙏", "t": "Quería que", "no": ["yo"], "past": true}, {"ic": "🤞", "t": "Espero que", "no": ["yo"], "past": false}, {"ic": "🤞", "t": "Esperaba que", "no": ["yo"], "past": true}, {"ic": "🤔", "t": "Dudo que", "no": ["yo"], "past": false}, {"ic": "🤔", "t": "Dudaba que", "no": ["yo"], "past": true}, {"ic": "❗", "t": "Es importante que", "no": [], "past": false}, {"ic": "❗", "t": "Era importante que", "no": [], "past": true}, {"ic": "👩", "t": "Mi mamá me pide que", "no": ["tú", "él", "ella", "nosotros", "ustedes", "ellos"], "past": false}, {"ic": "👩", "t": "Mi mamá me pidió que", "no": ["tú", "él", "ella", "nosotros", "ustedes", "ellos"], "past": true}, {"ic": "😊", "t": "Me alegra que", "no": ["yo"], "past": false}, {"ic": "😊", "t": "Me alegró que", "no": ["yo"], "past": true}], "persons": [{"p": "yo", "i": 0}, {"p": "tú", "i": 1}, {"p": "él", "i": 2}, {"p": "ella", "i": 2}, {"p": "nosotros", "i": 3}, {"p": "ustedes", "i": 4}, {"p": "ellos", "i": 5}], "verbs": [{"inf": "ser", "ic": "🧍", "forms": ["sea", "seas", "sea", "seamos", "sean", "sean"], "past": ["fuera", "fueras", "fuera", "fuéramos", "fueran", "fueran"], "pastAlt": ["fuese", "fueses", "fuese", "fuésemos", "fuesen", "fuesen"]}, {"inf": "ir", "ic": "🚶", "forms": ["vaya", "vayas", "vaya", "vayamos", "vayan", "vayan"], "past": ["fuera", "fueras", "fuera", "fuéramos", "fueran", "fueran"], "pastAlt": ["fuese", "fueses", "fuese", "fuésemos", "fuesen", "fuesen"]}, {"inf": "estar", "ic": "📍", "forms": ["esté", "estés", "esté", "estemos", "estén", "estén"], "past": ["estuviera", "estuvieras", "estuviera", "estuviéramos", "estuvieran", "estuvieran"], "pastAlt": ["estuviese", "estuvieses", "estuviese", "estuviésemos", "estuviesen", "estuviesen"]}, {"inf": "saber", "ic": "🧠", "forms": ["sepa", "sepas", "sepa", "sepamos", "sepan", "sepan"], "past": ["supiera", "supieras", "supiera", "supiéramos", "supieran", "supieran"], "pastAlt": ["supiese", "supieses", "supiese", "supiésemos", "supiesen", "supiesen"]}, {"inf": "dar", "ic": "🎁", "forms": ["dé", "des", "dé", "demos", "den", "den"], "past": ["diera", "dieras", "diera", "diéramos", "dieran", "dieran"], "pastAlt": ["diese", "dieses", "diese", "diésemos", "diesen", "diesen"]}, {"inf": "tener", "ic": "🤲", "forms": ["tenga", "tengas", "tenga", "tengamos", "tengan", "tengan"], "past": ["tuviera", "tuvieras", "tuviera", "tuviéramos", "tuvieran", "tuvieran"], "pastAlt": ["tuviese", "tuvieses", "tuviese", "tuviésemos", "tuviesen", "tuviesen"]}, {"inf": "hacer", "ic": "🛠️", "forms": ["haga", "hagas", "haga", "hagamos", "hagan", "hagan"], "past": ["hiciera", "hicieras", "hiciera", "hiciéramos", "hicieran", "hicieran"], "pastAlt": ["hiciese", "hicieses", "hiciese", "hiciésemos", "hiciesen", "hiciesen"]}, {"inf": "decir", "ic": "💬", "forms": ["diga", "digas", "diga", "digamos", "digan", "digan"], "past": ["dijera", "dijeras", "dijera", "dijéramos", "dijeran", "dijeran"], "pastAlt": ["dijese", "dijeses", "dijese", "dijésemos", "dijesen", "dijesen"]}, {"inf": "venir", "ic": "👋", "forms": ["venga", "vengas", "venga", "vengamos", "vengan", "vengan"], "past": ["viniera", "vinieras", "viniera", "viniéramos", "vinieran", "vinieran"], "pastAlt": ["viniese", "vinieses", "viniese", "viniésemos", "viniesen", "viniesen"]}, {"inf": "poner", "ic": "📦", "forms": ["ponga", "pongas", "ponga", "pongamos", "pongan", "pongan"], "past": ["pusiera", "pusieras", "pusiera", "pusiéramos", "pusieran", "pusieran"], "pastAlt": ["pusiese", "pusieses", "pusiese", "pusiésemos", "pusiesen", "pusiesen"]}, {"inf": "salir", "ic": "🚪", "forms": ["salga", "salgas", "salga", "salgamos", "salgan", "salgan"], "past": ["saliera", "salieras", "saliera", "saliéramos", "salieran", "salieran"], "pastAlt": ["saliese", "salieses", "saliese", "saliésemos", "saliesen", "saliesen"]}, {"inf": "poder", "ic": "💪", "forms": ["pueda", "puedas", "pueda", "podamos", "puedan", "puedan"], "past": ["pudiera", "pudieras", "pudiera", "pudiéramos", "pudieran", "pudieran"], "pastAlt": ["pudiese", "pudieses", "pudiese", "pudiésemos", "pudiesen", "pudiesen"]}, {"inf": "querer", "ic": "❤️", "forms": ["quiera", "quieras", "quiera", "queramos", "quieran", "quieran"], "past": ["quisiera", "quisieras", "quisiera", "quisiéramos", "quisieran", "quisieran"], "pastAlt": ["quisiese", "quisieses", "quisiese", "quisiésemos", "quisiesen", "quisiesen"]}, {"inf": "hablar", "ic": "🗣️", "forms": ["hable", "hables", "hable", "hablemos", "hablen", "hablen"], "past": ["hablara", "hablaras", "hablara", "habláramos", "hablaran", "hablaran"], "pastAlt": ["hablase", "hablases", "hablase", "hablásemos", "hablasen", "hablasen"]}, {"inf": "comer", "ic": "🍽️", "forms": ["coma", "comas", "coma", "comamos", "coman", "coman"], "past": ["comiera", "comieras", "comiera", "comiéramos", "comieran", "comieran"], "pastAlt": ["comiese", "comieses", "comiese", "comiésemos", "comiesen", "comiesen"]}, {"inf": "vivir", "ic": "🏠", "forms": ["viva", "vivas", "viva", "vivamos", "vivan", "vivan"], "past": ["viviera", "vivieras", "viviera", "viviéramos", "vivieran", "vivieran"], "pastAlt": ["viviese", "vivieses", "viviese", "viviésemos", "viviesen", "viviesen"]}, {"inf": "trabajar", "ic": "💼", "forms": ["trabaje", "trabajes", "trabaje", "trabajemos", "trabajen", "trabajen"], "past": ["trabajara", "trabajaras", "trabajara", "trabajáramos", "trabajaran", "trabajaran"], "pastAlt": ["trabajase", "trabajases", "trabajase", "trabajásemos", "trabajasen", "trabajasen"]}, {"inf": "estudiar", "ic": "📚", "forms": ["estudie", "estudies", "estudie", "estudiemos", "estudien", "estudien"], "past": ["estudiara", "estudiaras", "estudiara", "estudiáramos", "estudiaran", "estudiaran"], "pastAlt": ["estudiase", "estudiases", "estudiase", "estudiásemos", "estudiasen", "estudiasen"]}]}
       },
       { id:'sx_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
-        instr:'Completa con el subjuntivo pasado.', expl:'Cuidado: varias opciones son condicional o imperfecto de indicativo.', instrIc:'🎯',
+        instr:'Completa con el subjuntivo pasado.', expl:'Cuidado: no lo confundas con el condicional ni con el imperfecto de indicativo.', instrIc:'🎯',
         quiz:[
           {before:'Quería que tú', verb:'venir', after:'a mi fiesta.', tense:'acc', answer:'vinieras', person:'tú', options:['vinieras','vendrías','venías']},
           {before:'Esperaba que ellos', verb:'llegar', after:'a tiempo.', tense:'acc', answer:'llegaran', person:'ellos', options:['llegaran','llegarían','llegaban']},
@@ -12996,9 +13237,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
             ] },
           { icon:'⚠️', title:'No confundir', label:'TRAMPAS', color:'#f472b6',
             items:[
-              {ic:'🕰️',es:'hablara',en:'subjuntivo pasado'},
-              {ic:'🎭',es:'hablaría',en:'condicional (would speak)'},
-              {ic:'📅',es:'hablaba',en:'imperfecto (used to speak)'}
+              {ic:'🕰️',es:'hablara',en:'(that) I spoke — past subjunctive'},
+              {ic:'🎭',es:'hablaría',en:'I would speak — conditional'},
+              {ic:'📅',es:'hablaba',en:'I used to speak — imperfect'}
             ] }
         ]
       }
@@ -13126,7 +13367,8 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🐦', q:'Si los humanos pudiéramos volar…', a:'…no existirían los aviones.'},
           {ic:'🎓', q:'Si estudiaras un poco más…', a:'…sacarías mejores calificaciones.'},
           {ic:'🌧️', q:'Si no lloviera tanto en Xalapa…', a:'…saldríamos a caminar todos los días.'},
-          {ic:'👑', q:'Si yo fuera el presidente del país…', a:'…bajaría el precio del transporte.'}
+          {ic:'👑', q:'Si yo fuera el presidente del país…', a:'…bajaría el precio del transporte.'},
+          {ic:'🐶', q:'Si tuviera un jardín más grande…', a:'…adoptaría otro perro.'}
         ]
       },
       { id:'cs_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
@@ -13223,7 +13465,11 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {chain:['decir','dijeron','dije-','dijese'], options:['dijese','dijera','diría'],
            note:'dijese = dijera. Sin I después de la J, igual que en la forma -ra.'},
           {chain:['poder','pudieron','pudie-','pudiese'], options:['pudiese','pudiera','podría'],
-           note:'pudiese = pudiera. "Si pudiese" y "si pudiera" son idénticos.'}
+           note:'pudiese = pudiera. "Si pudiese" y "si pudiera" son idénticos.'},
+          {chain:['hacer','hicieron','hicie-','hiciese'], options:['hiciese','hiciera','haría'],
+           note:'hiciese = hiciera. Las dos salen de "hicieron".'},
+          {chain:['venir','vinieron','vinie-','viniese'], options:['viniese','viniera','vendría'],
+           note:'viniese = viniera. Igual que en -ra, la raíz es vinie-.'}
         ]
       },
       { id:'dc03', num:'04', title:'¿Se puede cambiar por -se?', type:'dragclassify',
@@ -13257,7 +13503,8 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'💬', q:'dijeran', a:'dijesen'},
           {ic:'💪', q:'pudiera', a:'pudiese'},
           {ic:'🔨', q:'hiciéramos', a:'hiciésemos'},
-          {ic:'📍', q:'estuvieras', a:'estuvieses'}
+          {ic:'📍', q:'estuvieras', a:'estuvieses'},
+          {ic:'🚶', q:'viniera', a:'viniese'}
         ]
       },
       { id:'dc_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
@@ -13394,7 +13641,8 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🚪', q:'Salimos antes de que empezara a llover.', a:'ANTES DE QUE — siempre subjuntivo, nunca indicativo.'},
           {ic:'🙅', q:'No había nadie que supiera la respuesta.', a:'ANTECEDENTE INEXISTENTE — se niega que exista.'},
           {ic:'🤝', q:'Aceptó con tal de que le pagaran antes.', a:'CON TAL DE QUE — condición impuesta, siempre subjuntivo.'},
-          {ic:'🌧️', q:'Aunque lloviera, saldríamos igual.', a:'AUNQUE hipotético — si fuera un hecho real, iría en indicativo.'}
+          {ic:'🌧️', q:'Aunque lloviera, saldríamos igual.', a:'AUNQUE hipotético — si fuera un hecho real, iría en indicativo.'},
+          {ic:'🤫', q:'Llegué sin que nadie me viera.', a:'SIN QUE — la acción no ocurrió, siempre subjuntivo.'}
         ]
       },
       { id:'si_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
@@ -13406,10 +13654,10 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {before:'Te llamé para que no te', verb:'preocupar', after:'.', tense:'acc', answer:'preocuparas', person:'tú', options:['preocuparas','preocupabas','preocuparías']},
           {before:'Salimos antes de que', verb:'empezar', after:'a llover.', tense:'acc', answer:'empezara', person:'él', options:['empezara','empezaba','empezaría']},
           {before:'No había nadie que', verb:'saber', after:'la respuesta.', tense:'acc', answer:'supiera', person:'él', options:['supiera','sabía','sabría']},
-          {before:'Me dijo que', verb:'venir', after:'el sábado (me informó).', tense:'acc', answer:'venía', person:'él', options:['venía','viniera','vendría']},
+          {before:'Me dijo que', verb:'venir', after:'el sábado (me informó).', tense:'acc', answer:'venía', person:'él', options:['venía','viniera','vendría'], alt:['vendría']},
           {before:'Me dijo que', verb:'venir', after:'el sábado (me lo pidió).', tense:'acc', answer:'viniera', person:'yo', options:['viniera','venía','vendría']},
           {before:'Aunque', verb:'llover', after:', saldríamos igual.', tense:'acc', answer:'lloviera', person:'él', options:['lloviera','llovía','llovería']},
-          {before:'Salimos temprano porque', verb:'haber', after:'mucho tráfico.', tense:'acc', answer:'había', person:'él', options:['había','hubiera','habría']},
+          {before:'Salimos temprano porque', verb:'haber', after:'mucho tráfico.', tense:'acc', answer:'había', person:'él', options:['había','hubiera','habría'], alt:['hubo']},
           {before:'No estaba seguro de que', verb:'ser', after:'la respuesta correcta.', tense:'acc', answer:'fuera', person:'ella', options:['fuera','era','sería']},
           {before:'Aceptó con tal de que le', verb:'pagar', after:'antes.', tense:'acc', answer:'pagaran', person:'ellos', options:['pagaran','pagaban','pagarían']}
         ]
@@ -13437,9 +13685,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
             ] },
           { icon:'⚠️', title:'No confundir', label:'TRAMPAS', color:'#f472b6',
             items:[
-              {ic:'🌀',es:'hablara',en:'subjuntivo pasado'},
-              {ic:'📅',es:'hablaba',en:'imperfecto de indicativo'},
-              {ic:'🎭',es:'hablaría',en:'condicional'}
+              {ic:'🌀',es:'hablara',en:'(that) I spoke — past subjunctive'},
+              {ic:'📅',es:'hablaba',en:'I used to speak — imperfect'},
+              {ic:'🎭',es:'hablaría',en:'I would speak — conditional'}
             ] }
         ]
       }
@@ -13490,7 +13738,13 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {chain:['decir','dijeron','dije-','dijera'], options:['dijera','diría','decía'],
            note:'"Dijera" = si lo dijera ahora. "Hubiera dicho" = si lo hubiera dicho entonces.'},
           {chain:['ser','fueron','fue-','fuera'], options:['fuera','sería','era'],
-           note:'"Fuera" = si fuera ahora. "Hubiera sido" = si hubiera sido entonces.'}
+           note:'"Fuera" = si fuera ahora. "Hubiera sido" = si hubiera sido entonces.'},
+          {chain:['hacer','hicieron','hicie-','hiciera'], options:['hiciera','haría','hacía'],
+           note:'"Hiciera" = si lo hiciera ahora. "Hubiera hecho" = si lo hubiera hecho entonces.'},
+          {chain:['poder','pudieron','pudie-','pudiera'], options:['pudiera','podría','podía'],
+           note:'"Pudiera" = si pudiera ahora. "Hubiera podido" = si hubiera podido entonces.'},
+          {chain:['venir','vinieron','vinie-','viniera'], options:['viniera','vendría','venía'],
+           note:'"Viniera" = si viniera ahora. "Hubiera venido" = si hubiera venido entonces.'}
         ]
       },
       { id:'pp03', num:'04', title:'Construye el arrepentimiento', type:'sibuilder',
@@ -13501,7 +13755,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
            full:'Si yo hubiera estudiado más, habría aprobado el examen.',
            note:'El arrepentimiento clásico: el examen ya pasó y no estudié.'},
           {ifText:'Si tú me ___ antes,', ifVerb:'avisar', ifOptions:['hubieras avisado','habrías avisado','avisaras'], ifAnswer:'hubieras avisado',
-           thenText:'te ___ .', thenVerb:'esperar', thenOptions:['habría esperado','hubiera esperado','esperaría'], thenAnswer:'habría esperado',
+           thenText:'te ___.', thenVerb:'esperar', thenOptions:['habría esperado','hubiera esperado','esperaría'], thenAnswer:'habría esperado',
            full:'Si tú me hubieras avisado antes, te habría esperado.',
            note:'Reproche suave sobre algo que ya no tiene remedio.'},
           {ifText:'Si nosotros ___ temprano,', ifVerb:'salir', ifOptions:['hubiéramos salido','habríamos salido','saliéramos'], ifAnswer:'hubiéramos salido',
@@ -13513,13 +13767,21 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
            full:'Si ella hubiera sabido la verdad, no habría reaccionado así.',
            note:'Explicación de algo que ya ocurrió: no lo sabía, por eso reaccionó como reaccionó.'},
           {ifText:'Si ustedes me lo ___,', ifVerb:'decir', ifOptions:['hubieran dicho','habrían dicho','dijeran'], ifAnswer:'hubieran dicho',
-           thenText:'los ___ .', thenVerb:'ayudar', thenOptions:['habría ayudado','hubiera ayudado','ayudaría'], thenAnswer:'habría ayudado',
+           thenText:'los ___.', thenVerb:'ayudar', thenOptions:['habría ayudado','hubiera ayudado','ayudaría'], thenAnswer:'habría ayudado',
            full:'Si ustedes me lo hubieran dicho, los habría ayudado.',
            note:'Fíjate en el participio irregular: dicho, no "decido".'},
           {ifText:'Si no ___ tanto,', ifVerb:'llover', ifOptions:['hubiera llovido','habría llovido','lloviera'], ifAnswer:'hubiera llovido',
            thenText:'___ a la playa.', thenVerb:'ir (nosotros)', thenOptions:['habríamos ido','hubiéramos ido','iríamos'], thenAnswer:'habríamos ido',
            full:'Si no hubiera llovido tanto, habríamos ido a la playa.',
-           note:'El plan ya se frustró: llovió y no fuimos.'}
+           note:'El plan ya se frustró: llovió y no fuimos.'},
+          {ifText:'Si ___ paraguas,', ifVerb:'traer (tú)', ifOptions:['hubieras traído','habrías traído','trajeras'], ifAnswer:'hubieras traído',
+           thenText:'no te ___.', thenVerb:'mojar (tú)', thenOptions:['habrías mojado','hubieras mojado','mojarías'], thenAnswer:'habrías mojado',
+           full:'Si hubieras traído paraguas, no te habrías mojado.',
+           note:'Ya pasó: no trajiste paraguas y te mojaste.'},
+          {ifText:'Si ellos ___ una mesa,', ifVerb:'reservar', ifOptions:['hubieran reservado','habrían reservado','reservaran'], ifAnswer:'hubieran reservado',
+           thenText:'___ cenar en ese restaurante.', thenVerb:'poder (ellos)', thenOptions:['habrían podido','hubieran podido','podrían'], thenAnswer:'habrían podido',
+           full:'Si ellos hubieran reservado una mesa, habrían podido cenar en ese restaurante.',
+           note:'No reservaron, así que no pudieron cenar ahí.'}
         ]
       },
       { id:'pp04', num:'05', title:'¿Todavía se puede cambiar?', type:'dragclassify',
@@ -13551,9 +13813,10 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🍀', q:'Ojalá hubiera ido a esa fiesta.', a:'DESEO IMPOSIBLE — ya no se puede cumplir.'},
           {ic:'🙅', q:'No creía que hubieran llegado tan pronto.', a:'DUDA sobre un pasado anterior a otro pasado.'},
           {ic:'🎭', q:'Actuaba como si no hubiera pasado nada.', a:'COMO SI + pasado — finge que algo anterior no ocurrió.'},
-          {ic:'😌', q:'Menos mal que no hubiera nadie en casa.', a:'ALIVIO — algo malo que por suerte no pasó.'},
+          {ic:'😌', q:'Qué bueno que no hubiera pasado nada grave.', a:'ALIVIO — algo malo que por suerte no pasó.'},
           {ic:'🤝', q:'Me habría gustado que vinieras.', a:'REPROCHE SUAVE — lamentar algo que no sucedió.'},
-          {ic:'⏱️', q:'Si me hubieras avisado, te habría esperado.', a:'OPORTUNIDAD PERDIDA — el momento ya pasó.'}
+          {ic:'⏱️', q:'Si me hubieras avisado, te habría esperado.', a:'OPORTUNIDAD PERDIDA — el momento ya pasó.'},
+          {ic:'📞', q:'¡Hubieras llamado antes!', a:'REPROCHE DIRECTO — lo que la otra persona debió hacer.'}
         ]
       },
       { id:'pp_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
@@ -13567,7 +13830,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {before:'Si ella hubiera sabido la verdad, no', verb:'reaccionar', after:'así.', tense:'acc', answer:'habría reaccionado', person:'ella', options:['habría reaccionado','hubiera reaccionado','había reaccionado']},
           {before:'No creía que ustedes', verb:'llegar', after:'tan pronto.', tense:'acc', answer:'hubieran llegado', person:'ustedes', options:['hubieran llegado','habrían llegado','habían llegado']},
           {before:'Si ustedes me lo', verb:'decir', after:', los habría ayudado.', tense:'acc', answer:'hubieran dicho', person:'ustedes', options:['hubieran dicho','habrían dicho','habían dicho']},
-          {before:'Me habría gustado que tú', verb:'venir', after:'a la boda.', tense:'acc', answer:'hubieras venido', person:'tú', options:['hubieras venido','habrías venido','habías venido']},
+          {before:'Me habría gustado que tú', verb:'venir', after:'a la boda.', tense:'acc', answer:'hubieras venido', person:'tú', options:['hubieras venido','habrías venido','habías venido'], alt:['vinieras']},
           {before:'Si no hubiera llovido, nosotros', verb:'ir', after:'a la playa.', tense:'acc', answer:'habríamos ido', person:'nosotros', options:['habríamos ido','hubiéramos ido','habíamos ido']},
           {before:'Si yo', verb:'ver', after:'eso, te habría avisado.', tense:'acc', answer:'hubiera visto', person:'yo', options:['hubiera visto','habría visto','había visto']},
           {before:'Ellos', verb:'venir', after:'si los hubiéramos invitado.', tense:'acc', answer:'habrían venido', person:'ellos', options:['habrían venido','hubieran venido','habían venido']}
@@ -13592,9 +13855,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
             ] },
           { icon:'⚠️', title:'El trío que se confunde', label:'TRAMPAS', color:'#f472b6',
             items:[
-              {ic:'🌀',es:'hubiera hablado',en:'subjuntivo (si hubiera…)'},
-              {ic:'🎭',es:'habría hablado',en:'condicional (…habría…)'},
-              {ic:'📅',es:'había hablado',en:'indicativo (pluscuamperfecto)'}
+              {ic:'🌀',es:'hubiera hablado',en:'had spoken — subjunctive (si hubiera…)'},
+              {ic:'🎭',es:'habría hablado',en:'would have spoken — conditional'},
+              {ic:'📅',es:'había hablado',en:'had spoken — pluperfect (indicative)'}
             ] }
         ]
       }
@@ -14043,6 +14306,62 @@ function nearReason(escrito, correcta){
   if(v.toLowerCase()===a.toLowerCase()) return 'Revisa la mayúscula';  // solo cambia el caso
   if(sinTilde(v)===sinTilde(a)) return 'Revisa la tilde';              // solo cambia la tilde
   return 'Revisa la tilde y la mayúscula';
+}
+
+/* ── Corrección flexible de quizzes (dic 2026) ──
+   Acepta: la respuesta modelo, las alternativas de q.alt, el pronombre sujeto
+   delante ("tú vayas"), espacios dobles y, en las clases de subjuntivo pasado,
+   la forma en -se de cualquier respuesta en -ra ("tuviese" = "tuviera").
+   Tildes y mayúsculas SÍ cuentan: si solo falla eso, es "¡Casi!" y no suma. */
+const LQE_PRON_STRICT=/^(yo|tú|él|ella|usted|nosotros|nosotras|ustedes|ellos|ellas)\s+/i;
+function lqeClean(x){ return endTrim((x||'').normalize('NFC').replace(/\s+/g,' ')); }
+function lqeLoose(x){ return lqeClean(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^[¡¿]+/,'').trim(); }
+function lqeSeForm(a){ return a.split(' ').map(w=>w.replace(/([aáeé])ra(s|mos|is|n)?$/,(m,v,e)=>v+'se'+(e||''))).join(' '); }
+function lqeAccepted(q, topicId){
+  const base=[q.answer].concat(q.alt||[]);
+  const subj=(typeof MENU!=='undefined') && MENU.some(b=>b.key==='subjuntivo' && b.topics.some(t=>t.id===topicId));
+  const out=[...base];
+  if(subj) base.forEach(a=>{ const se=lqeSeForm(a); if(se!==a && !out.includes(se)) out.push(se); });
+  return out;
+}
+function lqeQuizCheck(raw, q, topicId){
+  const v=lqeClean(raw);
+  if(!lqeLoose(v)) return {kind:'empty'};
+  const sinPron=v.replace(LQE_PRON_STRICT,'');
+  const tries=[v, sinPron];
+  const acc=lqeAccepted(q, topicId);
+  for(const a of acc){ const ca=lqeClean(a); if(tries.some(t=>t===ca)) return {kind:'ok', ans:a}; }
+  const looseTries=[lqeLoose(v), lqeLoose(v).replace(/^(yo|tu|el|ella|usted|nosotros|nosotras|ustedes|ellos|ellas)\s+/,'')];
+  for(const a of acc){ const la=lqeLoose(a); const hit=looseTries.find(t=>t===la);
+    if(hit){ const mine=(lqeLoose(v)===la)?v:v.replace(/^\S+\s+/,'');
+      const reason=(lqeClean(mine)===lqeClean(a))?'Revisa la tilde del pronombre':nearReason(mine,a);
+      return {kind:'near', ans:a, reason}; } }
+  return {kind:'no'};
+}
+/* Cablea un renglón de quiz (.pr). Las tildes y mayúsculas cuentan.
+   "Ver respuesta" aparece solo después del primer error. */
+function lqeWireQuizRow(pr, q, topicId, upd){
+  const input=pr.querySelector('input'), fb=pr.querySelector('.fb'), rev=pr.querySelector('.reveal');
+  if(!input||!fb) return;
+  input.setAttribute('autocapitalize','off'); input.setAttribute('autocomplete','off'); input.setAttribute('spellcheck','false');
+  if(rev) rev.hidden=true;
+  const mark=(cls,msg)=>{fb.className='fb show '+cls;fb.innerHTML=msg;};
+  const miss=()=>{ pr.dataset.tries=(+(pr.dataset.tries||0))+1; if(rev) rev.hidden=false; };
+  const grade=()=>{
+    if(pr.dataset.done && pr.dataset.perfect) return;
+    const r=lqeQuizCheck(input.value, q, topicId);
+    if(r.kind==='empty'){ mark('near','Escribe algo 🙂'); return; }
+    if(r.kind==='ok'){
+      mark('ok','¡Correcto! → <b>'+r.ans+'</b> ✓');
+      pr.dataset.done='1'; pr.dataset.perfect='1'; delete pr.dataset.revealed; upd(); return;
+    }
+    miss();
+    if(r.kind==='near') mark('near','¡Casi! '+r.reason+'. Corrígela y vuelve a comprobar.');
+    else{ mark('no','Inténtalo de nuevo.'); try{window.LQEMT&&LQEMT.log({src:'clase',tp:topicId,q:(q.before||'')+' ___'+(q.verb?' ('+q.verb+')':'')+' '+(q.after||''),a:q.answer,o:q.options,w:input.value});}catch(e){} }
+  };
+  pr.querySelector('.check').addEventListener('click',grade);
+  input.addEventListener('keydown',e=>{if(e.key==='Enter')grade();});
+  if(rev) rev.addEventListener('click',()=>{input.value=q.answer;mark('near','Respuesta → <b>'+q.answer+'</b>');pr.dataset.done='1';pr.dataset.revealed='1';delete pr.dataset.perfect;upd();});
 }
 
 function renderHayTener(sec){
@@ -15733,11 +16052,15 @@ function renderSubjWheel(sec){
     if(!v){ fb.className='fv2-fb near'; fb.textContent='Escribe el verbo 🙂'; return; }
     const ok=[it.answer].concat(it.alt||[]).find(a=>lqeNormV(a)===v);
     const tries=+(row.dataset.tries||0)+1; row.dataset.tries=tries;
-    if(ok){
-      const exact=raw.trim().toLowerCase().split(/\s+/).includes(ok.toLowerCase());
-      const pts=tries===1?(exact?2:1):1;
+    const mine=lqeClean(raw).replace(LQE_PRON_STRICT,'');
+    const exact=!!ok && (/^[A-ZÁÉÍÓÚÑ]/.test(ok) ? mine===lqeClean(ok) : mine.toLowerCase()===lqeClean(ok).toLowerCase());
+    if(ok && exact){
+      const pts=tries===1?2:1;
       row.dataset.done='1'; row.dataset.pts=pts; row.classList.add('ok'); inp.disabled=true;
-      fb.className='fv2-fb ok'; fb.innerHTML=(tries===1?(exact?'¡Excelente! +2':'Bien, pero revisa la tilde → <b>'+ok+'</b> · +1'):'¡Ahora sí! +1');
+      fb.className='fv2-fb ok'; fb.innerHTML=(tries===1?'¡Excelente! +2':'¡Ahora sí! +1');
+    } else if(ok){
+      /* Solo falla la tilde o la mayúscula: no suma; la tilde puede cambiar el tiempo (llegue ≠ llegué). */
+      fb.className='fv2-fb near'; fb.innerHTML='¡Casi! '+nearReason(mine,ok)+'. Corrígela y vuelve a comprobar.';
     } else {
       row.classList.add('bad'); setTimeout(()=>row.classList.remove('bad'),500);
       fb.className='fv2-fb no';
@@ -16526,7 +16849,7 @@ function renderRoomReel(sec){
       <div class="rrl-write">
         <label>${sec.writeLabel||'Escribe 3 frases con <b>hay</b> sobre esta imagen:'}</label>
         <textarea class="rrl-ta" data-i="${i}" data-id="${id}" rows="3"
-          placeholder="En esta habitación hay…"></textarea>
+          placeholder="${sec.placeholder||'En esta imagen hay…'}"></textarea>
         <div class="rrl-ok" data-i="${i}" data-id="${id}"></div>
       </div>
     </div>`).join('');
@@ -17129,16 +17452,21 @@ function renderSummary(sec){
       </div>`;
     const cards=cat.items.map((it,i)=>{
       const dataAttr=it.end?`data-f="${it.end}"`:(it.gen?`data-f="${it.gen}"`:'');
+      /* Regla: el vocabulario se muestra SIN artículo, con un espacio para que el alumno lo decida.
+         Solo aplica a «artículo + una palabra» (el sol, las manzanas); las expresiones quedan igual. */
+      const am=(it.es||'').match(/^(el|la|los|las|un|una|unos|unas)\s+([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)$/);
+      const esFront=am?`<span class="fc-blank" aria-label="artículo">&nbsp;</span> ${am[2]}`:it.es;
       return `<div class="fc-card" ${dataAttr} id="${fid}card${i}" tabindex="0" role="button" aria-label="Tarjeta ${i+1}">
         <div class="fc-inner">
           <div class="fc-front" style="border-color:${cat.color}55">
             <div class="fc-lang" style="color:${cat.color}">ESPAÑOL</div>
-            <div class="fc-es" style="color:${cat.color}">${it.es}</div>
+            <div class="fc-es" style="color:${cat.color}">${esFront}</div>
             <div class="fc-tap">👆 voltear</div>
           </div>
           <div class="fc-back" style="background:${cat.color}15;border-color:${cat.color}">
             <div class="fc-lang" style="color:${cat.color}">ENGLISH</div>
             <div class="fc-en">${it.en}</div>
+            ${am?`<div class="fc-art">✔ ${it.es}</div>`:''}
             <div class="fc-tap">👆 voltear</div>
           </div>
         </div>
@@ -17934,10 +18262,7 @@ function initTopic(id){
           if(hint && perfect===tot && tot>0) hint.innerHTML='✅ ¡Quiz completo! Desbloqueando la siguiente práctica…';
           if(perfect===tot && tot>0) celebrateQuiz(secEl2, id);
         };
-        const grade=()=>{const v=input.value;if(!strip(v)){mark('near','Escribe algo 🙂');return;}if(strip(v)===strip(q.answer)){const exact=endTrim(v)===endTrim(q.answer);mark(exact?'ok':'near',exact?('¡Correcto! → <b>'+q.answer+'</b> ✓'):('¡Casi! '+nearReason(v,q.answer)+' → <b>'+q.answer+'</b>'));pr.dataset.done='1';if(exact){pr.dataset.perfect='1';delete pr.dataset.revealed;}upd();}else{mark('no','Inténtalo de nuevo.');try{window.LQEMT&&LQEMT.log({src:'clase',tp:id,q:(q.before||'')+' ___'+(q.verb?' ('+q.verb+')':'')+' '+(q.after||''),a:q.answer,o:q.options,w:v});}catch(e){}}};
-        pr.querySelector('.check').addEventListener('click',grade);
-        input.addEventListener('keydown',e=>{if(e.key==='Enter')grade();});
-        pr.querySelector('.reveal').addEventListener('click',()=>{input.value=q.answer;mark('near','Respuesta → <b>'+q.answer+'</b>');pr.dataset.done='1';pr.dataset.revealed='1';delete pr.dataset.perfect;upd();});
+        lqeWireQuizRow(pr, q, id, upd);
       });
     });
     // match simple — buscar todos los wrappers con ID que empieza por estM
@@ -23110,18 +23435,7 @@ function initTopic(id){
       if(hint && perfect===total && total>0) hint.innerHTML='✅ ¡Quiz completo! Desbloqueando la siguiente práctica…';
       if(perfect===total && total>0) celebrateQuiz(document.querySelector('.les')||app, id);
     };
-    const grade=()=>{
-      const v=input.value;
-      if(!strip(v)){mark('near','Escribe algo 🙂');return;}
-      if(strip(v)===strip(q.answer)){
-        const exact=endTrim(v)===endTrim(q.answer);
-        mark(exact?'ok':'near', exact?('¡Correcto! → <b>'+q.answer+'</b> ✓'):('¡Casi! '+nearReason(v,q.answer)+' → <b>'+q.answer+'</b>'));
-        pr.dataset.done='1'; if(exact){pr.dataset.perfect='1';delete pr.dataset.revealed;} upd();
-      } else mark('no','Inténtalo de nuevo.');
-    };
-    pr.querySelector('.check').addEventListener('click',grade);
-    input.addEventListener('keydown',e=>{if(e.key==='Enter')grade();});
-    pr.querySelector('.reveal').addEventListener('click',()=>{input.value=q.answer;mark('near','Respuesta → <b>'+q.answer+'</b>');pr.dataset.done='1';pr.dataset.revealed='1';delete pr.dataset.perfect;upd();});
+    lqeWireQuizRow(pr, q, id, upd);
   });
   // actividad de ciudades (si el tema la tiene)
   const cityCard=document.getElementById('cityCard');
@@ -28877,7 +29191,10 @@ route();
   async function run(){
     const flag=ls(K)==='1'; if(!flag && !want) return;
     const ok=await isAdmin();
-    if(ok===true){ if(!flag){ lset(K,'1'); location.replace(clean()); } else if(want) history.replaceState(null,'',clean()); return; }
+    if(ok===true){ if(!flag){ lset(K,'1'); location.replace(clean()); return; }
+      /* Sesión de maestro comprobada: la pantalla de código de alumno no debe tapar la vista previa. */
+      const ov=document.getElementById('access-overlay'); if(ov) ov.remove();
+      if(want) history.replaceState(null,'',clean()); return; }
     if(ok===null && flag){ if(want) history.replaceState(null,'',clean()); return; }   // sin conexión: se queda como estaba
     if(flag){ lset(K,null); if(want){ dialog(); return; } location.replace(clean()); return; }   // modo maestro sin sesión válida → se apaga
     dialog();

@@ -15,7 +15,7 @@
   9 categorías con el mismo método: Phrasal verbs · Un verbo, muchos significados · Patrones · Preposiciones ·
   Falsos amigos · Verbos con «se» y «get» · Adjetivos con ser y estar · Conectores · Viaje e inmersión.
   Por familia: 1 Descubre → 2 Practica → 3 Repasa (2 pts sin ayuda; tras el primer error se muestra la respuesta y vale 1).
-  Calificación con letras (EE. UU.): una familia queda completada con A+ en Practica y en Repasa.
+  Sin letras (las letras son solo para las clases): una familia queda completada con 97 % o más en Practica y en Repasa.
   Los juegos de cada categoría (ronda mixta, ¿trampa o no?, contra reloj) se abren después del primer repaso.
   Progreso en este navegador: localStorage "lqe_vocab_v3".
 -->
@@ -179,6 +179,11 @@
   @keyframes launch{0%{transform:translate(-50%,0) rotate(-45deg)}100%{transform:translate(-50%,-125vh) rotate(-45deg)}}
   .fam .retry{border-radius:999px;background:linear-gradient(90deg,var(--pt),var(--mag));color:#14082e}
   .exbox .es b,.exbox .en b{color:var(--pt)}
+  /* 🚀 meta semanal en kilómetros */
+  .kmw{margin:4px 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(126,232,250,.06)}
+  .kmw-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .kmw-t span{font-size:15px} .kmw .meter{margin:0} .kmw p{margin:9px 0 0;font-size:14px;opacity:.9}
+  .kmup{display:inline-block;color:#7ee8fa;font-weight:700}
 </style>
 </head>
 <body>
@@ -1238,7 +1243,19 @@ function ruleOf(it){ if(it.t) return it.r; const [a,b]=pair(it), s=it.syn;
   return `${a} = ${b}${syn}${it.c.kind==='patrones'?' · '+it.f.v:''}${it.note?' · '+it.note:''}`; }
 const sjHTML=it=>it.sj.length?`<span class="tr2">${it.o?'Dicho de otra forma':it.sj.length>1?'Con sinónimos':'Con sinónimo'}: ${it.sj.map(x=>'«'+esc(x)+'»').join(' · ')}</span>`:'';
 let DB={fam:{},w:{},best:{}}; try{ DB=Object.assign(DB,JSON.parse(localStorage.getItem(LS)||'{}')); }catch(e){}
+/* 🚀 kilómetros: cada palabra memorizada (3 aciertos seguidos) = KM_PAL km. La meta semanal sale del total de palabras
+   repartido en SEMANAS semanas (656 palabras / 26 ≈ 25 por semana = 2,500 km). El portal lee DB.tot/kmp/meta y DB.w[id].mem. */
+const KM_PAL=100, SEMANAS=26, MEM_ST=3;
+const TOT_PAL=CATS.reduce((n,c)=>n+c.fams.reduce((m,f)=>m+f.items.filter(it=>!it.t).length,0),0);
+const META_SEM=Math.round(TOT_PAL/SEMANAS)*KM_PAL;
+Object.values(DB.w).forEach(r=>{ if(r && r.st>=MEM_ST && !r.mem) r.mem=r.last||Date.now(); });   // avance de antes: ya cuenta
+DB.tot=TOT_PAL; DB.kmp=KM_PAL; DB.meta=META_SEM;
 const save=()=>{ try{ localStorage.setItem(LS,JSON.stringify(DB)); }catch(e){} };
+save();
+function lunes(){ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.getTime(); }
+const memAll=()=>Object.values(DB.w).filter(r=>r&&r.mem).length;
+const kmSemana=()=>{ const l=lunes(); return Object.values(DB.w).filter(r=>r&&r.mem>=l).length*KM_PAL; };
+const kmFmt=n=>n.toLocaleString('es-MX');
 const famSt=f=>DB.fam[f.key]||(DB.fam[f.key]={seen:[],prac:null,rev:null});
 const seenAll=f=>f.items.every(it=>famSt(f).seen.includes(it.id));
 const wr=id=>DB.w[id]||(DB.w[id]={st:0,miss:0,last:0});
@@ -1271,9 +1288,8 @@ const GAP='<span class="gap">&nbsp;</span>';
 const enHTML=(it,mode)=>{ let h=esc(it.en); if(mode==='gap') h=h.replace(/\{([^}]+)\}/,GAP); return h.replace(/\{([^}]+)\}/g,'<b>$1</b>'); };   // marca todas las partes (take … up)
 const esHTML=(it,mode)=>{ let h=esc(it.ej); if(mode==='gap') h=h.replace(/\{([^}]+)\}/,GAP); return h.replace(/\{([^}]+)\}/g,'<b>$1</b>'); };   // marca todas las partes (take … up)
 const learned=c=>c.fams.filter(f=>famSt(f).rev!=null);
-/* calificación con letras (sistema de EE. UU.); una familia queda completada con A+ en Practica y en Repasa */
-const GRADES=[[97,'A+'],[93,'A'],[90,'A-'],[87,'B+'],[83,'B'],[80,'B-'],[77,'C+'],[73,'C'],[70,'C-'],[67,'D+'],[63,'D'],[60,'D-'],[0,'F']];
-const letter=pc=>GRADES.find(g=>pc>=g[0])[1];
+/* sin letras (las letras son solo para las clases): cada ronda muestra su porcentaje; una familia queda completada con 97 % o más en Practica y en Repasa */
+const letter=pc=>pc+' %';
 const isAp=pc=>pc!=null&&pc>=97;
 const completed=f=>isAp(famSt(f).prac)&&isAp(famSt(f).rev);
 const doneFams=c=>c.fams.filter(completed);
@@ -1293,11 +1309,16 @@ const setHud=t=>hud.innerHTML=t;
 /* ── inicio: las categorías ── */
 function home(){
   stopTimer(); Q=null;
-  setHud(`Familias completadas: <b>${allLearned()}</b> / ${allFams()}`);
+  const kmW=kmSemana(), mem=memAll();
+  setHud(`🚀 Esta semana: <b>${kmFmt(kmW)}</b> / ${kmFmt(META_SEM)} km`);
   app.innerHTML=`<div class="screen">
     <div class="k">LQE · centro de lanzamiento</div>
     <h1>Vocabulary <em>boost</em> <span class="rocket" aria-hidden="true">🚀</span></h1>
-    <p class="sub">Elige tu misión. En cada planeta: descubre, practica y repasa. Con A+ en los dos, el planeta queda conquistado. Los juegos de cada misión se abren con tu primer repaso.</p>
+    <p class="sub">Elige tu misión. En cada planeta: descubre, practica y repasa. Con 97 % o más en los dos, el planeta queda conquistado. Los juegos de cada misión se abren con tu primer repaso.</p>
+    <div class="kmw"><div class="kmw-t"><b>🚀 Tu viaje de esta semana</b><span><b>${kmFmt(kmW)}</b> / ${kmFmt(META_SEM)} km</span></div>
+      <div class="meter"><div style="width:${Math.min(100,kmW/META_SEM*100)}%"></div></div>
+      <p>${kmW>=META_SEM?'🎉 ¡Meta de la semana cumplida! Cada palabra más suma kilómetros.':`Cada palabra que memorizas (3 aciertos seguidos) suma <b>${KM_PAL} km</b>. Te faltan <b>${kmFmt(META_SEM-kmW)} km</b> para tu meta.`}
+        · Tu viaje total: <b>${kmFmt(mem*KM_PAL)} km</b>.</p></div>
     <div class="cats4">${CATS.map(c=>{ const d=doneFams(c).length, cur=c.fams.filter(f=>!completed(f)&&famSt(f).seen.length).length;
       return `<button class="card cat" data-c="${c.id}"><div class="ic">${c.ic}</div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p>
         <div class="cnt"><b>${d}</b> / ${c.fams.length} <span>familias completadas</span></div>
@@ -1322,7 +1343,7 @@ function catHome(c){
     <div class="k">MISIÓN ${CATS.indexOf(c)+1} · ${c.ic} ${esc(c.name)}</div>
     <h1>${c.title}</h1>
     <div class="progline"><div class="cnt"><b>${done}</b> / ${c.fams.length} <span>familias completadas</span></div><div class="meter"><div style="width:${done/c.fams.length*100}%"></div></div></div>
-    <p class="sub">Elige una familia. Primero descubre, luego practica y repasa. Una familia queda completada cuando logras <b>A+</b> en Practica y en Repasa.</p>
+    <p class="sub">Elige una familia. Primero descubre, luego practica y repasa. Una familia queda completada cuando logras <b>97 % o más</b> en Practica y en Repasa.</p>
     <div class="fams">${fams}</div>
     <div class="games ${lock?'lock':''}"><h3 style="font-size:24px">🎮 Juegos ${lock?'· 🔒 se abren al terminar tu primer repaso':'· '+famsTxt(nrev)}</h3>
       <div class="gbtns">
@@ -1347,8 +1368,8 @@ function famMenu(f){
   app.innerHTML=`<div class="screen"><div class="k">${c.ic} ${esc(c.name)} · ${esc(f.v)}</div><h2>${h2}</h2>
     <div class="cats" style="grid-template-columns:repeat(3,1fr)">
       <div class="card"><div class="ic">🔎</div><h3>1 · Descubre</h3><p>Mira cómo cambia el significado.</p><button class="btn ghost" data-s="d">Ver otra vez</button></div>
-      <div class="card"><div class="ic">✏️</div><h3>2 · Practica</h3><p>${s.prac!=null?`Tu calificación: <b class="gr ${isAp(s.prac)?'ap':''}">${letter(s.prac)}</b> (${s.prac}%)`:`${f.items.length} ejercicios de esta familia.`}</p><button class="btn ${isAp(s.prac)?'ghost':''}" data-s="p">${s.prac==null?'Practicar':isAp(s.prac)?'Practicar otra vez':'↻ Intentar otra vez'}</button></div>
-      <div class="card"><div class="ic">🧠</div><h3>3 · Repasa</h3><p>${s.rev!=null?`Tu calificación: <b class="gr ${isAp(s.rev)?'ap':''}">${letter(s.rev)}</b> (${s.rev}%)`:'Completa las oraciones en español.'}</p><button class="btn ${s.prac==null||isAp(s.rev)?'ghost':''}" data-s="r" ${s.prac==null?'disabled':''}>${s.prac==null?'🔒 Primero practica':s.rev==null?'Repasar':isAp(s.rev)?'Repasar otra vez':'↻ Intentar otra vez'}</button></div>
+      <div class="card"><div class="ic">✏️</div><h3>2 · Practica</h3><p>${s.prac!=null?`Tu resultado: <b class="gr ${isAp(s.prac)?'ap':''}">${letter(s.prac)}</b>`:`${f.items.length} ejercicios de esta familia.`}</p><button class="btn ${isAp(s.prac)?'ghost':''}" data-s="p">${s.prac==null?'Practicar':isAp(s.prac)?'Practicar otra vez':'↻ Intentar otra vez'}</button></div>
+      <div class="card"><div class="ic">🧠</div><h3>3 · Repasa</h3><p>${s.rev!=null?`Tu resultado: <b class="gr ${isAp(s.rev)?'ap':''}">${letter(s.rev)}</b>`:'Completa las oraciones en español.'}</p><button class="btn ${s.prac==null||isAp(s.rev)?'ghost':''}" data-s="r" ${s.prac==null?'disabled':''}>${s.prac==null?'🔒 Primero practica':s.rev==null?'Repasar':isAp(s.rev)?'Repasar otra vez':'↻ Intentar otra vez'}</button></div>
     </div><div class="row"><button class="btn ghost" id="back">← Familias</button></div></div>`;
   app.querySelector('[data-s="d"]').addEventListener('click',()=>discover(f));
   app.querySelector('[data-s="p"]').addEventListener('click',()=>practice(f));
@@ -1451,7 +1472,9 @@ function ask(){
   document.getElementById('quit').addEventListener('click',()=>{ stopTimer(); const back=Q.back; Q=null; back(); });
 }
 function mark(ok){ const it=Q.cur.it; if(it.t){ if(!ok && !Q.missed.includes(it)) Q.missed.push(it); return; }
-  const r=wr(it.id); r.last=Date.now(); if(ok) r.st++; else { r.st=0; r.miss++; if(!Q.missed.includes(it)) Q.missed.push(it); } save(); }
+  const r=wr(it.id); r.last=Date.now(); if(ok) r.st++; else { r.st=0; r.miss++; if(!Q.missed.includes(it)) Q.missed.push(it); }
+  if(ok && r.st>=MEM_ST && !r.mem){ r.mem=Date.now(); Q.km=(Q.km||0)+KM_PAL; Q.memNow=true; }   // 🚀 palabra memorizada: +100 km
+  save(); }
 function pick(b){
   if(!Q||Q.cur.done) return; Q.cur.done=true; const {it,t}=Q.cur, v=b.dataset.v, right=RIGHT[t](it), ok=v===right;
   app.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x.dataset.v===right) x.classList.add('ok'); }); if(!ok) b.classList.add('no');
@@ -1472,6 +1495,7 @@ function typed(){
 function fb(ok,msg){
   const {it,t}=Q.cur, box=document.getElementById('fb'); box.className='fb '+(ok?'ok':'no');
   const tr=TR[t]==='es'?`<span class="tr">En español: «${esc(it.ejPlain)}»</span>`:TR[t]==='en'?`<span class="tr">En inglés: «${esc(it.enPlain)}»</span>`:'';
+  if(Q.memNow){ Q.memNow=false; msg+=` <span class="kmup">🚀 +${KM_PAL} km · ¡palabra memorizada!</span>`; }
   box.innerHTML=msg+(it.t?`<span class="rule">💡 ${esc(it.r)}</span>`:`${tr}${sjHTML(it)}<span class="rule">💡 ${esc(ruleOf(it))}</span>`);
   setHud(Q.clock?`Aciertos: <b>${Q.ok}</b>`:`✦ Estrellas: <b>${Q.pts}</b>`);
   if(Q.clock && ok){ setTimeout(()=>{ if(Q){ Q.i++; ask(); } },500); return; }
@@ -1483,12 +1507,13 @@ function end(){
   if(q.clock){ const nuevo=q.ok>(DB.best[q.c.id]||0); if(nuevo){ DB.best[q.c.id]=q.ok; save(); }
     head=`<div class="k">Contra reloj · ${esc(q.c.name)}</div><div class="big">${q.ok}</div><h2>${nuevo?'¡Nuevo récord! 🏆':'aciertos en 60 segundos'}</h2><p class="sub">Tu récord: ${DB.best[q.c.id]}</p>`; }
   else { if(q.onDone) extra=q.onDone(pc)||'';
-    head=`<div class="k">${esc(q.title)}</div><div class="big">${letter(pc)}</div><h2>${pc>=97?'¡Despegue! 🚀 Llegaste a la órbita':pc>=90?'¡Excelente! Te falta poco para la A+ 💪':pc>=80?'Casi en órbita: intenta otra vez para lograr la A+':'Recarga combustible ⛽ e intenta otra vez'}</h2><p class="sub">${pc}% · ${q.pts} de ${q.max} puntos.</p>${extra}`; }
-  const retryMain=!q.clock&&pc<97;   // sin A+: «Intentar otra vez» es el botón principal
+    head=`<div class="k">${esc(q.title)}</div><div class="big">${letter(pc)}</div><h2>${pc>=97?'¡Despegue! 🚀 Llegaste a la órbita':pc>=90?'¡Excelente! Te falta poco para la órbita (97 %) 💪':pc>=80?'Casi en órbita: intenta otra vez para llegar a 97 %':'Recarga combustible ⛽ e intenta otra vez'}</h2><p class="sub">${q.pts} de ${q.max} puntos.</p>${extra}`; }
+  const retryMain=!q.clock&&pc<97;   // sin 97 %: «Intentar otra vez» es el botón principal
   const rev=q.missed.length?`<h3 style="font-size:26px">Para repasar</h3><div class="rev">${q.missed.map(it=>{ if(it.t) return `<div>${it.e} <b>${esc(it.t)}</b><small>💡 ${esc(it.r)}</small></div>`;
     const [a,b]=pair(it); return `<div>${it.e} <b>${esc(a)}</b> = ${esc(b)}<small>${esc(it.enPlain)} · ${esc(it.ejPlain)}</small></div>`; }).join('')}</div>`:'';
   const nb=(q.nextBtn||'').replace('class="btn"',retryMain?'class="btn ghost"':'class="btn"');
-  app.innerHTML=`<div class="screen">${head}${rev}<div class="row">${retryMain?'<button class="btn" id="again">↻ Intentar otra vez</button>'+nb:nb+'<button class="btn ghost" id="again">↻ Intentar otra vez</button>'}<button class="btn ghost" id="back">← Familias</button></div></div>`;
+  const kmL=q.km?`<p class="sub kmup">🚀 +${kmFmt(q.km)} km en esta ronda · Esta semana: <b>${kmFmt(kmSemana())}</b> / ${kmFmt(META_SEM)} km</p>`:'';
+  app.innerHTML=`<div class="screen">${head}${kmL}${rev}<div class="row">${retryMain?'<button class="btn" id="again">↻ Intentar otra vez</button>'+nb:nb+'<button class="btn ghost" id="again">↻ Intentar otra vez</button>'}<button class="btn ghost" id="back">← Familias</button></div></div>`;
   document.getElementById('again').addEventListener('click',()=>q.restart());
   document.getElementById('back').addEventListener('click',()=>catHome(q.c));
   document.getElementById('nextStep')?.addEventListener('click',q.next);

@@ -25293,7 +25293,7 @@ window.LQENav=(function(){
           <div class="gp-part gp-vb"><span class="gp-vb-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <div class="gp-h"><span class="gp-vb-rk">🚀</span><div><b>Vocabulary boost</b><small>Ya está abierto en tu inicio</small></div></div>
             <div class="gp-vb-chips">${['Phrasal verbs','Falsos amigos','Preposiciones','Conectores','Verbos con muchos significados'].map((x,i)=>`<i style="--i:${i}">${x}</i>`).join('')}</div>
-            <p>Descubre, practica, repasa y juega hasta lograr la <b>A+</b>.</p>
+            <p>Descubre, practica, repasa y juega: cada palabra que memorizas suma <b>100 km</b>. Tu meta: <b>2,500 km por semana</b>.</p>
             <a class="nav-btn" href="${h(vocabUrl())}" target="_blank" rel="noopener">Abrir Vocabulary boost →</a></div>
           <div class="nav-ff-btns"><button class="nav-btn nav-btn-big" data-gp-next="2">Siguiente premio →</button></div></div>
         <div class="gp-step" data-gp-step="2">${dots(2)}
@@ -25733,8 +25733,14 @@ window.LQENav=(function(){
     return {done:k<0?TALLER_T.length:k, cur:k, station:Math.min(5,st.filter(Boolean).length+1), rings, best}; }
   function vocabStats(){ const d=pnRead('lqe_vocab_v3'), fam=(d&&d.fam)||{}; let sum=0,c=0,won=0;
     Object.keys(fam).forEach(k=>{ const f=fam[k]||{}, a=[f.prac,f.rev].filter(x=>x!=null); if(!a.length) return; const p=Math.min.apply(null,a); sum+=p; c++; if(f.prac>=97&&f.rev>=97) won++; });
-    const pc=c?sum/c:0; return {v:c?(pc>=97?11.2:Math.round(pc*0.112*10)/10):0, won, c}; }
-  const vZone=v=>v>=11.2?'velocidad de escape':v>=10.1?'órbita alta':v>=9?'en órbita':v>=6.7?'despegue':v>0?'encendiendo motores':'en la plataforma';
+    /* 🚀 kilómetros: cada palabra memorizada en el Vocabulary boost (3 aciertos seguidos) = 100 km;
+       meta semanal = total de palabras / 26 semanas (656 → 25 palabras = 2,500 km). Los valores los guarda vocabulary.html. */
+    const kmp=+(d&&d.kmp)||100, tot=+(d&&d.tot)||656, meta=+(d&&d.meta)||Math.round(tot/26)*kmp;
+    const lun=(()=>{ const x=new Date(); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x.getTime(); })();
+    const W=Object.values((d&&d.w)||{}).filter(r=>r&&r.mem), mem=W.length, km=W.filter(r=>r.mem>=lun).length*kmp;
+    return {km, meta, kmp, mem, tot, won, c, f:meta?Math.min(1,km/meta):0}; }
+  const kmF=n=>Math.round(n).toLocaleString('es-MX');
+  const vZone=f=>f>=1?'meta cumplida':f>=.75?'órbita alta':f>=.5?'en órbita':f>=.25?'despegue':f>0?'encendiendo motores':'en la plataforma';
   function gaugeSVG(v,on){
     v=Math.max(0,Math.min(11.2,v)); const th=Math.PI*(1-v/11.2), ex=(64+50*Math.cos(th)).toFixed(1), ey=(64-50*Math.sin(th)).toFixed(1), nx=(64+38*Math.cos(th)).toFixed(1), ny=(64-38*Math.sin(th)).toFixed(1);
     return `<svg class="pn-gauge" width="128" height="70" viewBox="0 0 128 70" aria-hidden="true"><path d="M14 64 A50 50 0 0 1 114 64" fill="none" stroke="#1F2A6B" stroke-width="10" stroke-linecap="round"/>
@@ -25826,7 +25832,8 @@ window.LQENav=(function(){
   function ringsSVG(rings,center){
     const S=232, c=S/2, sw=11;
     let defs='', g='';
-    rings.forEach((r,i)=>{ const rad=110-i*14, C=2*Math.PI*rad, f=Math.max(0,Math.min(1,r.f||0));
+    const step=rings.length>5?13:14;   // con el anillo del Afinador (6) se juntan un poco para que quepa el centro
+    rings.forEach((r,i)=>{ const rad=110-i*step, C=2*Math.PI*rad, f=Math.max(0,Math.min(1,r.f||0));
       defs+=`<linearGradient id="pnrg${i}" x1="0" x2="1"><stop offset="0" stop-color="${r.c[0]}"/><stop offset="1" stop-color="${r.c[1]}"/></linearGradient>`;
       g+=`<circle cx="${c}" cy="${c}" r="${rad}" stroke="${r.c[0]}" stroke-opacity=".16"${r.lock?' stroke-dasharray="3 6"':''}/>`;
       if(!r.lock && f>0) g+=`<circle class="pn-rg-arc" cx="${c}" cy="${c}" r="${rad}" stroke="url(#pnrg${i})" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" style="--c:${C.toFixed(1)}"/>`; });
@@ -25842,11 +25849,14 @@ window.LQENav=(function(){
        t:c.total-c.d>0?`Clases: <b>${c.total-c.d} ${c.total-c.d===1?'tema':'temas'}</b> por completar`:'Clases: <b>¡al día!</b>',v:`${c.d}/${c.total}`},
       {k:'gy',c:['#ff5a1f','#ffb057'],f:gymOk&&gs.pct!=null?gs.pct/GYM_META:0,lock:!gymOk,
        t:!gymOk?'🎁 Sorpresa: se revela con la puerta 12':gs.pct==null?'Gimnasio: haz tu <b>primera rutina</b>':gs.pct<GYM_META?`Gimnasio: <b>${GYM_META-gs.pct} puntos</b> para atleta`:'Gimnasio: <b>¡fuerza de atleta!</b> 💪',v:!gymOk?'🔒':gs.pct==null?'—':gs.pct+'%'},
-      {k:'ac',c:['#7ee8fa','#ff5fd2'],f:vocOk?vs.v/11.2:0,lock:!vocOk,
-       t:!vocOk?'🎁 Sorpresa: se revela con la puerta 25':vs.v>=11.2?'Acelerador: <b>¡velocidad de escape!</b> 🚀':`Acelerador: <b>${(11.2-vs.v).toFixed(1)} km/s</b> para escapar`,v:vocOk?vs.v.toFixed(1):'🔒'},
+      {k:'ac',c:['#7ee8fa','#ff5fd2'],f:vocOk?vs.f:0,lock:!vocOk,
+       t:!vocOk?'🎁 Sorpresa: se revela con la puerta 25':vs.km>=vs.meta?'Acelerador: <b>¡meta de la semana!</b> 🚀':`Acelerador: <b>${kmF(vs.meta-vs.km)} km</b> para tu meta semanal`,v:vocOk?`${kmF(vs.km)} km`:'🔒'},
       {k:'ta',c:['#1fc99a','#7ff5d3'],f:talOk?tFrac:0,lock:!talOk,
        t:!talOk?'🎁 Sorpresa: se revela con la puerta 12':ts.cur<0?`Taller: <b>¡7 guantes!</b> Ahora los 💍 (${ts.rings}/7)`:`Taller: <b>${left} ${left===1?'estación':'estaciones'}</b> para el 🧤 ${GLOVE_N[ts.cur]}`,v:talOk?`${ts.done}/7`:'🔒'}
     ];
+    /* 🎧 anillo del Afinador (solo cuando ya es del alumno: se revela con el Gran Premio) */
+    try{ if(AFIN.ok()){ const a=AFIN.ringInfo();
+      R.push({k:'af',c:['#c084fc','#f0abfc'],f:a.f,t:`Afinador: <b>${a.need} Hz</b> para La ${a.goal}`,v:`${a.note} ${a.hz}`}); } }catch(e){}
     const head=hoy>=LIGA_META?'¡Meta de hoy <span>cumplida</span>! 🎉':hoy===0?'¡Empieza tu <span>día</span>! ⏱️':LIGA_META-hoy<=4?'Hoy te falta <span>poquito</span> 💪':'Vas <span>bien</span>, sigue así 💪';
     const center=`<b>${Math.min(hoy,LIGA_META)}/${LIGA_META}</b><small>MIN HOY</small>${streak?`<i>🔥 ${streak} ${streak===1?'día':'días'}</i>`:''}`;
     const rows=R.map(r=>`<div class="pn-rg-it${r.lock?' lock':''}"><span class="pn-rg-d" style="background:${r.c[0]}"></span><span>${r.t}</span><span class="pn-rg-n">${r.v}</span></div>`).join('');
@@ -25880,11 +25890,11 @@ window.LQENav=(function(){
         <span class="pn-ms-sc">${st?`<span class="pn-ms-st">${st}</span>`:''}<span class="pn-ms-msg">${msg}</span>
         <span class="pn-ms-go"><small>💍 ${ts.rings} de 7 anillos</small><span class="pn-ms-btn">Seguir →</span></span></span></a>`); }
     /* 🚀 misión del acelerador (solo cuando ya es del alumno) */
-    if(vocOk){ const f=Math.max(0,Math.min(1,vs.v/11.2)), B=(t,a,b,c2,d)=>(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c2+t**3*d;
+    if(vocOk){ const f=vs.f, B=(t,a,b,c2,d)=>(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c2+t**3*d;
       const rx=B(f,38,100,150,214), ry=B(f,80,70,40,22), nx=vocNext();
-      const msg=vs.v>=11.2?'¡Velocidad de escape! Sigue conquistando planetas.':!vs.c?'Elige tu primera misión y despega.':`Te faltan <b>${(11.2-vs.v).toFixed(1)} km/s</b>.${nx?` Casi conquistas <b>${h(nx.name)}</b>${nx.cat?` (${h(nx.cat)})`:''}${nx.rev?' · te falta el repaso':` · ${Math.round(nx.p)}%`}.`:''}`;
+      const msg=vs.km>=vs.meta?`¡Meta de la semana cumplida! Cada palabra más suma ${vs.kmp} km.`:!vs.mem&&!vs.c?`Despega: cada palabra que memorizas (3 aciertos seguidos) suma <b>${vs.kmp} km</b>.`:`Te faltan <b>${kmF(vs.meta-vs.km)} km</b> esta semana.${nx?` Sigue con <b>${h(nx.name)}</b>${nx.cat?` (${h(nx.cat)})`:''}${nx.rev?': te falta el repaso':''}.`:''}`;
       ms.push(`<a class="pn-ms pn-ms-ac" href="${h(vocabUrl())}" target="_blank" rel="noopener" data-hm-tile="vocab">
-        <span class="pn-ms-k">Misión · Acelerador de vocabulario</span><b class="pn-ms-t">${vs.v>=11.2?'¡Conquista más planetas!':'Alcanza la velocidad de escape'}</b>
+        <span class="pn-ms-k">Misión · Acelerador de vocabulario</span><b class="pn-ms-t">${vs.km>=vs.meta?'¡Sigue sumando kilómetros!':`Recorre ${kmF(vs.meta)} km esta semana`}</b>
         <span class="pn-ms-art"><svg width="250" height="104" viewBox="0 0 250 104" aria-hidden="true"><defs><linearGradient id="pnmsac" x1="0" x2="1"><stop offset="0" stop-color="#7ee8fa"/><stop offset="1" stop-color="#ff5fd2"/></linearGradient></defs>
           <g fill="#fff" opacity=".7"><circle cx="30" cy="16" r="1.2"/><circle cx="120" cy="10" r="1"/><circle cx="200" cy="52" r="1.3"/><circle cx="160" cy="78" r="1"/></g>
           <circle cx="26" cy="92" r="20" fill="#2f7fbf"/><path d="M12 86q8-6 14 0t14-2" stroke="#3fb58a" stroke-width="5" fill="none"/>
@@ -25892,9 +25902,9 @@ window.LQENav=(function(){
           <path d="M38 80 C 100 70, 150 40, 214 22" fill="none" stroke="url(#pnmsac)" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="${f.toFixed(3)} 1"/>
           <circle cx="226" cy="18" r="13" fill="#e2a24c"/><ellipse cx="226" cy="18" rx="20" ry="4" fill="none" stroke="#ffe08a" stroke-width="2"/>
           <text x="${rx.toFixed(1)}" y="${(ry+7).toFixed(1)}" font-size="20" text-anchor="middle" transform="rotate(-20 ${rx.toFixed(1)} ${ry.toFixed(1)})">🚀</text></svg></span>
-        <span class="pn-ms-sc"><span class="pn-ms-row"><span class="pn-ms-chip">🛰️ ${h(vZone(vs.v).toUpperCase())}</span><b>${vs.v.toFixed(1)} / 11.2 km/s</b></span>
+        <span class="pn-ms-sc"><span class="pn-ms-row"><span class="pn-ms-chip">🛰️ ${h(vZone(vs.f).toUpperCase())}</span><b>${kmF(vs.km)} / ${kmF(vs.meta)} km</b></span>
         <span class="pn-ms-msg">${msg}</span>
-        <span class="pn-ms-go"><small>🪐 ${vs.won} de ${VOC_N} planetas</small><span class="pn-ms-btn">Despegar →</span></span></span></a>`); }
+        <span class="pn-ms-go"><small>🌌 Viaje total: ${kmF(vs.mem*vs.kmp)} km</small><span class="pn-ms-btn">Despegar →</span></span></span></a>`); }
     /* 🎧 misión del Afinador de oído (llega con el Gran Premio, igual que el acelerador) */
     try{ if(AFIN.ok()) ms.push(AFIN.msHTML()); }catch(e){}
     return `<div class="pn-rg">${ringsSVG(R,center)}<div class="pn-rg-l"><h3 class="pn-rg-h">${head}</h3>${rows}</div></div>
@@ -25927,7 +25937,7 @@ window.LQENav=(function(){
     ].join('');
     const navBtn=(ok,hito,href,cls,ico,l)=>ok?`<a class="${cls}" href="${h(href)}" target="_blank" rel="noopener">${big(ico)}<span>${l}</span></a>`:`<button class="${cls}" data-hm-lock="${hito}">${big(ico)}<span>${l}</span></button>`;
     const chips=[]; if(talOk&&ts.cur>=0&&(ts.station>1||ts.done>0)) chips.push(`<a class="pn-chip pn-chip-ta" href="${h(tallerUrl())}" target="_blank" rel="noopener">Taller · ${TALLER_T[ts.cur][1].toLowerCase()}</a>`);
-    if(vocOk&&vs.c) chips.push(`<a class="pn-chip pn-chip-ac" href="${h(vocabUrl())}" target="_blank" rel="noopener">Acelerador · ${vs.v.toFixed(1)} km/s</a>`);
+    if(vocOk&&vs.c) chips.push(`<a class="pn-chip pn-chip-ac" href="${h(vocabUrl())}" target="_blank" rel="noopener">Acelerador · ${kmF(vs.km)} km esta semana</a>`);
     return `<div class="pn">
       ${teacherStrip()}
       <div class="pn-head"><div><div class="pn-date">${h(label(Math.min(Math.max(t,1),LAST+40)))}${lvl?` · nivel ${h(lvl)}`:''}</div><h1 class="pn-hi">${E('hola',`¡Jelou, ${h(inoAlias())}!`,`¡Hola${name?', '+h(name):''}!`)}</h1></div>
@@ -25988,10 +25998,10 @@ window.LQENav=(function(){
       ['.pn-go','Continúa donde te quedaste','Tu siguiente práctica de clase, a un toque. «Todos los temas» abre la lista completa de Indicativo y Subjuntivo.'],
       ['.pn-ev','La puerta del día','El calendario sigue hasta el 6 de enero. La cuenta regresiva te dice cuánto falta para lo que viene.'],
       ['.pn-h2','Tu avance','Debajo están tus tarjetas: cada una muestra tus estadísticas y tu progreso. Tócala para entrar a esa sección.'],
-      ['.pn-rg','Tus anillos','Cada anillo es una meta: meta de hoy, clases, gimnasio, acelerador y taller. A un lado te dice exactamente qué te falta. ¡Ciérralos todos!'],
+      ['.pn-rg','Tus anillos',`Cada anillo es una meta: meta de hoy, clases, gimnasio, acelerador${AFIN.ok()?', taller y afinador':' y taller'}. A un lado te dice exactamente qué te falta. ¡Ciérralos todos!`],
       ['.pn-ms-gy','Gimnasio','Gramática que confunde entre el inglés y el español. Tu fuerza es el % de respuestas correctas al primer intento: la meta es 80 %. Una máquina queda dominada con 8 repeticiones y 80 %.'],
       ['.pn-ms-ta','Taller de conjugación','La mano conjugadora: cada tiempo verbal es un guante (regulares). Con 9 de 10 en la prueba final lo ganas y se abre el siguiente. Los irregulares se ganan aparte: un anillo de rebeldes por tiempo (8 de 10).'],
-      ac?['.pn-ms-ac','Acelerador de vocabulario','Tu velocidad en km/s mide qué tan bien dominas las familias que ya practicaste: la meta es 11.2 (A+). Cada familia con A+ en práctica y repaso es un planeta conquistado: hay 80.']
+      ac?['.pn-ms-ac','Acelerador de vocabulario','Cada palabra que memorizas (3 aciertos seguidos) suma 100 km. Tu meta es recorrer 2,500 km cada semana. El contador de la semana vuelve a cero cada lunes; tu viaje total sigue sumando.']
         :['.pn-gp','Una sorpresa','Un premio secreto. Se revela al completar las 25 puertas del calendario.'],
       document.querySelector('.lqq-card.lqq-mys')
         ?['.lqq-card','Regalo de Reyes','Otra sorpresa secreta 👑. Se revela el Día de Reyes, al completar las 37 puertas del calendario (hasta el 6 de enero). Mientras más puertas abras, más cerca estás.']
@@ -26383,7 +26393,7 @@ window.LQENav=(function(){
     let dr=[]; try{ dr=Object.keys(load().doors||{}).map(Number).filter(n=>n>0); }catch(e){}
     return {gym, tp:(t.passed||[]).slice(), ti:TALLER_T.filter(x=>irr[x[0]]&&irr[x[0]].ok).map(x=>x[0]), tb:Object.assign({},t.best||{}),
       pn:Object.keys(pnRead('lqe_pinata')||{}).filter(k=>(pnRead('lqe_pinata')||{})[k].b), ro:rcDone()?1:0, cx:(()=>{ const c=cbLocal(), o={}; Object.keys(c).forEach(id=>{ const d=c[id]; if(d&&d.a) o[id]=[d.est,d.gan||'',d['v'+cbRol(d)],d['v'+cbOtro(cbRol(d))]].join('|'); }); return o; })(), rx:(()=>{ const c=rtCache(), o={}; Object.keys(c).forEach(id=>{ const d=c[id], r=rtRol(d); if(d['r'+r]) o[id]=d['r'+r].s+'-'+(d['r'+rtOtro(r)]?d['r'+rtOtro(r)].s:'x'); }); return o; })(), cx:(()=>{ const c=cbLocal(), o={}; Object.keys(c).forEach(id=>{ const d=c[id]; if(d&&d.a) o[id]=[d.est,d.gan||'',d['v'+cbRol(d)],d['v'+cbOtro(cbRol(d))]].join('|'); }); return o; })(), rx:(()=>{ const c=rtCache(), o={}; Object.keys(c).forEach(id=>{ const d=c[id], r=rtRol(d); if(d['r'+r]) o[id]=d['r'+r].s+'-'+(d['r'+rtOtro(r)]?d['r'+rtOtro(r)].s:'x'); }); return o; })(), rt:(rcState().cut||[]).length,
-      vw:vs.won, vc:vs.c, sk:c?songKey(c):'', so:so?(so.ok||[]).length:0, sv:so?so.voto||0:0, sc:so?so.com||0:0, dr, cp};
+      vw:vs.won, vc:vs.c, vm:vs.mem, sk:c?songKey(c):'', so:so?(so.ok||[]).length:0, sv:so?so.voto||0:0, sc:so?so.com||0:0, dr, cp};
   }
   function actEvents(p,n){
     const ev=[], E=(a,x,tema)=>ev.push(tema?{a,x,tema}:{a,x}), tn=id=>{ const t=TALLER_T.find(x=>x[0]===id); return t?t[1]:id; };
@@ -26393,7 +26403,8 @@ window.LQENav=(function(){
     n.tp.filter(x=>!(p.tp||[]).includes(x)).forEach(id=>{ const i=TALLER_T.findIndex(t=>t[0]===id); E('taller',`Ganó el guante ${GLOVE_N[i]||''} 🧤 (${tn(id)}) · ${n.tb[id]||'?'}/10`); });
     n.ti.filter(x=>!(p.ti||[]).includes(x)).forEach(id=>E('taller',`Ganó el anillo de rebeldes 💍 (${tn(id)})`));
     Object.keys(n.tb).forEach(id=>{ if((n.tb[id]||0)>((p.tb||{})[id]||0) && !n.tp.filter(x=>!(p.tp||[]).includes(x)).includes(id)) E('taller',`Prueba final de ${tn(id)}: ${n.tb[id]}/10 (su mejor)`); });
-    if(n.vw>(p.vw||0)){ const d=n.vw-(p.vw||0); E('acel',`Conquistó ${d} ${d===1?'planeta':'planetas'} 🪐 · ${vocabStats().v} km/s`); }
+    if(p.vm!=null && n.vm>p.vm){ const d=n.vm-p.vm; E('acel',`Memorizó ${d} ${d===1?'palabra':'palabras'} 🚀 · ${kmF(vocabStats().km)} km esta semana`); }
+    if(n.vw>(p.vw||0)){ const d=n.vw-(p.vw||0); E('acel',`Conquistó ${d} ${d===1?'planeta':'planetas'} 🪐`); }
     if(n.vc>(p.vc||0)){ const d=n.vc-(p.vc||0); E('acel',`Practicó ${d} ${d===1?'familia nueva':'familias nuevas'} de palabras`); }
     const c=songCfg(); if(c){ const of=songParse(c).gaps.length, same=n.sk===p.sk, po=same?(p.so||0):0;
       if(n.so>po) E('cancion',`${c.titulo}: ${n.so} de ${of} palabras${n.so>=of?' · ¡completó la letra! 🎶':''}`);
@@ -26421,7 +26432,7 @@ window.LQENav=(function(){
     const maq=Object.keys(hh).filter(k=>hh[k]&&hh[k].n).sort((a,b)=>hh[b].n-hh[a].n).slice(0,8).map(k=>({n:GYM_NAMES[k]||k,ok:hh[k].ok||0,r:hh[k].n}));
     let pu=0; try{ pu=Object.keys(load().doors||{}).length; }catch(e){}
     return {gym:{pct:g.pct,dom:g.dom,tot:GYM_N,maq}, taller:{g:ts.done,r:ts.rings,cur:ts.cur>=0&&TALLER_T[ts.cur]?TALLER_T[ts.cur][1]:''},
-      acel:{v:vs.v,won:vs.won,c:vs.c}, cancion:c?{ti:c.titulo,ok:so?(so.ok||[]).length:0,of:songParse(c).gaps.length,v:so?so.voto||0:0}:null, puertas:pu};
+      acel:{km:vs.km,meta:vs.meta,mem:vs.mem,tot:vs.tot,won:vs.won,c:vs.c}, cancion:c?{ti:c.titulo,ok:so?(so.ok||[]).length:0,of:songParse(c).gaps.length,v:so?so.voto||0:0}:null, puertas:pu};
   }
   function actPush(){
     try{
@@ -26925,6 +26936,9 @@ window.LQENav=(function(){
         <span class="afx-r" aria-hidden="true">${forkSVG('afFk'+sfx)}${devSVG('afDv'+sfx,hz,live?'afx-idle':'')}</span>${live?'<span class="afx-bub" aria-hidden="true">🎵 ¡Aquí está!</span><span class="afx-new" data-af-new></span>':''}`; }
     function tileHTML(){ const s=sync(), so=s.songs[songKey(songCfg())]||{r:1};
       return `<a class="pn-t pn-af" href="#/cancion" data-af${so.r<=3?' data-roc-guia':''}>${tileInner(s,s.dtn?s.dtn.from:s.hz,'Tile',true)}</a>`; }
+    /* anillo de «Tu avance»: cuánto lleva del Do a la siguiente La de su octava */
+    function ringInfo(){ const s=S(), hz=s.dtn?s.dtn.from:s.hz, goal=nextLa(hz), base=doOf(Math.round(Math.log2(goal/440)));
+      return {f:Math.max(0,Math.min(1,(hz-base)/(goal-base))), need:Math.ceil(goal-hz), goal, note:noteOf(hz)[0], hz:Math.round(hz)}; }
     /* misión de «Tu avance» (junto al Gimnasio, el Taller y el Acelerador) */
     function msHTML(){ const s=sync(), c=songCfg(), so=s.songs[songKey(c)]||{r:1}, hz=s.dtn?s.dtn.from:s.hz, n=noteOf(hz), goal=nextLa(hz), tt=troTotal(s), R=['Ronda 1','Ronda 2','Ronda 3'];
       return `<a class="pn-ms pn-ms-af" href="#/cancion" data-af${so.r<=3?' data-roc-guia':''}>
@@ -27180,7 +27194,7 @@ window.LQENav=(function(){
     }
     window.addEventListener('hashchange',()=>{ if(location.hash.replace(/^#\/?/,'')!=='') guiaStop(); });
     function wireHome(root){ guia(root); if(ok()){ detuneShow(root); setTimeout(tfOnce,1500); } }
-    return {ok,tileHTML,msHTML,page,transform,wireHome,TF_LIST,parse,sync};
+    return {ok,tileHTML,msHTML,ringInfo,page,transform,wireHome,TF_LIST,parse,sync};
   })();
   /*</AFINADOR>*/
 

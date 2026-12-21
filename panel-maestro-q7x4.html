@@ -16640,7 +16640,7 @@ function lqeReporteHTML(R,o){
     clases:()=>Object.entries(topics).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([t,s])=>`${E(tn(t))} · ${lqeRepMin(s)}`).join('<br>'),
     gym:()=>{ const g=res.gym; if(!g) return ''; return `Fuerza ${g.pct==null?'—':g.pct+'%'} (meta 80%) · ${g.dom||0} de ${g.tot||23} máquinas dominadas`+((g.maq||[]).length?'<br>'+g.maq.slice(0,5).map(m=>`${E(m.n)}: ${m.ok}/${m.r} bien`).join(' · '):''); },
     taller:()=>{ const t=res.taller; return t?`🧤 ${t.g} de 7 guantes · 💍 ${t.r} de 7 anillos${t.cur?` · trabajando: ${E(t.cur)}`:''}`:''; },
-    acel:()=>{ const v=res.acel; return v?`${v.v} km/s · ${v.won} de 80 planetas · ${v.c} familias practicadas`:''; },
+    acel:()=>{ const v=res.acel; if(!v) return ''; return v.km!=null?`${(+v.km).toLocaleString('es-MX')} / ${(+v.meta||2500).toLocaleString('es-MX')} km esta semana · ${v.mem||0} de ${v.tot||656} palabras memorizadas`:`${v.v} km/s · ${v.won} de 80 planetas · ${v.c} familias practicadas`; },
     cancion:()=>{ const c=res.cancion; return c?`${E(c.ti||'')} · ${c.ok}/${c.of} palabras${c.v===1?' · 👍':c.v===-1?' · 👎':''}`:''; },
     cal:()=>res.puertas!=null?`${res.puertas} puertas abiertas`:'', reto:()=>'', otro:()=>''
   };

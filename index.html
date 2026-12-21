@@ -4685,10 +4685,7 @@ html.xc-open{overflow:hidden}
 
 /* 🔮 viajes al futuro, copa de propósitos y candado de la máquina */
 .pn-n-mt{position:relative}.mt-bdg{position:absolute;top:3px;right:8px;width:10px;height:10px;border-radius:50%;background:#5cebc0}
-.mt-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.mt-two .mt-d{padding:18px 16px;gap:4px}.mt-two .mt-d-i{font-size:42px}.mt-two .mt-d b{font-size:21px}
 .mt-bit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-width:0}.mt-bit b{display:block;font:800 28px "Bricolage Grotesque",system-ui;color:#f2c14e}.mt-bit span{font-size:13px;line-height:1.25;display:block;opacity:.88}
-.mt-two .mt-d.off .mt-d-i,.mt-two .mt-d.off>b{opacity:.55}.mt-two .mt-tank{width:100%;height:10px}
 .mt-bk{margin-bottom:12px}
 .mt-tank{height:14px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0}.mt-tank span{display:block;height:100%;border-radius:99px;background:#5cebc0;transition:width .5s}
 .fu-copa{width:130px;height:auto;display:block}.fu-uv circle:first-child{fill:#8b6fe0;stroke:#5a3fb5;stroke-width:1.5;transition:fill .8s,stroke .8s}.fu-uv.oro circle:first-child{fill:#f8c93e;stroke:#a87510}
@@ -4708,6 +4705,66 @@ html.xc-open{overflow:hidden}
 .fu-nt.in{transform:translate(-50%,0);opacity:1}.fu-nt .fu-copa{width:92px;flex:none}.fu-nt b{display:block;font:800 18px/1.2 "Bricolage Grotesque",system-ui;color:#f8c93e;margin-bottom:4px}.fu-nt span span{display:block;font-size:15px;line-height:1.35}.fu-nt small{font-size:14px;opacity:.85}
 @media (max-width:560px){.fu-uvas{grid-template-columns:repeat(2,minmax(0,1fr))}.mt-hero .mt-clock{width:64px;height:64px}.mt-hero{gap:12px;padding:14px}.mt-bit b{font-size:22px}}
 @media (prefers-reduced-motion: reduce){.fu-nt,.fu-uv circle:first-child{transition:none}.fu-uv.ya{animation:none}}
+
+/* 🕹️ la cabina de la máquina del tiempo: ventana + 3 controles + palanca. --c = cian (pasado) u oro (futuro) */
+.cab{--c:#c4a7ff;border-radius:30px;border:3px solid #f2c14e;padding:12px;color:#fff;background:radial-gradient(circle at 14px 14px,#f2c14e 4px,transparent 5px),radial-gradient(circle at calc(100% - 14px) 14px,#f2c14e 4px,transparent 5px),radial-gradient(circle at 14px calc(100% - 14px),#f2c14e 4px,transparent 5px),radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),#f2c14e 4px,transparent 5px),linear-gradient(170deg,#4a3691,#231a4a);box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.cab[data-dir=p]{--c:#7ee8fa}.cab[data-dir=f]{--c:#f8c93e}
+.cab button{font:inherit;color:inherit;cursor:pointer}.cab button:focus-visible,.cab [role=slider]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cab-win{position:relative;overflow:hidden;height:210px;border-radius:26px 26px 90px 90px/26px 26px 46px 46px;border:4px solid #c8963a;background:radial-gradient(circle at 50% 45%,#2a1f66,#07061a 75%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 14px 16px}
+.cab-est i{position:absolute;height:2px;width:var(--w);border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:.35}
+.cab:not([data-dir=""]) .cab-est i{left:0!important}.cab[data-dir] .cab-est i{animation:cabR var(--t) linear infinite;animation-delay:var(--r)}.cab[data-dir=""] .cab-est i{width:3px;height:3px;animation:none;background:#fff}
+.cab[data-dir=p] .cab-est i{animation-name:cabL;background:linear-gradient(270deg,transparent,#aef2ff)}.cab[data-dir=f] .cab-est i{background:linear-gradient(90deg,transparent,#ffe08a)}
+@keyframes cabR{from{transform:translateX(-120px)}to{transform:translateX(1000px)}}@keyframes cabL{from{transform:translateX(1000px)}to{transform:translateX(-120px)}}
+.cab-esc{position:absolute;left:50%;top:14px;width:96px;height:96px;margin-left:-48px;display:grid;place-items:center;font-size:52px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%)}
+.cab-esc .mt-maq{width:92px;height:92px}.cab-esc.pop{animation:cabPop .45s cubic-bezier(.2,1.5,.4,1)}@keyframes cabPop{from{transform:scale(.4);opacity:0}}
+.cab-led{position:relative;width:min(520px,100%);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;padding:9px 14px;border-radius:12px;background:#0a0714;border:2px solid #6b5520;box-sizing:border-box}
+.cab-led small{font:700 12px "Space Mono",ui-monospace,monospace;color:#cdbcd6}.cab-led b{font:700 16px/1.25 "Space Mono",ui-monospace,monospace;color:var(--c);text-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:20px}.cab-led b.pre{color:#6ee7a0;text-shadow:none;font-size:14px}
+.cab-pan{display:grid;gap:12px;margin:12px 0}
+.cab-m{border-radius:20px;padding:12px 14px 14px;background:rgba(10,6,28,.42);border:1.5px solid rgba(196,167,255,.35);min-width:0;display:flex;flex-direction:column}
+.cab-m h3{display:flex;align-items:center;gap:9px;margin:0 0 10px;font:800 17px "Bricolage Grotesque",system-ui}
+.cab-l{flex:none;width:14px;height:14px;border-radius:50%;background:#6b2436;border:2px solid #c25a72;transition:background .2s,box-shadow .2s}.cab-m.ok .cab-l{background:#5cebc0;border-color:#c9ffef;box-shadow:0 0 12px #5cebc0}
+.cab-m p{margin:0;font-size:15px;line-height:1.4}.cab-m .q{opacity:.86}
+.cab-sw{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:18px;background:#0f0a22;border:2px solid #6d55b8;padding:4px}
+.cab-sw::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:13px;background:var(--c);opacity:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .2s,background .2s}
+.cab-sw.a::before,.cab-sw.b::before{opacity:1}.cab-sw.b::before{transform:translateX(100%)}
+.cab-sw button{position:relative;min-height:52px;border:0;background:none;border-radius:13px;font-weight:800;font-size:16px;padding:6px}.cab-sw button[aria-checked=true]{color:#1a1030}.cab-sw .g{display:block;font-size:24px;line-height:1.1}
+.cab-m1 .cab-sw button{min-height:84px}.cab-m1 .q{margin-top:10px}
+.cab-dial{position:relative;width:min(276px,100%);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#120b2b 58%,#2b1e5c 59%,#1b1240);border:3px solid #c8963a;box-sizing:border-box}
+.cab-pt{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;display:grid;place-items:center;font-size:21px;border:2px solid #6d55b8;background:#33235f;padding:0;transform:rotate(var(--a)) translateY(calc(var(--R)*-1)) rotate(calc(var(--a)*-1));transition:border-color .2s,box-shadow .2s,background .2s}
+.cab-dial{--R:107px}.cab-pt.no{opacity:.5;filter:grayscale(.8)}.cab-pt.ya{border-color:#6ee7a0;background:#1f4a3a}.cab-pt.on{border-color:#fff;background:color-mix(in srgb,var(--c) 45%,#1b1240);box-shadow:0 0 18px var(--c);opacity:1;filter:none}
+.cab-kn{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px;border-radius:50%;touch-action:none;cursor:grab;background:conic-gradient(from 20deg,#8a6424,#f2c14e,#a87c2c,#ffe08a,#8a6424,#f2c14e,#8a6424);border:3px solid #5a3f12;box-shadow:0 8px 20px rgba(0,0,0,.5);transition:transform .28s cubic-bezier(.3,1.3,.5,1)}.cab-kn:active{cursor:grabbing}
+.cab-kn::before{content:"";position:absolute;left:50%;top:7px;width:10px;height:34px;margin-left:-5px;border-radius:6px;background:#1a1030}.cab-kn::after{content:"";position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7b61cf,#33235f);border:2px solid #5a3f12}
+.cab-dial.vac .cab-kn{filter:grayscale(.7) brightness(.7);cursor:default}
+.cab-cap{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:12px;min-height:56px;text-align:center}.cab-cap b{display:block;font:800 17px/1.2 "Bricolage Grotesque",system-ui}.cab-cap span{font-size:14px;opacity:.88}
+.cab-ar{width:44px;height:44px;border-radius:50%;border:2px solid #6d55b8;background:#33235f;font-size:20px!important;padding:0}
+.cab-cel{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:4px 0 10px;padding:7px;border-radius:14px;background:#0a0714;border:2px solid #6b5520}
+.cab-cel i{height:34px;border-radius:7px;background:#1d1638;border:1.5px solid #41337a}.cab-cel i.hay{border-color:#5cebc0;border-style:dashed}.cab-cel i.on{background:linear-gradient(#a6ffe4,#2fbd92);border:1.5px solid #c9ffef;box-shadow:0 0 12px rgba(92,235,192,.6)}
+.cab-b{width:100%;min-height:48px;border-radius:14px;border:0;background:#5cebc0;color:#0b2a20!important;font-weight:800!important;font-size:16px!important;padding:8px 12px}.cab-b.ya{background:rgba(92,235,192,.16);color:#a6ffe4!important;cursor:default}
+.cab-tt{margin:14px 0 8px!important;font-weight:700}
+.cab-fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cab-f{border:2px solid #6d55b8;border-radius:14px;background:#0f0a22;padding:8px 4px;font-size:14px!important;font-weight:700!important;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:74px}
+.cab-f u{display:block;width:38px;height:20px;border-radius:99px;background:#3a2f63;position:relative;text-decoration:none}.cab-f u::before{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#b9aee0;transition:transform .2s}.cab-f[aria-pressed=true]{border-color:#5cebc0}.cab-f[aria-pressed=true] u{background:#2fbd92}.cab-f[aria-pressed=true] u::before{transform:translateX(18px);background:#fff}
+.cab-ac{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;text-align:center;margin:4px 0}.cab-ac .mt-l{margin:0 auto 6px}.cab-ac b,.cab-ac span{display:block}.cab-ac span{font-size:14px;opacity:.88}
+.cab-cm{margin:10px 0 12px!important;padding:9px 11px;border-radius:12px;background:rgba(110,231,160,.12);border:1px solid rgba(110,231,160,.4)}
+.cab-m3 .cab-sw{margin-top:12px}.cab-m3 .cab-sw{--c:#5cebc0}
+.cab-go{border-radius:20px;padding:12px 14px;background:#0f0a22;border:2px solid #6b5520}
+.cab-ms{margin:0 0 10px;text-align:center;font-weight:700;font-size:16px;min-height:22px}
+.cab-ri{position:relative;height:68px;border-radius:99px;background:repeating-linear-gradient(90deg,#1d1638 0 14px,#231b45 14px 28px);border:3px solid #6b5520;overflow:hidden;touch-action:pan-y}
+.cab-ri::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 55%,transparent));opacity:var(--f,0)}.cab[data-dir=p] .cab-ri::before{transform:scaleX(-1)}
+.cab-tx{position:absolute;inset:0;display:grid;place-items:center;font:800 16px "Bricolage Grotesque",system-ui;color:#cdbcd6;pointer-events:none;padding:0 12px 0 92px;text-align:center}.cab[data-dir=p] .cab-tx{padding:0 92px 0 12px}
+.cab-k{position:absolute;top:3px;left:3px;width:80px;height:56px;border-radius:99px;border:3px solid #5a3f12!important;background:linear-gradient(#8d86a8,#4b4568);font-size:24px!important;display:grid;place-items:center;transform:translateX(var(--x,0));touch-action:pan-y;padding:0}
+.cab[data-dir=p] .cab-k{left:auto;right:3px}.cab-k.sua{transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
+.cab.lista .cab-k{background:linear-gradient(#ffe9a8,#e5a52a);box-shadow:0 0 22px rgba(248,201,62,.7);animation:cabK 1.5s ease-in-out infinite}.cab.lista .cab-tx{color:#fff}.cab.lista .cab-go{border-color:#5cebc0}
+@keyframes cabK{50%{box-shadow:0 0 34px rgba(248,201,62,1)}}
+.cab-k.no{animation:cabNo .35s}@keyframes cabNo{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cab.va{animation:cabVa .12s linear infinite}@keyframes cabVa{0%{transform:translate(2px,-2px)}50%{transform:translate(-3px,2px)}100%{transform:translate(2px,2px)}}.cab.va .cab-est i{animation-duration:.35s!important;opacity:.95}
+.cab-bit{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px;padding:0 12px;font-size:14px}.cab-bit b{font:700 17px "Space Mono",ui-monospace,monospace;color:#f2c14e;margin-right:4px}.cab-man{margin-left:auto;min-height:44px;border-radius:99px;border:1.5px solid #c4a7ff;background:none;padding:6px 14px;font-weight:700!important}
+.cab-vj{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;padding:6px;border-radius:12px;background:#0a0714;border:2px solid #6b5520}.cab-vj i{height:14px;border-radius:5px;background:linear-gradient(#a6ffe4,#2fbd92)}.cab-vj i.ya{background:#2a2150}.cab-vj i.ac{box-shadow:0 0 10px #5cebc0}
+@media (min-width:860px){.cab-m1 .cab-sw{flex:1}.cab-m1 .cab-sw .g{font-size:46px;margin-bottom:8px}.cab-m1 .cab-sw button{font-size:18px}.cab{padding:16px}.cab-pan{grid-template-columns:minmax(0,1fr) 316px minmax(0,1.12fr)}.cab-win{height:204px}}
+@media (min-width:600px) and (max-width:859px){.cab-pan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cab-m1{grid-column:1/-1}.cab-m1 .cab-sw button{min-height:60px}}
+@media (max-width:560px){.cab{padding:9px;border-radius:24px}.cab-win{height:186px;padding:0 10px 14px;border-radius:20px 20px 30px 30px}.cab-esc{top:8px;width:84px;height:84px;margin-left:-42px;font-size:46px}.cab-esc .mt-maq{width:82px;height:82px}.cab-led{padding:8px 10px;gap:3px 9px}.cab-led b{font-size:14px}.cab-m1 .cab-sw button{min-height:66px}}
+@media (max-width:350px){.cab-dial{width:248px;--R:95px}.cab-pt{width:42px;height:42px;margin:-21px}.cab-kn{width:112px;height:112px;margin:-56px}}
+@media (prefers-reduced-motion:reduce){.cab,.cab *{animation:none!important;transition:none!important}.cab-est i{width:3px!important;height:3px!important}}
+.pg.mt:has(.cab){max-width:1000px}
 
 .mt-rv{display:grid;place-items:center;margin-bottom:8px}.mt-rv .mt-clock{width:120px;height:120px}
 /* 🕰️ dibujo de la máquina del tiempo */
@@ -27232,7 +27289,7 @@ window.LQENav=(function(){
     let gT=null, gIO=null, pill=null; const notasPrev={};   // vista previa del maestro: se cuentan por fecha simulada y no se guardan
     function notasN(sube){ const k=songKey(songCfg());
       if(teacher()){ const p=k+'|'+dayStr(); if(sube) notasPrev[p]=(notasPrev[p]||0)+1; return notasPrev[p]||0; }
-      const s=pnRead('lqe_notas'), n=(s&&s.k===k?+s.n||0:0)+(sube?1:0); if(sube) try{ localStorage.setItem('lqe_notas',JSON.stringify({k,n})); }catch(e){} return n; }
+      const s=pnRead('lqe_guia_cancion'), n=(s&&s.k===k?+s.n||0:0)+(sube?1:0); if(sube) try{ localStorage.setItem('lqe_guia_cancion',JSON.stringify({k,n})); }catch(e){} return n; }
     function guiaStop(){ clearInterval(gT); gT=null; if(gIO){ gIO.disconnect(); gIO=null; } if(pill){ pill.remove(); pill=null; } document.querySelectorAll('.afx-gcapa').forEach(n=>n.remove()); }
     function guia(root){
       guiaStop(); const el=root.querySelector('[data-roc-guia]'); if(!el||reduce()||dayStr()<NOTAS_DESDE||notasN()>=NOTAS_N) return;
@@ -27862,7 +27919,7 @@ window.LQENav=(function(){
     if(!mtOpen()){ app.innerHTML=`<div class="pg mt">${pgHead('🎁','Sorpresa','Todavía no se puede abrir.')}<div class="pnt-card"><p>${today()<31?'Se abre el <b>31 de diciembre</b>, cuando completes la puerta 31 de tu calendario.':'Completa las puertas 1 a 25 y la <b>puerta 31</b> de tu calendario para descubrirla.'}</p><a class="nav-btn" href="#/adviento">Ver mi calendario →</a></div></div>`; wireStrip(app); return; }
     const head=pgHead('🕰️','La máquina del tiempo','Viaja al pasado para reparar tus errores o al futuro para cumplir tus propósitos.');
     app.innerHTML=`<div class="pg mt">${head}<div data-mt-body><div class="pnt-card"><p>Encendiendo la máquina…</p></div></div></div>`;
-    mtCola(); Promise.all([mtPull(),futPull()]).finally(()=>{ if(location.hash.replace(/^#\/?/,'')==='maquina')mtHome(); });
+    mtCola(); Promise.all([mtPull(),futPull()]).finally(()=>{ if(location.hash.replace(/^#\/?/,'')==='maquina'){ cabReset(); mtHome(); } });
   }
   /* la máquina se abre con la puerta 31 (y las 25 del calendario). Del Gran Premio al 31 se ve como «Sorpresa» con candado. */
   const mtOpen=()=>allOpen()||hitoOk(load(),'maleta');
@@ -27875,39 +27932,125 @@ window.LQENav=(function(){
       <span class="pn-ms-msg">${full?`Tienes <b>${n} errores</b> para reparar en el pasado.`:s.c.length<FUT_N?'Elige tus <b>12 propósitos</b> para viajar al futuro.':q?`Te ${q===1?'falta <b>1 propósito':`faltan <b>${q} propósitos`}</b> por cumplir en el futuro.`:'¡Cumpliste tus <b>12 propósitos</b>! 🥂'}</span>
       <span class="pn-ms-go"><small>${v} ${v===1?'viaje hecho':'viajes hechos'}</small><span class="pn-ms-btn">Viajar →</span></span></span></a>`; }
   function mtTank(n){ return `<div class="mt-tank" role="img" aria-label="Combustible: ${Math.min(n,MT_VIAJE)} de ${MT_VIAJE} errores"><span style="width:${Math.min(100,n/MT_VIAJE*100)}%"></span></div>`; }
+  /* 🕹️ LA CABINA: el alumno configura su viaje (dirección → destino → preparación) y jala la palanca.
+     Pasado: la perilla elige la época, el combustible son sus errores y las herramientas deciden cómo los repara.
+     Futuro: la perilla tiene sus 12 propósitos; confirma que ya lo cumplió en la vida real y viaja a contarlo. */
+  let CAB={dir:'',i:-1,ang:0,act:0,ok:false,fmt:{elige:1,escribe:1,cual:1}};
+  const cabReset=(dir,i)=>{ CAB={dir:dir||'',i:i==null?-1:i,ang:0,act:0,ok:false,fmt:CAB.fmt}; };
+  const CAB_F=[['elige','👆','Elegir'],['escribe','✍️','Escribir'],['cual','🔍','Detectar']];
+  const CAB_M=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  const cabDia=n=>{ const p=new Date(Date.parse(dayStr())+n*864e5).toISOString().slice(0,10).split('-'); return `${+p[2]} ${CAB_M[p[1]-1]} ${p[0]}`; };
+  function cabSon(f,d,v){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); bell(actx.currentTime+.01,f,d,v); }catch(e){} }
+  function cabItems(){
+    if(CAB.dir==='p'){ const L=mtListos(), n=L.length, lleno=n>=MT_VIAJE, N=mtNotas();
+      const ep=['mes','sem','ayer','hoy'].map(k=>{ const d=MT_DEST.find(x=>x.k===k), c=L.filter(x=>d.f(mtAgo(x))).length;
+        return {k,ic:d.ic,t:d.t,s:lleno&&c?`${c} ${c===1?'error':'errores'}`:d.s,n:c,no:!lleno||!c,why:!lleno?`🔒 Este destino se activa con el tanque lleno: ${MT_VIAJE} errores. Tienes ${n}.${n?' Mientras, haz un viaje corto 🎲':''}`:'No tienes errores pendientes de esa época. ¡Bien hecho! Gira la perilla a otro destino.',
+          led:k==='mes'?'ANTES DEL '+cabDia(-7):k==='sem'?cabDia(-7).replace(/ \d+$/,'')+' – '+cabDia(-2):cabDia(k==='ayer'?-1:0)}; });
+      ep.push({k:'todo',ic:'🎲',t:lleno?'Viaje sorpresa':'Viaje corto',s:n?`${n} ${n===1?'error':'errores'} de todas las épocas`:'De todas las épocas',n,no:!n,why:'¡Casi no te equivocas! La máquina descansa. Cada error que cometes en LQE la carga.',led:'¿? ¿?? ????'});
+      if(N.length) ep.push({k:'act',ic:'📚',t:'Tus clases',s:`${N.length} ${N.length===1?'actividad':'actividades'} para mejorar`,N,led:'TUS CLASES'});
+      return ep; }
+    if(CAB.dir==='f'){ const s=futLoad(); if(s.c.length<FUT_N) return [];
+      return s.c.map(id=>{ const f=futBy(id), r=s.r[id]; return {k:id,ic:f.ic,t:f.t,s:r?'✅ Completado':'Disponible',ya:!!r,led:r?'COMPLETADO':'MUY PRONTO',r}; }); }
+    return []; }
   function mtHome(){
     const body=app.querySelector('[data-mt-body]'); if(!body) return; window.scrollTo(0,0);
-    const m=mtLoad(), n=mtListos().length, s=futLoad(), d=futDone(s).length, v=(m.v||0)+d;
-    body.innerHTML=`<div class="mt-hero">${MT_MAQ}<div class="mt-bit"><div><b>${v}</b><span>${v===1?'viaje hecho':'viajes hechos'}</span></div><div><b>${m.rep||0}</b><span>${m.rep===1?'error reparado':'errores reparados'}</span></div><div><b>${m.far||0}</b><span>${m.far===1?'día':'días'}: tu viaje más lejano</span></div></div></div>
-      <div class="pnt-k mt-k">¿A dónde quieres viajar?</div>
-      <div class="mt-two"><button type="button" class="mt-d${n?'':' off'}" data-mt-dir="p" style="--c:#7ee8fa"><span class="mt-d-i">⏪</span><b>Viajes al pasado</b><small>Repara tus errores</small>${mtTank(n)}<em>${n>=MT_VIAJE?'⛽ ¡Tanque lleno!':`⛽ ${n} de ${MT_VIAJE} errores`}</em>${n&&n<MT_VIAJE?'<em>✅ Viaje corto disponible</em>':''}</button>
-        <button type="button" class="mt-d" data-mt-dir="f" style="--c:#f8c93e"><span class="mt-d-i">⏩</span><b>Viajes al futuro</b><small>Cumple tus propósitos</small><em>✅ Siempre disponibles</em><em>${s.c.length<FUT_N?'🍇 Elige tus 12 propósitos':`🍇 ${d} de ${FUT_N} completados`}</em></button></div>`;
-    body.querySelectorAll('[data-mt-dir]').forEach(b=>b.addEventListener('click',()=>b.dataset.mtDir==='p'?mtPast():mtFut()));
-  }
-  function mtPast(){
-    const body=app.querySelector('[data-mt-body]'); if(!body) return; window.scrollTo(0,0);
-    const L=mtListos(), n=L.length, lleno=n>=MT_VIAJE, cnt=d=>L.filter(x=>d.f(mtAgo(x))).length, N=mtNotas();
-    body.innerHTML=`<button type="button" class="nav-btn-ghost mt-bk" data-mt-home>← Pasado o futuro</button>
-      <div class="pnt-card"><div class="pnt-k">⛽ Combustible</div>${mtTank(n)}<p class="mt-note">${lleno?`<b>¡Tanque lleno!</b> Tienes ${n} errores para reparar. Elige tu destino.`:n?`Tienes ${n} de ${MT_VIAJE} errores. Ya puedes hacer un viaje corto. Con el tanque lleno se activan todos los destinos.`:'¡Casi no te equivocas! La máquina descansa. Cada error que cometes en LQE la carga.'}</p>
-        ${!lleno&&n?`<button type="button" class="nav-btn" data-mt-go="todo">Hacer un viaje corto (${n} ${n===1?'error':'errores'})</button>`:''}</div>
-      ${lleno?`<div class="mt-dest">${MT_DEST.map(d=>{ const k=cnt(d); return `<button type="button" class="mt-d" data-mt-go="${d.k}" style="--c:${d.c}"${k?'':' disabled'}><span class="mt-d-i">${d.ic}</span><b>${d.t}</b><small>${d.s}</small><em>${k?k+(k===1?' error':' errores'):'nada pendiente'}</em></button>`; }).join('')}</div>
-      <button type="button" class="idt-go mt-rnd" data-mt-go="todo">🎲 Viaje sorpresa (de todas las épocas)</button>`:''}
-      ${N.length?`<div class="pnt-card"><div class="pnt-k">🧩 Actividades para volver a hacer</div><p class="mt-note">Tus actividades de clase con calificación menor a 90. Viaja a cada una y súbela.</p>
-        ${N.map(x=>`<button type="button" class="mt-act" data-mt-tp="${h(x.tp)}" data-mt-si="${x.si}"><span class="mt-l" style="--c:${x.p>=80?'#67e8f9':x.p>=70?'#e2a24c':'#f472b6'}">${h(x.l||'')}</span><span><b>${h(x.n)}</b><small>${h(x.tt)}</small></span><i>Viajar →</i></button>`).join('')}</div>`:''}
-      <div class="pnt-card mt-how"><div class="pnt-k">¿Cómo funciona?</div><p>Tus errores de las clases, el Gimnasio, el Taller, el Acelerador, el calendario, las posadas y los retos llegan aquí. En cada viaje los practicas de otra forma. Si contestas bien un error en dos días distintos, ¡queda reparado!</p></div>`;
-    body.querySelector('[data-mt-home]').addEventListener('click',mtHome);
-    body.querySelectorAll('[data-mt-go]').forEach(b=>b.addEventListener('click',()=>mtTravel(b.dataset.mtGo)));
-    body.querySelectorAll('[data-mt-tp]').forEach(b=>b.addEventListener('click',()=>{ try{ sessionStorage.setItem('lqe_mt_sec',b.dataset.mtSi); }catch(e){} location.hash='#/'+b.dataset.mtTp; }));
+    const m=mtLoad(), d=futDone(futLoad()).length, v=(m.v||0)+d, R=Math.random;
+    body.innerHTML=`<div class="cab" data-dir="${CAB.dir}">
+      <div class="cab-win"><div class="cab-est" aria-hidden="true">${Array.from({length:26},()=>`<i style="top:${(R()*94).toFixed(1)}%;left:${(R()*100).toFixed(1)}%;--w:${Math.round(20+R()*70)}px;--t:${(2.4+R()*4).toFixed(2)}s;--r:${(-R()*6).toFixed(2)}s"></i>`).join('')}</div><div class="cab-esc" data-cab-esc aria-hidden="true"></div>
+        <div class="cab-led"><small>DESTINO</small><b data-cab-led></b><small>PRESENTE</small><b class="pre">${cabDia(0)}</b></div></div>
+      <div class="cab-pan">
+        <section class="cab-m cab-m1"><h3><i class="cab-l"></i>1. Dirección</h3><div class="cab-sw" role="radiogroup" aria-label="Dirección del viaje"><button type="button" role="radio" data-cab-dir="p"><span class="g">⏪</span>Pasado</button><button type="button" role="radio" data-cab-dir="f"><span class="g">⏩</span>Futuro</button></div><p class="q" data-cab-dq></p></section>
+        <section class="cab-m cab-m2"><h3><i class="cab-l"></i>2. Destino</h3><div data-cab-m2></div></section>
+        <section class="cab-m cab-m3"><h3><i class="cab-l"></i><span data-cab-t3></span></h3><div data-cab-m3></div></section></div>
+      <div class="cab-go"><p class="cab-ms" data-cab-ms role="status"></p><div class="cab-ri" data-cab-ri><span class="cab-tx" data-cab-tx></span><button type="button" class="cab-k" data-cab-k aria-label="Jalar la palanca y viajar"></button></div></div>
+      <div class="cab-bit"><span><b>${v}</b>${v===1?'viaje':'viajes'}</span><span><b>${m.rep||0}</b>${m.rep===1?'error reparado':'errores reparados'}</span><span><b>${m.far||0}</b>${m.far===1?'día':'días'}: el viaje más lejano</span><button type="button" class="cab-man" data-cab-man>📖 Manual</button></div></div>`;
+    const cab=body.querySelector('.cab'), $=s=>body.querySelector(s);
+    let I=[];
+    const cur=()=>I[CAB.i], lista=()=>{ const x=cur(); return !!(x&&!x.no&&!x.ya&&CAB.ok); };
+    /* luces, pantalla y palanca */
+    const luces=()=>{ const x=cur(), L=lista(), p=CAB.dir==='p';
+      $('.cab-m1').classList.toggle('ok',!!CAB.dir); $('.cab-m2').classList.toggle('ok',!!x&&!x.no); $('.cab-m3').classList.toggle('ok',L||!!(x&&x.ya)); cab.classList.toggle('lista',L);
+      $('[data-cab-k]').textContent=p?'⏪':CAB.dir?'⏩':'🔒'; $('[data-cab-k]').setAttribute('aria-disabled',!L);
+      $('[data-cab-tx]').textContent=L?(p?'← Jala la palanca':'Jala la palanca →'):'';
+      $('[data-cab-ms]').textContent=L?'¡Máquina lista! Jala la palanca para viajar.':!CAB.dir?'La máquina está apagada. Elige una dirección.':CAB.dir==='f'&&!I.length?'Primero carga tus 12 propósitos.':!x?'Gira la perilla para elegir tu destino.':x.ya?'Ese viaje ya lo hiciste. Elige otro destino.':x.no?'Ese destino no está disponible.':p?'Falta cargar el combustible.':'Falta confirmar tu propósito.'; };
+    const baja=()=>{ if(innerWidth<600&&lista()) $('.cab-go').scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'}); };   // celular: la palanca queda a la vista
+    let ledT=null;
+    const pantalla=()=>{ const x=cur(), led=$('[data-cab-led]'), esc=$('[data-cab-esc]'), fin=x?(CAB.dir==='f'?x.t.toUpperCase():x.k==='act'?'TUS CLASES':x.led):CAB.dir?'– – – – –':'APAGADA';
+      esc.innerHTML=x?x.ic:MT_MAQ; esc.classList.remove('pop'); void esc.offsetWidth; esc.classList.add('pop'); led.title=fin; clearInterval(ledT);
+      if(reduceMotion()||!x){ led.textContent=fin; return; }
+      let k=0; const AB='0123456789ABCDEFXYZ#'; ledT=setInterval(()=>{ k+=2; led.textContent=fin.slice(0,k)+[...fin.slice(k)].map(c=>c===' '?' ':AB[Math.floor(Math.random()*AB.length)]).join(''); if(k>=fin.length) clearInterval(ledT); },32); };
+    /* 3 · preparar la máquina */
+    const m3=()=>{ const x=cur(), T=$('[data-cab-t3]'), b=$('[data-cab-m3]'), p=CAB.dir==='p';
+      T.textContent=!x?'3. Preparación':x.k==='act'?'3. Actividad':p?'3. Combustible':'3. Tu propósito';
+      if(!x){ b.innerHTML=`<p class="q">${CAB.dir?'Elige un destino y aquí preparas la máquina para llegar.':'Los controles se encienden cuando eliges una dirección.'}</p>`; return; }
+      if(x.k==='act'){ const N=x.N, a=N[CAB.act=(CAB.act+N.length)%N.length]; CAB.ok=true;
+        b.innerHTML=`<p class="q">Tienen calificación menor a 90. Viaja a una y súbela.</p><div class="cab-ac"><button type="button" class="cab-ar" data-ac="-1" aria-label="Actividad anterior">‹</button><div aria-live="polite"><i class="mt-l" style="--c:${a.p>=80?'#67e8f9':a.p>=70?'#e2a24c':'#f472b6'};font-style:normal">${h(a.l||'')}</i><b>${h(a.n)}</b><span>${h(a.tt)}</span><span>${CAB.act+1} de ${N.length}</span></div><button type="button" class="cab-ar" data-ac="1" aria-label="Actividad siguiente">›</button></div>`;
+        b.querySelectorAll('[data-ac]').forEach(z=>z.addEventListener('click',()=>{ CAB.act+=+z.dataset.ac; cabSon(1400,.08,.05); m3(); b.querySelector(`[data-ac="${z.dataset.ac}"]`).focus(); })); return; }
+      if(x.no){ b.innerHTML=p?`${cel(Math.min(mtListos().length,MT_VIAJE),0)}<p>${h(x.why)}</p>`:`<p>${h(x.why||'')}</p>`; return; }
+      if(p){ const c=Math.min(x.n,MT_VIAJE);
+        b.innerHTML=`${cel(c,CAB.ok?c:0)}<button type="button" class="cab-b${CAB.ok?' ya':''}" data-cab-fuel>${CAB.ok?`✅ ${c} ${c===1?'error cargado':'errores cargados'}`:`⛽ Cargar ${c} ${c===1?'error':'errores'}`}</button>
+          <p class="cab-tt">¿Cómo los quieres reparar?</p><div class="cab-fs">${CAB_F.map(([k,ic,t])=>`<button type="button" class="cab-f" data-cab-f="${k}" aria-pressed="${!!CAB.fmt[k]}"><span>${ic}<br>${t}</span><u></u></button>`).join('')}</div>`;
+        b.querySelector('[data-cab-fuel]').addEventListener('click',e=>{ if(CAB.ok||e.currentTarget.dataset.on) return; const bt=e.currentTarget, C=[...b.querySelectorAll('.cab-cel i')], yo=CAB.i; bt.dataset.on='1'; bt.textContent='Cargando…';
+          const paso=reduceMotion()?0:110; for(let j=0;j<c;j++) setTimeout(()=>{ if(!bt.isConnected) return; C[j].classList.add('on'); cabSon(520+j*90,.25,.09); },paso*j);
+          setTimeout(()=>{ if(!bt.isConnected||CAB.i!==yo) return; CAB.ok=true; bt.classList.add('ya'); bt.textContent=`✅ ${c} ${c===1?'error cargado':'errores cargados'}`; luces(); baja(); },paso*c+120); });
+        b.querySelectorAll('[data-cab-f]').forEach(z=>z.addEventListener('click',()=>{ const k=z.dataset.cabF, on=CAB_F.filter(q=>CAB.fmt[q[0]]).length; if(CAB.fmt[k]&&on===1){ $('[data-cab-ms]').textContent='Deja encendida al menos una herramienta.'; return; }
+          CAB.fmt[k]=CAB.fmt[k]?0:1; z.setAttribute('aria-pressed',!!CAB.fmt[k]); cabSon(CAB.fmt[k]?1200:700,.1,.06); luces(); }));
+        return; }
+      const c=(bellNotif||{})['fut_'+x.k];
+      if(x.ya){ b.innerHTML=`<p>✅ Cumpliste este propósito.</p>${c&&c.s?`<p class="cab-cm">💬 Tu maestro: ${h(c.s)}</p>`:'<p class="q" style="margin-bottom:12px">Tu maestro tiene tu reporte.</p>'}<button type="button" class="cab-b" data-cab-ver>Ver mi reporte</button>`; b.querySelector('[data-cab-ver]').addEventListener('click',()=>futVer(x.k)); return; }
+      b.innerHTML=`<p><b>${x.ic} ${h(x.t)}</b></p><p class="q" style="margin-top:6px">${(futLoad().dr[x.k]||[]).some(Boolean)?'Tienes un reporte a medias. Viaja para terminarlo.':'Primero cumple tu propósito en la vida real. Después viaja y cuéntale a tu maestro cómo te fue.'}</p>
+        <div class="cab-sw ${CAB.ok?'b':'a'}" role="radiogroup" aria-label="¿Ya cumpliste este propósito?"><button type="button" role="radio" data-cab-ok="0" aria-checked="${!CAB.ok}">Todavía no</button><button type="button" role="radio" data-cab-ok="1" aria-checked="${CAB.ok}">¡Ya lo hice!</button></div>`;
+      b.querySelectorAll('[data-cab-ok]').forEach(z=>z.addEventListener('click',()=>{ CAB.ok=z.dataset.cabOk==='1'; const w=b.querySelector('.cab-sw'); w.classList.toggle('b',CAB.ok); w.classList.toggle('a',!CAB.ok); b.querySelectorAll('[data-cab-ok]').forEach(q=>q.setAttribute('aria-checked',q===z)); cabSon(CAB.ok?1046:523,.3,.09); luces(); if(CAB.ok) baja(); })); };
+    const cel=(hay,on)=>`<div class="cab-cel" role="img" aria-label="Combustible: ${hay} de ${MT_VIAJE} errores">${Array.from({length:MT_VIAJE},(_,j)=>`<i class="${j<on?'on':j<hay?'hay':''}"></i>`).join('')}</div>`;
+    /* 2 · la perilla */
+    const elige=(i,quieto)=>{ const n=I.length; if(!n) return; i=(i%n+n)%n; if(i===CAB.i) return; const a=i*360/n; let d=((a-CAB.ang)%360+540)%360-180; CAB.ang+=d; CAB.i=i; CAB.ok=false; CAB.act=0;
+      const x=cur(); if(CAB.dir==='f'&&!x.ya&&(futLoad().dr[x.k]||[]).some(Boolean)) CAB.ok=true; if(!quieto) cabSon(1500,.06,.06); gira(); pantalla(); m3(); luces(); };
+    const gira=()=>{ const kn=$('[data-cab-kn]'), x=cur(); if(!kn) return; kn.style.transform=`rotate(${CAB.ang}deg)`; body.querySelectorAll('[data-cab-pt]').forEach((b,j)=>{ b.classList.toggle('on',j===CAB.i); b.setAttribute('aria-pressed',j===CAB.i); });
+      kn.setAttribute('aria-valuenow',CAB.i+1); kn.setAttribute('aria-valuetext',x?`${x.t}. ${x.s}`:'Sin destino'); $('[data-cab-cap]').innerHTML=x?`<b>${h(x.t)}</b><span>${h(x.s)}</span>`:'<span>Gira la perilla o toca un destino</span>'; };
+    const m2=()=>{ const b=$('[data-cab-m2]'); I=cabItems(); const n=I.length; if(CAB.i>=n) CAB.i=-1;
+      if(CAB.dir==='f'&&!n){ b.innerHTML=`<p style="margin-bottom:12px">🍇 La máquina necesita tus 12 propósitos. Cada uno será un destino en la perilla.</p><button type="button" class="cab-b" data-cab-uvas>Elegir mis 12 propósitos</button>`; b.querySelector('[data-cab-uvas]').addEventListener('click',mtFut); return; }
+      b.innerHTML=`<div class="cab-dial${n?'':' vac'}">${I.map((x,j)=>`<button type="button" class="cab-pt${x.no?' no':''}${x.ya?' ya':''}" data-cab-pt="${j}" style="--a:${j*360/n}deg" aria-label="${h(x.t)}. ${h(x.s)}">${x.ic}</button>`).join('')}<div class="cab-kn" data-cab-kn${n?` role="slider" tabindex="0" aria-label="Perilla de destinos" aria-valuemin="1" aria-valuemax="${n}"`:''}></div></div>
+        ${n?`<div class="cab-cap"><button type="button" class="cab-ar" data-cab-ar="-1" aria-label="Destino anterior">‹</button><div data-cab-cap></div><button type="button" class="cab-ar" data-cab-ar="1" aria-label="Destino siguiente">›</button></div>`:''}`;
+      if(!n) return; if(CAB.i>=0) CAB.ang=CAB.i*360/n; gira();
+      b.querySelectorAll('[data-cab-pt]').forEach(z=>z.addEventListener('click',()=>elige(+z.dataset.cabPt)));
+      b.querySelectorAll('[data-cab-ar]').forEach(z=>z.addEventListener('click',()=>elige(CAB.i<0?0:CAB.i+ +z.dataset.cabAr)));
+      const kn=$('[data-cab-kn]'); let on=false, a0=0;
+      const ang=e=>{ const r=kn.parentElement.getBoundingClientRect(); return Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI; };
+      kn.addEventListener('pointerdown',e=>{ on=true; a0=ang(e)-CAB.ang; try{ kn.setPointerCapture(e.pointerId); }catch(_){} });
+      kn.addEventListener('pointermove',e=>{ if(!on) return; const a=ang(e)-a0; elige(Math.round(a/(360/n))); });
+      ['pointerup','pointercancel'].forEach(t=>kn.addEventListener(t,()=>{ on=false; }));
+      kn.addEventListener('keydown',e=>{ const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key]; if(d){ e.preventDefault(); elige(CAB.i<0?0:CAB.i+d); } }); };
+    /* 1 · dirección */
+    const dir=()=>{ cab.dataset.dir=CAB.dir; const w=$('.cab-m1 .cab-sw'); w.classList.toggle('a',CAB.dir==='p'); w.classList.toggle('b',CAB.dir==='f'); body.querySelectorAll('[data-cab-dir]').forEach(b=>b.setAttribute('aria-checked',b.dataset.cabDir===CAB.dir));
+      const n=mtListos().length, s=futLoad(); $('[data-cab-dq]').textContent=CAB.dir==='p'?(n>=MT_VIAJE?`Repara tus errores. ¡Tanque lleno! Tienes ${n}.`:`Repara tus errores. Tienes ${n} de ${MT_VIAJE} para llenar el tanque.`):CAB.dir==='f'?`Cumple tus propósitos. Llevas ${futDone(s).length} de ${FUT_N}.`:'¿Reparas tus errores en el pasado o cumples tus propósitos en el futuro?';
+      m2(); m3(); pantalla(); luces(); pone(0); };
+    body.querySelectorAll('[data-cab-dir]').forEach(b=>b.addEventListener('click',()=>{ if(CAB.dir===b.dataset.cabDir) return; const nada=!CAB.dir; cabReset(b.dataset.cabDir); cabSon(CAB.dir==='p'?392:587,.5,.12); if(nada) setTimeout(()=>cabSon(784,.6,.1),120); dir();
+      if(innerWidth<600) $('.cab-m2').scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'}); }));
+    /* la palanca: se jala hacia el pasado (izquierda) o hacia el futuro (derecha); también con un toque o Enter */
+    const k=$('[data-cab-k]'), ri=$('[data-cab-ri]'); let arr=null, f=0, yendo=false, movio=false;
+    const largo=()=>ri.clientWidth-k.offsetWidth-6, pone=v=>{ f=v; k.style.setProperty('--x',(CAB.dir==='p'?-1:1)*v*largo()+'px'); ri.style.setProperty('--f',v); };
+    const niega=()=>{ k.classList.remove('no'); void k.offsetWidth; k.classList.add('no'); cabSon(196,.25,.12); luces(); const x=cur(), t=!CAB.dir?'.cab-m1':!x||x.no||x.ya?'.cab-m2':'.cab-m3'; const el=$(t), r=el.getBoundingClientRect(); if(r.top<60||r.bottom>innerHeight) el.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'}); };
+    const viaja=()=>{ if(yendo) return; yendo=true; const x=cur(); k.classList.add('sua'); pone(1); cab.classList.add('va'); [0,1,2,3,4,5].forEach(j=>setTimeout(()=>cabSon(262*Math.pow(1.26,j),.3,.1),j*85));
+      setTimeout(()=>{ if(!cab.isConnected) return;
+        if(CAB.dir==='f') mtWarp('tu futuro',()=>futForm(x.k));
+        else if(x.k==='act'){ const a=x.N[CAB.act]; mtWarp('tus clases',()=>{ try{ sessionStorage.setItem('lqe_mt_sec',a.si); }catch(e){} location.hash='#/'+a.tp; }); }
+        else mtTravel(x.k,Object.assign({},CAB.fmt)); },reduceMotion()?0:620); };
+    k.addEventListener('pointerdown',e=>{ movio=false; if(!lista()||yendo) return; arr=e.clientX; k.classList.remove('sua'); try{ k.setPointerCapture(e.pointerId); }catch(_){} });
+    k.addEventListener('pointermove',e=>{ if(arr==null) return; const d=(e.clientX-arr)*(CAB.dir==='p'?-1:1); if(Math.abs(d)>6) movio=true; pone(Math.max(0,Math.min(1,d/largo()))); });
+    ['pointerup','pointercancel'].forEach(t=>k.addEventListener(t,()=>{ if(arr==null) return; arr=null; k.classList.add('sua'); if(movio){ if(f>.72&&t==='pointerup') viaja(); else pone(0); } }));
+    k.addEventListener('click',()=>{ if(movio){ movio=false; return; } lista()?viaja():niega(); });
+    $('[data-cab-man]').addEventListener('click',()=>overlay(`<div class="nav-ff-ico">📖</div><h2 class="nav-ff-t">Manual de la máquina</h2><div class="fu-ver"><p><b>⏪ Pasado:</b> tus errores de las clases, el Gimnasio, el Taller, el Acelerador, el calendario, las posadas y los retos son el combustible. Con ${MT_VIAJE} errores se llena el tanque y se activan todas las épocas. Con menos, puedes hacer un viaje corto.</p><p><b>🔧 Reparar:</b> si contestas bien un error en dos días distintos, queda reparado.</p><p><b>⏩ Futuro:</b> cada propósito es un destino. Cúmplelo en la vida real, viaja y cuéntale a tu maestro cómo te fue.</p></div><div class="nav-ff-btns"><button class="nav-btn" data-nav-close>Entendido</button></div>`,'nav-rw'));
+    dir();
   }
   function mtWarp(dest,then){
     const o=document.createElement('div'); o.className='mt-warp'; o.innerHTML=`<div class="mt-warp-r"></div><div class="mt-warp-r r2"></div><div class="mt-warp-r r3"></div>${MT_MAQ}<b>Viajando a: ${h(dest)}…</b>`;
     document.body.appendChild(o); try{ const a=azAudio(); [0,.12,.24,.36].forEach((t,i)=>azSonaja(a,a.currentTime+t,.08+i*.02)); }catch(e){}
     setTimeout(()=>{ o.classList.add('out'); then(); setTimeout(()=>o.remove(),500); },1300);
   }
-  function mtTravel(k){
+  function mtTravel(k,fmt){
     const d=MT_DEST.find(x=>x.k===k), P=mtPend().filter(x=>mtFormats(x).length&&(!d||d.f(mtAgo(x))));
     const pick=P.sort(()=>Math.random()-.5).slice(0,MT_VIAJE); if(!pick.length) return;
-    mtWarp(d?d.t:'todas las épocas',()=>mtRun(pick,d));
+    mtWarp(d?d.t:'todas las épocas',()=>mtRun(pick,d,fmt));
   }
   function mtIA(){ let s={}; try{ s=JSON.parse(localStorage.getItem('lqe_mt_ia')||'{}')||{}; }catch(e){} if(s.d!==dayStr()) s={d:dayStr(),n:0}; return s; }
   async function mtExplain(x,w,el){
@@ -27921,16 +28064,16 @@ window.LQENav=(function(){
       el.innerHTML=`<p class="mt-ia">🤖 ${h(t||('No pude explicarlo ahora ('+(j&&j.error||'respuesta vacía')+').'))}</p>`; }
     catch(e){ el.innerHTML='<p class="mt-ia">🤖 Sin conexión. Inténtalo más tarde.</p>'; }
   }
-  function mtRun(items,dest){
+  function mtRun(items,dest,fmt){
     const body=app.querySelector('[data-mt-body]'); if(!body) return; let i=0, bien=0, rep=0; window.scrollTo(0,0);
-    const show=()=>{ const x=items[i], F=mtFormats(x), f=F[((x.n||1)+(x.ok||[]).length+i)%F.length], blank=x.q.split('___');
+    const show=()=>{ const x=items[i], F0=mtFormats(x), F1=fmt?F0.filter(k=>fmt[k]):F0, F=F1.length?F1:F0, f=F[((x.n||1)+(x.ok||[]).length+i)%F.length], blank=x.q.split('___');
       const fill=a=>h(blank[0])+`<b class="mt-fill">${h(a)}</b>`+h(blank.slice(1).join('___'));
       let ui='';
       if(f==='elige') ui=`<div class="pnt-q">${h(x.q)}</div><div class="pnt-opts">${x.o.slice().sort(()=>Math.random()-.5).map(o=>`<button class="pnt-o" type="button" data-v="${h(o)}">${h(o)}</button>`).join('')}</div>`;
       else if(f==='escribe') ui=`<div class="mt-fmt">✍️ Ahora escríbelo tú</div><div class="pnt-q">${h(blank[0])}<input class="mt-in" data-mt-in autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tu respuesta">${h(blank.slice(1).join('___'))}</div><button type="button" class="nav-btn" data-mt-chk>Comprobar</button>`;
       else { const wr=(x.o||[]).filter(o=>mtNorm(o)!==mtNorm(x.a)); const bad=wr.length?(x.w&&wr.some(o=>mtNorm(o)===mtNorm(x.w))?x.w:wr[Math.floor(Math.random()*wr.length)]):x.w;
         ui=`<div class="mt-fmt">🔍 ¿Cuál oración está bien?</div><div class="mt-cual">${[[x.a,1],[bad,0]].sort(()=>Math.random()-.5).map(([v,ok])=>`<button type="button" class="pnt-o mt-or" data-v="${h(v)}">${fill(v)}</button>`).join('')}</div>`; }
-      body.innerHTML=`<div class="mt-trip"><span>${dest?dest.ic+' '+h(dest.t):'🎲 Viaje sorpresa'}</span><span>${i+1} / ${items.length}</span></div><div class="idr-prog"><span style="width:${i/items.length*100}%"></span></div>
+      body.innerHTML=`<div class="mt-trip"><span>${dest?dest.ic+' '+h(dest.t):'🎲 Viaje sorpresa'}</span><span>${i+1} / ${items.length}</span></div><div class="cab-vj" aria-hidden="true">${items.map((_,q)=>`<i class="${q<i?'ya':q===i?'ac':''}"></i>`).join('')}</div>
         <div class="pnt-card mt-card"><div class="mt-when">${{clase:'📚 De tus clases',calendario:'🎄 Del calendario',posada:'🪅 De las posadas',reto:'⚔️ De un reto',gym:'🏋️ Del Gimnasio',taller:'🖐️ Del Taller',acel:'🚀 Del Acelerador'}[x.s]||'📚'} · te equivocaste ${x.n>1?x.n+' veces':'una vez'}${(x.ok||[]).length?' · ✅ ya lo contestaste bien otro día':''}</div>${ui}<div class="pnt-fb" data-mt-fb aria-live="polite"></div><div data-mt-ia></div><div class="mt-nx" data-mt-nx></div></div>`;
       const fb=body.querySelector('[data-mt-fb]'), nx=body.querySelector('[data-mt-nx]');
       const judge=(ok,w,casi)=>{ const m=mtLoad(), it=m.it[x.id]; let fixed=false;
@@ -27953,7 +28096,7 @@ window.LQENav=(function(){
     const fin=()=>{ const mv=mtLoad(); mv.v=(mv.v||0)+1; mtStore(mv); body.innerHTML=`<div class="pnt-card mt-fin">${MT_MAQ}<h2>¡De regreso al presente!</h2><p>Contestaste bien <b>${bien} de ${items.length}</b>${rep?` y reparaste <b>${rep} ${rep===1?'error':'errores'}</b> ✨`:''}.</p>
         <p class="mt-note">${bien>rep?'Los que contestaste bien hoy vuelven otro día: si los contestas bien otra vez, quedan reparados.':''}</p>
         <button type="button" class="nav-btn nav-btn-big" data-mt-home>🕰️ Volver a la máquina</button></div>`; try{ if(bien===items.length) boom(80); }catch(e){}
-      body.querySelector('[data-mt-home]').addEventListener('click',mtHome); };
+      body.querySelector('[data-mt-home]').addEventListener('click',()=>{ cabReset(); mtHome(); }); };
     show();
   }
   /* ── 🔮 VIAJES AL FUTURO (propósitos de Año Nuevo) ──
@@ -28085,15 +28228,12 @@ window.LQENav=(function(){
     }));
     at(2500+li.length*300+1100,fin);
   }
+  /* elegir los 12 propósitos dentro de la máquina (si no los eligió en la puerta 31); después son los destinos de la perilla */
   function mtFut(){
-    const body=app.querySelector('[data-mt-body]'); if(!body) return; const s=futLoad(); window.scrollTo(0,0);
-    const back='<button type="button" class="nav-btn-ghost mt-bk" data-mt-home>← Pasado o futuro</button>';
-    if(s.c.length<FUT_N){ body.innerHTML=`${back}<div class="pnt-card"><div class="pnt-k">🍇 Tus propósitos</div><p class="mt-note">Elige 12 propósitos para tu copa. Cada uno será un viaje al futuro.</p><div data-uv></div></div>`; futPick(body.querySelector('[data-uv]'),()=>{ mtFut(); brindisFx({en:true}); }); }
-    else {
-      body.innerHTML=`${back}<div class="pnt-card"><div class="pnt-k">⏩ Viajes al futuro</div><p class="mt-note">Primero cumple tu propósito en la vida real. Después haz el viaje y cuéntale a tu maestro cómo te fue.</p>
-        ${s.c.map(id=>{ const f=futBy(id), r=s.r[id], c=r&&(bellNotif||{})['fut_'+id]; return `<button type="button" class="mt-act fu-row${r?' ok':''}" data-fu-go="${id}"><span class="fu-i">${f.ic}</span><span><b>${h(f.t)}</b>${c&&c.s?`<small>💬 Tu maestro: ${h(c.s)}</small>`:''}</span><i>${r?'✅ Completado':'Viajar →'}</i></button>`; }).join('')}</div>`; }
-    body.querySelector('[data-mt-home]').addEventListener('click',mtHome);
-    body.querySelectorAll('[data-fu-go]').forEach(b=>b.addEventListener('click',()=>{ const id=b.dataset.fuGo; if(futLoad().r[id]) futVer(id); else mtWarp('tu futuro',()=>futForm(id)); }));
+    const body=app.querySelector('[data-mt-body]'); if(!body) return; if(futLoad().c.length>=FUT_N){ cabReset('f'); return mtHome(); } window.scrollTo(0,0);
+    body.innerHTML=`<button type="button" class="nav-btn-ghost mt-bk" data-mt-home>← Volver a la cabina</button><div class="pnt-card"><div class="pnt-k">🍇 Tus propósitos</div><p class="mt-note">Elige 12 propósitos para tu copa. Cada uno será un viaje al futuro.</p><div data-uv></div></div>`;
+    futPick(body.querySelector('[data-uv]'),()=>{ cabReset('f'); mtHome(); brindisFx({en:true}); });
+    body.querySelector('[data-mt-home]').addEventListener('click',()=>{ cabReset('f'); mtHome(); });
   }
   function futVer(id){ const f=futBy(id), r=futLoad().r[id]||{};
     overlay(`<div class="nav-ff-ico">${f.ic}</div><h2 class="nav-ff-t">${h(f.t)}</h2><p class="nav-ff-s">✅ Viaje completado</p>
@@ -28101,18 +28241,19 @@ window.LQENav=(function(){
       <div class="nav-ff-btns"><button class="nav-btn" data-nav-close>Cerrar</button></div>`,'nav-rw'); }
   function futForm(id){
     const body=app.querySelector('[data-mt-body]'); if(!body) return; const f=futBy(id), dr=futLoad().dr[id]||[]; window.scrollTo(0,0);
-    body.innerHTML=`<button type="button" class="nav-btn-ghost mt-bk" data-fu-bk>← Mis viajes al futuro</button>
+    body.innerHTML=`<button type="button" class="nav-btn-ghost mt-bk" data-fu-bk>← Volver a la cabina</button>
       <form class="pnt-card fu-form" novalidate><div class="pnt-k">Reporte del viajero</div><h2>${f.ic} ${h(f.t)}</h2><p class="mt-note">Contesta en español. Tu maestro va a leer tu reporte.</p>
       ${f.q.map((q,i)=>`<div class="fu-q" data-q="${i}">${q[1]==='o'?`<div class="fu-l" id="fuq${i}">${h(q[0])}</div><div class="fu-op" role="radiogroup" aria-labelledby="fuq${i}">${q[2].map(o=>`<label><input type="radio" name="fu${i}" value="${h(o)}"${dr[i]===o?' checked':''}><span>${h(o)}</span></label>`).join('')}</div>`
         :`<label class="fu-l" for="fui${i}">${h(q[0])}</label>${q[1]==='l'?`<textarea id="fui${i}" rows="3" maxlength="600">${h(dr[i]||'')}</textarea>`:`<input id="fui${i}" type="text" maxlength="160" autocomplete="off" value="${h(dr[i]||'')}">`}`}<div class="fu-er" role="alert"></div></div>`).join('')}
       <button type="submit" class="nav-btn nav-btn-big">Enviar a mi maestro</button></form>`;
     const form=body.querySelector('form'), vals=()=>f.q.map((q,i)=>q[1]==='o'?((form.querySelector(`[name="fu${i}"]:checked`)||{}).value||''):form.querySelector('#fui'+i).value.trim());
     form.addEventListener('input',e=>{ const q=e.target.closest('.fu-q'); if(q) q.querySelector('.fu-er').textContent=''; const s=futLoad(); s.dr[id]=vals(); futStore(s); });
-    body.querySelector('[data-fu-bk]').addEventListener('click',mtFut);
+    const cabina=()=>{ cabReset('f',futLoad().c.indexOf(id)); mtHome(); };
+    body.querySelector('[data-fu-bk]').addEventListener('click',cabina);
     form.addEventListener('submit',e=>{ e.preventDefault(); const a=vals(), bad=a.findIndex(v=>!v);
       a.forEach((v,i)=>{ form.querySelector(`[data-q="${i}"] .fu-er`).textContent=v?'':'Contesta esta pregunta para completar tu viaje.'; });
       if(bad>=0){ const q=form.querySelector(`[data-q="${bad}"]`); q.scrollIntoView({behavior:'smooth',block:'center'}); q.querySelector('input,textarea').focus({preventScroll:true}); return; }
-      const s=futLoad(); if(s.r[id]) return mtFut(); s.r[id]={t:Date.now(),a,p:1}; delete s.dr[id]; futStore(s); futPush(); mtFut(); copaNotif(id); });
+      const s=futLoad(); if(s.r[id]) return cabina(); s.r[id]={t:Date.now(),a,p:1}; delete s.dr[id]; futStore(s); futPush(); cabina(); copaNotif(id); });
   }
   /* al volver a una clase desde la máquina: ir directo a la actividad */
   window.addEventListener('hashchange',()=>{ let s=null; try{ s=sessionStorage.getItem('lqe_mt_sec'); sessionStorage.removeItem('lqe_mt_sec'); }catch(e){} if(s==null) return;

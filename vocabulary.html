@@ -1471,6 +1471,11 @@ function ask(){
   document.getElementById('nx').addEventListener('click',()=>{ Q.i++; ask(); });
   document.getElementById('quit').addEventListener('click',()=>{ stopTimer(); const back=Q.back; Q=null; back(); });
 }
+/* 🕰️ los errores viajan a la Máquina del tiempo del portal (si la página está sola, esperan en «lqe_mt_cola») */
+window.mtErr=o=>{try{if(window.parent!==window&&window.parent.LQEMT){window.parent.LQEMT.log(o);return}}catch(e){}
+  try{const L=JSON.parse(localStorage.getItem('lqe_mt_cola')||'[]');L.push(o);localStorage.setItem('lqe_mt_cola',JSON.stringify(L.slice(-60)))}catch(e){}};
+function mtVoc(w,o){ const it=Q.cur.it, i=it.t?-1:it.ejPlain.indexOf(it.blank); if(i<0) return;
+  mtErr({src:'acel',q:it.ejPlain.slice(0,i)+'___'+it.ejPlain.slice(i+it.blank.length)+' ('+it.enPlain+')',a:it.blank,w,o}); }
 function mark(ok){ const it=Q.cur.it; if(it.t){ if(!ok && !Q.missed.includes(it)) Q.missed.push(it); return; }
   const r=wr(it.id); r.last=Date.now(); if(ok) r.st++; else { r.st=0; r.miss++; if(!Q.missed.includes(it)) Q.missed.push(it); }
   if(ok && r.st>=MEM_ST && !r.mem){ r.mem=Date.now(); Q.km=(Q.km||0)+KM_PAL; Q.memNow=true; }   // 🚀 palabra memorizada: +100 km
@@ -1479,6 +1484,7 @@ function pick(b){
   if(!Q||Q.cur.done) return; Q.cur.done=true; const {it,t}=Q.cur, v=b.dataset.v, right=RIGHT[t](it), ok=v===right;
   app.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x.dataset.v===right) x.classList.add('ok'); }); if(!ok) b.classList.add('no');
   const g=app.querySelector('.gap'); if(g) g.textContent=right;
+  if(!ok) t==='pick'?mtVoc(v,[it.blank,...it.op]):mtVoc();
   mark(ok); if(ok){ Q.pts++; Q.ok++; }
   fb(ok, ok?'¡Correcto!':'No es correcto.');
 }
@@ -1488,7 +1494,7 @@ function typed(){
   let r=check(inp.value,ans); if(!r.ok && Q.cur.t==='cloze' && !it.t){ const f=checkFrase(it,inp.value); if(f&&(f.ok||!r.why)) r=f; }
   if(r.ok){ Q.cur.done=true; const p=Q.cur.tries===0?2:1; Q.pts+=p; if(Q.cur.tries===0){ Q.ok++; mark(true); }
     inp.disabled=true; app.querySelector('.wrow .btn').disabled=true; const g=app.querySelector('.gap'); if(g) g.textContent=clean(inp.value); return fb(true, (Q.cur.tries===0?'¡Perfecto! +2':'¡Bien! +1')+(r.alt?' · También se dice así.':'')); }
-  Q.cur.tries++; if(Q.cur.tries===1) mark(false);
+  Q.cur.tries++; if(Q.cur.tries===1){ mark(false); if(noAcc(clean(inp.value).toLowerCase())!==noAcc(it.blank.toLowerCase())) mtVoc(clean(inp.value)); }
   box.className='fb no'; box.innerHTML=`${r.why?r.why+' ':''}${Q.cur.tries===1?'Respuesta':'Compara con'}: <span class="ans">${esc(it.blank)}</span>${Q.cur.tries===1?'. Escríbela tú.':''}${sjHTML(it)}<span class="rule">💡 ${esc(ruleOf(it))}</span>`;
   inp.select();
 }

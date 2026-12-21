@@ -16136,7 +16136,7 @@ async function lqeSyncFechas(){
 
 /* ── Reglas de Firebase ── */
 const LSG_OPEN=['chats','sessions','presence','gato','batalla_naval'];      // chat, gato y batalla naval: se quedan como estaban
-const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif','reto','reto_buzon','combate','combate_buzon','arena','muro','muro_r','errores','afinador'].concat(LSG_OPEN);
+const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif','reto','reto_buzon','combate','combate_buzon','arena','muro','muro_r','errores','afinador','futuro','futuro_rep'].concat(LSG_OPEN);
 function lsgRules(extra){
   const A="auth != null && root.child('admins').child(auth.uid).val() === true";
   const r={
@@ -16177,6 +16177,8 @@ function lsgRules(extra){
     "muro_r": { ".read": true, "$o": { "$k": { ".write": true, ".validate": "newData.val() === 'c' || newData.val() === 'a'" } } },
     "errores": { "$k": { ".read": true, ".write": true } },
     "afinador": { "$k": { ".read": true, ".write": true } },
+    "futuro": { "$k": { ".read": true, ".write": true } },
+    "futuro_rep": { ".write": A, "$k": { "$id": { ".write": "!data.exists()", ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 80 && newData.child('n').isString() && newData.child('n').val().length <= 60" } } },
     "gym": { ".write": A,
       "rutinas":     { "$c": { ".read": true } },
       "historial":   { "$c": { ".read": true, ".write": true } },
@@ -16193,8 +16195,8 @@ async function lsgRulesApplied(){
   try{
     const r=await LQEAdmin.raw(`${LQE_DB}/access/keys.json`);
     if(!(r.status===401||r.status===403)) return false;
-    // …y dejar que los alumnos guarden sus calificaciones (reglas de dic. 2026 en adelante)
-    const n=await LQEAdmin.raw(`${LQE_DB}/actividad/__prueba.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'null'});
+    // …y dejar que los alumnos guarden sus propósitos (reglas del 31 de dic. 2026 en adelante). Al agregar nodos nuevos, probar aquí el más reciente
+    const n=await LQEAdmin.raw(`${LQE_DB}/futuro/__prueba.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'null'});
     return n.ok ? true : 'old';
   }catch(e){ return null; }
 }
@@ -16306,7 +16308,7 @@ function navPanelHTML(){
   return `<div class="nvp-box">
     <div class="nvp-t">🎄 Especial de Navidad · Calendario de adviento</div>
     <div class="nvp-s">Del 1 de diciembre al 6 de enero. Puertas 1–12 → 🏋️ Gimnasio gramatical · 1–25 → 🎟️ cupón ·
-      1–31 → 🧳 maleta (comodín) · 1–37 → 👑 juego. Aquí ves cómo va cada alumno y configuras los premios.</div>
+      1–25 y la 31 → 🕰️ Máquina del tiempo · 1–37 → 👑 juego. Aquí ves cómo va cada alumno y configuras los premios.</div>
     <div class="nvp-sub">👁️ Probar como alumno (vista previa: no guarda nada)</div>
     <div class="nvp-prev">${prev}</div>
     <div class="nvp-sub">🎁 Premios</div>
@@ -16335,6 +16337,10 @@ function navPanelHTML(){
     <div class="ac-tools"><button class="ac-btn save" id="rkSave">💾 Guardar canción</button><button class="ac-btn" id="rkClear">↩️ Usar la canción del portal</button><span class="ac-st" id="rkSt"></span></div>
     <div class="nvp-sub">💬 Comentarios por aprobar <button class="ac-btn" id="rkReload" style="margin-left:8px">🔄 Actualizar</button></div>
     <div id="rkPend" class="nvp-rows"><div class="nvp-empty">Cargando…</div></div>
+    <div class="nvp-sub">🔮 Viajes al futuro · reportes de tus alumnos <button class="ac-btn" id="fuReload" style="margin-left:8px">🔄 Actualizar</button></div>
+    <div class="nvp-s">Cuando un alumno cumple un propósito, contesta un reporte y te llega aquí. Solo tú lo puedes leer. Tu comentario le llega a su campanita 🔔.</div>
+    <div class="ac-tools"><select id="fuWho" class="ac-btn" aria-label="Alumno"></select><select id="fuVer" class="ac-btn" aria-label="Reportes"><option value="n">Sin leer</option><option value="t">Todos</option></select></div>
+    <div id="fuRows" class="nvp-rows"><div class="nvp-empty">Cargando…</div></div>
     <div class="nvp-sub">📌 Muro navideño (24, 25 y 26 de diciembre) <button class="ac-btn" id="muReload" style="margin-left:8px">🔄 Actualizar</button></div>
     <div class="nvp-s">Las tarjetas se publican al instante (con filtro de palabras). Aquí puedes ocultar o borrar cualquiera. Un alumno ve su tarjeta oculta como «tu maestro la ocultó».</div>
     <div id="muRows" class="nvp-rows"><div class="nvp-empty">Cargando…</div></div>
@@ -16370,7 +16376,7 @@ function nvpRowsHTML(data){
       <div class="nvp-who"><b>${nvpEsc(v.name||'(sin nombre)')}</b><span>${nvpEsc(v.code||v.key)}</span></div>
       <div class="nvp-sq">${sq}</div>
       <div class="nvp-num">${adv}/25 · ${mar}/12</div>
-      <div class="nvp-hi"><span class="${hi.gimnasio?'on':''}" title="Gimnasio gramatical">🏋️</span><span class="${hi.cupon?'on':''}" title="Cupón">🎟️</span><span class="${hi.maleta?'on':''}" title="Maleta">🧳</span><span class="${hi.juego?'on':''}" title="Juego">👑</span></div>
+      <div class="nvp-hi"><span class="${hi.gimnasio?'on':''}" title="Gimnasio gramatical">🏋️</span><span class="${hi.cupon?'on':''}" title="Cupón">🎟️</span><span class="${hi.maleta?'on':''}" title="Máquina del tiempo">🕰️</span><span class="${hi.juego?'on':''}" title="Juego">👑</span></div>
       <div class="nvp-cup">${v.cupon?`<code>${nvpEsc(v.cupon)}</code>`:'<span>sin cupón</span>'}</div>
       <div class="nvp-when">${when}</div>
     </div>`;
@@ -16413,6 +16419,39 @@ async function navPanelInit(){
   nvpLoadRows();
   rkInit();
   document.getElementById('muReload')?.addEventListener('click',muLoad); muLoad();
+  document.getElementById('fuReload')?.addEventListener('click',fuLoad); ['fuWho','fuVer'].forEach(id=>document.getElementById(id)?.addEventListener('change',fuPaint)); fuLoad();
+}
+/* ── 🔮 Viajes al futuro: /futuro_rep/<código__nombre>/<propósito> = {n, t, ic, a:[{q,r}], ts} · el maestro agrega v (leído) y c (comentario) ── */
+let fuL=[];
+async function fuLoad(){
+  const box=document.getElementById('fuRows'); if(!box) return; box.innerHTML='<div class="nvp-empty">Cargando…</div>';
+  try{ const r=await fetch(`${KEYS_DB}/futuro_rep.json`); if(r.status===401||r.status===403){ box.innerHTML=`<div class="nvp-empty bad">${nvpRulesMsg('leer los reportes')}</div>`; return; }
+    const d=(await r.json())||{}; if(d.error){ box.innerHTML=`<div class="nvp-empty bad">${nvpRulesMsg('leer los reportes')}</div>`; return; }
+    fuL=[]; Object.keys(d).forEach(k=>Object.keys(d[k]||{}).forEach(id=>{ const x=d[k][id]; if(x&&typeof x==='object') fuL.push(Object.assign({},x,{k,id})); }));
+    fuL.sort((a,b)=>(b.ts||0)-(a.ts||0));
+    const w=document.getElementById('fuWho'), v=w.value, al={}; fuL.forEach(x=>{ al[x.k]=x.n||x.k; });
+    w.innerHTML='<option value="">Todos los alumnos</option>'+Object.entries(al).sort((a,b)=>String(a[1]).localeCompare(String(b[1]))).map(([k,n])=>`<option value="${nvpEsc(k)}">${nvpEsc(n)}</option>`).join(''); w.value=al[v]?v:'';
+    fuPaint();
+  }catch(e){ box.innerHTML='<div class="nvp-empty bad">⚠️ Sin conexión con la nube.</div>'; }
+}
+function fuPaint(){
+  const box=document.getElementById('fuRows'); if(!box) return; const w=document.getElementById('fuWho').value, todos=document.getElementById('fuVer').value==='t', nn=fuL.filter(x=>!x.v).length;
+  document.getElementById('fuVer').options[0].textContent=`Sin leer (${nn})`;
+  const L=fuL.filter(x=>(!w||x.k===w)&&(todos||!x.v));
+  box.innerHTML=L.length?L.map(x=>`<div class="nvp-row" data-fu-i="${fuL.indexOf(x)}" style="display:block">
+      <div class="nvp-who"><b>${nvpEsc(x.n||'Alumno')}</b><span>${nvpEsc(x.ic||'')} ${nvpEsc(x.t)}${x.ts?' · '+new Date(x.ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'}):''}</span></div>
+      ${(Array.isArray(x.a)?x.a:[]).map(p=>`<p style="margin:8px 0;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere"><span style="display:block;font-size:13px;opacity:.75">${nvpEsc(p&&p.q)}</span>${nvpEsc(p&&p.r)}</p>`).join('')}
+      <textarea rows="2" maxlength="200" aria-label="Comentario para ${nvpEsc(x.n||'el alumno')}" placeholder="Comentario (opcional): ¡Me encanta esa canción!" style="width:100%;box-sizing:border-box;font:inherit;background:rgba(0,0,0,.28);color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px;margin-top:6px">${nvpEsc(x.c||'')}</textarea>
+      <div class="ac-tools" style="margin:8px 0 0"><button class="ac-btn save" data-fu-c>💬 Enviar comentario</button>${x.v?'<span class="ac-st good">✓ Leído</span>':'<button class="ac-btn" data-fu-v>✓ Marcar como leído</button>'}</div></div>`).join('')
+    :`<div class="nvp-empty">${fuL.length&&!todos?'Ya leíste todos los reportes.':'Todavía no hay reportes.'}</div>`;
+  box.querySelectorAll('[data-fu-c],[data-fu-v]').forEach(b=>b.addEventListener('click',async()=>{
+    const row=b.closest('[data-fu-i]'), x=fuL[+row.dataset.fuI], ta=row.querySelector('textarea'), c=ta.value.trim(), con=b.hasAttribute('data-fu-c'); if(con&&!c){ ta.focus(); return; } b.disabled=true;
+    const J={'Content-Type':'application/json'}, k=encodeURIComponent(x.k), id=encodeURIComponent(x.id);
+    try{ if(con){ const r1=await fetch(`${KEYS_DB}/notif/${k}/fut_${id}.json`,{method:'PUT',headers:J,body:JSON.stringify({ic:'🔮',t:'Tu maestro leyó tu viaje: '+x.t,s:c,go:'#/maquina',ts:{'.sv':'timestamp'}})}); if(!r1.ok) throw 0; }
+      const r2=await fetch(`${KEYS_DB}/futuro_rep/${k}/${id}.json`,{method:'PATCH',headers:J,body:JSON.stringify(con?{v:1,c}:{v:1})}); if(!r2.ok) throw 0;
+      x.v=1; if(con) x.c=c; fuPaint();
+    }catch(e){ b.disabled=false; alert('Firebase no dejó guardar. Revisa tu sesión de maestro en 🛡️ Seguridad (y publica las reglas nuevas).'); }
+  }));
 }
 /* ── 📌 Muro navideño: /muro/<código__nombre> = {n, av, t, m, p, s, ts, oc} (oc = oculta por el maestro) ── */
 async function muLoad(){

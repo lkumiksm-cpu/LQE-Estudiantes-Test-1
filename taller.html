@@ -344,6 +344,11 @@ function doneStep(k){const s=stepsOf(cur);s[k]=true;save();renderSteps()}
 function nextBtn(k){return k<3?`<button class="cta" id="nx">Siguiente estación →</button>`:(stepsOf(cur).every(Boolean)?`<button class="cta" id="nx">¡A la prueba final! →</button>`:'')}
 function bindNext(k){const b=$('#nx');if(b)b.onclick=()=>go(k+1)}
 
+/* 🕰️ los errores viajan a la Máquina del tiempo del portal (si la página está sola, esperan en «lqe_mt_cola») */
+window.mtErr=o=>{try{if(window.parent!==window&&window.parent.LQEMT){window.parent.LQEMT.log(o);return}}catch(e){}
+  try{const L=JSON.parse(localStorage.getItem('lqe_mt_cola')||'[]');L.push(o);localStorage.setItem('lqe_mt_cola',JSON.stringify(L.slice(-60)))}catch(e){}};
+const mtTa=(q,a,w)=>{if(!w||noAcc(w)!==noAcc(a))mtErr({src:'taller',q,a,w})};
+
 /* ======================= 1. DESCUBRE ======================= */
 async function s1(){
   const run=RUN,t=T(),[A,B]=t.d;
@@ -402,7 +407,7 @@ function s2(){
     async function check(){
       const w={r:want.r,g:want.g,t:wt},good=['r','g','t'].every(k=>sel[k]===w[k]);
       if(good){['r','g','t'].forEach(k=>slot(k).classList.add('ok'));$('#res').innerHTML=`¡${html(want,p)}!`;sOk();say(W(want));popF(p);hint(p,false);score[n]=tries===0?2:1;n++;await wait(1400);round()}
-      else{tries++;sBad();['r','g','t'].forEach(k=>{if(sel[k]!==w[k])slot(k).classList.add('no')});hint(p,true);await wait(700);if(run!==RUN)return;['r','g','t'].forEach(k=>{if(sel[k]!==w[k])sel[k]=null});paint()}
+      else{tries++;sBad();if(tries===1)mtErr({src:'taller',q:`${PRON[p]} ___ (${inf} · ${t.name.toLowerCase()})`,a:W(want)});['r','g','t'].forEach(k=>{if(sel[k]!==w[k])slot(k).classList.add('no')});hint(p,true);await wait(700);if(run!==RUN)return;['r','g','t'].forEach(k=>{if(sel[k]!==w[k])sel[k]=null});paint()}
     }
   }
   function end(){const first=score.filter(x=>x===2).length;
@@ -437,7 +442,7 @@ function s3(){
     $('#hnt').onclick=()=>{hint(p,true);inp.placeholder=f.r+'…'};
     const chk=()=>{if(answered){n++;hint(p,false);item();return}const v=inp.value.trim().toLowerCase();if(!v)return;answered=true;const right=v===W(f);
       inp.outerHTML=`<span class="blocks"><span class="rt">${f.r}</span><span class="gv">${f.g}</span>${f.t?`<span class="fl" style="--fc:${fc(p)}">${f.t}</span>`:''}</span>`;
-      if(right){ok++;sOk();popF(p);$('#fb').innerHTML='✅ ¡Lo adivinaste!'}else{sBad();hint(p,true);$('#fb').innerHTML=noAcc(v)===noAcc(W(f))?'<span style="color:#E6B93F">Casi: revisa la tilde 👆</span>':`<span style="color:var(--bad)">Escribiste «${v.replace(/[<>&]/g,'')}»</span> · así va 👆`}
+      if(right){ok++;sOk();popF(p);$('#fb').innerHTML='✅ ¡Lo adivinaste!'}else{sBad();mtTa(`${a}___${b} (${inf})`,W(f),v);hint(p,true);$('#fb').innerHTML=noAcc(v)===noAcc(W(f))?'<span style="color:#E6B93F">Casi: revisa la tilde 👆</span>':`<span style="color:var(--bad)">Escribiste «${v.replace(/[<>&]/g,'')}»</span> · así va 👆`}
       say((a+W(f)+b).replace(/[¡!¿?.,]/g,''));$('#chk').textContent=n+1>=list.length?'Ver resultado':'Siguiente →';$('#hnt').style.display='none';document.querySelector('.acc').style.visibility='hidden'};
     $('#chk').onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
   }
@@ -488,7 +493,7 @@ function s5(){
     $('#fillF').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const k=+e.target.id.slice(2);if(k<4)$('#fa'+(k+1)).focus();else $('#chkA').click()}});
     $('#chkA').onclick=()=>{
       if($('#chkA').dataset.done){partB();return}
-      let a=0;[0,1,2,3,4].forEach(i=>{const inp=$('#fa'+i),f=F(t,vA[0],vA[1],cA,i),ok=inp.value.trim().toLowerCase()===W(f);inp.classList.add(ok?'ok':'no');inp.readOnly=true;if(ok)a++;else inp.insertAdjacentHTML('afterend',`<span class="fix">${W(f)}</span>`)});
+      let a=0;[0,1,2,3,4].forEach(i=>{const inp=$('#fa'+i),f=F(t,vA[0],vA[1],cA,i),ok=inp.value.trim().toLowerCase()===W(f);inp.classList.add(ok?'ok':'no');inp.readOnly=true;if(ok)a++;else mtTa(`${PRON[i]} ___ (${vA[1]} · ${t.name.toLowerCase()})`,W(f),inp.value.trim().toLowerCase()),inp.insertAdjacentHTML('afterend',`<span class="fix">${W(f)}</span>`)});
       pts+=a;a===5?sOk():sBad();$('#fbA').innerHTML=`${a} de 5 en la mano`;$('#chkA').textContent='Parte 2 →';$('#chkA').dataset.done='1';say(vA[1]);
     };
     function partB(){
@@ -501,7 +506,7 @@ function s5(){
           <div class="sent">${dot(it.p)} ${a}<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escribe el verbo">${b}</div>${inputRow('ans')}
           <div class="row"><button class="cta" id="chk">Comprobar</button></div><div class="fb" id="fb"></div><div class="center muted" style="font-size:14px">Llevas ${pts} de ${5+n}</div>`;
         bindAcc();const inp=$('#ans');inp.focus({preventScroll:true});let ans=false;
-        const chk=()=>{if(ans){n++;q();return}const v=inp.value.trim().toLowerCase();if(!v)return;ans=true;const ok=v===W(f);if(ok){pts++;sOk()}else sBad();
+        const chk=()=>{if(ans){n++;q();return}const v=inp.value.trim().toLowerCase();if(!v)return;ans=true;const ok=v===W(f);if(ok){pts++;sOk()}else{sBad();mtTa(`${a}___${b} (${it.inf})`,W(f),v)}
           inp.outerHTML=`<span class="blocks"><span class="rt">${f.r}</span><span class="gv">${f.g}</span>${f.t?`<span class="fl" style="--fc:${fc(it.p)}">${f.t}</span>`:''}</span>`;
           $('#fb').innerHTML=ok?'✅':(noAcc(v)===noAcc(W(f))?'<span style="color:#E6B93F">La tilde también cuenta 👆</span>':'<span style="color:var(--bad)">Así va 👆</span>');$('#chk').textContent=n+1>=5?'Ver resultado':'Siguiente →'};
         $('#chk').onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});

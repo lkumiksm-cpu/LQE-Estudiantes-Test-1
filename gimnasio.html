@@ -716,24 +716,24 @@ function choose(){return `<div class="head"><h2>Elige tu rutina.</h2></div>
  <div class="rut" id="rut"></div>
  <div class="lvrow"><span class="lvq">Intensidad:</span>${Object.keys(LV).map(k=>`<button class="lv" data-lv="${k}">${LV[k]}</button>`).join('')}<button class="lv" data-lv="trap">🇺🇸→🇲🇽 Trampas del inglés</button><button class="lv" data-lv="all">Todo</button><span id="selinfo"></span></div>
  <div class="grid c5" id="topics">${TOPICS.map(t=>`<button class="card topic" data-tp="${t.id}" aria-pressed="false"><div class="body"><div class="trow"><span class="tpic">${t.e}</span><span class="lvl lv${t.lvl}">${t.lvl}</span>${t.trap?'<span class="entag" title="Trampa del inglés">🇺🇸→🇲🇽</span>':''}</div><div class="q">${esc(t.tag)}</div><div class="tdesc">${esc(t.d)}</div></div><span class="tick">✓</span></button>`).join('')}</div>`}
-function fill(s){return `<div class="grid c2">${SUBJ.map((x,i)=>{const k=s.id+i;st[k]={a:x.a,t:0,sk:s.id,full:x.s.replace('___',x.a[0])};
+function fill(s){return `<div class="grid c2">${SUBJ.map((x,i)=>{const k=s.id+i;st[k]={a:x.a,t:0,sk:s.id,full:x.s.replace('___',x.a[0]),q:x.s+' ('+x.v+')'};
  return `<div class="card" data-k="${k}"><div class="pic">${x.e}</div><div class="body"><div class="q">${esc(x.s).replace('___',`<input type="text" class="inl" aria-label="Respuesta" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`)} <small>(${esc(x.v)})</small></div><div class="row"><button class="btn" data-chk>Revisar</button></div><div class="fb"></div></div></div>`}).join('')}</div>`}
 const mark=t=>esc(t).replace(/\{d:([^}]*)\}/g,'<span class="do">$1</span>').replace(/\{i:([^}]*)\}/g,'<span class="io">$1</span>');
 const plain=t=>t.replace(/\{[di]:([^}]*)\}/g,'$1');
-function pronCard(k,x,sk){st[k]={a:x.a,t:0,sk,full:plain(x.ac),show:mark(x.ac),shows:x.ac2?[mark(x.ac),mark(x.ac2)]:null};
+function pronCard(k,x,sk){st[k]={a:x.a,t:0,sk,q:'🇺🇸 '+plain(x.t)+' → ___',full:plain(x.ac),show:mark(x.ac),shows:x.ac2?[mark(x.ac),mark(x.ac2)]:null};
  return `<div class="card" data-k="${k}"><div class="pic">${x.e}</div><div class="body"><div class="pair"><div>🇲🇽 ${mark(x.es)}</div><div class="eq">=</div><div>🇺🇸 ${mark(x.en)}</div></div><div class="q">🇺🇸 ${mark(x.t)}</div><div class="row"><span class="arrow">🇲🇽</span><input type="text" aria-label="Escribe la oración en español" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1"></div><div class="row"><button class="btn" data-chk>Revisar</button></div><div class="fb"></div></div></div>`}
 function pron(s){return `<div class="legend"><span class="do">la cosa</span><span class="io">la persona</span></div><div class="grid c2">${s.data.map((x,i)=>pronCard(s.id+i,x,s.id)).join('')}</div>`}
-function wCard(k,x,sk){st[k]={a:x.a,t:0,sk,full:x.a[0]};
+function wCard(k,x,sk){st[k]={a:x.a,t:0,sk,full:x.a[0],q:x.s+' → ___'};
  return `<div class="card" data-k="${k}"><div class="pic">${x.e}</div><div class="body"><div class="q">${esc(x.s)}</div><input type="text" aria-label="Escribe la oración" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="row"><button class="btn" data-chk>Revisar</button></div><div class="fb"></div></div></div>`}
 function meanOpts(t,x){if(!t.mo)return null;if(t.mo!=='mix')return t.mo;return shuf([x.m,...shuf(MEANS.filter(m=>m!==x.m)).slice(0,2)])}
-function trapCard(k,x,sk,mo){st[k]={a:x.a,t:0,sk,full:x.es.replace('___',x.a[0]),fr:x.es,m:x.m,mt:0};const lock=mo?' disabled':'';
+function trapCard(k,x,sk,mo){st[k]={a:x.a,t:0,sk,full:x.es.replace('___',x.a[0]),fr:x.es,q:x.en+' → '+x.es,m:x.m,mt:0};const lock=mo?' disabled':'';
  return `<div class="card trapc${mo?' locked':''}" data-k="${k}"><div class="pic">${x.e}</div><div class="body"><div class="en">🇺🇸 ${esc(x.en)}</div>${mo?`<div class="mrow"><span class="ml">¿Qué significa?</span>${mo.map(m=>`<button class="opt mean" data-mean="${esc(m)}">${esc(m)}</button>`).join('')}</div>`:''}<div class="q es">🇲🇽 ${esc(x.es).replace('___',`<input type="text" class="inl wide" aria-label="Respuesta en español" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"${lock}>`)}</div><div class="row"><button class="btn" data-chk${lock}>Revisar</button></div><div class="fb"></div></div></div>`}
 function ctxCard(k,x,sk){st[k]={a:x.a,t:0,sk,full:x.es.replace(/^[^:]+: /,'').replace('___',x.a[0]),fr:x.es.replace(/^[^:]+: /,'')};
  return `<div class="card ctxc" data-k="${k}"><div class="pic">${x.e}</div><div class="body"><div class="bub"><span class="when">${esc(x.w)}</span>${esc(x.c)}</div><div class="q">${esc(x.es).replace('___',`<input type="text" class="inl" aria-label="Respuesta" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`)}${x.v?` <small>(${esc(x.v)})</small>`:''}</div><div class="row"><button class="btn" data-chk>Revisar</button></div><div class="fb"></div></div></div>`}
 function ctx(s){return `<div class="grid c2">${s.data.map((x,i)=>ctxCard(s.id+i,x,s.id)).join('')}</div>`}
 function trap(s){return `<div class="grid c2">${s.data.map((x,i)=>trapCard(s.id+i,x,s.id,meanOpts(s,x))).join('')}</div>`}
 function write(s){return `<div class="grid ${cols(s.data.length)}">${s.data.map((x,i)=>wCard(s.id+i,x,s.id)).join('')}</div>`}
-function mcCard(k,x,opts,sk,note){const a=x.o?x.o[0]:x.a;st[k]={a,t:0,sk,note,full:x.s.replace('___',a).replace(/ \(.*\)$/,'')};
+function mcCard(k,x,opts,sk,note){const a=x.o?x.o[0]:x.a;st[k]={a,t:0,sk,note,q:x.s,full:x.s.replace('___',a).replace(/ \(.*\)$/,'')};
  return `<div class="card" data-k="${k}"><div class="pic">${x.e}</div><div class="body"><div class="q">${esc(x.s)}</div><div class="row">${opts.map(o=>`<button class="opt" data-mc="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div></div>`}
 function mc(s){return `<div class="grid c2">${s.data.map((x,i)=>mcCard(s.id+i,x,shuf(x.o),s.id,x.t)).join('')}</div>`}
 function story(s){let j=0;return `<div class="story">${STORY.map(x=>`<div class="card"><span class="pic">${x.e}</span>${x.p.map(seg=>{const k=s.id+(j++);st[k]={a:seg[1][0],t:0,sk:s.id,bin:1};
@@ -787,13 +787,17 @@ function show(i){cur=Math.max(0,Math.min(DECK.length-1,i));if(cur>1&&DECK.length
 build(false);show(0);
 
 /* ===== CALIFICAR ===== */
+/* 🕰️ los errores viajan a la Máquina del tiempo del portal (si la página está sola, esperan en «lqe_mt_cola») */
+window.mtErr=o=>{try{if(window.parent!==window&&window.parent.LQEMT){window.parent.LQEMT.log(o);return}}catch(e){}
+  try{const L=JSON.parse(localStorage.getItem('lqe_mt_cola')||'[]');L.push(o);localStorage.setItem('lqe_mt_cola',JSON.stringify(L.slice(-60)))}catch(e){}};
+function mtGym(s,w,opts){const a=[].concat(s.a)[0],q=s.src||s.fr||s.q;if(!q||!a||a.length>80||q.length>220)return;if(!opts&&[].concat(s.a).some(x=>bare(x)===bare(w)))return;mtErr({src:'gym',q,a,w,o:opts,why:s.note})}
 function near(v,list){for(const a of list){if(bare(v).replace(/ /g,'')===bare(a).replace(/ /g,'')&&bare(v)!==bare(a))return 'Ojo: ¿junto o separado?';if(bare(v)===bare(a)){if(clean(v).toLowerCase()===clean(a).toLowerCase())return 'Revisa la mayúscula.';return 'Casi: revisa las tildes.'}}return ''}
 function checkWrite(card){const k=card.dataset.k,s=st[k];if(!s||s.done)return;const inp=card.querySelector('input'),v=inp.value;if(!v.trim()){inp.focus();return}
  const fb=card.querySelector('.fb');const alts=s.a.concat(s.fr?s.a.map(a=>s.fr.replace('___',a)):[]);let oi=alts.findIndex(a=>clean(a)===clean(v));if(oi>=0)oi=oi%s.a.length;const ok=oi>=0;if(ok&&s.shows&&s.shows[oi])s.show=s.shows[oi];
  if(ok){const p=s.t===0?10:5;s.done=1;add(p);if(s.t===0)stat(s.sk,1);card.className='card ok';inp.disabled=true;
   fb.className='fb ok';fb.innerHTML=`✓ ¡Correcto! +${p} kg ${s.show?`<span class="ans">${s.show}</span>`:''} ${sayBtn(s.full)}`;card.querySelector('[data-chk]').remove();say(s.full);hit(s.t===0);finishCheck(k);return}
  s.t++;card.className='card bad';fb.className='fb bad';
- if(s.t===1){stat(s.sk,0);missed.push(k);miss();const n=near(v,alts);fb.innerHTML=`${n||'✗ No es correcto.'}<br><span class="ans">Respuesta: ${s.show||esc(s.a[0])}</span> — escríbela para levantar 5 kg`;inp.select()}
+ if(s.t===1){stat(s.sk,0);missed.push(k);miss();mtGym(s,v);const n=near(v,alts);fb.innerHTML=`${n||'✗ No es correcto.'}<br><span class="ans">Respuesta: ${s.show||esc(s.a[0])}</span> — escríbela para levantar 5 kg`;inp.select()}
  else if(s.t>=3){s.done=1;inp.disabled=true;fb.innerHTML=`Respuesta: <span class="ans">${s.show||esc(s.a[0])}</span> ${sayBtn(s.full)}`;card.querySelector('[data-chk]').remove();finishCheck(k)}
  else{const n=near(v,alts);fb.innerHTML=`${n||'✗ Todavía no.'}<br><span class="ans">Respuesta: ${s.show||esc(s.a[0])}</span>`}}
 function chipsDone(card){if([...card.querySelectorAll('.chip')].every(c=>st[c.dataset.k].done)){card.querySelector('.why').hidden=false;return true}}
@@ -804,7 +808,7 @@ function pickMC(btn){const box=btn.closest('[data-k]'),k=box.dataset.k,s=st[k];i
   if(chip){if(chipsDone(card))card.className='card ok'}else card.className='card ok';
   if(fb){fb.className='fb ok';fb.innerHTML=`✓ ${p?'+'+p+' kg':''} ${s.note?esc(s.note):''} ${s.full?sayBtn(s.full):''}`}
   if(s.full)say(s.full);hit(s.t===0);if(k.startsWith('pp')&&--sp.left===0)ppDone();finishCheck(k);return}
- btn.classList.add('wrong');if(s.t===0){stat(s.sk,0);missed.push(s.src?'pp-'+s.src:k)}s.t++;miss();
+ btn.classList.add('wrong');if(s.t===0){mtGym(s,btn.dataset.mc,[...box.querySelectorAll('[data-mc]')].map(b=>b.dataset.mc));stat(s.sk,0);missed.push(s.src?'pp-'+s.src:k)}s.t++;miss();
  if(!chip)card.className='card bad';
  if(s.bin||s.t>=2){[...box.querySelectorAll('.opt')].find(b=>b.dataset.mc===s.a).classList.add('right');s.done=1;
   if(fb){fb.className='fb bad';fb.innerHTML=`Respuesta: <span class="ans">${esc(s.a)}</span> ${s.note?esc(s.note):''}`}

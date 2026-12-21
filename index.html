@@ -5471,12 +5471,19 @@ body.ss-nuevo #app{position:relative;z-index:1}
 @keyframes gpGlow{50%{box-shadow:0 0 0 4px rgba(242,193,78,.25),0 0 22px rgba(242,193,78,.55)}}
 @keyframes gpWiggle{25%{transform:rotate(-14deg) scale(1.15)}75%{transform:rotate(12deg) scale(1.15)}}
 @keyframes gpBurst{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-150px) scale(1.1)}}
+/* ✈️ el avión cruza el cupón (invita al viaje) */
+.gp-cup{position:relative;container-type:inline-size}
+.gp-cup-sky{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:4}
+.gp-cup-plane{position:absolute;left:0;top:14px;font-size:46px;line-height:1;transform:translateX(-70px) rotate(45deg);opacity:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.gp-cup-trail{position:absolute;left:0;top:40px;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));opacity:0}
+.gp-step.on .gp-cup-plane{animation:gpPlane 2.6s .15s cubic-bezier(.45,.05,.4,1) both}
+.gp-step.on .gp-cup-trail{animation:gpTrail 2.6s .15s cubic-bezier(.45,.05,.4,1) both}
+@keyframes gpPlane{0%{opacity:1;transform:translate(-70px,30px) rotate(40deg)}50%{transform:translate(45cqw,4px) rotate(45deg)}100%{opacity:1;transform:translate(calc(100cqw + 70px),-60px) rotate(55deg)}}
+@keyframes gpTrail{0%{opacity:0;width:0}15%{opacity:.8}55%{opacity:.6;width:100%}85%{opacity:0;width:100%}100%{opacity:0;width:100%}}
+@media (prefers-reduced-motion:reduce){.gp-step.on .gp-cup-plane,.gp-step.on .gp-cup-trail{animation:none}}
 .gp-pn{border-color:rgba(242,193,78,.55);background:radial-gradient(260px 140px at 90% 0%,rgba(225,29,72,.22),transparent 70%),rgba(255,255,255,.05)}
-.gp-step.on .gp-pn{animation:gpPop .5s ease-out both}
-.gp-step.on .gp-pn-ic{display:inline-block;transform-origin:50% 0;animation:gpSwing 1.4s .4s ease-in-out infinite}
-.gp-pn .pnt-stage.gpn{height:340px;margin:2px 0 0}
-.gp-pn .gpn-p{text-align:center;font-weight:700}
-@media (max-width:560px){.gp-pn .pnt-stage.gpn{height:300px}}
+.gp-step.on .gp-pn{animation:gpPop .5s 2.3s ease-out both}
+.gp-step.on .gp-pn-ic{display:inline-block;transform-origin:50% 0;animation:gpSwing 1.4s 2.8s ease-in-out infinite}
 @keyframes gpSwing{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 @media (prefers-reduced-motion:reduce){.gp-step.on .gp-pn,.gp-step.on .gp-pn-ic,.gp-step.on .gp-vb,.gp-step.on .gp-vb-rk,.gp-step.on .gp-vb-sky i,.gp-step.on .gp-vb-chips i,.gp-step.on .gp-cup,.gp-step.on .gp-cup-ic,.gp-step.on .gp-cup-st .nav-cupon,.gp-step.on .gp-cup-st .nav-cupon::after,.gp-step.on .nav-cupon-pct,.gp-step.on .nav-cupon-code,.gp-step.on .gp-cup-burst i{animation:none}}
 .pc-img.xm{border-color:rgba(245,200,76,.7)}
@@ -25119,6 +25126,30 @@ window.LQENav=(function(){
       bell(t+.05,C*2,1.6,.12); bell(t+.05,E*2,1.6,.10); bell(t+.05,G*2,1.8,.08);
     }catch(e){}
   }
+  /* ✈️ cupón: un avión pasa de izquierda a derecha (ruido de turbina + zumbido con efecto Doppler)
+     y suena el «ding-dong» de cabina cuando se estampa el descuento. Todo sintetizado, sin archivos. */
+  function planeFx(){
+    try{
+      actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+      if(actx.state==='suspended') actx.resume();
+      const t0=actx.currentTime+.12, D=2.6, sr=actx.sampleRate;
+      const out=actx.createGain(), pan=actx.createStereoPanner?actx.createStereoPanner():null;
+      out.gain.setValueAtTime(0.0001,t0); out.gain.exponentialRampToValueAtTime(.32,t0+D*.45); out.gain.exponentialRampToValueAtTime(0.0001,t0+D);
+      if(pan){ pan.pan.setValueAtTime(-.9,t0); pan.pan.linearRampToValueAtTime(.9,t0+D); out.connect(pan); pan.connect(actx.destination); } else out.connect(actx.destination);
+      // turbina: ruido filtrado que se abre al acercarse y se cierra al alejarse
+      const len=Math.floor(sr*(D+.2)), buf=actx.createBuffer(1,len,sr), d=buf.getChannelData(0); let last=0;
+      for(let i=0;i<len;i++){ last=(last+.02*(Math.random()*2-1))/1.02; d[i]=last*3.5; }   // ruido café (grave)
+      const nz=actx.createBufferSource(), lp=actx.createBiquadFilter(); nz.buffer=buf; lp.type='lowpass'; lp.Q.value=.8;
+      lp.frequency.setValueAtTime(250,t0); lp.frequency.exponentialRampToValueAtTime(1600,t0+D*.45); lp.frequency.exponentialRampToValueAtTime(220,t0+D);
+      nz.connect(lp); lp.connect(out); nz.start(t0); nz.stop(t0+D+.1);
+      // zumbido del motor: baja de tono al pasar (Doppler)
+      const o=actx.createOscillator(), og=actx.createGain(), of=actx.createBiquadFilter(); o.type='sawtooth'; of.type='lowpass'; of.frequency.value=900; og.gain.value=.05;
+      o.frequency.setValueAtTime(240,t0); o.frequency.setValueAtTime(235,t0+D*.4); o.frequency.exponentialRampToValueAtTime(170,t0+D*.6); o.frequency.setValueAtTime(168,t0+D);
+      o.connect(of); of.connect(og); og.connect(out); o.start(t0); o.stop(t0+D+.1);
+      // «ding-dong» de cabina, justo cuando se estampa el 10 %
+      const td=actx.currentTime+1.1; bell(td,1318.5,1.2,.16); bell(td+.42,1046.5,1.5,.14);
+    }catch(e){}
+  }
 
   /* ── superposiciones (fanfarria / premios) ── */
   function overlay(inner,cls){
@@ -25258,13 +25289,22 @@ window.LQENav=(function(){
     const who=(slug(studentName()).replace(/-/g,'').toUpperCase().slice(0,4))||'LQE';
     return `NAV26-${who}-${r}`;
   }
-  /* opts.ver: 'gp' (revelación del Gran Premio en 4 pasos: Vocabulary boost → 🎧 la Canción de la semana se transforma en el Afinador de oído → cupón → 🪅 la última piñata de la posada, que al romperse entrega la tarjeta de Navidad; opts.step abre en un paso) · 'cupon' (solo el cupón) · 'exp' (cupón + ir a los viajes, cuando el alumno tocó Experiencias) */
+  /* Gran Premio, final del paso 3: la tarjeta de Navidad sale de la última piñata de las posadas (la gran piñata del 24).
+     Si todavía no la rompe, el botón principal lo lleva a romperla (y al romperla le llega su tarjeta);
+     si ya la rompió, puede abrir y compartir su tarjeta desde aquí. */
+  function gpEndHTML(){
+    let rota=false, lista=false; try{ rota=!!(pnState()[GP_DATE]||{}).b; const d=pnDay(); lista=!rota && !!d && d.n===9; }catch(e){}
+    const gracias=`<div class="nav-ff-btns"><button class="nav-btn nav-btn-big" data-nav-close>¡Gracias! 🎄</button></div>`;
+    if(rota) return `<div class="gp-part"><div class="gp-h"><span>🎄</span><div><b>Tu tarjeta de Navidad</b><small>La ganaste en la gran piñata</small></div></div>
+      <p>Hazla tuya y compártela por WhatsApp.</p><button type="button" class="nav-btn" data-gp-xmas>🎄 Ver y compartir mi tarjeta</button></div>${gracias}`;
+    if(!lista) return gracias;
+    return `<div class="gp-part gp-pn"><div class="gp-h"><span class="gp-pn-ic">🪅</span><div><b>¡Todavía falta una sorpresa!</b><small>La última piñata de las posadas</small></div></div>
+      <p>Rómpela (20 golpes, sin preguntas) y te llega tu <b>tarjeta de Navidad</b> para compartir por WhatsApp.</p></div>
+      <div class="nav-ff-btns"><a class="nav-btn nav-btn-big" href="#/pinata" data-nav-close>🪅 ¡A romper la última piñata! →</a></div>`;
+  }
+  /* opts.ver: 'gp' (revelación del Gran Premio en 3 pasos: Vocabulary boost → 🎧 la Canción de la semana se transforma en el Afinador de oído → cupón, sin links de venta; la tarjeta de Navidad ahora sale de la gran piñata del 24) · 'cupon' (solo el cupón) · 'exp' (cupón + ir a los viajes, cuando el alumno tocó Experiencias) */
   function showReward(id,quiet,opts){
-    if(id==='xmas'){   // la tarjeta (premio 4): llega con el mensaje personalizado de LQE y se puede editar con «Hacer mi propia tarjeta»; si todavía no rompe la última piñata, la lleva a romperla
-      if(gpPnRota()||(teacher()&&!hitoOk(load(),'cupon'))) xcOpen('lqe');
-      else if(hitoOk(load(),'cupon')) showReward('cupon',true,{ver:'gp',step:4});
-      else toast('🪅 Tu tarjeta llega en el Gran Premio: completa la puerta 25 y rompe la última piñata');
-      return; }
+    if(id==='xmas'){ if(xcGot()) xcOpen('lqe'); else toast('🌟 Rompe la gran piñata de Nochebuena para recibir tu tarjeta'); return; }
     const s=load(); let inner='', cls='nav-rw'; opts=opts||{};
     if(id==='gimnasio'){ cls='nav-rw nav-gp';
       try{ const ord=LQEProgress.order(), pr=LQEProgress.get(); localStorage.setItem('lqe_ws_open',JSON.stringify(ord.filter(id=>LQEProgress.stateOf(id,pr,ord)!=='locked'))); }catch(e){}
@@ -25285,11 +25325,10 @@ window.LQENav=(function(){
     else if(id==='cupon'){
       const ver=opts.ver||'gp', pct=h(config.descuento||'10%');
       if(ver==='gp'){ cls='nav-rw nav-gp'; syncVocabFlag();
-        const dots=k=>`<div class="gp-dots">${[1,2,3,4].map(n=>`<i class="${n===k?'on':''}"></i>`).join('')}<span>Premio ${k} de 4</span></div>`;
-        const st0=Math.min(4,Math.max(1,+opts.step||1));
+        const dots=k=>`<div class="gp-dots">${[1,2,3].map(n=>`<i class="${n===k?'on':''}"></i>`).join('')}<span>Premio ${k} de 3</span></div>`;
         inner=`<div class="nav-ff-ico">🎁</div><h2 class="nav-ff-t">¡Tu Gran Premio sorpresa!</h2>
-        <p class="nav-ff-s">Completaste el Calendario de Adviento.${today()===25?' ¡Feliz Navidad!':''} Tu premio tiene <b>cuatro partes</b>:</p>
-        <div class="gp-step${st0===1?' on':''}" data-gp-step="1">${dots(1)}
+        <p class="nav-ff-s">Completaste el Calendario de Adviento.${today()===25?' ¡Feliz Navidad!':''} Tu premio tiene <b>tres partes</b>:</p>
+        <div class="gp-step on" data-gp-step="1">${dots(1)}
           <div class="gp-part gp-vb"><span class="gp-vb-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <div class="gp-h"><span class="gp-vb-rk">🚀</span><div><b>Vocabulary boost</b><small>Ya está abierto en tu inicio</small></div></div>
             <div class="gp-vb-chips">${['Phrasal verbs','Falsos amigos','Preposiciones','Conectores','Verbos con muchos significados'].map((x,i)=>`<i style="--i:${i}">${x}</i>`).join('')}</div>
@@ -25300,12 +25339,11 @@ window.LQENav=(function(){
           <div class="gp-part"><div class="gp-h"><span>🎧</span><div><b data-tf-t>Una sorpresa para tu oído</b><small>Tu canción de la semana cambia</small></div></div>
             <div class="afx-tfstage" data-tf-stage></div><p class="gp-note" data-tf-s></p><div data-tf-l hidden>${AFIN.TF_LIST}</div></div>
           <div class="nav-ff-btns"><button class="nav-btn nav-btn-big" data-gp-next="3" data-tf-go hidden>Siguiente premio: tu cupón →</button></div></div>
-        <div class="gp-step${st0===3?' on':''}" data-gp-step="3">${dots(3)}
-          <div class="gp-part gp-cup"><div class="gp-h"><span class="gp-cup-ic">🎟️</span><div><b>Cupón de ${pct}</b><small>Para un viaje de inmersión LQE en 2027</small></div></div>
+        <div class="gp-step" data-gp-step="3">${dots(3)}
+          <div class="gp-part gp-cup"><span class="gp-cup-sky" aria-hidden="true"><span class="gp-cup-trail"></span><span class="gp-cup-plane">✈️</span></span><div class="gp-h"><span class="gp-cup-ic">🎟️</span><div><b>Cupón de ${pct}</b><small>Para un viaje de inmersión LQE en 2027</small></div></div>
             <div class="gp-cup-st"><span class="gp-cup-burst" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--a:${Math.round(i*360/14)}deg;--d:${(i%3)*.06}s">${['✨','⭐','🎉','✈️'][i%4]}</i>`).join('')}</span>${couponHTML(s)}</div>
             <p class="gp-note">Queda guardado en tu portal. Úsalo solo si algún día te interesa un viaje: lo encuentras en «Experiencias de inmersión».</p></div>
-          <div class="nav-ff-btns"><button class="nav-btn nav-btn-big" data-gp-next="4">Último premio: ¡la piñata! 🪅 →</button></div></div>
-        <div class="gp-step${st0===4?' on':''}" data-gp-step="4">${dots(4)}${gpPinataHTML()}</div>`;
+          ${gpEndHTML()}</div>`;
       } else {
         inner=`<div class="nav-ff-ico">🎟️</div><h2 class="nav-ff-t">Tu cupón de ${pct}</h2>
         <p class="nav-ff-s">Es parte de tu Gran Premio del Calendario de Adviento.</p>${couponHTML(s)}
@@ -25326,11 +25364,12 @@ window.LQENav=(function(){
     const o=overlay(inner,cls);
     o.querySelectorAll('[data-gp-next]').forEach(b=>b.addEventListener('click',()=>{
       const k=b.dataset.gpNext; o.querySelectorAll('[data-gp-step]').forEach(st=>st.classList.toggle('on',st.dataset.gpStep===k));
+      if(k==='3') planeFx();   // ✈️ el avión cruza el cupón
       if(k==='2'){ const stg=o.querySelector('[data-tf-stage]'); if(stg&&!stg.dataset.on){ stg.dataset.on='1';
         AFIN.transform(stg,t=>{ const p=o.querySelector('[data-tf-s]'); if(p) p.innerHTML=t; },()=>{ const tt=o.querySelector('[data-tf-t]'); if(tt) tt.textContent='¡Tu Afinador de oído!'; const l=o.querySelector('[data-tf-l]'); if(l) l.hidden=false; const g=o.querySelector('[data-tf-go]'); if(g) g.hidden=false; }); } }
       o.querySelector('.nav-ovl-box')?.scrollTo?.(0,0); }));
     if(id==='xmas') wireXmas(o);
-    if(o.querySelector('[data-gp-pn]')) gpPinataWire(o);
+    o.querySelector('[data-gp-xmas]')?.addEventListener('click',()=>{ o.remove(); xcOpen('lqe'); });
     o.querySelector('[data-nav-exp]')?.addEventListener('click',()=>{ o.remove(); if(window.lqeOpenExpModal) window.lqeOpenExpModal(); });
     if(id==='maleta') wirePostal(o);
     if(!quiet){ boom(120); jingle(); }
@@ -25461,7 +25500,7 @@ window.LQENav=(function(){
       ${gOk?card('🖨️','Worksheets',true,'',config.worksheets_url||'worksheets.html'):''}
       ${(cOk||fin)?card('🚀','Vocabulary boost',true,'',vocabUrl()):''}
       ${cOk?card('🎟️','Tu cupón 2027',true,'',null,'data-nav-cupon'):fin?'':card('🎁','Gran Premio sorpresa',false,'Completa los 25 retos de adviento')}
-      ${xcGot()?card('🎄','Tu tarjeta de Navidad',true,'',null,'data-nav-xmas'):cOk?card('🪅','La última piñata',true,'',null,'data-nav-xmas'):''}
+      ${xcGot()?card('🎄','Tu tarjeta de Navidad',true,'',null,'data-nav-xmas'):''}
       ${pOk?card('💌','Tu postal 2027',true,'',null,'data-nav-postal'):fin?'':card('💌','Sorpresa de Año Nuevo',false,'Completa todos los retos hasta el 31 de diciembre')}
       ${jOk?card('👑',h(juegoNombre()),true,'',config.juego_url):card('👑','Regalo de Reyes',false,'Sorpresa · se revela al terminar el calendario completo')}
     </div>`;
@@ -25593,7 +25632,7 @@ window.LQENav=(function(){
 
   /* ══ Inicio nuevo por etapas (desde el 12 de diciembre) ══
      Clases (Indicativo/Subjuntivo) + premios del calendario como botones.
-     Premios: Gimnasio y Worksheets = puertas 1–12 · Vocabulary boost + cupón = 1–25 · tarjeta de Navidad = premio 4 del Gran Premio (última piñata, puerta 25) · postal = 1–31 · Language Quest = 1–37.
+     Premios: Gimnasio y Worksheets = puertas 1–12 · Vocabulary boost + cupón = 1–25 · tarjeta de Navidad = gran piñata (puerta 24) · postal = 1–31 · Language Quest = 1–37.
      URLs en Firebase /adviento_config: gimnasio_url, worksheets_url, juego_url, juego_nombre,
      slang_instagram, slang_facebook, slang_tiktok. Si falta gimnasio_url se usa gimnasio.html
      (mismo folder del portal). */
@@ -26490,7 +26529,7 @@ window.LQENav=(function(){
     // 🪅 posada del día (hasta que rompa la piñata)
     try{ if(slDay() && pnRead('lqe_solsticio')!==dayStr() && seen.sol!==dayStr()) out.push({k:'sol',ic:'🌄',t:'Hoy es el solsticio de invierno',s:'La noche más larga del año… y faltan 3 meses para el viaje.',n:1,sol:dayStr()}); }catch(e){}
     try{ if(rcDay() && !rcDone() && seen.rca!==dayStr()) out.push({k:'rca',ic:'👑',t:'¡Hoy partimos la rosca!',s:'Toma tu turno con tus compañeros… ¡cuidado con el muñequito!',n:1,rca:dayStr()}); }catch(e){}
-    try{ const d=pnDay(); if(d && !(pnState()[d.date]||{}).b && seen.pnt!==d.date) out.push(d.n===9?{k:'pnt',ic:'📌',t:'Mañana se abre el Muro navideño',s:'La última piñata llega en tu Gran Premio (puerta 25): al romperla recibes tu tarjeta.',n:1,pnt:d.date,muro:1}:{k:'pnt',ic:'🪅',t:`¡Hoy hay posada! (${d.n} de 9)`,s:'Rompe la piñata de hoy: cada golpe es una pregunta.',n:1,pnt:d.date}); }catch(e){}
+    try{ const d=pnDay(); if(d && !(pnState()[d.date]||{}).b && seen.pnt!==d.date) out.push(d.n===9?{k:'pnt',ic:'🌟',t:'¡La gran piñata de Nochebuena!',s:'La última posada: 20 golpes y cae una sorpresa.',n:1,pnt:d.date}:{k:'pnt',ic:'🪅',t:`¡Hoy hay posada! (${d.n} de 9)`,s:'Rompe la piñata de hoy: cada golpe es una pregunta.',n:1,pnt:d.date}); }catch(e){}
     // 🎵 canción nueva (la primera vez solo se guarda la actual)
     try{ const c=songCfg(), sk=c?songKey(c):''; if(sk){ if(seen.song==null) bellSave({song:sk}); else if(seen.song!==sk) out.push({k:'song',ic:'🎵',t:'Nueva canción de la semana',s:`${c.titulo}${c.artista?' · '+c.artista:''}`,n:1,sk}); } }catch(e){}
     // 💬📝 avisos personales del maestro
@@ -26562,7 +26601,7 @@ window.LQENav=(function(){
       if(more){ bellClose(); location.hash='#/clases'; return; }
       if(!one) return; const k=one.dataset.bell, x=bellItems().find(y=>y.k===k); bellClose(); if(!x) return;
       const sn=bellSeen();
-      if(x.pnt){ location.hash=x.muro?'#/muro':'#/pinata'; }
+      if(x.pnt){ location.hash='#/pinata'; }
       else if(x.sol){ bellSave({sol:x.sol}); slOpen(); }
       else if(x.cb){ bellSave({cbk:Object.assign({},sn.cbk||{},{[x.k]:1})}); cbGo(x.cb); }
       else if(x.rt){ if(x.pend) bellSave({rtp:Object.assign({},sn.rtp||{},{[x.rt]:1})}); rtGo(x.rt); }
@@ -27308,7 +27347,8 @@ window.LQENav=(function(){
     ['Mi abuela ___ el ponche cada año.',['prepara','preparo','preparas'],'prepara']
   ];
   const pnDay=()=>{ const t=dayStr(), m=/^(\d{4})-12-(\d\d)$/.exec(t); if(m){ const d=+m[2]; if(d>=16&&d<=24) return {n:d-15,date:t}; }
-    /* la posada 9 (la última piñata) ya no se rompe aquí: es el premio 4 del Gran Premio (puerta 25) */
+    /* del 25 de diciembre al 9 de enero (incluye la prórroga): quien ya completó la puerta 24 y no ha roto la gran piñata todavía puede romperla */
+    try{ const n=today(); if(n>=25 && n<=LAST+GRACE &&!(pnState()['2026-12-24']||{}).b && (teacher()||isDone(load(),24))) return {n:9,date:'2026-12-24',late:1}; }catch(e){}
     return null; };
   const pnState=()=>pnRead('lqe_pinata')||{};
   const pnSave=(date,o)=>{ const s=pnState(); s[date]=Object.assign(s[date]||{},o); try{ localStorage.setItem('lqe_pinata',JSON.stringify(s)); }catch(e){} };
@@ -27331,16 +27371,16 @@ window.LQENav=(function(){
       <g class="pnt-cracks" fill="none" stroke="#2a1a12" stroke-width="2.2" stroke-linecap="round"><path class="k1" d="M100 62l-6 16 8 8-5 14"/><path class="k2" d="M140 98l-14 4-4 12 -12 2"/><path class="k3" d="M64 112l14-2 6 12 12 0"/><path class="k4" d="M100 150l4-14-8-8 6-12"/><path class="k5" d="M120 70l-8 18 10 10"/></g></svg>`;
   }
   function posadaTileHTML(){ const d=pnDay(); if(!d) return ''; const st=pnState()[d.date]||{}, P=POSADAS[d.n-1];
-    if(d.n===9) return '';   // el 24 su lugar es el 📌 Muro navideño; la última piñata se rompe en el Gran Premio (puerta 25)
+    if(d.n===9){ const ok=granGate(); return `<a class="pn-t pn-wide pn-pnt pn-gpn" href="#/pinata"><span class="pnt-mini" aria-hidden="true">${pinataSVG(GP_COL)}</span>
+      <span class="pn-t-h"><span>🌟 Posada 9 de 9 · Nochebuena</span></span><b class="pn-t-big">${st.b?'¡Rompiste la gran piñata!':'¡La gran piñata!'}</b>
+      <span class="pn-t-sub">${st.b?'🎄 Tu tarjeta de Navidad te espera aquí.':ok?'La más grande de todas: sin preguntas, ¡20 golpes!':'🔒 Completa la puerta 24 para romperla.'}</span></a>`; }
     return `<a class="pn-t pn-wide pn-pnt" href="#/pinata"><span class="pnt-mini" aria-hidden="true">${pinataSVG(P.c)}</span>
       <span class="pn-t-h"><span>🪅 Posada ${d.n} de 9</span></span><b class="pn-t-big">${st.b?'¡Rompiste la piñata!':'¡Rompe la piñata!'}</b>
-      <span class="pn-t-sub">${st.b?(d.n===8?'🌟 La última piñata llega con tu Gran Premio (puerta 25).':'Vuelve mañana: hay otra posada.'):'Cada golpe es una pregunta. ¡Dale, dale, dale!'} · ${h(P.t)}</span></a>`; }
+      <span class="pn-t-sub">${st.b?'Vuelve mañana: hay otra posada.':'Cada golpe es una pregunta. ¡Dale, dale, dale!'} · ${h(P.t)}</span></a>`; }
   function pinataPage(){
     const d=pnDay();
-    if(!d || d.n===9){ const gp=hitoOk(load(),'cupon');   // la última piñata (posada 9) vive en el Gran Premio
-      app.innerHTML=`<div class="pg">${pgHead('🪅','Las posadas','Del 16 al 23 de diciembre · la última piñata, en tu Gran Premio')}<div class="pnt-card"><p>${!d&&today()<16?'Las posadas son del 16 al 23 de diciembre. ¡Te esperamos!':`🌟 <b>La última piñata de la posada</b> es el premio 4 de tu <b>Gran Premio</b>: se rompe al completar la <b>puerta 25</b>, justo después de tu cupón, y al romperla recibes tu tarjeta de Navidad.`}</p>
-        ${gp?`<button class="nav-btn" data-pn-gp>${gpPnRota()?'🎄 Ver mi tarjeta de Navidad':'🪅 Romper la última piñata'}</button>`:''}${muroOpen()?' <a class="nav-btn-ghost" href="#/muro">📌 Ir al Muro navideño</a>':''}</div></div>`;
-      app.querySelector('[data-pn-gp]')?.addEventListener('click',()=>showReward('xmas',true)); return; }
+    if(!d){ app.innerHTML=`<div class="pg">${pgHead('🪅','Las posadas','Del 16 al 24 de diciembre')}<div class="pnt-card"><p>Las posadas son del 16 al 24 de diciembre. ¡Te esperamos!</p></div></div>`; return; }
+    if(d.n===9) return granPage(d);
     const P=POSADAS[d.n-1], st=pnState()[d.date]||{};
     app.innerHTML=`<div class="pg pnt">${pgHead('🪅',`Posada ${d.n} de 9`,'Rompe la piñata: cada golpe es una pregunta. Seis golpes buenos la rompen… y los dos últimos van con los ojos vendados.')}
       <div class="pnt-stage" data-pnt-stage><div class="pnt-rope"><div class="pnt-swing">${pinataSVG(P.c)}</div></div><div class="pnt-stick" aria-hidden="true"></div>
@@ -27350,7 +27390,7 @@ window.LQENav=(function(){
       <div class="pnt-card pnt-fact"><b>🎄 ${h(P.t)}</b><p>${h(P.f)}</p></div></div>`;
     const stage=app.querySelector('[data-pnt-stage]'), box=app.querySelector('[data-pnt-q]'), hitsEl=app.querySelector('[data-pnt-hits]');
     const bag=()=>`<div class="pnt-bag"><b>🛍️ Tu bolsita de la posada ${d.n}</b><div class="pnt-items">${P.it.map(x=>`<div class="pnt-it"><span>${x[0]}</span><b>${h(x[1])}</b><small>${h(x[2])}</small></div>`).join('')}</div>
-      <p class="pnt-next">${d.n<8?'🌙 Vuelve mañana: hay otra posada y otra piñata.':'🌟 ¡Era la última posada con preguntas! La última piñata te espera en tu <b>Gran Premio</b>, al completar la puerta 25.'}</p></div>`;
+      <p class="pnt-next">${d.n<9?'🌙 Vuelve mañana: hay otra posada y otra piñata.':'🌟 ¡Rompiste la última piñata! Feliz Nochebuena.'}</p></div>`;
     const rainIt=()=>{ const rain=stage.querySelector('.pnt-rain'), em=['🍊','🥜','🍬','🍭','🎋','🟠','🍬','🍊','⭐'].concat(P.it.map(x=>x[0]));
       rain.innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${Math.round(Math.random()*92)}%;animation-delay:${(Math.random()*.7).toFixed(2)}s;--r:${Math.round(Math.random()*540-270)}deg;--y:-${Math.round(Math.random()*34)}px">${em[i%em.length]}</i>`).join(''); };
     if(st.b){ stage.classList.add('broken','done'); rainIt(); box.innerHTML=bag(); return; }
@@ -27377,13 +27417,12 @@ window.LQENav=(function(){
 
   /*<XMAS26>*/
   /* ══ 🎄 NOCHEBUENA 2026 ══
-     · Posada 9 = 🪅 la última piñata de la posada: ya no está en el inicio; es el premio 4 del Gran Premio (puerta 25),
-       justo después del cupón. Sin preguntas, 20 golpes. Al romperla cae un sobre «Para: <nombre> · De: LQE»
-       con la tarjeta animada (canvas) y el mensaje personalizado de LQE; después el alumno la puede editar y compartir.
+     · Posada 9 (24 dic) = 🌟 la gran piñata: se abre al completar la puerta 24; sin preguntas, 20 golpes.
+       Al romperla cae un sobre «Para: <nombre> · De: LQE» con la tarjeta animada (canvas).
+       Quien completa la puerta 24 tarde puede romperla hasta el 6 de enero.
      · La tarjeta: piñata, luces y estrella interactivas; el alumno la hace suya (estilo, mensaje, para quién, adorno)
        y la comparte como video (7 s: la piñata se rompe sola y aparece el mensaje) o imagen.
-     · 📌 Muro navideño #/muro: ocupa el lugar de la piñata en el inicio (aviso el 24); abierto el 25, 26 y 27 de diciembre,
-       solo para quien ya recibió su tarjeta (rompió la última piñata del Gran Premio).
+     · 📌 Muro navideño #/muro: solo 24, 25 y 26 de diciembre, y solo para quien ya rompió la gran piñata.
        Firebase /muro/<código__nombre> = {n (nombre + inicial), av, t, m, p, s, ts, oc (oculta por el maestro)}
        Reacciones /muro_r/<dueño>/<alumno> = 'c' (❤️) | 'a' (🎄). Sin comentarios. Filtro de palabras al publicar.
      Avance: localStorage «lqe_xc» = {got, d:{t,m,p,s}} y «lqe_pinata»['2026-12-24'] = {h,b}. */
@@ -27392,7 +27431,7 @@ window.LQENav=(function(){
   function xcRead(){ return pnRead(XC_LS)||{}; }
   function xcSave(o){ const s=Object.assign(xcRead(),o); try{ localStorage.setItem(XC_LS,JSON.stringify(s)); }catch(e){} return s; }
   function xcGot(){ return teacher() || !!xcRead().got || !!(pnState()[GP_DATE]||{}).b; }
-  function muroOpen(){ const t=today(); return t>=25 && t<=27; }   // las tarjetas llegan con el Gran Premio (puerta 25)
+  function muroOpen(){ const t=today(); return t>=24 && t<=26; }
   function xcFirst(){ return (shortName()||'').split(' ')[0] || ''; }
   function xcLqeMsg(){ const n=xcFirst(); return `¡Feliz Navidad${n?', '+n:''}! Que pases unas fiestas llenas de alegría con tu familia. Espero que en este nuevo año aprendas muchísimo español.`; }
   const XC_THEMES=[
@@ -27601,44 +27640,58 @@ window.LQENav=(function(){
     if(mode==='edit') toMine();
   }
 
-  /* ── 🪅 premio 4 del Gran Premio: la última piñata de la posada ──
-     Ya no está en el inicio (su lugar es el Muro navideño): aparece sola al final del Gran Premio, después del cupón.
-     20 golpes, sin preguntas; al romperse cae un sobre y llega la tarjeta de Navidad con el mensaje personalizado de LQE
-     (después cada alumno puede editarla con «Hacer mi propia tarjeta» y compartirla). */
-  function gpPnRota(){ return !!(pnState()[GP_DATE]||{}).b; }
-  function gpPinataHTML(){ const P=POSADAS[8], rota=gpPnRota(), n=xcFirst(), hits=rota?GP_HITS:((pnState()[GP_DATE]||{}).h||0);
-    return `<div class="gp-part gp-pn"><div class="gp-h"><span class="gp-pn-ic">🪅</span><div><b>La última piñata de la posada</b><small>Rómpela y recibe tu tarjeta de Navidad</small></div></div>
-      <div class="pnt-stage gpn gp-pnst${rota?' broken done':''}" data-gp-pn role="button" tabindex="0" aria-label="Pégale a la piñata"><div class="gpn-glow" aria-hidden="true"></div>
+  /* ── 🌟 la gran piñata (posada 9) ── */
+  function granGate(){ return teacher() || isDone(load(),24); }
+  function granPage(d){
+    const P=POSADAS[8], st=pnState()[d.date]||{}, n=xcFirst();
+    const head=pgHead('🌟','La gran piñata de Nochebuena','La última posada y la piñata más grande de todas. Aquí no hay preguntas: ¡solo dale 20 golpes!');
+    if(!granGate()){
+      app.innerHTML=`<div class="pg pnt">${head}<div class="pnt-card gpn-lock"><div class="gpn-lock-i">🔒</div><p>La gran piñata se abre cuando completes la <b>puerta 24</b> del calendario de adviento.</p>
+        <a class="nav-btn" href="#/adviento/24">🎄 Ir a la puerta 24</a></div><div class="pnt-card pnt-fact"><b>🎄 ${h(P.t)}</b><p>${h(P.f)}</p></div></div>`; return; }
+    const env=`<button type="button" class="gpn-env" data-gpn-env hidden aria-label="Abrir el sobre"><span class="gpn-env-b"><span class="gpn-env-s">⭐</span><span class="gpn-env-n">Para: <b>${h(n||'ti')}</b> · De: <b>LQE</b></span></span><span class="gpn-env-t">¡Cayó un sobre! Tócalo</span></button>`;
+    app.innerHTML=`<div class="pg pnt">${head}
+      <div class="pnt-stage gpn" data-pnt-stage role="button" tabindex="0" aria-label="Pégale a la piñata"><div class="gpn-glow" aria-hidden="true"></div>
         <div class="pnt-rope"><div class="pnt-swing">${pinataSVG(GP_COL)}</div></div><div class="pnt-stick" aria-hidden="true"></div><div class="pnt-rain" aria-hidden="true"></div>
-        <div class="gpn-cnt"><b data-gp-pn-n>${hits}</b><span>/ ${GP_HITS}</span></div>${rota?'':'<div class="gpn-tap" data-gp-pn-tap>👆 ¡Toca la piñata!</div>'}
-        <button type="button" class="gpn-env" data-gp-pn-env hidden aria-label="Abrir el sobre"><span class="gpn-env-b"><span class="gpn-env-s">⭐</span><span class="gpn-env-n">Para: <b>${h(n||'ti')}</b> · De: <b>LQE</b></span></span><span class="gpn-env-t">¡Cayó un sobre! Tócalo</span></button></div>
-      <p class="gpn-p" data-gp-pn-fb aria-live="polite">${rota?'🌟 ¡Ya la rompiste! Tu tarjeta de Navidad te espera.':`Sin preguntas: dale <b>${GP_HITS} golpes</b>. Cuando se rompa… ¡fíjate qué cae!`}</p></div>
-      <div class="nav-ff-btns" data-gp-pn-end${rota?'':' hidden'}><button class="nav-btn nav-btn-big" data-gp-card>🎄 Ver mi tarjeta de Navidad</button><button class="nav-btn-ghost" data-nav-close>Cerrar</button></div>`; }
-  function gpPinataWire(o){
-    const P=POSADAS[8], stage=o.querySelector('[data-gp-pn]'), num=o.querySelector('[data-gp-pn-n]'), fb=o.querySelector('[data-gp-pn-fb]'), envB=o.querySelector('[data-gp-pn-env]'), end=o.querySelector('[data-gp-pn-end]');
-    const card=()=>{ o.remove(); xcOpen('lqe'); };
-    end.querySelector('[data-gp-card]').addEventListener('click',card);
+        <div class="gpn-cnt"><b data-gpn-n>${st.b?GP_HITS:(st.h||0)}</b><span>/ ${GP_HITS}</span></div><div class="gpn-tap" data-gpn-tap>👆 ¡Toca la piñata!</div>${env}</div>
+      <div class="pnt-card" data-gpn-box></div>
+      <div class="pnt-card pnt-fact"><b>🎄 ${h(P.t)}</b><p>${h(P.f)}</p></div></div>`;
+    const stage=app.querySelector('[data-pnt-stage]'), box=app.querySelector('[data-gpn-box]'), num=app.querySelector('[data-gpn-n]'), envB=app.querySelector('[data-gpn-env]');
     const rainIt=()=>{ const rain=stage.querySelector('.pnt-rain'), em=['🍊','🥜','🍬','🍭','🎋','⭐','🍬','✨','🍫'].concat(P.it.map(x=>x[0]));
       rain.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.round(Math.random()*92)}%;animation-delay:${(Math.random()*.8).toFixed(2)}s;--r:${Math.round(Math.random()*540-270)}deg;--y:-${Math.round(Math.random()*40)}px">${em[i%em.length]}</i>`).join(''); };
-    if(gpPnRota()){ rainIt(); return; }
-    let hits=(pnState()[GP_DATE]||{}).h||0, lock=false;
+    const after=()=>{ box.innerHTML=`<div class="pnt-k">🌟 ¡Rompiste la gran piñata!</div><p class="gpn-p">Tu tarjeta de Navidad ya es tuya: hazla tuya, compártela por WhatsApp${muroOpen()?' y publícala en el <b>Muro navideño</b> (abierto el 24, 25 y 26)':''}.</p>
+        <div class="gpn-btns"><button type="button" class="nav-btn nav-btn-big" data-gpn-card>🎄 Ver mi tarjeta</button>${muroOpen()||teacher()?'<a class="nav-btn-ghost" href="#/muro">📌 Ir al Muro navideño</a>':''}</div>
+        <div class="pnt-bag"><b>🛍️ Tu bolsita de Nochebuena</b><div class="pnt-items">${P.it.map(x=>`<div class="pnt-it"><span>${x[0]}</span><b>${h(x[1])}</b><small>${h(x[2])}</small></div>`).join('')}</div>
+        <p class="pnt-next">🌟 ¡Era la última posada! Feliz Nochebuena.</p></div>`;
+      box.querySelector('[data-gpn-card]').addEventListener('click',()=>xcOpen('lqe')); };
+    if(st.b){ stage.classList.add('broken','done'); stage.querySelector('[data-gpn-tap]').remove(); rainIt(); after(); return; }
+    let hits=st.h||0, lock=false;
     const FRASES={3:'¡Dale! 💥',6:'¡Eso! ¡Con fuerza! 💪',10:'¡Ya vas a la mitad! 🎶',14:'¡Se está cuarteando! 😮',17:'¡Ya casi! ¡Tres más!',19:'¡El último! 🌟'};
+    box.innerHTML=`<div class="pnt-k">🌟 La última posada</div><p class="gpn-p">Toca la piñata <b>${GP_HITS} veces</b>. Cuando se rompa… ¡fíjate qué cae!</p><div class="pnt-fb" data-gpn-fb aria-live="polite"></div>`;
+    const fb=box.querySelector('[data-gpn-fb]');
     const paint=()=>{ num.textContent=hits; stage.dataset.cr=Math.min(5,Math.floor(hits/4)); stage.style.setProperty('--gpn-sw',Math.max(.9,2.2-hits*.065)+'s'); };
     paint();
     const thump=()=>{ try{ const a=azAudio(); azTambor(a,a.currentTime+.02,.8,false); azSonaja(a,a.currentTime+.05,.12); }catch(e){} };
-    const breakIt=()=>{ pnSave(GP_DATE,{h:GP_HITS,b:1,t:Date.now()}); xcSave({got:Date.now()}); stage.classList.remove('hit'); stage.classList.add('broken'); rainIt();
+    const breakIt=()=>{ pnSave(d.date,{h:GP_HITS,b:1,t:Date.now()}); xcSave({got:Date.now()}); stage.classList.remove('hit'); stage.classList.add('broken'); rainIt();
       try{ jingle(); }catch(e){} try{ boom(140); }catch(e){} fb.textContent='¡Se rompió! 🎉';
-      setTimeout(()=>{ envB.hidden=false; },1300); try{ setTimeout(bellPaint,300); }catch(e){} };
-    const hit=()=>{ if(lock || hits>=GP_HITS) return; hits++; const tp=stage.querySelector('[data-gp-pn-tap]'); if(tp) tp.style.opacity=0;
-      stage.classList.remove('hit'); void stage.offsetWidth; stage.classList.add('hit'); thump(); paint(); pnSave(GP_DATE,{h:hits});
+      setTimeout(()=>{ envB.hidden=false; },1300); setTimeout(bellPaint,300); };
+    const hit=()=>{ if(lock || hits>=GP_HITS) return; hits++; const tp=stage.querySelector('[data-gpn-tap]'); if(tp) tp.style.opacity=0;
+      stage.classList.remove('hit'); void stage.offsetWidth; stage.classList.add('hit'); thump(); paint(); pnSave(d.date,{h:hits});
       if(FRASES[hits]) fb.textContent=FRASES[hits];
       if(hits>=GP_HITS){ lock=true; setTimeout(breakIt,350); } };
-    stage.addEventListener('click',e=>{ if(e.target.closest('[data-gp-pn-env]')) return; hit(); });
+    stage.addEventListener('click',e=>{ if(e.target.closest('[data-gpn-env]')) return; hit(); });
     stage.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); hit(); } });
-    envB.addEventListener('click',()=>{ envB.classList.add('open'); setTimeout(()=>{ envB.hidden=true; end.hidden=false; fb.textContent='🌟 ¡Tu tarjeta de Navidad llegó!'; card(); },650); });
+    envB.addEventListener('click',()=>{ envB.classList.add('open'); setTimeout(()=>{ envB.hidden=true; after(); xcOpen('lqe'); },650); });
+  }
+  /* al completar la puerta 24: invitación a la gran piñata */
+  function granInvite(){
+    if((pnState()[GP_DATE]||{}).b) return;
+    const o=overlay(`<div class="nav-ff-ico">🌟</div><h2 class="nav-ff-t">¡Esta noche es la última posada!</h2>
+      <p class="nav-ff-s">Ya puedes romper <b>la gran piñata de Nochebuena</b>: la más grande de todas. Sin preguntas… ¡solo 20 golpes!</p>
+      <div class="nav-ff-btns"><a class="nav-btn nav-btn-big" href="#/pinata" data-gpn-go>🪅 ¡Vamos!</a><button class="nav-btn-ghost" data-nav-close>Después</button></div>`,'nav-rw');
+    o.querySelector('[data-gpn-go]')?.addEventListener('click',()=>o.remove());
   }
 
-  /* ── 📌 Muro navideño (25–27 dic) ── */
+  /* ── 📌 Muro navideño (24–26 dic) ── */
   let muroData=null, muroReac=null;
   async function muroFetch(){
     try{ const [a,b]=await Promise.all([fetch(`${FB}/muro.json`),fetch(`${FB}/muro_r.json`)]);
@@ -27663,18 +27716,17 @@ window.LQENav=(function(){
         if(v) muroReac[owner][me]=v; else delete muroReac[owner][me]; paint(); muroIfHere(true);
         try{ await fetch(`${FB}/muro_r/${encodeURIComponent(owner)}/${encodeURIComponent(me)}.json`,{method:v?'PUT':'DELETE',headers:{'Content-Type':'application/json'},body:v?JSON.stringify(v):undefined}); }catch(e){} })); };
     paint(); }
-  function muroTileHTML(){ const t=today(); if(t<24 || t>27) return ''; const ok=xcGot()&&muroOpen();   // ocupa el lugar de la piñata en el inicio
-    return `<a class="pn-t pn-wide pn-muro" href="#/muro"><span class="pn-muro-d" aria-hidden="true">🎄💌🪅</span>
-      <span class="pn-t-h"><span>📌 Solo 25, 26 y 27 de diciembre</span></span><b class="pn-t-big">Muro navideño</b>
-      <span class="pn-t-sub">${ok?'Publica tu tarjeta y rompe las piñatas de tus compañeros.':t<25?'🎄 Se abre mañana: completa la puerta 25 y recibe tu tarjeta en tu Gran Premio.':'🔒 Completa la puerta 25: tu tarjeta llega en tu Gran Premio.'}</span></a>`; }
+  function muroTileHTML(){ if(!muroOpen()) return ''; const ok=xcGot();
+    return `<a class="pn-t pn-wide pn-muro" href="${ok?'#/muro':'#/pinata'}"><span class="pn-muro-d" aria-hidden="true">🎄💌🪅</span>
+      <span class="pn-t-h"><span>📌 Solo 24, 25 y 26 de diciembre</span></span><b class="pn-t-big">Muro navideño</b>
+      <span class="pn-t-sub">${ok?'Publica tu tarjeta y rompe las piñatas de tus compañeros.':'🔒 Rompe la gran piñata de Nochebuena para entrar.'}</span></a>`; }
   function muroIfHere(soft){ if(location.hash.replace(/^#\/?/,'')!=='muro') return; if(soft){ const g=app.querySelector('[data-muro-grid]'); if(g) muroGrid(g,true); return; } muroPage(); }
   function muroPage(){
     const head=pgHead('📌','Muro navideño','Las tarjetas de Navidad de la comunidad LQE. Toca una tarjeta y rompe su piñata para leer el mensaje.');
     const t=today();
-    if(!teacher() && !muroOpen()){ app.innerHTML=`<div class="pg pnt">${head}<div class="pnt-card"><p>${t<25?'🎄 El muro se abre el <b>25 de diciembre</b>: tu tarjeta llega en tu Gran Premio (puerta 25).':'🎄 El Muro navideño ya cerró. ¡Gracias por tus tarjetas! Tu tarjeta sigue en tus premios del calendario.'}</p></div></div>`; return; }
-    if(!xcGot()){ app.innerHTML=`<div class="pg pnt">${head}<div class="pnt-card gpn-lock"><div class="gpn-lock-i">🔒</div><p>Para entrar al muro, completa la <b>puerta 25</b>: al final de tu Gran Premio rompes <b>la última piñata de la posada</b> y recibes tu tarjeta.</p>
-      ${hitoOk(load(),'cupon')?'<button class="nav-btn" data-muro-gp>🪅 Romper la última piñata</button>':'<a class="nav-btn" href="#/adviento/25">🎄 Ir a la puerta 25</a>'}</div></div>`;
-      app.querySelector('[data-muro-gp]')?.addEventListener('click',()=>showReward('xmas',true)); return; }
+    if(!teacher() && !muroOpen()){ app.innerHTML=`<div class="pg pnt">${head}<div class="pnt-card"><p>${t<24?'🎄 El muro se abre el <b>24 de diciembre</b>, después de la gran piñata de Nochebuena.':'🎄 El Muro navideño ya cerró. ¡Gracias por tus tarjetas! Tu tarjeta sigue en tus premios del calendario.'}</p></div></div>`; return; }
+    if(!xcGot()){ app.innerHTML=`<div class="pg pnt">${head}<div class="pnt-card gpn-lock"><div class="gpn-lock-i">🔒</div><p>Para entrar al muro, primero completa la <b>puerta 24</b> y rompe <b>la gran piñata de Nochebuena</b>: ahí recibes tu tarjeta.</p>
+      <a class="nav-btn" href="#/pinata">🌟 Ir a la gran piñata</a></div></div>`; return; }
     app.innerHTML=`<div class="pg pnt muro">${head}<div class="pnt-card muro-me" data-muro-me><p>Cargando…</p></div><div class="muro-grid" data-muro-grid><p class="muro-empty">Cargando el muro…</p></div></div>`;
     muroFetch().then(()=>{ if(location.hash.replace(/^#\/?/,'')!=='muro') return; muroMe(); muroGrid(app.querySelector('[data-muro-grid]')); });
   }
@@ -27696,6 +27748,8 @@ window.LQENav=(function(){
       el.addEventListener('click',()=>xcOpen('view',c)); });
   }
 
+  /* hooks: la puerta 24 invita a la gran piñata */
+  window.addEventListener('lqe-door',e=>{ try{ if(e.detail===24 && pnDay() && pnDay().n===9) setTimeout(granInvite,2600); }catch(x){} });
   /*</XMAS26>*/
 
 
@@ -28992,7 +29046,8 @@ window.LQENav=(function(){
   function closeApp(fromPop,then){
     if(!appEl) return;
     if(!fromPop && history.state && history.state.lqeApp){ appEl.dataset.then=then||''; history.back(); return; }
-    const el=appEl, t=then||el.dataset.then||''; appEl=null; appCur=null;
+    const el=appEl, fromOvl=!!el.dataset.fromOvl; let t=then||el.dataset.then||''; appEl=null; appCur=null;
+    if(fromOvl){ document.querySelectorAll('.nav-ovl[data-app-hid]').forEach(x=>{ x.style.display=''; delete x.dataset.appHid; }); if(t==='home') t=''; }   // de vuelta al premio
     document.documentElement.classList.remove('pn-app-open');
     el.querySelector('.pn-app').classList.remove('in'); el.querySelector('.pn-app-mnav').innerHTML='';   // la barra de abajo de la página ya está ahí, igualita
     setTimeout(()=>el.remove(), reduceMotion()?0:380);
@@ -29011,6 +29066,11 @@ window.LQENav=(function(){
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey) return;
     const a=e.target.closest&&e.target.closest('a[href]'); if(!a || a.closest('.pn-app')) return;
+    /* desde un premio (Gran Premio, Gimnasio y Taller…): se abre en el panel, el premio se esconde mientras tanto
+       y al cerrar el panel («← Inicio» o Atrás) el alumno regresa al premio donde estaba */
+    const ovl=a.closest('.nav-ovl');
+    if(ovl){ const k=appFor(a.getAttribute('href')); if(!k) return; e.preventDefault(); e.stopPropagation();
+      ovl.style.display='none'; ovl.dataset.appHid='1'; openApp(k); if(appEl) appEl.dataset.fromOvl='1'; return; }
     if(!a.closest('.pn,.pg,.lqe-landing,.landing,.nav-tstrip')) return;
     if(e.target.closest('.pn-err') || (inoActive() && !inoState().started)) return;   // la broma del 28 va primero
     if(a.closest('.pn-base-nav')) return;

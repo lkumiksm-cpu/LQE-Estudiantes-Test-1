@@ -168,13 +168,15 @@ input.wide{width:12em}
 .rut-b .btn.ghost{color:#fff;border-color:#ffffff66}
 .rut textarea{width:100%;min-height:70px;border-radius:10px;border:2px solid #ffffff44;background:#0f1113;color:#fff;font:500 18px/1.4 Barlow,sans-serif;padding:10px 12px}
 .rut-ok{font-size:18px;font-weight:700;color:#bff5d6}
+#top .back{color:#fff;text-decoration:none;font:800 15px Barlow,sans-serif;border:2px solid #ffffff55;border-radius:999px;padding:4px 12px;white-space:nowrap}#top .back i{font-style:normal}
+@media(max-width:760px){#top .back i{display:none}#top{gap:10px}}
 #coachTg{border:2px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font:800 14px Barlow,sans-serif;cursor:pointer;white-space:nowrap}
 #coachTg i{font-style:normal}#coachTg.off{opacity:.55;text-decoration:line-through}
 @media (max-width:520px){#coachTg i{display:none}}
 </style>
 </head>
 <body>
-<header id="top"><b class="logo">GYM <span>LQE</span></b><div id="dots"></div><div class="hud"><span id="wtime" title="Tiempo de rutina">⏱ 00:00</span><span id="streak" title="Racha">🔥 0</span><span id="score" title="Peso levantado">🏋️ 0 kg</span><button id="coachTg" type="button" aria-pressed="true" title="Encender o apagar al coach">📣 <i>Coach</i></button></div></header>
+<header id="top"><a class="back" href="index.html" title="Regresar a mi portal">← <i>Mi portal</i></a><b class="logo">GYM <span>LQE</span></b><div id="dots"></div><div class="hud"><span id="wtime" title="Tiempo de rutina">⏱ 00:00</span><span id="streak" title="Racha">🔥 0</span><span id="score" title="Peso levantado">🏋️ 0 kg</span><button id="coachTg" type="button" aria-pressed="true" title="Encender o apagar al coach">📣 <i>Coach</i></button></div></header>
 <main id="deck"></main>
 <div id="coach" role="status" aria-live="polite"><span class="cav">📣</span><div><b>Coach LQE</b><span id="ctext"></span></div></div>
 <nav><button class="btn" id="prev">← Anterior</button><span id="count"></span><button class="btn acc" id="next">Siguiente →</button></nav>

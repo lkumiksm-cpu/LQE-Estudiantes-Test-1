@@ -3982,12 +3982,17 @@ body.navidad .monogram::after{content:"🎄";position:absolute;right:-16px;top:-
 /* barra de secciones: abajo en el celular, arriba en la computadora */
 .pn-nav{position:fixed;left:10px;right:10px;bottom:12px;z-index:40;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:6px;
   background:var(--ss-card2,#14152a);border:1px solid var(--ss-line,#2a2d4a);border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+/* siempre un renglón: si no cabe, la barra se desliza de lado (navFit difumina la orilla donde hay más botones) */
+.pn-nav{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;--mi:0px;--md:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--mi),#000 calc(100% - var(--md)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--mi),#000 calc(100% - var(--md)),transparent)}
+.pn-nav::-webkit-scrollbar{display:none}.pn-nav.mas-i{--mi:34px}.pn-nav.mas-d{--md:34px}
+@media (max-width:899px){.pn-nav:has(>:nth-child(6)){grid-auto-columns:minmax(76px,1fr)}}
 .pn-n{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border:0;border-radius:16px;background:transparent;font:700 11px "Bricolage Grotesque",sans-serif;text-decoration:none;cursor:pointer;color:var(--ss-dim,#ccc)}
 .pn-n.on{background:var(--ss-gold,#e2a24c);color:var(--ss-on-gold,#111)}
 .pn-n-cl{color:#b9b0ff}.pn-n-gy{color:#ff8a57}.pn-n-ta{color:#5cebc0}.pn-n-ac{color:#7ee8fa}
 @media (min-width:900px){
   .pn{padding-bottom:40px}
-  .pn-nav{position:static;display:flex;flex-wrap:wrap;justify-content:center;border-radius:22px;box-shadow:none}
+  .pn-nav{position:static;display:flex;flex-wrap:nowrap;justify-content:safe center;border-radius:22px;box-shadow:none}
+  .pn-n{flex:none;white-space:nowrap}.pn-nav:has(>:nth-child(6)) .pn-n{padding:10px 7px;font-size:13.5px;gap:6px}
   .pn-n{flex-direction:row;gap:8px;padding:10px 18px;font-size:15px}
 }
 /* continúa + evento */
@@ -4309,6 +4314,8 @@ body.navidad .monogram::after{content:"🎄";position:absolute;right:-16px;top:-
 .pf-err{min-height:1.2em;font-size:13px;color:#ff8a9a}
 .lg-you{font-size:14px;color:var(--ss-dim,#ddd3ef);margin:0 0 12px}.lg-you a{color:var(--ss-gold,#f2c14e)}
 .pn-hd-r{flex-wrap:wrap;justify-content:flex-end}
+/* celular: los botones bajan a su propio renglón y un apodo largo se corta con … */
+@media (max-width:640px){.pn-head{flex-wrap:wrap}.pn-hd-r{flex:1 1 100%;min-width:0;justify-content:flex-start}.pn-hd-r>*{white-space:nowrap}.pn-pf{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
 
 /* ══ 📱 navegación tipo app ══ */
 .pn-app-wrap{position:fixed;inset:0;z-index:80;pointer-events:none}
@@ -4316,7 +4323,7 @@ body.navidad .monogram::after{content:"🎄";position:absolute;right:-16px;top:-
 .pn-app.in{transform:none}
 html.pn-app-open,html.pn-app-open body{overflow:hidden}
 .pn-app-top{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--ss-card2,#1b1830);border-bottom:1px solid var(--ss-line,#2e2a48);color:var(--ss-text,#fff)}
-.pn-app-home{min-height:40px;border-radius:999px;border:1px solid var(--ss-line,#2e2a48);background:transparent;color:inherit;font:inherit;font-weight:700;padding:6px 14px;cursor:pointer}
+.pn-app-home{flex:none;white-space:nowrap;min-height:40px;border-radius:999px;border:1px solid var(--ss-line,#2e2a48);background:transparent;color:inherit;font:inherit;font-weight:700;padding:6px 14px;cursor:pointer}
 .pn-app-t{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pn-app-stage{position:relative;flex:1;min-height:0;overflow:hidden}
 .pn-app-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .38s}
@@ -4634,8 +4641,6 @@ html.xc-open{overflow:hidden}
 
 /* 🕰️ Máquina del tiempo */
 .pn-n-mt{color:#e7c77a}
-.pn-n-mt .pn-n-long{display:none}
-@media (min-width:900px){.pn-n-mt .pn-n-long{display:inline}}
 .mt-hero{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#3a2a12,#1c2a3a);border:1.5px solid #f2c14e;border-radius:20px;padding:16px 18px;margin-bottom:14px}
 .mt-clock{width:96px;height:96px;flex:none}
 .mt-hh{transform-origin:60px 60px;animation:mtSpin 12s linear infinite reverse}.mt-mh{transform-origin:60px 60px;animation:mtSpin 1.6s linear infinite reverse}
@@ -4705,12 +4710,26 @@ html.xc-open{overflow:hidden}
 @media (prefers-reduced-motion: reduce){.fu-nt,.fu-uv circle:first-child{transition:none}.fu-uv.ya{animation:none}}
 
 .mt-rv{display:grid;place-items:center;margin-bottom:8px}.mt-rv .mt-clock{width:120px;height:120px}
+/* 🕰️ dibujo de la máquina del tiempo */
+.mt-maq{overflow:visible}.mt-hero .mt-maq{width:132px;height:132px}
+@media (max-width:560px){.mt-hero{flex-direction:column;gap:6px}.mt-hero .mt-maq{width:128px;height:128px}.mt-bit{width:100%;text-align:center}}
+.mq-p{transform-box:view-box}.mq-foco{animation:mqLuz 1.6s ease-in-out infinite}.mq-luz{animation:mqLuz 1.8s ease-in-out infinite}.mq-luz.l2{animation-delay:.3s}.mq-luz.l3{animation-delay:.6s}@keyframes mqLuz{50%{opacity:.35}}
+.mq-aro{animation:mqAro 1.4s linear infinite}@keyframes mqAro{to{stroke-dashoffset:-28}}
+.mq-fl{transform-origin:100px 172px;animation:mqFl .5s ease-in-out infinite alternate}@keyframes mqFl{to{transform:scaleY(.55)}}
+.pn-ms-mt{background:radial-gradient(260px 160px at 80% 10%,rgba(248,201,62,.2),transparent 70%),#1d1530;border-color:#f2c14e}.pn-ms-mt .pn-ms-k,.pn-ms-mt .pn-ms-t{color:#ffe08a}.pn-ms-mt .pn-ms-btn{background:#f2c14e}
+.pn-ms-mt .mt-maq{width:118px;height:118px}.pn-ms-mt .mt-tank{margin:0;height:10px}
+@media (min-width:900px){.pn-ms-w.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.n5>.pn-ms{grid-column:span 2}.n5>.pn-ms:nth-child(n+4){grid-column:span 3}}
+@media (prefers-reduced-motion: reduce){.mt-maq *{animation:none!important}}
 /* 🥂 brindis: de uva a viaje */
 .br{position:fixed;inset:0;z-index:9300;overflow:auto;display:flex;background:radial-gradient(circle at 50% 22%,#38246b,#0d0818 72%);color:#fff;animation:navFade .35s ease}
 .br-in{margin:auto;width:min(720px,100%);box-sizing:border-box;padding:18px 14px;text-align:center}
 .br-t{margin:0 0 6px;min-height:58px;display:grid;place-items:center;font:800 24px/1.2 "Bricolage Grotesque",system-ui;color:#f8c93e;outline:none}.br-p{font-size:17px}
 .br-top{position:relative;display:flex;justify-content:center;gap:0;margin-bottom:14px}.br-top .fu-copa{width:112px}
-.br-r{position:relative;width:112px}.br-clk{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.4);transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}.br-clk .mt-clock{width:104px;height:104px}
+.br-top{align-items:flex-end;height:158px}.br-c1{width:112px;overflow:visible;transition:width .7s ease,opacity .4s}.br-r{position:relative;width:158px;height:158px}.br-c2{position:absolute;left:0;bottom:0}.br-clk{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.4);transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}.br-clk .mt-clock{width:158px;height:158px;transition:transform .7s cubic-bezier(.3,1.2,.4,1)}
+.br.arma .mt-maq{transform:scale(1.7);transform-origin:50% 48%}.br.arma.maq .mt-maq,.br.arma.fin .mt-maq{transform:none}
+.br.arma .mq-p{opacity:0;transform:translate(var(--x),var(--y))}.br.arma .mq-p.on{opacity:1;transform:none;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .2s}
+.mq-fl{opacity:1}.br:not(.fin) .mq-fl{opacity:0}
+.br.fin:not(.solo) .br-c1{width:0;opacity:0}.br.fin .mt-maq{filter:drop-shadow(0 0 22px rgba(248,201,62,.6))}.br.go.fin .br-clk{animation:mqOn .7s ease}@keyframes mqOn{20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(3deg)}60%{transform:translateX(-4px) scale(1.12)}100%{transform:none}}
 .br-c2{transition:opacity .4s}.br.clk:not(.solo) .br-c2{opacity:0}.br.clk .br-clk{opacity:1;transform:none}
 .br.clk:not(.fin) .mt-mh{animation-duration:.6s}.br.clk:not(.fin) .mt-hh{animation-duration:2.4s}
 .br.go .br-c1{transform-origin:50% 92%;animation:brL 1.5s ease both}.br.go .br-c2{transform-origin:50% 92%;animation:brR 1.5s ease both}
@@ -4725,8 +4744,8 @@ html.xc-open{overflow:hidden}
 .br-uva{position:fixed;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9c8ff,#8b6fe0 45%,#5a3fb5);box-shadow:0 0 16px #b79cff;z-index:2;pointer-events:none}
 .br-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px;visibility:hidden;opacity:0;transition:opacity .4s}.br.fin .br-btns{visibility:visible;opacity:1}
 .br-skip{position:fixed;right:14px;bottom:14px;z-index:3}.br.fin .br-skip{display:none}
-@media (max-width:560px){.br-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.br-g li{min-height:78px}.br-tk{gap:2px;padding:5px 4px}.br-tk .fu-i{font-size:20px}.br-top .fu-copa,.br-r{width:72px}.br-clk .mt-clock{width:70px;height:70px}.br-t{font-size:20px;min-height:48px;margin:0}.br-top{margin-bottom:6px}.br-in{padding:10px 12px}.br-btns{gap:6px;margin-top:10px}}
-@media (prefers-reduced-motion: reduce){.br,.br-c2,.br-clk,.br-btns,.br-g .on .br-tk{animation:none;transition:none}}
+@media (max-width:560px){.br-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.br-g li{min-height:78px}.br-tk{gap:2px;padding:5px 4px}.br-tk .fu-i{font-size:20px}.br-top .fu-copa,.br-c1{width:78px}.br-top,.br-r{height:112px}.br-r{width:112px}.br-clk .mt-clock{width:112px;height:112px}.br-t{font-size:20px;min-height:48px;margin:0}.br-top{margin-bottom:6px}.br-in{padding:10px 12px}.br-btns{gap:6px;margin-top:10px}}
+@media (prefers-reduced-motion: reduce){.br,.br-c1,.br-c2,.br-clk,.br .mt-maq,.br .mq-p,.br-btns,.br-g .on .br-tk{animation:none;transition:none}}
 
 /* 🎧 Afinador de oído (tarjeta ancha) */
 .pn-af{grid-column:span 2;min-height:250px;padding:0!important;border:2px solid #5cebc0!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:0!important;color:#f2f3ff;
@@ -4899,7 +4918,8 @@ input.afx-ph{width:min(260px,100%);max-width:100%}
 .afx-tfl li{background:rgba(255,255,255,.06);border:1px solid rgba(242,193,78,.35);border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:14.5px}
 @media(max-width:560px){.afx-flip{height:214px}.afx-flip .pn-af{grid-template-columns:minmax(0,1fr) 110px}.afx-flip .pn-af .afx-dev{height:140px}.afx-flip .pn-af .afx-fork{display:none}}
 /* notas guía */
-.afx-gn{position:absolute;z-index:60;font-style:normal;font-size:26px;pointer-events:none;color:#b8ffe8;text-shadow:0 0 12px rgba(92,235,192,.8),0 2px 4px rgba(0,0,0,.5)}
+.afx-gcapa{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:60}
+.afx-gn{position:absolute;font-style:normal;font-size:26px;pointer-events:none;color:#b8ffe8;text-shadow:0 0 12px rgba(92,235,192,.8),0 2px 4px rgba(0,0,0,.5)}
 .afx-gpill{position:fixed;left:50%;bottom:96px;transform:translate(-50%,160px);z-index:45;border:0;background:linear-gradient(#ffd36b,#e5a52a);color:#3a2000;font:800 15px system-ui,sans-serif;border-radius:999px;padding:11px 18px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;transition:transform .45s cubic-bezier(.3,1.4,.5,1);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 .afx-gpill.on{transform:translate(-50%,0)}.afx-gpill b{display:inline-block;animation:afxBob 1s ease-in-out infinite}@keyframes afxBob{50%{transform:translateY(4px)}}
 @media(min-width:900px){.afx-gpill{bottom:22px}}
@@ -25396,7 +25416,7 @@ window.LQENav=(function(){
       <p class="nav-ff-s">Es parte de tu Gran Premio del Calendario de Adviento. Descárgala o compártela.</p>
       <div class="pc-wrap"><img class="pc-img xm" alt="Tu tarjeta de Navidad" data-xm-img></div>
       <div class="nav-ff-btns"><button class="nav-btn nav-btn-big" data-xm-dl>⬇️ Descargar mi tarjeta</button><button class="nav-btn-ghost" data-xm-share hidden>📤 Compartir</button><button class="nav-btn-ghost" data-nav-close>Cerrar</button></div>`;
-    else if(id==='maleta') inner=`<div class="mt-rv">${MT_CLOCK}</div><h2 class="nav-ff-t">¡Se activó la Máquina del tiempo!</h2>
+    else if(id==='maleta') inner=`<div class="mt-rv">${MT_MAQ}</div><h2 class="nav-ff-t">¡Se activó la Máquina del tiempo!</h2>
       <p class="nav-ff-s">Desde hoy puedes viajar en dos direcciones:</p>
       <div class="gp-part"><div class="gp-h"><span>⏪</span><div><b>Al pasado</b><small>Practica tus errores hasta repararlos</small></div></div></div>
       <div class="gp-part"><div class="gp-h"><span>⏩</span><div><b>Al futuro</b><small>Cumple los 12 propósitos de tu copa</small></div></div></div>
@@ -25819,6 +25839,7 @@ window.LQENav=(function(){
     </${tag}>`;
   }
   const ICO={
+    mt:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5" width="13" height="13" rx="4"/><path d="M12 5V2M12 8.8v3l2 1.2M2 9v5M22 9v5M8.5 18L7 21.5M15.5 18l1.5 3.5"/></svg>',
     cl:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5"/></svg>',
     gy:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',
     ta:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2-4a1.5 1.5 0 0 1 2.5-1.5L8 15"/></svg>',
@@ -25828,7 +25849,6 @@ window.LQENav=(function(){
     vi:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-3-6 2-6-5-2 1 4 6-5 2-2-2-1 1z"/></svg>',
     bo:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 7 6-3 6 3-2-7"/></svg>',
     gift:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1 6-4 6-1-4 3-6 1"/></svg>',
-    mt:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M3.5 7.5L6 5M20.5 7.5L18 5"/></svg>',
     home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>'
   };
   const DECO={
@@ -25935,8 +25955,10 @@ window.LQENav=(function(){
         <span class="pn-ms-go"><small>🌌 Viaje total: ${kmF(vs.mem*vs.kmp)} km</small><span class="pn-ms-btn">Despegar →</span></span></span></a>`); }
     /* 🎧 misión del Afinador de oído (llega con el Gran Premio, igual que el acelerador) */
     try{ if(AFIN.ok()) ms.push(AFIN.msHTML()); }catch(e){}
+    /* 🕰️ Máquina del tiempo (se abre con la puerta 31) */
+    try{ if(mtOpen()) ms.push(mtMsHTML()); }catch(e){}
     return `<div class="pn-rg">${ringsSVG(R,center)}<div class="pn-rg-l"><h3 class="pn-rg-h">${head}</h3>${rows}</div></div>
-      ${ms.length?`<div class="pn-ms-w" style="--n:${ms.length}">${ms.join('')}</div>`:''}`;
+      ${ms.length?`<div class="pn-ms-w${ms.length===5?' n5':''}" style="--n:${ms.length}">${ms.join('')}</div>`:''}`;
   }
   function homeHTML(){
     const s=load(), t=today(), opened=n=>upTo(s,n)||allOpen();
@@ -25958,6 +25980,7 @@ window.LQENav=(function(){
            :'',   // con la puerta 12 se abren juntos: una sola sorpresa
       vocOk?''
            :pnTile({cls:'pn-gp',lock:ADV,ico:ICO.gift,label:'Gran Premio',vis:'<span class="pn-gift" aria-hidden="true">🎁</span>',big:'Sorpresa',sub:lockSub(ADV)}),   // nada se revela antes de la puerta 25
+      vocOk&&!mtOpen()&&mtSoon()?pnTile({cls:'pn-gp',lock:31,ico:ICO.gift,label:'Sorpresa',vis:'<span class="pn-gift" aria-hidden="true">🎁</span>',big:'Sorpresa',sub:today()<31?'🔒 Se abre el 31 de diciembre':'🔒 Completa la puerta 31'}):'',
       songTileHTML(),
       (ino&&ist.started&&!ist.done)?'<div class="pn-t pn-stolen pn-wide" data-ino-slot><span class="pn-feath" aria-hidden="true">🪶 🪶</span><b>¡La palomita se llevó tu juego!</b><span class="pn-t-sub">Encuentra los errores del portal para recuperarlo.</span></div>':
       lqqCard(jOk,s),
@@ -26022,7 +26045,7 @@ window.LQENav=(function(){
   function guideSteps(){
     const ac=document.querySelector('.pn-ms-ac');
     return [
-      ['.pn-nav','Tus secciones','Cada sección tiene su botón: Inicio, Clases, Gimnasio, Taller y '+(ac?'el Acelerador':'una sorpresa')+'. En el celular están abajo; en la computadora, arriba.'],
+      ['.pn-nav','Tus secciones','Cada sección tiene su botón: Inicio, Clases, Gimnasio, Taller y '+(ac?'el Acelerador':'una sorpresa')+'. En el celular están abajo; en la computadora, arriba. Si no caben todos, desliza la barra de lado.'],
       ['.pn-go','Continúa donde te quedaste','Tu siguiente práctica de clase, a un toque. «Todos los temas» abre la lista completa de Indicativo y Subjuntivo.'],
       ['.pn-ev','La puerta del día','El calendario sigue hasta el 6 de enero. La cuenta regresiva te dice cuánto falta para lo que viene.'],
       ['.pn-h2','Tu avance','Debajo están tus tarjetas: cada una muestra tus estadísticas y tu progreso. Tócala para entrar a esa sección.'],
@@ -26031,6 +26054,7 @@ window.LQENav=(function(){
       ['.pn-ms-ta','Taller de conjugación','La mano conjugadora: cada tiempo verbal es un guante (regulares). Con 9 de 10 en la prueba final lo ganas y se abre el siguiente. Los irregulares se ganan aparte: un anillo de rebeldes por tiempo (8 de 10).'],
       ac?['.pn-ms-ac','Acelerador de vocabulario','Cada palabra que memorizas (3 aciertos seguidos) suma 100 km. Tu meta es recorrer 2,500 km cada semana. El contador de la semana vuelve a cero cada lunes; tu viaje total sigue sumando.']
         :['.pn-gp','Una sorpresa','Un premio secreto. Se revela al completar las 25 puertas del calendario.'],
+      ...(document.querySelector('.pn-ms-mt')?[['.pn-ms-mt','Máquina del tiempo','Al pasado: practicas tus errores hasta repararlos. Al futuro: cumples los 12 propósitos de tu copa y tu maestro lee tus reportes.']]:[]),
       document.querySelector('.lqq-card.lqq-mys')
         ?['.lqq-card','Regalo de Reyes','Otra sorpresa secreta 👑. Se revela el Día de Reyes, al completar las 37 puertas del calendario (hasta el 6 de enero). Mientras más puertas abras, más cerca estás.']
         :['.lqq-card','Regalo de Reyes','¡Tu Regalo de Reyes ya es tuyo! Toca la tarjeta para jugar.'],
@@ -27202,30 +27226,41 @@ window.LQENav=(function(){
       const a=e.target.closest&&e.target.closest('[data-af]'); if(!a) return; e.preventDefault(); e.stopPropagation(); guiaStop();
       intro(()=>{ if(location.hash!=='#/cancion') location.hash='#/cancion'; }); },true);
 
-    /* 🎶 notas guía hacia la tarjeta de la canción (si falta hacerla) */
-    let gT=null, gIO=null, pill=null;
-    function guiaStop(){ clearInterval(gT); gT=null; if(gIO){ gIO.disconnect(); gIO=null; } if(pill){ pill.remove(); pill=null; } document.querySelectorAll('.afx-gn').forEach(n=>n.remove()); }
+    /* 🎶 notas guía hacia la tarjeta de la canción: solo con canción nueva, NOTAS_N vuelos por canción en Inicio y luego no vuelven.
+       Apagadas hasta el 25 de diciembre de 2026, cuando se abre la rocola. La canción se reconoce por su clave: corregir la letra no las repite. */
+    const NOTAS_DESDE='2026-12-25', NOTAS_N=3;
+    let gT=null, gIO=null, pill=null; const notasPrev={};   // vista previa del maestro: se cuentan por fecha simulada y no se guardan
+    function notasN(sube){ const k=songKey(songCfg());
+      if(teacher()){ const p=k+'|'+dayStr(); if(sube) notasPrev[p]=(notasPrev[p]||0)+1; return notasPrev[p]||0; }
+      const s=pnRead('lqe_notas'), n=(s&&s.k===k?+s.n||0:0)+(sube?1:0); if(sube) try{ localStorage.setItem('lqe_notas',JSON.stringify({k,n})); }catch(e){} return n; }
+    function guiaStop(){ clearInterval(gT); gT=null; if(gIO){ gIO.disconnect(); gIO=null; } if(pill){ pill.remove(); pill=null; } document.querySelectorAll('.afx-gcapa').forEach(n=>n.remove()); }
     function guia(root){
-      guiaStop(); const el=root.querySelector('[data-roc-guia]'); if(!el||reduce()) return;
+      guiaStop(); const el=root.querySelector('[data-roc-guia]'); if(!el||reduce()||dayStr()<NOTAS_DESDE||notasN()>=NOTAS_N) return;
       const busy=()=>!!document.querySelector('.nav-ovl,.pn-gd,.pn-rv,.xc-ov,.afx-ax,.afx-gala,.afx-nom,.lu-ov,.sl-ov,.ms-ov,.az-ov,.pn-app-wrap')||document.hidden;
       const fly=()=>{ if(!document.body.contains(el)){ guiaStop(); return; } if(busy()) return;
-        const r=el.getBoundingClientRect(), tx=r.left+scrollX+r.width*.72, ty=r.top+scrollY+r.height*.45, vw=innerWidth;
+        if(notasN(true)>=NOTAS_N){ clearInterval(gT); const p=pill; setTimeout(()=>{ if(pill===p) guiaStop(); },7000); }   // último vuelo
+        /* las notas vuelan dentro de una capa que las recorta: si la tarjeta está fuera de la pantalla (carrusel del celular), no ensanchan la página */
+        const r=el.getBoundingClientRect(), vw=document.documentElement.clientWidth, tx=Math.max(24,Math.min(vw-24,r.left+r.width*.72)), ty=r.top+scrollY+r.height*.45;
+        const capa=document.createElement('div'); capa.className='afx-gcapa'; capa.setAttribute('aria-hidden','true'); capa.style.height=document.documentElement.scrollHeight+'px'; document.body.appendChild(capa); let vivas=12;
         for(let i=0;i<12;i++){ const n=document.createElement('i'); n.className='afx-gn'; n.setAttribute('aria-hidden','true'); n.textContent=['♪','♫','〰','🎵'][i%4];
-          const sx=Math.random()*vw*.9+vw*.05, sy=scrollY+60+Math.random()*innerHeight*.7; n.style.left=sx+'px'; n.style.top=sy+'px'; document.body.appendChild(n);
+          const sx=Math.random()*vw*.9+vw*.05, sy=scrollY+60+Math.random()*innerHeight*.7; n.style.left=sx+'px'; n.style.top=sy+'px'; capa.appendChild(n);
           const dx=tx-sx, dy=ty-sy, w=(Math.random()<.5?-1:1)*(60+Math.random()*80);
           n.animate([{transform:'translate(0,0) scale(.2)',opacity:0},{transform:'translate(0,-14px) scale(1.15) rotate(-10deg)',opacity:1,offset:.12},
             {transform:`translate(${dx*.35+w}px,${dy*.35-30}px) rotate(12deg)`,opacity:1,offset:.45},{transform:`translate(${dx*.75-w*.5}px,${dy*.75}px) scale(.9) rotate(-8deg)`,opacity:1,offset:.78},
-            {transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:0}],{duration:2600+Math.random()*900,delay:i*140,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>n.remove(); }
+            {transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:0}],{duration:2600+Math.random()*900,delay:i*140,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{ n.remove(); if(!--vivas) capa.remove(); }; }
         setTimeout(()=>{ if(!document.body.contains(el)) return; el.classList.remove('glow'); void el.offsetWidth; el.classList.add('glow'); },3000); };
       pill=document.createElement('button'); pill.type='button'; pill.className='afx-gpill'; pill.innerHTML='🎵 Sigue las notas: ¡la canción de la semana te espera! <b>↓</b>';
       pill.addEventListener('click',()=>el.scrollIntoView({behavior:'smooth',block:'center'})); document.body.appendChild(pill);
-      let seen=false;
-      try{ gIO=new IntersectionObserver(es=>{ const vis=es[0].isIntersecting; if(pill) pill.classList.toggle('on',!vis&&!busy()); if(vis&&!seen){ seen=true; setTimeout(fly,400); } },{threshold:.35}); gIO.observe(el); }catch(e){}
-      setTimeout(fly,1600); gT=setInterval(fly,25000);
+      try{ gIO=new IntersectionObserver(es=>{ const vis=es[0].isIntersecting; if(pill) pill.classList.toggle('on',!vis&&!busy()); },{threshold:.35}); gIO.observe(el); }catch(e){}
+      const p0=pill; setTimeout(()=>{ if(pill===p0) fly(); },1600); gT=setInterval(fly,15000);
     }
     window.addEventListener('hashchange',()=>{ if(location.hash.replace(/^#\/?/,'')!=='') guiaStop(); });
-    function wireHome(root){ guia(root); if(ok()){ detuneShow(root); setTimeout(tfOnce,1500); } }
-    return {ok,tileHTML,msHTML,ringInfo,page,transform,wireHome,TF_LIST,parse,sync};
+    function wireHome(root){ if(ok()){ detuneShow(root); setTimeout(tfOnce,1500); } }
+    /* ya llegó la canción publicada: si es otra, la tarjeta se actualiza en el momento; después, las notas */
+    function songReady(root,k0){ const el=root.querySelector('.pn-ms-af,.pn-so');
+      if(el&&songKey(songCfg())!==k0){ const nv=ok()?msHTML():songTileHTML(); if(nv){ el.outerHTML=nv; pnFillGrid(root); if(ok()) detuneShow(root); } }
+      guia(root); }
+    return {ok,tileHTML,msHTML,ringInfo,page,transform,wireHome,songReady,TF_LIST,parse,sync};
   })();
   /*</AFINADOR>*/
 
@@ -27294,7 +27329,8 @@ window.LQENav=(function(){
       root.querySelector('[data-lgs-pos]').textContent='#'+r.pos; { const L=ligaOf(r.m.sem), b=root.querySelector('[data-lgs-lg]'); b.textContent='Liga '+L.n; root.querySelector('[data-lgs-gl]').innerHTML=glyphSVG(L.i,38); root.querySelector('.pn-lgs-me').style.setProperty('--lg',L.c); } root.querySelector('[data-lgs-min]').textContent=`${r.m.sem} min esta semana${r.rows.length>1?' · de '+r.rows.length+' alumnos':''}`;
       root.querySelector('[data-lgs-chart]').innerHTML=ligaChartSVG(r); setTimeout(()=>ligaUp(r.m),900); });
     AFIN.wireHome(root); pnFillGrid(root);
-    songFetch().then(()=>{ try{ const c=songCfg(), all=pnRead('lqe_rocola')||{}; if(c&&all[songKey(c)]) songReport(c,all[songKey(c)]); }catch(e){} });
+    const k0=songKey(songCfg());
+    songFetch().then(()=>{ try{ AFIN.songReady(root,k0); }catch(e){} try{ const c=songCfg(), all=pnRead('lqe_rocola')||{}; if(c&&all[songKey(c)]) songReport(c,all[songKey(c)]); }catch(e){} });
   }
 
 
@@ -27805,11 +27841,23 @@ window.LQENav=(function(){
   function mtNotas(){ let d={}; try{ d=JSON.parse(localStorage.getItem(teacher()?'lqe_notas_prev':'lqe_notas')||'{}')||{}; }catch(e){}
     const out=[]; Object.keys(d).forEach(tp=>{ const ex=EXERCISES[tp]; if(!ex) return; Object.keys(d[tp]||{}).forEach(si=>{ const r=d[tp][si]; if(r&&(r.k==='auto'||r.k==='ia')&&r.p<90) out.push({tp,si:+si,p:r.p,l:r.l,n:r.n||'Actividad',tt:mtTxt(ex.title||tp),t:r.t||0}); }); });
     return out.sort((a,b)=>a.p-b.p||b.t-a.t).slice(0,10); }
-  const MT_CLOCK=`<svg class="mt-clock" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mtG" cx="50%" cy="40%"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#e7c77a"/></radialGradient></defs>
-    <circle cx="60" cy="60" r="56" fill="#3a2a12" stroke="#f2c14e" stroke-width="4"/><circle cx="60" cy="60" r="47" fill="url(#mtG)"/>
+  const MT_RELOJ=`
+    <circle cx="60" cy="60" r="56" fill="#3a2a12" stroke="#f2c14e" stroke-width="4"/><circle cx="60" cy="60" r="47" fill="#f6e3ab"/>
     ${Array.from({length:12},(_,i)=>{ const a=i*Math.PI/6; return `<line x1="${60+Math.sin(a)*40}" y1="${60-Math.cos(a)*40}" x2="${60+Math.sin(a)*45}" y2="${60-Math.cos(a)*45}" stroke="#3a2a12" stroke-width="${i%3?2:4}" stroke-linecap="round"/>`; }).join('')}
     <g class="mt-hh"><line x1="60" y1="60" x2="60" y2="34" stroke="#3a2a12" stroke-width="5" stroke-linecap="round"/></g>
-    <g class="mt-mh"><line x1="60" y1="60" x2="60" y2="22" stroke="#b0412f" stroke-width="3" stroke-linecap="round"/></g><circle cx="60" cy="60" r="5" fill="#3a2a12"/></svg>`;
+    <g class="mt-mh"><line x1="60" y1="60" x2="60" y2="22" stroke="#b0412f" stroke-width="3" stroke-linecap="round"/></g><circle cx="60" cy="60" r="5" fill="#3a2a12"/>`;
+  /* la máquina del tiempo: el reloj en el centro y 12 piezas (.mq-p) que se arman alrededor en el brindis. Cápsula izquierda = pasado, derecha = futuro */
+  const mqP=(x,y,s)=>`<g class="mq-p" style="--x:${x}px;--y:${y}px">${s}</g>`;
+  const MT_MAQ=`<svg class="mt-clock mt-maq" viewBox="0 0 200 200" aria-hidden="true"><path class="mq-fl" d="M88 172Q100 204 112 172Z" fill="#ffb057"/>
+    ${mqP(-40,40,'<path d="M72 150L52 184H36" fill="none" stroke="#c8963a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')}${mqP(40,40,'<path d="M128 150L148 184H164" fill="none" stroke="#c8963a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')}
+    ${mqP(0,50,'<path d="M82 156H118L111 174H89Z" fill="#8a6424" stroke="#f2c14e" stroke-width="3" stroke-linejoin="round"/>')}
+    ${mqP(-60,0,'<rect x="12" y="68" width="48" height="54" rx="15" fill="#14506a" stroke="#7ee8fa" stroke-width="5"/><path d="M29 84L18 95L29 106ZM41 84L30 95L41 106Z" fill="#7ee8fa"/>')}${mqP(60,0,'<rect x="140" y="68" width="48" height="54" rx="15" fill="#6d4a10" stroke="#f8c93e" stroke-width="5"/><path d="M171 84L182 95L171 106ZM159 84L170 95L159 106Z" fill="#f8c93e"/>')}
+    ${mqP(-30,-50,'<path d="M66 50Q42 48 42 24" fill="none" stroke="#c8963a" stroke-width="8" stroke-linecap="round"/><circle cx="42" cy="20" r="7" fill="#f2c14e"/>')}${mqP(30,-50,'<path d="M134 50Q158 48 158 24" fill="none" stroke="#c8963a" stroke-width="8" stroke-linecap="round"/><circle cx="158" cy="20" r="7" fill="#f2c14e"/>')}
+    ${mqP(0,-60,'<path d="M100 22V10" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/><circle class="mq-foco" cx="100" cy="9" r="7" fill="#ff7ab6"/>')}${mqP(0,-50,'<path d="M66 50A34 32 0 0 1 134 50Z" fill="#2f6f8f" stroke="#7ee8fa" stroke-width="5" stroke-linejoin="round"/><path d="M80 40Q86 28 97 26" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>')}
+    ${mqP(0,30,'<rect x="46" y="42" width="108" height="116" rx="34" fill="#5d45a8" stroke="#f2c14e" stroke-width="6"/>')}
+    <svg x="56" y="50" width="88" height="88" viewBox="0 0 120 120">${MT_RELOJ}</svg>
+    ${mqP(0,30,'<circle class="mq-luz" cx="82" cy="147" r="4.5" fill="#7ee8fa"/><circle class="mq-luz l2" cx="100" cy="149" r="4.5" fill="#5cebc0"/><circle class="mq-luz l3" cx="118" cy="147" r="4.5" fill="#f8c93e"/>')}
+    ${mqP(0,0,'<path class="mq-aro" d="M6 122Q100 172 194 122" fill="none" stroke="#c4a7ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="16 12"/>')}</svg>`;
   function mtPage(){
     if(!mtOpen()){ app.innerHTML=`<div class="pg mt">${pgHead('🎁','Sorpresa','Todavía no se puede abrir.')}<div class="pnt-card"><p>${today()<31?'Se abre el <b>31 de diciembre</b>, cuando completes la puerta 31 de tu calendario.':'Completa las puertas 1 a 25 y la <b>puerta 31</b> de tu calendario para descubrirla.'}</p><a class="nav-btn" href="#/adviento">Ver mi calendario →</a></div></div>`; wireStrip(app); return; }
     const head=pgHead('🕰️','La máquina del tiempo','Viaja al pasado para reparar tus errores o al futuro para cumplir tus propósitos.');
@@ -27820,11 +27868,17 @@ window.LQENav=(function(){
   const mtOpen=()=>allOpen()||hitoOk(load(),'maleta');
   const mtSoon=()=>upTo(load(),ADV);
   const mtListos=()=>mtPend().filter(x=>mtFormats(x).length);   // errores que ya se pueden practicar: son el combustible (8 = un viaje)
+  function mtMsHTML(){ const m=mtLoad(), n=mtListos().length, s=futLoad(), d=futDone(s).length, q=FUT_N-d, v=(m.v||0)+d, full=n>=MT_VIAJE;
+    return `<a class="pn-ms pn-ms-mt" href="#/maquina"><span class="pn-ms-k">Misión · Máquina del tiempo</span><b class="pn-ms-t">Viaja al pasado y al futuro</b>
+      <span class="pn-ms-art">${MT_MAQ}</span>
+      <span class="pn-ms-sc"><span class="pn-ms-row"><span class="pn-ms-chip">${full?'⛽ TANQUE LLENO':`⛽ ${n} DE ${MT_VIAJE}`}</span><b>🍇 ${d} / ${FUT_N}</b></span>${mtTank(n)}
+      <span class="pn-ms-msg">${full?`Tienes <b>${n} errores</b> para reparar en el pasado.`:s.c.length<FUT_N?'Elige tus <b>12 propósitos</b> para viajar al futuro.':q?`Te ${q===1?'falta <b>1 propósito':`faltan <b>${q} propósitos`}</b> por cumplir en el futuro.`:'¡Cumpliste tus <b>12 propósitos</b>! 🥂'}</span>
+      <span class="pn-ms-go"><small>${v} ${v===1?'viaje hecho':'viajes hechos'}</small><span class="pn-ms-btn">Viajar →</span></span></span></a>`; }
   function mtTank(n){ return `<div class="mt-tank" role="img" aria-label="Combustible: ${Math.min(n,MT_VIAJE)} de ${MT_VIAJE} errores"><span style="width:${Math.min(100,n/MT_VIAJE*100)}%"></span></div>`; }
   function mtHome(){
     const body=app.querySelector('[data-mt-body]'); if(!body) return; window.scrollTo(0,0);
     const m=mtLoad(), n=mtListos().length, s=futLoad(), d=futDone(s).length, v=(m.v||0)+d;
-    body.innerHTML=`<div class="mt-hero">${MT_CLOCK}<div class="mt-bit"><div><b>${v}</b><span>${v===1?'viaje hecho':'viajes hechos'}</span></div><div><b>${m.rep||0}</b><span>${m.rep===1?'error reparado':'errores reparados'}</span></div><div><b>${m.far||0}</b><span>${m.far===1?'día':'días'}: tu viaje más lejano</span></div></div></div>
+    body.innerHTML=`<div class="mt-hero">${MT_MAQ}<div class="mt-bit"><div><b>${v}</b><span>${v===1?'viaje hecho':'viajes hechos'}</span></div><div><b>${m.rep||0}</b><span>${m.rep===1?'error reparado':'errores reparados'}</span></div><div><b>${m.far||0}</b><span>${m.far===1?'día':'días'}: tu viaje más lejano</span></div></div></div>
       <div class="pnt-k mt-k">¿A dónde quieres viajar?</div>
       <div class="mt-two"><button type="button" class="mt-d${n?'':' off'}" data-mt-dir="p" style="--c:#7ee8fa"><span class="mt-d-i">⏪</span><b>Viajes al pasado</b><small>Repara tus errores</small>${mtTank(n)}<em>${n>=MT_VIAJE?'⛽ ¡Tanque lleno!':`⛽ ${n} de ${MT_VIAJE} errores`}</em>${n&&n<MT_VIAJE?'<em>✅ Viaje corto disponible</em>':''}</button>
         <button type="button" class="mt-d" data-mt-dir="f" style="--c:#f8c93e"><span class="mt-d-i">⏩</span><b>Viajes al futuro</b><small>Cumple tus propósitos</small><em>✅ Siempre disponibles</em><em>${s.c.length<FUT_N?'🍇 Elige tus 12 propósitos':`🍇 ${d} de ${FUT_N} completados`}</em></button></div>`;
@@ -27846,7 +27900,7 @@ window.LQENav=(function(){
     body.querySelectorAll('[data-mt-tp]').forEach(b=>b.addEventListener('click',()=>{ try{ sessionStorage.setItem('lqe_mt_sec',b.dataset.mtSi); }catch(e){} location.hash='#/'+b.dataset.mtTp; }));
   }
   function mtWarp(dest,then){
-    const o=document.createElement('div'); o.className='mt-warp'; o.innerHTML=`<div class="mt-warp-r"></div><div class="mt-warp-r r2"></div><div class="mt-warp-r r3"></div>${MT_CLOCK}<b>Viajando a: ${h(dest)}…</b>`;
+    const o=document.createElement('div'); o.className='mt-warp'; o.innerHTML=`<div class="mt-warp-r"></div><div class="mt-warp-r r2"></div><div class="mt-warp-r r3"></div>${MT_MAQ}<b>Viajando a: ${h(dest)}…</b>`;
     document.body.appendChild(o); try{ const a=azAudio(); [0,.12,.24,.36].forEach((t,i)=>azSonaja(a,a.currentTime+t,.08+i*.02)); }catch(e){}
     setTimeout(()=>{ o.classList.add('out'); then(); setTimeout(()=>o.remove(),500); },1300);
   }
@@ -27896,7 +27950,7 @@ window.LQENav=(function(){
           inp.disabled=true; body.querySelector('[data-mt-chk]').remove(); const ok=mtNorm(v)===mtNorm(x.a); inp.classList.add(ok?'ok':'no'); judge(ok,v,ok&&mtExact(v)!==mtExact(x.a)); };
         body.querySelector('[data-mt-chk]').addEventListener('click',chk); inp.addEventListener('keydown',e=>{ if(e.key==='Enter') chk(); }); }
     };
-    const fin=()=>{ const mv=mtLoad(); mv.v=(mv.v||0)+1; mtStore(mv); body.innerHTML=`<div class="pnt-card mt-fin">${MT_CLOCK}<h2>¡De regreso al presente!</h2><p>Contestaste bien <b>${bien} de ${items.length}</b>${rep?` y reparaste <b>${rep} ${rep===1?'error':'errores'}</b> ✨`:''}.</p>
+    const fin=()=>{ const mv=mtLoad(); mv.v=(mv.v||0)+1; mtStore(mv); body.innerHTML=`<div class="pnt-card mt-fin">${MT_MAQ}<h2>¡De regreso al presente!</h2><p>Contestaste bien <b>${bien} de ${items.length}</b>${rep?` y reparaste <b>${rep} ${rep===1?'error':'errores'}</b> ✨`:''}.</p>
         <p class="mt-note">${bien>rep?'Los que contestaste bien hoy vuelven otro día: si los contestas bien otra vez, quedan reparados.':''}</p>
         <button type="button" class="nav-btn nav-btn-big" data-mt-home>🕰️ Volver a la máquina</button></div>`; try{ if(bien===items.length) boom(80); }catch(e){}
       body.querySelector('[data-mt-home]').addEventListener('click',mtHome); };
@@ -27996,19 +28050,19 @@ window.LQENav=(function(){
      o.solo: solo el brindis, sin revelar la máquina (todavía le faltan puertas al alumno) */
   function brindisFx(o){
     o=o||{}; if(document.querySelector('.br')) return; const fs=futLoad(), ids=fs.c.slice(0,FUT_N), calm=reduceMotion();
-    const corto=f=>f.id==='telefono'?f.t:f.t.replace(/ en español$/,'');
+    const CORTO={telefono:'Teléfono en español',pais:'Investigar un país',libro:'Leer un cuento',diario:'Escribir un diario',mensaje:'Escribir un mensaje',app:'Practicar en la app'}, corto=f=>CORTO[f.id]||f.t.replace(/ en español$/,'');
     const nota=(f,d,v)=>{ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); bell(actx.currentTime+.02,f,d,v); }catch(e){} };
-    const el=document.createElement('div'); el.className='br'+(o.solo?' solo':''); el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Brindis de Año Nuevo');
+    const el=document.createElement('div'); el.className='br'+(o.solo?' solo':o.en?'':' arma'); el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Brindis de Año Nuevo');
     el.innerHTML=`<div class="br-in"><h2 class="br-t" role="status" tabindex="-1">¡Salud!</h2>
-      <div class="br-top"><div class="br-c1">${copaSVG(FUT_N,0)}</div><div class="br-r"><div class="br-c2">${copaSVG(0,0)}</div>${o.solo?'':`<div class="br-clk">${MT_CLOCK}</div>`}</div><i class="br-chis" aria-hidden="true"></i></div>
+      <div class="br-top"><div class="br-c1">${copaSVG(FUT_N,0)}</div><div class="br-r"><div class="br-c2">${copaSVG(0,0)}</div>${o.solo?'':`<div class="br-clk">${MT_MAQ}</div>`}</div><i class="br-chis" aria-hidden="true"></i></div>
       ${o.solo?'<p class="br-p">Tu copa tiene 12 propósitos para el año nuevo.</p>':`<ul class="br-g">${ids.map(id=>{ const f=futBy(id); return `<li data-br="${id}"><span class="br-tk"><span class="fu-i">${f.ic}</span><b>${h(corto(f))}</b><small>${fs.r[id]?'✅ Completado':'Disponible'}</small></span></li>`; }).join('')}</ul>`}
       <div class="br-btns"><button type="button" class="nav-btn nav-btn-big" data-br-go>${o.solo?'Seguir':o.en?'Ver mis viajes':'Entrar'}</button>${o.solo||o.en?'':'<button type="button" class="nav-btn-ghost" data-br-x>Más tarde</button>'}</div></div>
       <button type="button" class="nav-btn-ghost br-skip" data-br-skip>Saltar</button>`;
     document.body.appendChild(el);
-    const T=[], at=(ms,fn)=>T.push(setTimeout(fn,ms)), tit=el.querySelector('.br-t'), li=[...el.querySelectorAll('[data-br]')], uv=[...el.querySelectorAll('.br-c1 [data-uv]')];
+    const T=[], at=(ms,fn)=>T.push(setTimeout(fn,ms)), tit=el.querySelector('.br-t'), li=[...el.querySelectorAll('[data-br]')], pz=[...el.querySelectorAll('.br-clk .mq-p')], ORD=[0,1,2,9,3,4,8,7,5,6,10,11], uv=[...el.querySelectorAll('.br-c1 [data-uv]')];
     let listo=false;
     const cerrar=()=>{ T.forEach(clearTimeout); document.removeEventListener('keydown',tecla,true); el.remove(); };
-    const fin=()=>{ if(listo) return; listo=true; T.forEach(clearTimeout); el.querySelectorAll('.br-uva').forEach(x=>x.remove()); uv.forEach(x=>{ if(!o.solo) x.style.opacity=0; }); li.forEach(x=>x.classList.add('on'));
+    const fin=()=>{ if(listo) return; listo=true; T.forEach(clearTimeout); el.querySelectorAll('.br-uva').forEach(x=>x.remove()); uv.forEach(x=>{ if(!o.solo) x.style.opacity=0; }); [...li,...pz].forEach(x=>x.classList.add('on'));
       el.classList.add('fin','clk'); if(!o.solo){ tit.textContent=o.en?'¡Tus 12 propósitos ya son viajes al futuro!':'¡Se activó la Máquina del tiempo!'; [523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>nota(f,1.4,.13),i*90)); if(!calm) boom(120); }
       el.querySelector('[data-br-go]').focus({preventScroll:true}); };
     const tecla=e=>{ if(e.key==='Escape'){ e.preventDefault(); listo?cerrar():fin(); }
@@ -28020,15 +28074,16 @@ window.LQENav=(function(){
     tit.focus({preventScroll:true}); if(calm) return fin();
     el.classList.add('go'); at(620,()=>{ nota(2093,1.6,.16); nota(2637,1.2,.1); });   // ¡clin!
     if(o.solo) return at(1700,fin);
-    at(1700,()=>{ el.classList.add('clk'); tit.textContent='La Máquina del tiempo está leyendo tus propósitos…'; });
+    at(1700,()=>{ el.classList.add('clk'); tit.textContent=o.en?'La Máquina del tiempo está leyendo tus propósitos…':'Tus propósitos construyen algo nuevo…'; });
     const esc=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093,2349.32];
     li.forEach((x,i)=>at(2500+i*300,()=>{
-      const u=uv[FUT_N-1-i], a=u.getBoundingClientRect(), b=x.getBoundingClientRect(), g=document.createElement('i'); g.className='br-uva'; el.appendChild(g); u.style.opacity=0;
+      const u=uv[FUT_N-1-i], a=u.getBoundingClientRect(), b=x.getBoundingClientRect(), k=el.querySelector('.br-clk').getBoundingClientRect(), xm=k.left+k.width/2, ym=k.top+k.height*.48, g=document.createElement('i'); g.className='br-uva'; el.appendChild(g); u.style.opacity=0;
       const x0=a.left+a.width/2, y0=a.top+a.height/2, x1=b.left+b.width/2, y1=b.top+b.height/2, p=(X,Y,s)=>`translate(${X}px,${Y}px) scale(${s})`;
-      g.animate([{transform:p(x0,y0,1),easing:'ease-out'},{transform:p(x0+(x1-x0)*.35,Math.min(y0,y1)-46,1.5),easing:'ease-in'},{transform:p(x1,y1,1.1)}],{duration:640,fill:'forwards'});
-      at(640,()=>{ g.remove(); x.classList.add('on'); nota(esc[i]||2349,.7,.1); });
+      g.animate([{transform:p(x0,y0,1),easing:'ease-out'},{transform:p((x0+xm)/2,Math.min(y0,ym)-40,1.4),easing:'ease-in',offset:.25},{transform:p(xm,ym,.7),easing:'ease-out',offset:.5},{transform:p(x1,y1,1.1)}],{duration:860,fill:'forwards'});
+      at(430,()=>{ el.classList.add('maq'); pz[ORD[i]]?.classList.add('on'); });   // la uva pasa por el reloj y pone una pieza
+      at(860,()=>{ g.remove(); x.classList.add('on'); nota(esc[i]||2349,.7,.1); });
     }));
-    at(2500+li.length*300+900,fin);
+    at(2500+li.length*300+1100,fin);
   }
   function mtFut(){
     const body=app.querySelector('[data-mt-body]'); if(!body) return; const s=futLoad(); window.scrollTo(0,0);
@@ -29178,7 +29233,17 @@ window.LQENav=(function(){
   function appFor(href){ if(!href||!sameOrigin(href)) return null; const p=pathOf(href); return Object.keys(APPS).find(k=>pathOf(APPS[k].url())===p)||null; }
   function appOk(k){ const s=load(); if(allOpen()) return true; if(k==='ac') return upTo(s,ADV)&&(hitoOk(s,'cupon')||allOpen()); return upTo(s,APPS[k].hito); }
   const mtNav=a=>!mtOpen()?(mtSoon()?`<button class="pn-n pn-n-gp" data-app-lock="31">${big(ICO.gift)}<span>Sorpresa</span></button>`:''):`<a class="pn-n pn-n-mt${a==='mt'?' on':''}" href="#/maquina" data-app-go="mt"${a==='mt'?' aria-current="page"':''}>${big(ICO.mt)}${mtListos().length>=MT_VIAJE?MT_BDG:''}<span>Máquina<span class="pn-n-long"> del tiempo</span></span></a>`;
+  /* barra deslizable: centra el botón de la sección abierta y marca hacia dónde hay más */
+  function navFit(){ document.querySelectorAll('.pn-nav').forEach(n=>{
+    const ver=()=>{ const m=n.scrollWidth-n.clientWidth; n.classList.toggle('mas-i',m>2&&n.scrollLeft>4); n.classList.toggle('mas-d',m>2&&n.scrollLeft<m-4); };
+    if(!n.dataset.fit){ n.dataset.fit='1'; n.addEventListener('scroll',ver,{passive:true}); try{ const ro=new ResizeObserver(ver); [n,...n.children].forEach(x=>ro.observe(x)); }catch(e){}
+      n.addEventListener('focusin',e=>{ const b=e.target.closest('.pn-n'); if(b&&b.matches(':focus-visible')) b.scrollIntoView({inline:'center',block:'nearest'}); });
+      n.addEventListener('wheel',e=>{ const m=n.scrollWidth-n.clientWidth, d=e.deltaY; if(m<=2||Math.abs(e.deltaX)>Math.abs(d)) return; if((d>0&&n.scrollLeft<m-1)||(d<0&&n.scrollLeft>0)){ e.preventDefault(); n.scrollLeft+=d; } },{passive:false});
+      const on=n.querySelector('.pn-n.on'); if(on) n.scrollLeft=on.offsetLeft-(n.clientWidth-on.offsetWidth)/2; }
+    ver(); }); }
+  window.addEventListener('resize',navFit);
   function appNavHTML(active,cls,clLabel){
+    setTimeout(navFit,0);
     const b=(k,cls,ico,l,href)=>{ const on=active===k?' on':''; const cur=active===k?' aria-current="page"':'';
       if(k==='home') return `<a class="pn-n${on}" href="#/" data-app-go="home"${cur}>${ICO.home}<span>Inicio</span></a>`;
       if(k==='cl') return `<a class="pn-n pn-n-cl${on}" href="#/clases" data-app-go="cl"${cur}>${big(ICO.cl)}<span>${clLabel||'Clases'}</span></a>`;

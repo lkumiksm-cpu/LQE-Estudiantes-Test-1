@@ -26832,7 +26832,7 @@ window.LQENav=(function(){
     async function pull(){ if(pulled||teacher()) return; pulled=true; const k=fbKey(); if(!k) return;
       try{ const r=await fetch(`${FB}/afinador/${encodeURIComponent(k)}/s.json`); if(!r.ok) return; const d=await r.json(); if(!d||d.error||typeof d!=='object') return;
         const l=S(); if((+d.v||0)>l.v){ try{ localStorage.setItem(lsk(),JSON.stringify(d)); }catch(e){} } }catch(e){} }
-    const ok=()=>teacher()||allOpen()||hitoOk(load(),'cupon');
+    const ok=()=>allOpen()||hitoOk(load(),'cupon');   // también en la vista previa del maestro: aparece con el Gran Premio (puerta 25)
     /* canción nueva → se desafina (una vez por canción) y se rompe la racha si no terminó la anterior */
     function sync(){ const s=S(), key=songKey(songCfg()); if(s.seen.includes(key)) return s;
       if(s.seen.length){ const prev=s.songs[s.cur]; if(!prev||(prev.r||1)<=3) s.streak=0;
@@ -27350,8 +27350,10 @@ window.LQENav=(function(){
     /* del 25 de diciembre al 9 de enero (incluye la prórroga): quien ya completó la puerta 24 y no ha roto la gran piñata todavía puede romperla */
     try{ const n=today(); if(n>=25 && n<=LAST+GRACE &&!(pnState()['2026-12-24']||{}).b && (teacher()||isDone(load(),24))) return {n:9,date:'2026-12-24',late:1}; }catch(e){}
     return null; };
-  const pnState=()=>pnRead('lqe_pinata')||{};
-  const pnSave=(date,o)=>{ const s=pnState(); s[date]=Object.assign(s[date]||{},o); try{ localStorage.setItem('lqe_pinata',JSON.stringify(s)); }catch(e){} };
+  /* la vista previa del maestro guarda sus piñatas aparte (se borran con «Reiniciar vista previa») */
+  const pnKey=()=>teacher()?'lqe_pinata_prev':'lqe_pinata';
+  const pnState=()=>pnRead(pnKey())||{};
+  const pnSave=(date,o)=>{ const s=pnState(); s[date]=Object.assign(s[date]||{},o); try{ localStorage.setItem(pnKey(),JSON.stringify(s)); }catch(e){} };
   function pnQuestions(){
     const out=[], shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
     try{ Object.keys(EXERCISES).forEach(id=>{ let st='locked'; try{ st=LQEProgress.stateOf(id); }catch(e){} if(st==='locked') return;
@@ -27428,9 +27430,10 @@ window.LQENav=(function(){
      Avance: localStorage «lqe_xc» = {got, d:{t,m,p,s}} y «lqe_pinata»['2026-12-24'] = {h,b}. */
   const GP_HITS=20, GP_DATE='2026-12-24', XC_LS='lqe_xc';
   const GP_COL=['#f2c14e','#fff3c4','#e11d48'];
-  function xcRead(){ return pnRead(XC_LS)||{}; }
-  function xcSave(o){ const s=Object.assign(xcRead(),o); try{ localStorage.setItem(XC_LS,JSON.stringify(s)); }catch(e){} return s; }
-  function xcGot(){ return teacher() || !!xcRead().got || !!(pnState()[GP_DATE]||{}).b; }
+  const xcKey=()=>teacher()?XC_LS+'_prev':XC_LS;   // la tarjeta de la vista previa del maestro va aparte
+  function xcRead(){ return pnRead(xcKey())||{}; }
+  function xcSave(o){ const s=Object.assign(xcRead(),o); try{ localStorage.setItem(xcKey(),JSON.stringify(s)); }catch(e){} return s; }
+  function xcGot(){ return !!xcRead().got || !!(pnState()[GP_DATE]||{}).b; }   // también en la vista previa: como un alumno
   function muroOpen(){ const t=today(); return t>=24 && t<=26; }
   function xcFirst(){ return (shortName()||'').split(' ')[0] || ''; }
   function xcLqeMsg(){ const n=xcFirst(); return `¡Feliz Navidad${n?', '+n:''}! Que pases unas fiestas llenas de alegría con tu familia. Espero que en este nuevo año aprendas muchísimo español.`; }
@@ -29197,7 +29200,7 @@ window.LQENav=(function(){
   function wirePreview(root){
     const inp=root.querySelector('#advFecha');
     inp?.addEventListener('change',()=>{ previewForDate(inp.value); applyDecor(); route(); });
-    root.querySelector('#advPrevReset')?.addEventListener('click',()=>{ try{ localStorage.removeItem(LS_PREV); localStorage.removeItem(LS_EVT+'_prev'); }catch(e){} route(); });
+    root.querySelector('#advPrevReset')?.addEventListener('click',()=>{ try{ ['lqe_pinata_prev','lqe_xc_prev','lqe_af_prev'].concat(LS_PREV,LS_EVT+'_prev').forEach(k=>localStorage.removeItem(k)); }catch(e){} route(); });
   }
   function calendarPage(){
     const s=load(), t=today();

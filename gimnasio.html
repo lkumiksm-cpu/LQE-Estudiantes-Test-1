@@ -206,16 +206,16 @@ const SUBIND=[
  {e:'⌛',s:'Dudo que ellos ___ a tiempo.',o:['lleguen','llegan'],t:'Dudar que → subjuntivo.'}
 ];
 const COND=[
- {e:'💰',s:'Si yo ___ mucho dinero, viajaría por el mundo.',o:['tuviera','tengo','tendría'],t:'Hipótesis: si + imperfecto de subjuntivo → condicional'},
+ {e:'💰',s:'Si yo ___ mucho dinero, viajaría por el mundo.',o:['tuviera','tengo','tendría'],t:'Hipótesis: si + imperfecto del subjuntivo → condicional'},
  {e:'☀️',s:'Si hace sol mañana, ___ a la playa.',o:['iremos','iríamos','fuéramos'],t:'Real: si + presente → futuro'},
- {e:'📝',s:'Si hubieras estudiado, ___ el examen.',o:['habrías aprobado','aprobarías','apruebas'],t:'Pasado imposible: si + pluscuamperfecto → condicional perfecto'},
- {e:'🦸',s:'Si ___ invisible, entraría gratis al cine.',o:['fuera','soy','sería'],t:'Hipótesis: si + imperfecto de subjuntivo'},
+ {e:'📝',s:'Si hubieras estudiado, ___ el examen.',o:['habrías aprobado','aprobarías','apruebas'],t:'Pasado imposible: si + pluscuamperfecto del subjuntivo (hubiera + participio) → condicional perfecto (habría + participio)'},
+ {e:'🦸',s:'Si ___ invisible, entraría gratis al cine.',o:['fuera','soy','sería'],t:'Hipótesis: si + imperfecto del subjuntivo'},
  {e:'🍕',s:'Si tienes hambre, ___ una pizza.',o:['pide','pidieras','pedirías'],t:'Real: si + presente → imperativo'},
- {e:'🚗',s:'Si no ___ tanto tráfico, llegaríamos a tiempo.',o:['hubiera','hay','habría'],t:'Hipótesis: imperfecto de subjuntivo de haber'},
- {e:'📱',s:'Si me ___ llamado, te habría ayudado.',o:['hubieras','habrías','has'],t:'Pasado imposible: si + pluscuamperfecto de subjuntivo'},
- {e:'🌍',s:'Si ___ hablar cualquier idioma, ¿cuál elegirías?',o:['pudieras','puedes','podrías'],t:'Hipótesis: si + imperfecto de subjuntivo'},
+ {e:'🚗',s:'Si no ___ tanto tráfico, llegaríamos a tiempo.',o:['hubiera','hay','habría'],t:'Hipótesis: imperfecto del subjuntivo de haber'},
+ {e:'📱',s:'Si me ___ llamado, te habría ayudado.',o:['hubieras','habrías','has'],t:'Pasado imposible: si + pluscuamperfecto del subjuntivo (hubiera + participio)'},
+ {e:'🌍',s:'Si ___ hablar cualquier idioma, ¿cuál elegirías?',o:['pudieras','puedes','podrías'],t:'Hipótesis: si + imperfecto del subjuntivo'},
  {e:'🧊',s:'Si el agua llega a 0 °C, ___.',o:['se congela','se congelaría','se congelara'],t:'Verdad general: si + presente → presente'},
- {e:'🎤',s:'Si yo ___ cantar bien, participaría en un concurso.',o:['supiera','sé','sabría'],t:'Hipótesis: imperfecto de subjuntivo de saber'}
+ {e:'🎤',s:'Si yo ___ cantar bien, participaría en un concurso.',o:['supiera','sé','sabría'],t:'Hipótesis: imperfecto del subjuntivo de saber'}
 ];
 const STORY=[
  {e:'🏘️',p:[['Cuando yo ',['era','fui'],' niño, '],['',['vivía','viví'],' en Oaxaca.']],w:'Descripción y situación en el pasado → imperfecto.'},
@@ -283,7 +283,7 @@ const INDIR=[
  {e:'🚪',w:'Ayer',c:'Mi papá: "Cierra la puerta."',es:'Mi papá me dijo que ___ la puerta.',a:['cerrara','cierre']},
  {e:'📖',w:'El viernes',c:'La maestra: "Lean el capítulo 3."',es:'La maestra nos pidió que ___ el capítulo 3.',a:['leyéramos','leamos']}
 ];
-// acepta también la forma -se del imperfecto de subjuntivo (jugaras → jugases)
+// acepta también la forma -se del imperfecto del subjuntivo (jugaras → jugases)
 TRANS.forEach(x=>x.a=x.a.concat(x.a.map(a=>a.replace(/ra(s|mos|n)?$/,'se$1'))));
 const IRA=[
  {e:'🧳',en:"I'm leaving tomorrow.",m:'Plan a futuro',es:'___ mañana.',a:['Me voy','Voy a irme','Me voy a ir','Salgo','Voy a salir']},
@@ -572,8 +572,8 @@ const CLASE_NOM={'presentacion':'Preséntate en español','clima-ser-estar':'El 
  'reflexivos':'Verbos reflexivos','presente-continuo':'Presente continuo','antes-ahora':'Pasado imperfecto','preterito':'Pretérito','perfecto-indefinido':'Presente perfecto',
  'perifrasis-estar':'Estar + participio','voz-pasiva':'La voz pasiva','imperativo-afirmativo':'Imperativo afirmativo','imperativo-negativo':'Imperativo negativo',
  'pluscuamperfecto':'Pluscuamperfecto','futuro-simple':'Futuro simple','was-going-to':'Iba a (was going to)','ing-ed':'-ing / -ed','triggers-subjuntivo':'Triggers de subjuntivo',
- 'subjuntivo-presente':'Subjuntivo presente','condicional':'Condicional','subjuntivo-pasado':'Subjuntivo pasado','condicional-subjuntivo-pasado':'Condicional + subjuntivo pasado',
- 'dos-conjugaciones-subjuntivo-pasado':'Las dos conjugaciones del subjuntivo pasado','subjuntivo-pasado-imperfecto':'Subjuntivo del pasado imperfecto','subjuntivo-pasado-perfecto':'Subjuntivo del pasado perfecto'};
+ 'subjuntivo-presente':'Subjuntivo presente','condicional':'Condicional','subjuntivo-pasado':'Imperfecto del subjuntivo','condicional-subjuntivo-pasado':'Condicional + imperfecto del subjuntivo',
+ 'dos-conjugaciones-subjuntivo-pasado':'Las dos conjugaciones del imperfecto del subjuntivo','subjuntivo-pasado-imperfecto':'Subjuntivo del pasado imperfecto','subjuntivo-pasado-perfecto':'Subjuntivo del pasado perfecto'};
 const EXTRA_DESDE={qp:'clima-ser-estar',pp:'preterito',mzx:'was-going-to',mix:'triggers-subjuntivo'};   // máquinas de repaso general
 const yo=(()=>{ try{ const a=JSON.parse(localStorage.getItem('lqe_access_token')||'null'), p=JSON.parse(localStorage.getItem('lqe_progress')||'null');
   const c=a&&a.code?String(a.code).toUpperCase().replace(/[.#$\[\]\/]/g,'-'):'', nm=(p&&p.name)||'';

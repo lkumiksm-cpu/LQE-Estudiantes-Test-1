@@ -4678,6 +4678,172 @@ html.xc-open{overflow:hidden}
 .est-sec.mt-glow{box-shadow:0 0 0 3px #f2c14e,0 0 30px rgba(242,193,78,.5);transition:box-shadow .4s}
 @media (prefers-reduced-motion: reduce){.mt-hh,.mt-mh,.gpn-glow,.gpn-tap,.gpn-env-b{animation:none}}
 
+/* 🎧 Afinador de oído (tarjeta ancha) */
+.pn-af{grid-column:span 2;min-height:250px;padding:0!important;border:2px solid #5cebc0!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:0!important;color:#f2f3ff;
+  background:radial-gradient(circle at 78% 50%,rgba(92,235,192,.22),transparent 45%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px),linear-gradient(160deg,#10302f,#0a1a1d)!important}
+.afx-l{padding:16px 6px 16px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;position:relative;z-index:2}
+.afx-h{color:#5cebc0;font-size:13.5px;font-weight:800}
+.afx-song{font-size:13px;color:#cfe9e0}.afx-song b{color:#fff}
+.afx-big{font:800 34px/1 "Bricolage Grotesque",sans-serif;margin-top:4px}.afx-big small{font:700 16px "Space Mono",monospace;color:#b8ffe8;margin-left:8px}
+.afx-sub{font-size:13.5px;color:#cfe9e0}.afx-sub b{color:#ffd36b}
+.afx-trob{align-self:flex-start;background:linear-gradient(#ffe08a,#e5a52a);color:#3a2600;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
+.afx-rd{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}.afx-rd span{white-space:nowrap;font-weight:800;font-size:11.5px;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.07);color:#9fc2b7}
+.afx-rd span.ok{background:rgba(92,235,192,.2);color:#b8ffe8}.afx-rd span.cur{background:#5cebc0;color:#06261c}
+.afx-btn{align-self:flex-start;margin-top:auto;display:inline-flex;gap:8px;align-items:center;background:linear-gradient(#7ff5cf,#2fbf8f);color:#04261a;font-weight:800;border-radius:999px;padding:9px 14px;font-size:14px;box-shadow:0 4px 0 #18805c,0 8px 18px rgba(0,0,0,.35)}
+.afx-r{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px 10px 0}
+.pn-af .afx-dev{height:220px;width:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.pn-af .afx-fork{height:170px;width:auto;margin-right:-8px;transform:rotate(-14deg);transform-origin:50% 95%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.afx-new{position:absolute;inset:auto 12px 12px 12px;z-index:5;background:#3a2a12;border:2px solid #ffd36b;color:#fff3c9;border-radius:16px;padding:10px 12px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(20px);transition:.4s;pointer-events:none}
+.afx-new.on{opacity:1;transform:none}.afx-new b{color:#ffd36b}
+.pn-af.shake{animation:afxShake .5s ease-in-out 2}@keyframes afxShake{25%{transform:rotate(-.6deg)}75%{transform:rotate(.6deg)}}
+.afx-bub{position:absolute;right:12px;top:40px;z-index:4;white-space:nowrap;background:#ffd36b;color:#3a2000;font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px rgba(0,0,0,.35);opacity:0;transform:translateY(6px);transition:.35s;pointer-events:none}
+.pn-af.glow,.pn-so.glow{animation:afxGlow 1.4s ease-in-out 3}.pn-af.glow .afx-bub{opacity:1;transform:translateY(-12px)}
+@keyframes afxGlow{50%{box-shadow:0 0 0 6px rgba(92,235,192,.3),0 0 40px rgba(92,235,192,.5)}}
+@media(max-width:560px){.pn-af{grid-template-columns:minmax(0,1fr) 118px}.pn-af .afx-dev{height:160px}.pn-af .afx-fork{display:none}.afx-big{font-size:28px}.afx-r{padding-right:8px}}
+.pn-grid .pn-full{grid-column:1/-1}
+/* SVG */
+.afx-ndl{transition:transform .7s cubic-bezier(.3,1.5,.5,1);transform-origin:120px 150px}
+.afx-idle .afx-ndl{animation:afxWob 2.6s ease-in-out infinite}
+@keyframes afxWob{0%,100%{transform:rotate(calc(var(--a) - 3deg))}50%{transform:rotate(calc(var(--a) + 3deg))}}
+.afx-dtn .afx-ndl{animation:afxDetune 1.6s ease-in-out}
+@keyframes afxDetune{0%{transform:rotate(var(--a0))}20%{transform:rotate(calc(var(--a0) - 18deg))}40%{transform:rotate(calc(var(--a0) + 12deg))}60%{transform:rotate(calc(var(--a) - 12deg))}80%{transform:rotate(calc(var(--a) + 5deg))}100%{transform:rotate(var(--a))}}
+.afx-lcd{font-family:"Space Mono",monospace}
+.afx-ring .afx-p1{animation:afxPL .05s linear infinite}.afx-ring .afx-p2{animation:afxPR .05s linear infinite}
+@keyframes afxPL{50%{transform:translateX(-1.6px)}}@keyframes afxPR{50%{transform:translateX(1.6px)}}
+.afx-fork.hit{animation:afxStrike .5s cubic-bezier(.5,0,.6,1.6) forwards}
+@keyframes afxStrike{0%{transform:rotate(-40deg)}55%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+/* animación de entrada */
+.afx-ax{position:fixed;inset:0;z-index:9300;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(10,70,55,.9),rgba(3,8,8,.97) 70%);opacity:0;transition:opacity .35s}
+.afx-ax.on{opacity:1}.afx-ax-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.afx-ax-row{display:flex;align-items:flex-end;gap:10px;transform:scale(.6) translateY(40px);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}.afx-ax.on .afx-ax-row{transform:none}
+.afx-ax .afx-dev{height:min(52vh,400px);width:auto}.afx-ax .afx-fork{height:min(40vh,300px);width:auto;transform-origin:50% 95%;transform:rotate(-40deg)}
+.afx-wave{position:absolute;border:3px solid rgba(92,235,192,.7);border-radius:50%;width:60px;height:60px;pointer-events:none;animation:afxWave 1.4s ease-out forwards}
+@keyframes afxWave{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-50%) scale(7);opacity:0}}
+.afx-ax-st{font:800 19px "Bricolage Grotesque",sans-serif;color:#b8ffe8;min-height:26px;text-align:center;padding:0 16px}.afx-ax-st b{color:#ffd36b}
+.afx-x{position:absolute;top:14px;right:14px;z-index:9;border:0;width:40px;height:40px;border-radius:50%;background:#fff;color:#222;font-weight:800;font-size:18px;cursor:pointer}
+/* página */
+.afx-hd{position:sticky;top:6px;z-index:6;display:flex;align-items:center;gap:14px;background:linear-gradient(160deg,#10302f,#0a1a1d);border:1.5px solid #5cebc0;border-radius:20px;padding:8px 14px;box-shadow:0 10px 24px rgba(0,0,0,.4);margin-bottom:6px}
+.afx-hd .afx-dev{height:100px;width:auto;flex:none}.afx-hd b{display:block;font-size:17px}.afx-hd small{color:#cfe9e0}
+.afx-plus{position:absolute;left:78px;top:14px;font:800 20px "Space Mono",monospace;color:#b8ffe8;pointer-events:none;animation:afxPlus 1s ease-out forwards}
+@keyframes afxPlus{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
+.afx-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.afx-step{border:1.5px solid var(--ss-line,#4e3a77);border-radius:14px;padding:8px 10px;background:rgba(255,255,255,.03)}
+.afx-step b{display:block;font-size:14px}.afx-step small{color:#9fc2b7;font-size:12px}
+.afx-step.cur{border-color:#5cebc0;background:rgba(92,235,192,.12)}.afx-step.ok{border-color:#2fbf8f}.afx-step.ok b:after{content:" ✓";color:#5cebc0}.afx-step.lock{opacity:.5}
+.afx-ctl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}.afx-ctl[hidden]{display:none}
+.afx-ctl button{border:1.5px solid #2d5c4f;background:#173a30;color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}.afx-ctl button.on{background:#5cebc0;color:#06261c;border-color:#5cebc0}
+.afx-task{margin:14px 0 8px;font-weight:700;color:#b8ffe8}
+.afx-lyr{background:var(--ss-card2,#251a3b);border:1px solid var(--ss-line,#4e3a77);border-radius:18px;padding:16px 18px;font-size:18px;line-height:2.25}
+.afx-ln{display:block}
+.afx-gap{display:inline-block;min-width:74px;height:34px;vertical-align:middle;border:0;border-bottom:3px solid #5cebc0;background:rgba(92,235,192,.08);border-radius:8px 8px 0 0;color:#b8ffe8;font-weight:800;font-size:17px;text-align:center;padding:0 8px;cursor:pointer;line-height:31px;font-family:inherit}
+.afx-gap.sel{background:rgba(92,235,192,.28);box-shadow:0 0 0 2px #5cebc0}
+input.afx-gap{cursor:text;outline:none}input.afx-gap:focus{background:rgba(92,235,192,.2)}
+input.afx-ph{width:min(260px,100%);max-width:100%}
+.afx-gap.ok{border-color:#2fbf8f;background:rgba(47,191,143,.22);color:#fff;cursor:default}
+.afx-gap.no{animation:afxNo .4s;border-color:#ff6b6b;background:rgba(255,107,107,.18)}
+@keyframes afxNo{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.afx-acc{display:inline-block;font-size:12px;background:#ffd36b;color:#3a2600;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle;line-height:1.6}
+.afx-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.afx-bank-l{width:100%;font-size:13px;color:var(--ss-mute,#b3a3d6)}
+.afx-w{border:1.5px solid var(--ss-line,#4e3a77);background:rgba(255,255,255,.05);color:inherit;font-weight:700;border-radius:12px;padding:8px 12px;font-size:16px;cursor:pointer;font-family:inherit}
+.afx-w.used{opacity:.25;pointer-events:none}
+.afx-fb{min-height:22px;margin-top:10px;color:#cfe9e0}
+.afx-done{margin-top:14px;background:linear-gradient(160deg,#14402f,#0c2a22);border:2px solid #5cebc0;border-radius:18px;padding:16px;text-align:center;animation:afxPop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes afxPop{from{transform:scale(.85);opacity:0}}
+.afx-hz{display:block;font:800 36px "Space Mono",monospace;color:#b8ffe8}
+.afx-done button{margin-top:10px;border:0;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer;background:linear-gradient(#7ff5cf,#2fbf8f);color:#04261a;font-size:15px}
+.afx-nomtag{display:inline-block;margin-top:8px;background:rgba(255,211,107,.15);border:1px solid #ffd36b;color:#ffd36b;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+.afx-sum{margin-top:8px}.afx-next{margin:10px 0 0;opacity:.8;font-size:14px}
+@media(max-width:560px){.afx-lyr{font-size:16px;padding:14px;line-height:2.4}.afx-step small{display:none}.afx-hd .afx-dev{height:80px}}
+/* nominación */
+.afx-nom{position:fixed;inset:0;z-index:9400;display:grid;place-items:center;background:rgba(4,6,12,.78);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s;padding:16px}
+.afx-nom.on{opacity:1}
+.afx-nom-c{position:relative;max-width:380px;width:100%;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0%,#5a3a10,#1a1208 70%);border:2px solid #ffd36b;border-radius:22px;padding:22px 18px 18px;box-shadow:0 0 60px rgba(255,211,107,.35);transform:scale(.7) rotate(-3deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.afx-nom.on .afx-nom-c{transform:none}
+.afx-nom-k{font-weight:800;font-size:11px;letter-spacing:.2em;color:#ffd36b}
+.afx-nom-t{font:800 26px/1.1 "Bricolage Grotesque",sans-serif;margin:8px 0 4px}
+.afx-nom-cat{display:inline-block;margin:6px 0 10px;background:#ffd36b;color:#3a2600;font-weight:800;border-radius:999px;padding:6px 14px;font-size:16px}
+.afx-nom-s{color:#f3e2bf;font-size:14px;margin:0 0 12px}
+.afx-nom-ok{border:0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer;background:linear-gradient(#ffe08a,#e5a52a);color:#3a2600}
+.afx-nom-st{position:absolute;inset:-10px;pointer-events:none}.afx-nom-st i{position:absolute;font-style:normal;animation:afxTwk 1.2s ease-in-out infinite}
+@keyframes afxTwk{50%{opacity:.2;transform:scale(.6)}}
+/* gala */
+.afx-gala{position:fixed;inset:0;z-index:9500;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 50% 110%,#3a1030,#07030c 70%);display:grid;place-items:center;opacity:0;transition:opacity .4s}
+.afx-gala.on{opacity:1}
+.afx-cur{position:absolute;top:0;bottom:0;width:51%;z-index:6;background:repeating-linear-gradient(90deg,#8a0f1f 0 26px,#b0182c 26px 44px,#7a0c1a 44px 60px);box-shadow:inset 0 -40px 60px rgba(0,0,0,.5);transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
+.afx-cur.l{left:0}.afx-cur.r{right:0}.afx-gala.open .afx-cur.l{transform:translateX(-92%)}.afx-gala.open .afx-cur.r{transform:translateX(92%)}
+.afx-spot{position:absolute;top:-20%;left:50%;width:70vmin;height:140%;margin-left:-35vmin;background:linear-gradient(rgba(255,245,200,.22),rgba(255,245,200,0) 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:50% 0;animation:afxSpot 5s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes afxSpot{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.afx-floor{position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(#2a0c1c,#120510);border-top:3px solid #d4a12a;z-index:1}
+.afx-gbox{position:relative;z-index:3;width:min(520px,92vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.afx-gk{font-weight:800;font-size:12px;letter-spacing:.25em;color:#ffd36b}
+.afx-gt{font:800 24px/1.2 "Bricolage Grotesque",sans-serif;min-height:58px}.afx-gt b{color:#ffd36b}
+.afx-env{position:relative;width:200px;height:130px;margin:64px auto 6px}
+.afx-env-b{position:absolute;inset:0;background:linear-gradient(#f6d27a,#c9952a);border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.afx-env-f{position:absolute;left:0;right:0;top:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-top:76px solid #e0b24a;transform-origin:top;transition:transform .5s;z-index:3}
+.afx-env-s{position:absolute;left:50%;top:56px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#a8122a;z-index:4;display:grid;place-items:center;color:#ffd36b;font-weight:800;font-size:12px;transition:opacity .3s}
+.afx-env.shake{animation:afxEnv .12s linear infinite}@keyframes afxEnv{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.afx-env.open .afx-env-f{transform:rotateX(180deg)}.afx-env.open .afx-env-s{opacity:0}
+.afx-env-card{position:absolute;left:14px;right:14px;top:10px;height:100px;background:#fffaf0;border-radius:6px;z-index:2;display:grid;place-items:center;color:#3a2600;font:800 20px "Bricolage Grotesque",sans-serif;transition:transform .6s cubic-bezier(.3,1.4,.5,1) .35s}
+.afx-env.open .afx-env-card{transform:translateY(-70px);z-index:5}
+.afx-gwin{min-height:150px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.afx-tro-in{height:150px;width:auto;animation:afxTroIn .9s cubic-bezier(.3,1.5,.5,1)}@keyframes afxTroIn{from{transform:scale(.2) rotateY(540deg);opacity:0}}
+.afx-gname{display:flex;align-items:center;gap:8px;font:800 30px "Bricolage Grotesque",sans-serif;color:#ffd36b;text-shadow:0 0 18px rgba(255,211,107,.6)}
+.afx-glose{color:#f3e2bf;font-size:17px;line-height:1.45}.afx-glose b{color:#fff}
+.afx-pin{display:inline-block;background:#ffd36b;color:#3a2600;font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px}
+.afx-gbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:44px}
+.afx-gbtns button{border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;background:linear-gradient(#ffe08a,#e5a52a);color:#3a2600}.afx-gbtns button.g2{background:#3a2a4a;color:#fff}
+.afx-gtros{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.afx-gtros .afx-tro{height:110px;width:auto}
+.afx-gsum{font-size:16px;color:#f3e2bf}.afx-gsum b{color:#ffd36b;font-size:20px}
+.afx-conf{position:absolute;inset:0;z-index:5;pointer-events:none}.afx-conf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:afxCf 2.6s linear forwards}
+@keyframes afxCf{to{transform:translateY(110vh) rotate(720deg)}}
+/* vitrina */
+.afx-vit{margin-top:18px;background:linear-gradient(#2a1a10,#160d08);border:2px solid #8a5a2b;border-radius:20px;padding:14px;color:#fff}
+.afx-vit h3{margin:0 0 4px;font:800 20px "Bricolage Grotesque",sans-serif;color:#ffd36b}.afx-vit>p{margin:0 0 10px;color:#e8d4b0;font-size:13.5px}
+.afx-ley{position:relative;margin:4px auto 14px;width:min(320px,100%);text-align:center;padding:10px 12px 14px}
+.afx-ley .afx-tro{height:200px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 0 18px rgba(180,140,255,.8))}
+.afx-ley-glow{position:absolute;left:50%;top:10px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:conic-gradient(from 0deg,rgba(124,196,240,0),rgba(255,154,208,.35),rgba(124,196,240,0),rgba(142,91,214,.35),rgba(124,196,240,0));animation:afxSpin 8s linear infinite;filter:blur(10px);-webkit-mask:radial-gradient(circle,#000 45%,transparent 70%);mask:radial-gradient(circle,#000 45%,transparent 70%)}
+@keyframes afxSpin{to{transform:rotate(360deg)}}
+.afx-ley.off .afx-tro{filter:grayscale(.4) brightness(.55) drop-shadow(0 0 12px rgba(180,140,255,.4));opacity:.85}.afx-ley.off .afx-ley-glow{opacity:.4}
+.afx-ley>b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:#e9d8ff;margin-top:4px}.afx-ley small{display:block;color:#e8d4b0;font-size:13px;margin-top:2px}.afx-ley small b{color:#ffd36b}
+.afx-ley-bar{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.1);margin:8px auto 0;width:80%;overflow:hidden}.afx-ley-bar i{display:block;height:100%;background:linear-gradient(90deg,#7cc4f0,#ff9ad0,#8e5bd6)}
+.afx-x2{position:absolute;top:0;right:4px;z-index:2;background:#ffd36b;color:#3a2600;font-weight:800;font-size:12px;border-radius:999px;padding:1px 7px}
+.afx-ley .afx-x2{top:8px;right:40px;background:linear-gradient(90deg,#7cc4f0,#ff9ad0);color:#1a0a2a}
+.afx-shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding-bottom:12px;border-bottom:10px solid #5a3a1c;box-shadow:0 8px 0 #3a2410}
+.afx-shelf>div{text-align:center;position:relative}.afx-shelf .afx-tro{height:110px;width:auto}
+.afx-shelf .off .afx-tro{filter:grayscale(1) brightness(.35);opacity:.55}
+.afx-shelf b{display:block;font-size:12px;line-height:1.2;margin-top:4px}.afx-shelf small{color:#ffd36b;font-weight:800}.afx-shelf .off b{color:#a08a6a}
+@media(max-width:820px){.afx-shelf{grid-template-columns:repeat(3,1fr)}}
+/* transformación (Gran Premio) */
+.afx-tfstage{position:relative;display:flex;align-items:center;justify-content:center;min-height:240px;padding:10px 0}
+.afx-flip{perspective:1100px;width:min(440px,100%);height:230px;position:relative}
+.afx-flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.4,1.5,.5,1)}
+.afx-flip.go .afx-flip-in{transform:rotateY(180deg)}
+.afx-flip-f,.afx-flip-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.afx-flip-b{transform:rotateY(180deg)}
+.afx-flip.charge .afx-flip-in{animation:afxShk .09s linear infinite}.afx-flip.charge .afx-flip-f{box-shadow:0 0 0 4px rgba(255,211,107,.6),0 0 50px rgba(255,211,107,.6);border-radius:18px}
+@keyframes afxShk{25%{transform:translate(-3px,1px) rotate(-1deg)}75%{transform:translate(3px,-1px) rotate(1deg)}}
+.afx-flip .pn-af{grid-column:auto;width:100%;height:100%;min-height:0;cursor:default;border-radius:18px;text-align:left}.afx-flip .afx-btn{display:none}
+.afx-flip .pn-af .afx-dev{height:168px}.afx-flip .pn-af .afx-fork{height:128px}
+.afx-ot{position:relative;overflow:hidden;height:100%;border-radius:18px;border:1px solid #ff7aa8;background:linear-gradient(160deg,#3b1630,#24101f);padding:14px;display:flex;flex-direction:column;gap:6px;text-align:left;color:#f2f3ff}
+.afx-ot-h{color:#ff9cbe;font-size:13.5px;font-weight:800}.afx-ot-big{font:800 30px "Bricolage Grotesque",sans-serif}.afx-ot-sub{font-size:13.5px;color:#e6c9d6}
+.afx-ot-bar{margin-top:auto;height:7px;border-radius:9px;background:rgba(255,255,255,.1);width:70%}.afx-ot-bar span{display:block;height:100%;border-radius:9px;background:#ff7aa8}
+.afx-ot-vin{position:absolute;right:-18px;bottom:-18px;width:130px;height:130px;opacity:.9;animation:afxSpin 3s linear infinite}.afx-ot-vin svg{width:100%;height:100%}.afx-flip.charge .afx-ot-vin{animation-duration:.35s}
+.afx-ot-eq{position:absolute;right:14px;top:16px;display:flex;align-items:flex-end;gap:3px;height:20px}.afx-ot-eq i{width:4px;background:#ff7aa8;border-radius:2px;animation:afxEq .7s ease-in-out infinite}
+.afx-ot-eq i:nth-child(2){animation-delay:.15s}.afx-ot-eq i:nth-child(3){animation-delay:.3s}.afx-ot-eq i:nth-child(4){animation-delay:.45s}.afx-ot-eq i:nth-child(5){animation-delay:.6s}.afx-flip.charge .afx-ot-eq i{animation-duration:.2s}
+@keyframes afxEq{0%,100%{height:5px}50%{height:20px}}
+.afx-fl{position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle,#fff,rgba(255,240,200,.6) 30%,transparent 65%);opacity:0;pointer-events:none}
+.afx-fl.go{animation:afxFl .8s ease-out}@keyframes afxFl{15%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.6)}}
+.afx-sp{position:absolute;left:50%;top:50%;pointer-events:none}.afx-sp i{position:absolute;font-style:normal;animation:afxSp 1s ease-out forwards}
+@keyframes afxSp{from{opacity:1;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}}
+.afx-tfl{text-align:left;margin:6px auto 12px;max-width:420px;padding:0;list-style:none}
+.afx-tfl li{background:rgba(255,255,255,.06);border:1px solid rgba(242,193,78,.35);border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:14.5px}
+@media(max-width:560px){.afx-flip{height:214px}.afx-flip .pn-af{grid-template-columns:minmax(0,1fr) 110px}.afx-flip .pn-af .afx-dev{height:140px}.afx-flip .pn-af .afx-fork{display:none}}
+/* notas guía */
+.afx-gn{position:absolute;z-index:60;font-style:normal;font-size:26px;pointer-events:none;color:#b8ffe8;text-shadow:0 0 12px rgba(92,235,192,.8),0 2px 4px rgba(0,0,0,.5)}
+.afx-gpill{position:fixed;left:50%;bottom:96px;transform:translate(-50%,160px);z-index:45;border:0;background:linear-gradient(#ffd36b,#e5a52a);color:#3a2000;font:800 15px system-ui,sans-serif;border-radius:999px;padding:11px 18px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;transition:transform .45s cubic-bezier(.3,1.4,.5,1);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.afx-gpill.on{transform:translate(-50%,0)}.afx-gpill b{display:inline-block;animation:afxBob 1s ease-in-out infinite}@keyframes afxBob{50%{transform:translateY(4px)}}
+@media(min-width:900px){.afx-gpill{bottom:22px}}
+@media (prefers-reduced-motion:reduce){.afx-idle .afx-ndl,.afx-ring .afx-p1,.afx-ring .afx-p2,.afx-dtn .afx-ndl,.afx-spot,.afx-env.shake,.afx-ley-glow,.afx-ot-vin,.afx-ot-eq i{animation:none}}
+
 /* 🎵 botón de la canción «vivo» mientras no esté completa */
 .pn-so.sg-live .pn-deco{opacity:.8}
 .pn-so.sg-live .pn-vinyl{animation-duration:2.6s}
@@ -5777,9 +5943,9 @@ const MENU = [
       {n:'Triggers de subjuntivo', id:'triggers-subjuntivo'},
       {n:'Subjuntivo presente', id:'subjuntivo-presente'},
       {n:'Condicional', id:'condicional'},
-      {n:'Subjuntivo pasado', id:'subjuntivo-pasado'},
-      {n:'Condicional + subjuntivo pasado', id:'condicional-subjuntivo-pasado'},
-      {n:'Las dos conjugaciones del subjuntivo pasado', id:'dos-conjugaciones-subjuntivo-pasado'},
+      {n:'Imperfecto del subjuntivo', id:'subjuntivo-pasado'},
+      {n:'Condicional + imperfecto del subjuntivo', id:'condicional-subjuntivo-pasado'},
+      {n:'Las dos conjugaciones del imperfecto del subjuntivo', id:'dos-conjugaciones-subjuntivo-pasado'},
       {n:'Subjuntivo del pasado imperfecto', id:'subjuntivo-pasado-imperfecto'},
       {n:'Subjuntivo del pasado perfecto', id:'subjuntivo-pasado-perfecto'}
     ]},
@@ -12893,7 +13059,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
       {"id": "cn10", "num": "11", "title": "Lo que dijo: el futuro visto desde el pasado", "type": "modquiz", "instr": "Escoge la forma correcta.", "expl": "Cuando cuentas lo que alguien dijo, su futuro se vuelve condicional: «Vendré» → Dijo que vendría.", "instrIc": "💬", "hint": "futuro (vendré) o ir a + infinitivo (voy a llamar) → condicional (vendría, llamaría).", "items": [{"sentence": "Ana: «Voy a llamarte.» → Ana dijo que me _____.", "ic": "📞", "options": ["llamaría", "llamará", "llamó"], "answer": "llamaría", "cue": "ir a + infinitivo → condicional"}, {"sentence": "Luis: «Vendré a la fiesta.» → Luis dijo que _____ a la fiesta.", "ic": "🎉", "options": ["vendría", "vendrá", "venía"], "answer": "vendría", "cue": "vendré → vendría"}, {"sentence": "Mis papás: «Te compraremos un celular.» → Mis papás dijeron que me _____ un celular.", "ic": "📱", "options": ["comprarían", "comprarán", "compraban"], "answer": "comprarían", "cue": "compraremos → comprarían"}, {"sentence": "Mi jefe: «Habrá una reunión el lunes.» → Mi jefe dijo que _____ una reunión el lunes.", "ic": "🗓️", "options": ["habría", "habrá", "hubo"], "answer": "habría", "cue": "habrá → habría"}, {"sentence": "Sofía: «Te lo diré después.» → Sofía me prometió que me lo _____ después.", "ic": "🤫", "options": ["diría", "dirá", "decía"], "answer": "diría", "cue": "diré → diría"}, {"sentence": "El doctor: «Saldrás del hospital el viernes.» → El doctor me dijo que _____ del hospital el viernes.", "ic": "🏥", "options": ["saldría", "saldré", "salía"], "answer": "saldría", "cue": "saldrás → (yo) saldría"}, {"sentence": "Yo: «Haré la tarea.» → Le dije a mi maestro que _____ la tarea.", "ic": "📝", "options": ["haría", "haré", "hacía"], "answer": "haría", "cue": "haré → haría"}, {"sentence": "Mi amiga: «Te llamaré mañana.» → Mi amiga me dijo que me _____ al día siguiente.", "ic": "📞", "options": ["llamaría", "llamaré", "llamaba"], "answer": "llamaría", "cue": "llamaré → llamaría"}]},
       {"id": "cn11", "num": "12", "title": "El detective: ¿qué habrá pasado?", "type": "modquiz", "instr": "Lee cada pista y escoge la hipótesis.", "expl": "Anoche alguien se comió el pastel de cumpleaños de la abuela. 🕵️ Lee cada pista y escoge la hipótesis. El condicional también sirve para adivinar lo que PROBABLEMENTE pasó: «Serían las diez» = It was probably about ten.", "instrIc": "🕵️", "hint": "Adivinar sobre el pasado → condicional (estaría). Adivinar sobre el presente → futuro (estará).", "items": [{"sentence": "Nadie vio la hora, pero ya estaba oscuro. _____ las diez.", "ic": "🕙", "options": ["Serían", "Serán", "Son"], "answer": "Serían", "cue": "I guess it was about ten"}, {"sentence": "La ventana de la cocina estaba abierta. El culpable _____ por la ventana.", "ic": "🪟", "options": ["entraría", "entrará", "entra"], "answer": "entraría", "cue": "probably came in"}, {"sentence": "Hay huellas pequeñas de lodo en el piso. _____ Firulais, el perro.", "ic": "🐾", "options": ["Sería", "Será", "Es"], "answer": "Sería", "cue": "it was probably…"}, {"sentence": "Del pastel solo quedan migajas. El culpable _____ mucha hambre.", "ic": "🍰", "options": ["tendría", "tendrá", "tiene"], "answer": "tendría", "cue": "he must have been hungry"}, {"sentence": "Tu primo tiene chocolate en la cara. _____ un poco de pastel también.", "ic": "🧒", "options": ["Comería", "Comerá", "Come"], "answer": "Comería", "cue": "he probably ate"}, {"sentence": "La abuela no contestó el teléfono anoche. _____ dormida.", "ic": "📵", "options": ["Estaría", "Estará", "Está"], "answer": "Estaría", "cue": "she was probably asleep"}, {"sentence": "La puerta no estaba forzada. El culpable _____ la llave.", "ic": "🔑", "options": ["tendría", "tendrá", "tiene"], "answer": "tendría", "cue": "he probably had the key"}, {"sentence": "Había migajas en la mochila de mi hermano. Él se _____ el pastel.", "ic": "🎒", "options": ["comería", "comerá", "come"], "answer": "comería", "cue": "he probably ate the cake"}]},
       {"id": "cn12", "num": "13", "title": "Yo que tú…: el consultorio", "type": "sendwrite", "liveKey": "yo-que-tu", "instr": "Hoy eres el consejero de «Pregúntale a LQE».", "instrIc": "💡", "prompt": "Lee los problemas y responde por lo menos <b>tres</b>. Usa <b>Yo que tú…</b>, <b>Yo en tu lugar…</b>, <b>Deberías…</b> o <b>Te recomendaría…</b> con el condicional.", "guide": ["😩 Mi compañero de cuarto nunca lava los platos y la cocina está horrible.", "📱 Paso seis horas al día en el celular y ya no puedo dormir.", "💸 Gasto todo mi dinero en comida rápida y no ahorro nada.", "🗣️ Quiero practicar español, pero me da vergüenza hablar.", "💔 Mi mejor amiga se cambió de ciudad y me siento solo.", "🐶 Mi perro ladra toda la noche y mis vecinos están enojados."], "ph": "Problema 1: Yo que tú, hablaría con tu compañero y le pediría que…", "aiPrompt": "Eres un tutor de español de nivel B1. El estudiante practica el CONDICIONAL (hablaría, comería, viviría; rebeldes: podría, tendría, haría, diría, saldría, vendría, pondría, sabría, querría, habría).\n\nRevisa SOLO la gramática y la ortografía, una línea por oración:\n✅ <oración> — correcta\nó\n❌ <lo que escribió> → ✅ <corregida> — <explicación de MÁXIMO 10 palabras>\n\nRevisa con especial atención:\n1. Las terminaciones -ía, -ías, -ía, -íamos, -ían pegadas al infinitivo completo, CON tilde.\n2. Las raíces irregulares (podría, no podería; haría, no hacería; diría, no deciría).\n3. Que no confunda el condicional (comería) con el imperfecto (comía).\n4. Las fórmulas de consejo: «Yo que tú + condicional», «Yo en tu lugar + condicional», «Deberías + infinitivo», «Te recomendaría + infinitivo».\n\nTermina SIEMPRE con una línea de ánimo breve y un problema nuevo para que dé otro consejo."},
-      {"id": "cn13", "num": "14", "title": "¿Qué harías si…? La ruleta", "type": "sendwrite", "liveKey": "que-harias", "instr": "Gira la ruleta y te saldrá una situación imaginaria.", "instrIc": "🎡", "prompt": "Escribe qué harías tú, con por lo menos <b>tres verbos en condicional</b> (iría, compraría, le diría…). Gira otra vez y escribe otra: mínimo tres situaciones. El «si…» ya viene escrito; ese tiempo lo verás en la siguiente lección.", "ruleta": ["💰 Si ganaras la lotería…", "👻 Si fueras invisible por un día…", "🐶 Si pudieras hablar con los animales…", "⏳ Si pudieras viajar en el tiempo…", "🏝️ Si vivieras solo en una isla desierta…", "🦸 Si tuvieras un superpoder…", "🏛️ Si fueras presidente de tu país por un día…", "🎬 Si fueras una estrella de cine…", "🌎 Si pudieras vivir en cualquier país…", "🧞 Si encontraras una lámpara mágica…", "📵 Si no existieran los celulares…", "🗣️ Si hablaras español perfectamente…", "🍕 Si solo pudieras comer una comida toda la vida…", "🚀 Si pudieras viajar al espacio…", "🦖 Si vieras un dinosaurio en la calle…", "🏫 Si fueras el maestro de tu clase por un día…", "🧳 Si pudieras irte de viaje mañana…", "🐉 Si tuvieras un dragón como mascota…", "🌙 Si pudieras no dormir nunca…", "🎁 Si pudieras darle un regalo a cualquier persona…"], "ph": "Si ganara la lotería, yo compraría una casa para mi mamá, viajaría a…", "aiPrompt": "Eres un tutor de español de nivel B1. El estudiante practica el CONDICIONAL (hablaría, comería, viviría; rebeldes: podría, tendría, haría, diría, saldría, vendría, pondría, sabría, querría, habría).\n\nRevisa SOLO la gramática y la ortografía, una línea por oración:\n✅ <oración> — correcta\nó\n❌ <lo que escribió> → ✅ <corregida> — <explicación de MÁXIMO 10 palabras>\n\nRevisa con especial atención:\n1. Las terminaciones -ía, -ías, -ía, -íamos, -ían pegadas al infinitivo completo, CON tilde.\n2. Las raíces irregulares (podría, no podería; haría, no hacería; diría, no deciría).\n3. Que no confunda el condicional (comería) con el imperfecto (comía).\n4. La parte con «si» (si ganara, si fuera, si pudiera) es subjuntivo pasado, que el estudiante todavía no estudia: si la escribe mal, corrígela con amabilidad, pero NO la cuentes como error.\n\nTermina SIEMPRE con una línea de ánimo breve y una pregunta del tipo «¿Y qué harías si…?» para que siga escribiendo."},
+      {"id": "cn13", "num": "14", "title": "¿Qué harías si…? La ruleta", "type": "sendwrite", "liveKey": "que-harias", "instr": "Gira la ruleta y te saldrá una situación imaginaria.", "instrIc": "🎡", "prompt": "Escribe qué harías tú, con por lo menos <b>tres verbos en condicional</b> (iría, compraría, le diría…). Gira otra vez y escribe otra: mínimo tres situaciones. El «si…» ya viene escrito; ese tiempo lo verás en la siguiente lección.", "ruleta": ["💰 Si ganaras la lotería…", "👻 Si fueras invisible por un día…", "🐶 Si pudieras hablar con los animales…", "⏳ Si pudieras viajar en el tiempo…", "🏝️ Si vivieras solo en una isla desierta…", "🦸 Si tuvieras un superpoder…", "🏛️ Si fueras presidente de tu país por un día…", "🎬 Si fueras una estrella de cine…", "🌎 Si pudieras vivir en cualquier país…", "🧞 Si encontraras una lámpara mágica…", "📵 Si no existieran los celulares…", "🗣️ Si hablaras español perfectamente…", "🍕 Si solo pudieras comer una comida toda la vida…", "🚀 Si pudieras viajar al espacio…", "🦖 Si vieras un dinosaurio en la calle…", "🏫 Si fueras el maestro de tu clase por un día…", "🧳 Si pudieras irte de viaje mañana…", "🐉 Si tuvieras un dragón como mascota…", "🌙 Si pudieras no dormir nunca…", "🎁 Si pudieras darle un regalo a cualquier persona…"], "ph": "Si ganara la lotería, yo compraría una casa para mi mamá, viajaría a…", "aiPrompt": "Eres un tutor de español de nivel B1. El estudiante practica el CONDICIONAL (hablaría, comería, viviría; rebeldes: podría, tendría, haría, diría, saldría, vendría, pondría, sabría, querría, habría).\n\nRevisa SOLO la gramática y la ortografía, una línea por oración:\n✅ <oración> — correcta\nó\n❌ <lo que escribió> → ✅ <corregida> — <explicación de MÁXIMO 10 palabras>\n\nRevisa con especial atención:\n1. Las terminaciones -ía, -ías, -ía, -íamos, -ían pegadas al infinitivo completo, CON tilde.\n2. Las raíces irregulares (podría, no podería; haría, no hacería; diría, no deciría).\n3. Que no confunda el condicional (comería) con el imperfecto (comía).\n4. La parte con «si» (si ganara, si fuera, si pudiera) es imperfecto del subjuntivo, que el estudiante todavía no estudia: si la escribe mal, corrígela con amabilidad, pero NO la cuentes como error.\n\nTermina SIEMPRE con una línea de ánimo breve y una pregunta del tipo «¿Y qué harías si…?» para que siga escribiendo."},
       {"id": "cn14", "num": "15", "title": "Mi viaje soñado: Cuetzalan y El Tajín", "type": "sendwrite", "liveKey": "viaje-sonado", "instr": "Imagina que vas al próximo viaje de inmersión de LQE.", "instrIc": "🧳", "prompt": "¿Qué harías en Cuetzalan, el pueblo mágico de la sierra de Puebla, y en El Tajín? Escribe tu plan soñado con por lo menos <b>seis verbos en condicional</b>.", "guide": ["🌧️ ¿Qué ropa llevarías? En la sierra llueve mucho y hay neblina.", "💦 ¿Qué lugares visitarías? Las cascadas, las grutas, la zona arqueológica de Yohualichan…", "🌮 ¿Qué comerías? Tlayoyos, café de la sierra, pan de Cuetzalan…", "🛍️ ¿Qué comprarías en el mercado del domingo? ¿Para quién?", "🪶 ¿Te atreverías a ver a los voladores de cerca? ¿Qué sentirías?", "🗣️ En Cuetzalan mucha gente habla náhuatl. ¿Qué palabras te gustaría aprender? ¿Con quién platicarías?", "🏛️ En El Tajín, ¿qué foto tomarías? ¿Qué le preguntarías al guía?"], "ph": "En Cuetzalan, yo llevaría un impermeable porque… Visitaría las cascadas y comería…", "aiPrompt": "Eres un tutor de español de nivel B1. El estudiante practica el CONDICIONAL (hablaría, comería, viviría; rebeldes: podría, tendría, haría, diría, saldría, vendría, pondría, sabría, querría, habría).\n\nRevisa SOLO la gramática y la ortografía, una línea por oración:\n✅ <oración> — correcta\nó\n❌ <lo que escribió> → ✅ <corregida> — <explicación de MÁXIMO 10 palabras>\n\nRevisa con especial atención:\n1. Las terminaciones -ía, -ías, -ía, -íamos, -ían pegadas al infinitivo completo, CON tilde.\n2. Las raíces irregulares (podría, no podería; haría, no hacería; diría, no deciría).\n3. Que no confunda el condicional (comería) con el imperfecto (comía).\n4. Vocabulario del viaje: si usa una palabra en inglés, sugiere la palabra en español.\n\nTermina SIEMPRE con una línea de ánimo breve y una pregunta sobre su viaje para que siga escribiendo."},
       { id:'cn_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
         instr:'Completa con el condicional.', expl:'Cuidado: no lo confundas con el imperfecto, que se parece mucho.', instrIc:'🎯',
@@ -12943,14 +13109,14 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
       }
     ]
   },
-  'subjuntivo-pasado':{ title:'Subjuntivo pasado: la regla del pretérito', sub:'El imperfecto de subjuntivo, el único tiempo del español sin excepciones.', color:SUB,
+  'subjuntivo-pasado':{ title:'Imperfecto del subjuntivo: la regla del pretérito', sub:'El imperfecto del subjuntivo, el único tiempo del español sin excepciones.', color:SUB,
     sections:[
       { id:'sx01', num:'01', title:'La regla de oro: sale del pretérito', type:'conjtable',
         instr:'Estudia la regla.', expl:'Toma la forma "ellos" del pretérito, quítale -ron y añade las terminaciones. Funciona con TODOS los verbos, sin excepción.', instrIc:'🕰️',
         hint:'Si sabes el pretérito de "ellos", ya sabes este tiempo entero.',
-        tip:{label:'✅ El tiempo sin excepciones', html:'El presente de subjuntivo tiene seis irregulares que hay que memorizar. El <b>imperfecto de subjuntivo no tiene ninguno</b>.<br><br><i>ellos <b>hablaron</b> → habla<b>ra</b> · ellos <b>tuvieron</b> → tuvie<b>ra</b> · ellos <b>fueron</b> → fue<b>ra</b> · ellos <b>dijeron</b> → dije<b>ra</b></i>'},
+        tip:{label:'✅ El tiempo sin excepciones', html:'El presente de subjuntivo tiene seis irregulares que hay que memorizar. El <b>imperfecto del subjuntivo no tiene ninguno</b>.<br><br><i>ellos <b>hablaron</b> → habla<b>ra</b> · ellos <b>tuvieron</b> → tuvie<b>ra</b> · ellos <b>fueron</b> → fue<b>ra</b> · ellos <b>dijeron</b> → dije<b>ra</b></i>'},
         tables:[
-          { title:'Imperfecto de subjuntivo', tag:'TERMINACIONES', color:'acc', hint:'Quita el -ron de "ellos" del pretérito y añade:',
+          { title:'Imperfecto del subjuntivo', tag:'TERMINACIONES', color:'acc', hint:'Quita el -ron de "ellos" del pretérito y añade:',
             head:['Persona','hablar (hablaron)','tener (tuvieron)'],
             rows:[['yo','habla{ra}','tuvie{ra}'],['tú','habla{ras}','tuvie{ras}'],['él / ella','habla{ra}','tuvie{ra}'],
                   ['nosotros','hablá{ramos}','tuvié{ramos}'],['ustedes','habla{ran}','tuvie{ran}'],['ellos / ellas','habla{ran}','tuvie{ran}']] }
@@ -12978,9 +13144,9 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           ]}
         ]
       },
-      { id:'sx02', num:'03', title:'La máquina del subjuntivo pasado', type:'derive',
+      { id:'sx02', num:'03', title:'La máquina del imperfecto del subjuntivo', type:'derive',
         instr:'Sigue la cadena.', expl:'Siempre son los mismos pasos. Los irregulares heredan la irregularidad del pretérito.', instrIc:'⚙️',
-        ask:'¿Cuál es la forma de subjuntivo pasado para "yo"?',
+        ask:'¿Cuál es la forma de imperfecto del subjuntivo para "yo"?',
         stepLabels:['1 · Infinitivo','2 · "Ellos" del pretérito','3 · Quita el -ron','4 · Añade -ra'],
         rounds:[
           {chain:['hablar','hablaron','habla-','hablara'], options:['hablara','hablaría','hablaba'],
@@ -12992,7 +13158,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {chain:['tener','tuvieron','tuvie-','tuviera'], options:['tuviera','tendría','tenía'],
            note:'¡La magia de la regla! "Tener" es irregular en pretérito (tuvieron) y esa irregularidad pasa entera: tuviera.'},
           {chain:['ser','fueron','fue-','fuera'], options:['fuera','sería','era'],
-           note:'"Ser" e "ir" comparten el mismo pretérito (fueron), así que también comparten el subjuntivo pasado: fuera sirve para los dos.'},
+           note:'"Ser" e "ir" comparten el mismo pretérito (fueron), así que también comparten el imperfecto del subjuntivo: fuera sirve para los dos.'},
           {chain:['decir','dijeron','dije-','dijera'], options:['dijera','diría','decía'],
            note:'"Dijeron" (con J) → dijera. Los verbos con J en pretérito no llevan la I: dijeran, no "dijieran".'},
           {chain:['poder','pudieron','pudie-','pudiera'], options:['pudiera','podría','podía'],
@@ -13009,11 +13175,11 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         instr:'¿Presente o pasado? Clasifica.', expl:'El tiempo del disparador manda: lee solo el primer verbo y decide.', instrIc:'🔗',
         choices:[
           {key:'pres', ic:'🔤', label:'Subjuntivo presente', hint:'el disparador está en presente: quiero, espero, dudo…'},
-          {key:'pas', ic:'🕰️', label:'Subjuntivo pasado', hint:'el disparador está en pasado: quería, esperaba, dudé…'}
+          {key:'pas', ic:'🕰️', label:'Imperfecto del subjuntivo', hint:'el disparador está en pasado: quería, esperaba, dudé…'}
         ],
         rounds:[
           {sentence:'Quiero que me ______ la verdad.', answer:'pres', note:'"Quiero" está en presente → digas (presente de subjuntivo).'},
-          {sentence:'Quería que me ______ la verdad.', answer:'pas', note:'"Quería" está en pasado → dijeras (subjuntivo pasado). Es la misma frase movida al pasado.'},
+          {sentence:'Quería que me ______ la verdad.', answer:'pas', note:'"Quería" está en pasado → dijeras (imperfecto del subjuntivo). Es la misma frase movida al pasado.'},
           {sentence:'Espero que ______ buen tiempo.', answer:'pres', note:'"Espero" en presente → haga.'},
           {sentence:'Esperaba que ______ buen tiempo.', answer:'pas', note:'"Esperaba" en pasado → hiciera.'},
           {sentence:'Dudo que ellos ______ venir.', answer:'pres', note:'"Dudo" en presente → puedan.'},
@@ -13024,7 +13190,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {sentence:'Me alegró que ______ aquí.', answer:'pas', note:'"Me alegró" en pretérito → estuvieras.'}
         ]
       },
-      { id:'sx04', num:'05', title:'¿Para qué sirve el subjuntivo pasado?', type:'match',
+      { id:'sx04', num:'05', title:'¿Para qué sirve el imperfecto del subjuntivo?', type:'match',
         instr:'Empareja los pares.', expl:'Además de la concordancia de tiempos, este tiempo tiene usos muy útiles por su cuenta.', instrIc:'🧩',
         hint:'Fíjate especialmente en "ojalá", "quisiera" y "como si".',
         pairs:[
@@ -13034,13 +13200,13 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ic:'🙋', q:'Me pidieron que llegara temprano.', a:'PETICIÓN REPORTADA — alguien pidió algo en el pasado.'},
           {ic:'💭', q:'Si tuviera dinero, viajaría.', a:'CONDICIÓN IRREAL — la mitad del "si" en una hipótesis.'},
           {ic:'😔', q:'No creía que fuera tan difícil.', a:'DUDA EN PASADO — negación de certeza, movida al pasado.'},
-          {ic:'🎭', q:'Actuaba como si fuera el jefe.', a:'COMO SI — siempre lleva subjuntivo pasado, sin excepción.'},
+          {ic:'🎭', q:'Actuaba como si fuera el jefe.', a:'COMO SI — siempre lleva imperfecto del subjuntivo, sin excepción.'},
           {ic:'😲', q:'Me sorprendió que no llamaras.', a:'EMOCIÓN EN PASADO — reacción a algo que ya pasó.'}
         ]
       },
-      { id:'sx04g', nuevo:'2026-12-14', num:'06', title:'Gato: subjuntivo pasado', type:'irgame',
+      { id:'sx04g', nuevo:'2026-12-14', num:'06', title:'Gato: imperfecto del subjuntivo', type:'irgame',
         instr:'Conjuga y marca tu casilla.', instrIc:'🎮',
-        hint:'Escribe el verbo en subjuntivo pasado para marcar la casilla. Se aceptan las dos formas (-ra y -se). ¡Juega contra Claude!',
+        hint:'Escribe el verbo en imperfecto del subjuntivo para marcar la casilla. Se aceptan las dos formas (-ra y -se). ¡Juega contra Claude!',
         noRef:true, ph:'escribe →',
         conjugations:[],
         pool:[
@@ -13066,10 +13232,10 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {pronombre:'📖 si él · leer', forma:'leyera', alt:['leyese']}
         ]
       },
-      { id:'sx04n', nuevo:'2026-12-14', num:'07', title:'Batalla naval: subjuntivo pasado', type:'navalbattle',
+      { id:'sx04n', nuevo:'2026-12-14', num:'07', title:'Batalla naval: imperfecto del subjuntivo', type:'navalbattle',
         instr:'Coloca tu flota y ataca.', instrIc:'🚢',
-        hint:'En las filas están las personas y en las columnas los verbos (6 al azar en cada partida). Para atacar una casilla, conjuga ese verbo en subjuntivo pasado (-ra o -se).',
-        noLive:true, tenseLabel:'subjuntivo pasado',
+        hint:'En las filas están las personas y en las columnas los verbos (6 al azar en cada partida). Para atacar una casilla, conjuga ese verbo en imperfecto del subjuntivo (-ra o -se).',
+        noLive:true, tenseLabel:'imperfecto del subjuntivo',
         verbs:[
           {inf:'ser / ir', forms:['fuera','fueras','fuera','fuéramos','fueran','fueran'], alt:['fuese','fueses','fuese','fuésemos','fuesen','fuesen']},
           {inf:'tener', forms:['tuviera','tuvieras','tuviera','tuviéramos','tuvieran','tuvieran'], alt:['tuviese','tuvieses','tuviese','tuviésemos','tuviesen','tuviesen']},
@@ -13086,10 +13252,10 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'sx05i', num:'08', nuevo:'2026-12-14', title:'Cuando era niño, mis papás querían que…', type:'aiwrite', kind:'habla',
-        instr:'Escribe qué te pedían tus papás.', expl:'Disparador en pasado + subjuntivo pasado: Mis papás querían que yo comiera verduras. Mi mamá no permitía que…', instrIc:'🧒',
+        instr:'Escribe qué te pedían tus papás.', expl:'Disparador en pasado + imperfecto del subjuntivo: Mis papás querían que yo comiera verduras. Mi mamá no permitía que…', instrIc:'🧒',
         starters:['Mis papás querían que…','Me pedían que…','No permitían que…','Prohibían que…'],
         ph:'Escribe tu recuerdo…',
-        goal:'contar qué querían, pedían, permitían o prohibían sus papás cuando era niño, con un disparador en PASADO (querían que, me pedían que, no permitían que, prohibían que) + IMPERFECTO DE SUBJUNTIVO (-ra o -se)',
+        goal:'contar qué querían, pedían, permitían o prohibían sus papás cuando era niño, con un disparador en PASADO (querían que, me pedían que, no permitían que, prohibían que) + IMPERFECTO DEL SUBJUNTIVO (-ra o -se)',
         items:[
           {ic:'🧸', t:'Tu cuarto', ctx:'Los juguetes, la cama, el desorden…'},
           {ic:'🥦', t:'La comida', ctx:'Las verduras, los dulces, el postre…'},
@@ -13102,7 +13268,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'sx05c', num:'09', nuevo:'2026-12-14', title:'El chisme', type:'fillverb',
-        instr:'Cuenta lo que dijo Ana.', expl:'Cuando reportas una orden en pasado, el verbo va en subjuntivo pasado: «Ven» → Me dijo que viniera. Se aceptan las formas -ra y -se.', instrIc:'✏️',
+        instr:'Cuenta lo que dijo Ana.', expl:'Cuando reportas una orden en pasado, el verbo va en imperfecto del subjuntivo: «Ven» → Me dijo que viniera. Se aceptan las formas -ra y -se.', instrIc:'✏️',
         items:[
           {ic:'🎉', ctxIc:'💬', ctx:'Ana: «¡Ven a mi fiesta!»', before:'Ana me dijo que', verb:'venir', after:'a su fiesta.', answer:'viniera', alt:['viniese']},
           {ic:'🎂', ctxIc:'💬', ctx:'Ana: «Trae un pastel».', before:'También me pidió que', verb:'traer', after:'un pastel.', answer:'trajera', alt:['trajese']},
@@ -13117,7 +13283,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'sx05s', num:'10', nuevo:'2026-12-14', title:'Como si…', type:'fillverb',
-        instr:'Completa las oraciones.', expl:'«Como si» siempre va con subjuntivo pasado, aunque la oración esté en presente: Habla como si fuera el jefe.', instrIc:'✏️',
+        instr:'Completa las oraciones.', expl:'«Como si» siempre va con imperfecto del subjuntivo, aunque la oración esté en presente: Habla como si fuera el jefe.', instrIc:'✏️',
         items:[
           {ic:'🕶️', before:'Camina por la oficina como si', verb:'ser', after:'una estrella de cine.', answer:'fuera', alt:['fuese']},
           {ic:'🍽️', before:'Come como si no', verb:'haber', after:'mañana.', answer:'hubiera', alt:['hubiese']},
@@ -13132,10 +13298,10 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'sx05o', num:'11', nuevo:'2026-12-14', title:'Ojalá… (deseos imposibles)', type:'aiwrite', kind:'habla',
-        instr:'Escribe un deseo para cada situación.', expl:'Ojalá + subjuntivo pasado = un deseo muy difícil o imposible ahora: Ojalá tuviera vacaciones.', instrIc:'🌠',
+        instr:'Escribe un deseo para cada situación.', expl:'Ojalá + imperfecto del subjuntivo = un deseo muy difícil o imposible ahora: Ojalá tuviera vacaciones.', instrIc:'🌠',
         starters:['Ojalá…','Ojalá que…'],
         ph:'Escribe tu deseo…',
-        goal:'expresar un DESEO IMPROBABLE O IMPOSIBLE sobre la situación con Ojalá (que) + IMPERFECTO DE SUBJUNTIVO (-ra o -se), por ejemplo «Ojalá tuviera vacaciones»',
+        goal:'expresar un DESEO IMPROBABLE O IMPOSIBLE sobre la situación con Ojalá (que) + IMPERFECTO DEL SUBJUNTIVO (-ra o -se), por ejemplo «Ojalá tuviera vacaciones»',
         items:[
           {ic:'🌧️', t:'Está lloviendo', ctx:'Querías ir a la playa hoy.'},
           {ic:'📱', t:'Tu celular es muy viejo', ctx:'Se apaga cada cinco minutos.'},
@@ -13148,7 +13314,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'sx05r', num:'12', nuevo:'2026-12-14', title:'Me sorprendió que…', type:'fillverb',
-        instr:'Reacciona a cada noticia.', expl:'Emoción en pasado + subjuntivo pasado: Me sorprendió que…, Me dio tristeza que…, Me encantó que…', instrIc:'✏️',
+        instr:'Reacciona a cada noticia.', expl:'Emoción en pasado + imperfecto del subjuntivo: Me sorprendió que…, Me dio tristeza que…, Me encantó que…', instrIc:'✏️',
         items:[
           {ic:'🏆', ctx:'«México ganó el Mundial de futbol».', before:'Me sorprendió que México', verb:'ganar', after:'el Mundial.', answer:'ganara', alt:['ganase']},
           {ic:'🏪', ctx:'«Cerraron la tienda de la esquina».', before:'Me dio tristeza que', verb:'cerrar', after:'la tienda.', answer:'cerraran', alt:['cerrasen']},
@@ -13163,7 +13329,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'sx05b', num:'13', nuevo:'2026-12-14', title:'Buscábamos a alguien que…', type:'fillverb',
-        instr:'Completa las oraciones.', expl:'Si en el pasado buscabas algo que no sabías si existía (o que no existía), el verbo va en subjuntivo pasado: No había nadie que supiera nadar.', instrIc:'✏️',
+        instr:'Completa las oraciones.', expl:'Si en el pasado buscabas algo que no sabías si existía (o que no existía), el verbo va en imperfecto del subjuntivo: No había nadie que supiera nadar.', instrIc:'✏️',
         items:[
           {ic:'🏨', before:'Necesitábamos un hotel que', verb:'tener', after:'alberca.', answer:'tuviera', alt:['tuviese']},
           {ic:'🏊', before:'En el grupo no había nadie que', verb:'saber', after:'nadar.', answer:'supiera', alt:['supiese']},
@@ -13178,10 +13344,10 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'sx05m', num:'14', nuevo:'2026-12-14', title:'La máquina del tiempo', type:'aiwrite', kind:'habla',
-        instr:'Escribe qué harías en cada época.', expl:'Si + subjuntivo pasado + condicional: Si viviera en la época de los piratas, buscaría tesoros.', instrIc:'⏳',
+        instr:'Escribe qué harías en cada época.', expl:'Si + imperfecto del subjuntivo + condicional: Si viviera en la época de los piratas, buscaría tesoros.', instrIc:'⏳',
         starters:['Si viviera en…','Si fuera…','Si tuviera…'],
         ph:'Escribe qué harías…',
-        goal:'imaginar su vida en esa época con SI + IMPERFECTO DE SUBJUNTIVO + CONDICIONAL, por ejemplo «Si viviera en Roma, sería gladiador»',
+        goal:'imaginar su vida en esa época con SI + IMPERFECTO DEL SUBJUNTIVO + CONDICIONAL, por ejemplo «Si viviera en Roma, sería gladiador»',
         items:[
           {ic:'🏛️', t:'La antigua Roma', ctx:'Gladiadores, emperadores, el Coliseo…'},
           {ic:'🦖', t:'La época de los dinosaurios', ctx:'Selvas, volcanes, T-rex…'},
@@ -13195,12 +13361,12 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
       },
       { id:'sx05p', num:'15', nuevo:'2026-12-14', title:'¿Presente o pasado? Contra reloj', type:'subjwheel',
         instr:'Gira la ruleta y escribe la oración.', instrIc:'⏱️',
-        expl:'Mira el tiempo del disparador. Presente (quiero que) → subjuntivo presente. Pasado (quería que) → subjuntivo pasado. Tienes 30 segundos.',
+        expl:'Mira el tiempo del disparador. Presente (quiero que) → subjuntivo presente. Pasado (quería que) → imperfecto del subjuntivo. Tienes 30 segundos.',
         rounds:10, seconds:30,
         wheel:{"triggers": [{"ic": "🙏", "t": "Quiero que", "no": ["yo"], "past": false}, {"ic": "🙏", "t": "Quería que", "no": ["yo"], "past": true}, {"ic": "🤞", "t": "Espero que", "no": ["yo"], "past": false}, {"ic": "🤞", "t": "Esperaba que", "no": ["yo"], "past": true}, {"ic": "🤔", "t": "Dudo que", "no": ["yo"], "past": false}, {"ic": "🤔", "t": "Dudaba que", "no": ["yo"], "past": true}, {"ic": "❗", "t": "Es importante que", "no": [], "past": false}, {"ic": "❗", "t": "Era importante que", "no": [], "past": true}, {"ic": "👩", "t": "Mi mamá me pide que", "no": ["tú", "él", "ella", "nosotros", "ustedes", "ellos"], "past": false}, {"ic": "👩", "t": "Mi mamá me pidió que", "no": ["tú", "él", "ella", "nosotros", "ustedes", "ellos"], "past": true}, {"ic": "😊", "t": "Me alegra que", "no": ["yo"], "past": false}, {"ic": "😊", "t": "Me alegró que", "no": ["yo"], "past": true}], "persons": [{"p": "yo", "i": 0}, {"p": "tú", "i": 1}, {"p": "él", "i": 2}, {"p": "ella", "i": 2}, {"p": "nosotros", "i": 3}, {"p": "ustedes", "i": 4}, {"p": "ellos", "i": 5}], "verbs": [{"inf": "ser", "ic": "🧍", "forms": ["sea", "seas", "sea", "seamos", "sean", "sean"], "past": ["fuera", "fueras", "fuera", "fuéramos", "fueran", "fueran"], "pastAlt": ["fuese", "fueses", "fuese", "fuésemos", "fuesen", "fuesen"]}, {"inf": "ir", "ic": "🚶", "forms": ["vaya", "vayas", "vaya", "vayamos", "vayan", "vayan"], "past": ["fuera", "fueras", "fuera", "fuéramos", "fueran", "fueran"], "pastAlt": ["fuese", "fueses", "fuese", "fuésemos", "fuesen", "fuesen"]}, {"inf": "estar", "ic": "📍", "forms": ["esté", "estés", "esté", "estemos", "estén", "estén"], "past": ["estuviera", "estuvieras", "estuviera", "estuviéramos", "estuvieran", "estuvieran"], "pastAlt": ["estuviese", "estuvieses", "estuviese", "estuviésemos", "estuviesen", "estuviesen"]}, {"inf": "saber", "ic": "🧠", "forms": ["sepa", "sepas", "sepa", "sepamos", "sepan", "sepan"], "past": ["supiera", "supieras", "supiera", "supiéramos", "supieran", "supieran"], "pastAlt": ["supiese", "supieses", "supiese", "supiésemos", "supiesen", "supiesen"]}, {"inf": "dar", "ic": "🎁", "forms": ["dé", "des", "dé", "demos", "den", "den"], "past": ["diera", "dieras", "diera", "diéramos", "dieran", "dieran"], "pastAlt": ["diese", "dieses", "diese", "diésemos", "diesen", "diesen"]}, {"inf": "tener", "ic": "🤲", "forms": ["tenga", "tengas", "tenga", "tengamos", "tengan", "tengan"], "past": ["tuviera", "tuvieras", "tuviera", "tuviéramos", "tuvieran", "tuvieran"], "pastAlt": ["tuviese", "tuvieses", "tuviese", "tuviésemos", "tuviesen", "tuviesen"]}, {"inf": "hacer", "ic": "🛠️", "forms": ["haga", "hagas", "haga", "hagamos", "hagan", "hagan"], "past": ["hiciera", "hicieras", "hiciera", "hiciéramos", "hicieran", "hicieran"], "pastAlt": ["hiciese", "hicieses", "hiciese", "hiciésemos", "hiciesen", "hiciesen"]}, {"inf": "decir", "ic": "💬", "forms": ["diga", "digas", "diga", "digamos", "digan", "digan"], "past": ["dijera", "dijeras", "dijera", "dijéramos", "dijeran", "dijeran"], "pastAlt": ["dijese", "dijeses", "dijese", "dijésemos", "dijesen", "dijesen"]}, {"inf": "venir", "ic": "👋", "forms": ["venga", "vengas", "venga", "vengamos", "vengan", "vengan"], "past": ["viniera", "vinieras", "viniera", "viniéramos", "vinieran", "vinieran"], "pastAlt": ["viniese", "vinieses", "viniese", "viniésemos", "viniesen", "viniesen"]}, {"inf": "poner", "ic": "📦", "forms": ["ponga", "pongas", "ponga", "pongamos", "pongan", "pongan"], "past": ["pusiera", "pusieras", "pusiera", "pusiéramos", "pusieran", "pusieran"], "pastAlt": ["pusiese", "pusieses", "pusiese", "pusiésemos", "pusiesen", "pusiesen"]}, {"inf": "salir", "ic": "🚪", "forms": ["salga", "salgas", "salga", "salgamos", "salgan", "salgan"], "past": ["saliera", "salieras", "saliera", "saliéramos", "salieran", "salieran"], "pastAlt": ["saliese", "salieses", "saliese", "saliésemos", "saliesen", "saliesen"]}, {"inf": "poder", "ic": "💪", "forms": ["pueda", "puedas", "pueda", "podamos", "puedan", "puedan"], "past": ["pudiera", "pudieras", "pudiera", "pudiéramos", "pudieran", "pudieran"], "pastAlt": ["pudiese", "pudieses", "pudiese", "pudiésemos", "pudiesen", "pudiesen"]}, {"inf": "querer", "ic": "❤️", "forms": ["quiera", "quieras", "quiera", "queramos", "quieran", "quieran"], "past": ["quisiera", "quisieras", "quisiera", "quisiéramos", "quisieran", "quisieran"], "pastAlt": ["quisiese", "quisieses", "quisiese", "quisiésemos", "quisiesen", "quisiesen"]}, {"inf": "hablar", "ic": "🗣️", "forms": ["hable", "hables", "hable", "hablemos", "hablen", "hablen"], "past": ["hablara", "hablaras", "hablara", "habláramos", "hablaran", "hablaran"], "pastAlt": ["hablase", "hablases", "hablase", "hablásemos", "hablasen", "hablasen"]}, {"inf": "comer", "ic": "🍽️", "forms": ["coma", "comas", "coma", "comamos", "coman", "coman"], "past": ["comiera", "comieras", "comiera", "comiéramos", "comieran", "comieran"], "pastAlt": ["comiese", "comieses", "comiese", "comiésemos", "comiesen", "comiesen"]}, {"inf": "vivir", "ic": "🏠", "forms": ["viva", "vivas", "viva", "vivamos", "vivan", "vivan"], "past": ["viviera", "vivieras", "viviera", "viviéramos", "vivieran", "vivieran"], "pastAlt": ["viviese", "vivieses", "viviese", "viviésemos", "viviesen", "viviesen"]}, {"inf": "trabajar", "ic": "💼", "forms": ["trabaje", "trabajes", "trabaje", "trabajemos", "trabajen", "trabajen"], "past": ["trabajara", "trabajaras", "trabajara", "trabajáramos", "trabajaran", "trabajaran"], "pastAlt": ["trabajase", "trabajases", "trabajase", "trabajásemos", "trabajasen", "trabajasen"]}, {"inf": "estudiar", "ic": "📚", "forms": ["estudie", "estudies", "estudie", "estudiemos", "estudien", "estudien"], "past": ["estudiara", "estudiaras", "estudiara", "estudiáramos", "estudiaran", "estudiaran"], "pastAlt": ["estudiase", "estudiases", "estudiase", "estudiásemos", "estudiasen", "estudiasen"]}]}
       },
       { id:'sx_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
-        instr:'Completa con el subjuntivo pasado.', expl:'Cuidado: no lo confundas con el condicional ni con el imperfecto de indicativo.', instrIc:'🎯',
+        instr:'Completa con el imperfecto del subjuntivo.', expl:'Cuidado: no lo confundas con el condicional ni con el imperfecto de indicativo.', instrIc:'🎯',
         quiz:[
           {before:'Quería que tú', verb:'venir', after:'a mi fiesta.', tense:'acc', answer:'vinieras', person:'tú', options:['vinieras','vendrías','venías']},
           {before:'Esperaba que ellos', verb:'llegar', after:'a tiempo.', tense:'acc', answer:'llegaran', person:'ellos', options:['llegaran','llegarían','llegaban']},
@@ -13245,19 +13411,19 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
       }
     ]
   },
-  'condicional-subjuntivo-pasado':{ title:'Oraciones con "si": lo que no es real', sub:'Si + subjuntivo pasado, condicional. La estructura para hablar de lo imaginario.', color:SUB,
+  'condicional-subjuntivo-pasado':{ title:'Oraciones con "si": lo que no es real', sub:'Si + imperfecto del subjuntivo, condicional. La estructura para hablar de lo imaginario.', color:SUB,
     sections:[
       { id:'cs01', num:'01', title:'La estructura: dos mitades, dos tiempos', type:'conjtable',
         instr:'Estudia la estructura.', expl:'Una oración con "si" tiene dos mitades y cada una tiene su tiempo fijo. La mitad del "si" nunca lleva condicional.', instrIc:'🔀',
         hint:'Truco: la terminación -ía solo aparece en la mitad que NO lleva "si".',
-        tip:{label:'🚫 La regla que nunca se rompe', html:'Después de <b>"si"</b> NUNCA va el condicional. Va el <b>subjuntivo pasado</b>.<br><br>✅ <i>Si <b>tuviera</b> dinero, <b>viajaría</b>.</i><br>❌ <i>Si <b>tendría</b> dinero, viajaría.</i><br><br>Las dos mitades se pueden invertir: <i><b>Viajaría</b> si <b>tuviera</b> dinero.</i>'},
+        tip:{label:'🚫 La regla que nunca se rompe', html:'Después de <b>"si"</b> NUNCA va el condicional. Va el <b>imperfecto del subjuntivo</b>.<br><br>✅ <i>Si <b>tuviera</b> dinero, <b>viajaría</b>.</i><br>❌ <i>Si <b>tendría</b> dinero, viajaría.</i><br><br>Las dos mitades se pueden invertir: <i><b>Viajaría</b> si <b>tuviera</b> dinero.</i>'},
         tables:[
           { title:'Las dos mitades', tag:'ESTRUCTURA', color:'acc', hint:'Cada mitad tiene su tiempo obligatorio:',
             head:['Mitad','Tiempo','Ejemplo'],
-            rows:[['si + condición','subjuntivo pasado','Si yo tuvie{ra} dinero…'],
+            rows:[['si + condición','imperfecto del subjuntivo','Si yo tuvie{ra} dinero…'],
                   ['resultado','condicional','…viajar{ía} por el mundo.'],
                   ['(invertido)','condicional + si','Viajar{ía} si tuvie{ra} dinero.'],
-                  ['si + condición','subjuntivo pasado','Si tú estudia{ras} más…'],
+                  ['si + condición','imperfecto del subjuntivo','Si tú estudia{ras} más…'],
                   ['resultado','condicional','…aprobar{ías} el examen.']] }
         ],
         irregulars:{ note:'Las dos piezas que ya conoces, juntas:',
@@ -13267,7 +13433,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         instr:'Empareja cada persona con su forma.', instrIc:'🔗',
         hint:'Elige un verbo y empareja las seis personas. Cambia de verbo para practicar otro.',
         groups:[
-          { label:'Si… (subjuntivo pasado)', verbs:[
+          { label:'Si… (imperfecto del subjuntivo)', verbs:[
             {inf:'tener', en:'to have · si…', ic:'🤲', forms:['tuviera','tuvieras','tuviera','tuviéramos','tuvieran','tuvieran']},
             {inf:'ser', en:'to be · si…', ic:'🧍', forms:['fuera','fueras','fuera','fuéramos','fueran','fueran']},
             {inf:'poder', en:'can · si…', ic:'💪', forms:['pudiera','pudieras','pudiera','pudiéramos','pudieran','pudieran']},
@@ -13286,7 +13452,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'cs02', num:'03', title:'Construye la oración con "si"', type:'sibuilder',
-        instr:'Construye cada oración.', expl:'La mitad del "si" va en subjuntivo pasado; la del resultado, en condicional.', instrIc:'🔀',
+        instr:'Construye cada oración.', expl:'La mitad del "si" va en imperfecto del subjuntivo; la del resultado, en condicional.', instrIc:'🔀',
         rounds:[
           {ifText:'Si yo ___ dinero,', ifVerb:'tener', ifOptions:['tuviera','tendría','tengo'], ifAnswer:'tuviera',
            thenText:'___ por todo el mundo.', thenVerb:'viajar', thenOptions:['viajaría','viajara','viajo'], thenAnswer:'viajaría',
@@ -13336,30 +13502,30 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
           {ifText:'Si yo no ___ tanto trabajo,', ifVerb:'tener', ifOptions:['tuviera','tendría','tengo'], ifAnswer:'tuviera',
            thenText:'te ___ más seguido.', thenVerb:'visitar', thenOptions:['visitaría','visitara','visito'], thenAnswer:'visitaría',
            full:'Si yo no tuviera tanto trabajo, te visitaría más seguido.',
-           note:'La negación no cambia la estructura: sigue siendo si + subjuntivo pasado.'}]
+           note:'La negación no cambia la estructura: sigue siendo si + imperfecto del subjuntivo.'}]
       },
       { id:'cs03', num:'04', title:'¿Posible o imposible?', type:'dragclassify',
-        instr:'¿Posible o imposible? Clasifica.', expl:'Condición realista → presente. Condición imaginaria → subjuntivo pasado + condicional.', instrIc:'⚖️',
+        instr:'¿Posible o imposible? Clasifica.', expl:'Condición realista → presente. Condición imaginaria → imperfecto del subjuntivo + condicional.', instrIc:'⚖️',
         choices:[
           {key:'real', ic:'✅', label:'Posible (real)', hint:'si + presente, futuro: puede pasar de verdad'},
-          {key:'irreal', ic:'💭', label:'Imaginario (irreal)', hint:'si + subjuntivo pasado, condicional'}
+          {key:'irreal', ic:'💭', label:'Imaginario (irreal)', hint:'si + imperfecto del subjuntivo, condicional'}
         ],
         rounds:[
           {sentence:'Si tengo tiempo, iré al cine.', answer:'real', note:'Es posible que tenga tiempo → presente + futuro. Nada de subjuntivo.'},
-          {sentence:'Si tuviera tiempo, iría al cine.', answer:'irreal', note:'Da a entender que NO tengo tiempo → subjuntivo pasado + condicional.'},
+          {sentence:'Si tuviera tiempo, iría al cine.', answer:'irreal', note:'Da a entender que NO tengo tiempo → imperfecto del subjuntivo + condicional.'},
           {sentence:'Si llueve mañana, nos quedamos en casa.', answer:'real', note:'Llover mañana es perfectamente posible → presente.'},
-          {sentence:'Si lloviera en el desierto, todo florecería.', answer:'irreal', note:'Muy improbable → subjuntivo pasado + condicional.'},
+          {sentence:'Si lloviera en el desierto, todo florecería.', answer:'irreal', note:'Muy improbable → imperfecto del subjuntivo + condicional.'},
           {sentence:'Si estudias, apruebas.', answer:'real', note:'Una verdad general: presente + presente.'},
           {sentence:'Si yo fuera presidente, cambiaría muchas cosas.', answer:'irreal', note:'No soy presidente → hipótesis pura.'},
           {sentence:'Si me llamas, te contesto.', answer:'real', note:'Perfectamente posible → presente.'},
-          {sentence:'Si pudiera volar, no usaría el coche.', answer:'irreal', note:'Imposible físicamente → subjuntivo pasado + condicional.'},
+          {sentence:'Si pudiera volar, no usaría el coche.', answer:'irreal', note:'Imposible físicamente → imperfecto del subjuntivo + condicional.'},
           {sentence:'Si hace sol el sábado, vamos a la playa.', answer:'real', note:'Es una condición realista sobre el futuro cercano.'},
           {sentence:'Si supiera hablar chino, trabajaría en Shanghái.', answer:'irreal', note:'No sé chino → irreal.'}
         ]
       },
       { id:'cs04', num:'05', title:'Une la condición con su resultado', type:'match',
         instr:'Une las mitades.', expl:'Cada condición irreal tiene un resultado lógico en condicional.', instrIc:'🧩',
-        hint:'La mitad del "si" va en subjuntivo pasado; la otra en condicional.',
+        hint:'La mitad del "si" va en imperfecto del subjuntivo; la otra en condicional.',
         pairs:[
           {ic:'💰', q:'Si yo tuviera un millón de pesos…', a:'…compraría una casa en la playa.'},
           {ic:'🕐', q:'Si el día tuviera treinta horas…', a:'…dormiría mucho más.'},
@@ -13372,7 +13538,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'cs_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
-        instr:'Completa las oraciones.', expl:'Si + subjuntivo pasado; resultado + condicional.', instrIc:'🎯',
+        instr:'Completa las oraciones.', expl:'Si + imperfecto del subjuntivo; resultado + condicional.', instrIc:'🎯',
         quiz:[
           {before:'Si yo', verb:'tener', after:'más dinero, viajaría más.', tense:'acc', answer:'tuviera', person:'yo', options:['tuviera','tendría','tengo']},
           {before:'Si tú estudiaras más,', verb:'aprobar', after:'el examen.', tense:'acc', answer:'aprobarías', person:'tú', options:['aprobarías','aprobaras','apruebas']},
@@ -13393,7 +13559,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         categories:[
           { icon:'🔀', title:'La estructura', label:'FÓRMULA', color:'#a78bfa',
             items:[
-              {ic:'💭',es:'si + subjuntivo pasado',en:'if + past subjunctive'},
+              {ic:'💭',es:'si + imperfecto del subjuntivo',en:'if + past subjunctive'},
               {ic:'🎭',es:'condicional',en:'would + verb'},
               {ic:'🔁',es:'se pueden invertir',en:'either half can go first'},
               {ic:'🚫',es:'nunca "si tendría"',en:'never "si" + conditional'}
@@ -13414,7 +13580,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
       }
     ]
   },
-  'dos-conjugaciones-subjuntivo-pasado':{ title:'-ra y -se: dos formas, un solo tiempo', sub:'El subjuntivo pasado tiene dos conjugaciones completas y las dos son correctas.', color:SUB,
+  'dos-conjugaciones-subjuntivo-pasado':{ title:'-ra y -se: dos formas, un solo tiempo', sub:'El imperfecto del subjuntivo tiene dos conjugaciones completas y las dos son correctas.', color:SUB,
     sections:[
       { id:'dc01', num:'01', title:'Las dos tablas, lado a lado', type:'conjtable',
         instr:'Compara las dos tablas.', expl:'Mismo origen, misma regla; solo cambia la letra: -ra o -se. Significan lo mismo.', instrIc:'👯',
@@ -13546,14 +13712,14 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
       }
     ]
   },
-  'subjuntivo-pasado-imperfecto':{ title:'El imperfecto de subjuntivo en contexto', sub:'Reconocerlo en un texto y dominar los contextos donde aparece sin "que" evidente.', color:SUB,
+  'subjuntivo-pasado-imperfecto':{ title:'El imperfecto del subjuntivo en contexto', sub:'Reconocerlo en un texto y dominar los contextos donde aparece sin "que" evidente.', color:SUB,
     sections:[
       { id:'si01', num:'01', title:'Repaso rápido de la forma', type:'conjtable',
         instr:'Repasa la forma.', expl:'Sale de la forma "ellos" del pretérito, sin excepciones.', instrIc:'⚡',
         hint:'Si dudas de una forma, conjuga primero el pretérito de "ellos" y quítale el -ron.',
         tip:{label:'⚡ Repaso exprés', html:'<i>ellos habla<b>ron</b> → habla<b>ra</b></i> · <i>ellos tuvie<b>ron</b> → tuvie<b>ra</b></i> · <i>ellos fue<b>ron</b> → fue<b>ra</b></i>.<br><br>Nunca falla.'},
         tables:[
-          { title:'Imperfecto de subjuntivo', tag:'REPASO', color:'acc', hint:'Las terminaciones, una vez más:',
+          { title:'Imperfecto del subjuntivo', tag:'REPASO', color:'acc', hint:'Las terminaciones, una vez más:',
             head:['Persona','hablar','poder','ir/ser'],
             rows:[['yo','habla{ra}','pudie{ra}','fue{ra}'],['tú','habla{ras}','pudie{ras}','fue{ras}'],['él / ella','habla{ra}','pudie{ra}','fue{ra}'],
                   ['nosotros','hablá{ramos}','pudié{ramos}','fué{ramos}'],['ustedes','habla{ran}','pudie{ran}','fue{ran}'],['ellos / ellas','habla{ran}','pudie{ran}','fue{ran}']] }
@@ -13576,7 +13742,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'si02', num:'03', title:'El viaje que nunca hice', type:'findverbs',
-        instr:'Marca los verbos en subjuntivo pasado.', expl:'Hay ocho. Ojo: el texto también tiene condicionales e imperfectos de indicativo que se parecen mucho.', instrIc:'🔍',
+        instr:'Marca los verbos en imperfecto del subjuntivo.', expl:'Hay ocho. Ojo: el texto también tiene condicionales e imperfectos de indicativo que se parecen mucho.', instrIc:'🔍',
         title2:'El viaje que nunca hice',
         title2Icon:'✈️',
         totalVerbs:8,
@@ -13606,17 +13772,17 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
            note:'Correcto: "querían" es pasado, así que el subjuntivo también se va al pasado.'},
           {s:'"Soñaba" y "trabajaba" son imperfectos de subjuntivo.', v:false,
            note:'No: son imperfectos de INDICATIVO. No hay disparador delante y describen hechos reales del pasado.'},
-          {s:'"Como si" siempre va seguido de subjuntivo pasado.', v:true,
+          {s:'"Como si" siempre va seguido de imperfecto del subjuntivo.', v:true,
            note:'Correcto: "como si" nunca lleva indicativo.'},
           {s:'"Compraría" es subjuntivo porque va después de "si pudiera".', v:false,
            note:'No: "compraría" es CONDICIONAL. Es la segunda mitad de la oración con "si" — la que nunca lleva subjuntivo.'}
         ]
       },
-      { id:'si03', num:'04', title:'¿Indicativo o subjuntivo pasado?', type:'dragclassify',
+      { id:'si03', num:'04', title:'¿Indicativo o imperfecto del subjuntivo?', type:'dragclassify',
         instr:'¿Indicativo o subjuntivo? Clasifica.', expl:'Si el hablante da el hecho por real → indicativo. Si lo pone en duda o lo busca sin saber si existe → subjuntivo.', instrIc:'⚖️',
         choices:[
           {key:'ind', ic:'📅', label:'Indicativo', hint:'un hecho real y conocido del pasado'},
-          {key:'sub', ic:'🌀', label:'Subjuntivo pasado', hint:'deseo, duda, o algo no confirmado'}
+          {key:'sub', ic:'🌀', label:'Imperfecto del subjuntivo', hint:'deseo, duda, o algo no confirmado'}
         ],
         rounds:[
           {sentence:'Conocía a un chico que hablaba cinco idiomas.', answer:'ind', note:'El chico existe y lo conocía → indicativo.'},
@@ -13632,10 +13798,10 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'si04', num:'05', title:'Los cuatro contextos sin "que" evidente', type:'match',
-        instr:'Empareja los pares.', expl:'Hay contextos que exigen subjuntivo pasado por su propia estructura.', instrIc:'🧩',
+        instr:'Empareja los pares.', expl:'Hay contextos que exigen imperfecto del subjuntivo por su propia estructura.', instrIc:'🧩',
         hint:'Como si, antecedente desconocido, para que, antes de que.',
         pairs:[
-          {ic:'🎭', q:'Hablaba como si fuera el dueño.', a:'COMO SI — siempre subjuntivo pasado, sin excepción.'},
+          {ic:'🎭', q:'Hablaba como si fuera el dueño.', a:'COMO SI — siempre imperfecto del subjuntivo, sin excepción.'},
           {ic:'🔍', q:'Buscaba una casa que tuviera jardín.', a:'ANTECEDENTE DESCONOCIDO — no sabe si esa casa existe.'},
           {ic:'⏳', q:'Te llamé para que no te preocuparas.', a:'PARA QUE — finalidad: la acción todavía no había ocurrido.'},
           {ic:'🚪', q:'Salimos antes de que empezara a llover.', a:'ANTES DE QUE — siempre subjuntivo, nunca indicativo.'},
@@ -13646,7 +13812,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'si_quiz', num:'🎯', title:'Quiz final', type:'quizmarkers',
-        instr:'Completa las oraciones.', expl:'Se mezclan indicativo, subjuntivo pasado y condicional: lee el contexto completo.', instrIc:'🎯',
+        instr:'Completa las oraciones.', expl:'Se mezclan indicativo, imperfecto del subjuntivo y condicional: lee el contexto completo.', instrIc:'🎯',
         quiz:[
           {before:'Hablaba como si', verb:'ser', after:'el dueño.', tense:'acc', answer:'fuera', person:'él', options:['fuera','era','sería']},
           {before:'Buscaba una casa que', verb:'tener', after:'jardín.', tense:'acc', answer:'tuviera', person:'ella', options:['tuviera','tenía','tendría']},
@@ -13696,11 +13862,11 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
   'subjuntivo-pasado-perfecto':{ title:'Hubiera + participio: lo que ya no se puede cambiar', sub:'El tiempo del arrepentimiento y de las oportunidades perdidas.', color:SUB,
     sections:[
       { id:'pp01', num:'01', title:'La fórmula: hubiera + participio', type:'conjtable',
-        instr:'Estudia la fórmula.', expl:'Ya conoces las dos piezas: el subjuntivo pasado de "haber" y el participio. Solo hay que juntarlas.', instrIc:'⏮️',
+        instr:'Estudia la fórmula.', expl:'Ya conoces las dos piezas: el imperfecto del subjuntivo de "haber" y el participio. Solo hay que juntarlas.', instrIc:'⏮️',
         hint:'Como siempre con haber, el participio es invariable.',
-        tip:{label:'🧩 Dos piezas que ya tienes', html:'<b>Pieza 1:</b> "haber" en subjuntivo pasado: <i>ellos hubie<b>ron</b> → hubie<b>ra</b></i>.<br><b>Pieza 2:</b> el participio (habl<b>ado</b>, com<b>ido</b>, hech<b>o</b>) — el mismo que usas con "he" y con "había".<br><br>El participio <b>nunca</b> cambia de género ni de número.'},
+        tip:{label:'🧩 Dos piezas que ya tienes', html:'<b>Pieza 1:</b> "haber" en imperfecto del subjuntivo: <i>ellos hubie<b>ron</b> → hubie<b>ra</b></i>.<br><b>Pieza 2:</b> el participio (habl<b>ado</b>, com<b>ido</b>, hech<b>o</b>) — el mismo que usas con "he" y con "había".<br><br>El participio <b>nunca</b> cambia de género ni de número.'},
         tables:[
-          { title:'Pluscuamperfecto de subjuntivo', tag:'HUBIERA + PARTICIPIO', color:'acc', hint:'Se puede decir hubiera o hubiese — las dos formas valen:',
+          { title:'Pluscuamperfecto del subjuntivo', tag:'HUBIERA + PARTICIPIO', color:'acc', hint:'Se puede decir hubiera o hubiese — las dos formas valen:',
             head:['Persona','hablar','comer'],
             rows:[['yo','hubie{ra} habl{ado}','hubie{ra} com{ido}'],['tú','hubie{ras} habl{ado}','hubie{ras} com{ido}'],['él / ella','hubie{ra} habl{ado}','hubie{ra} com{ido}'],
                   ['nosotros','hubié{ramos} habl{ado}','hubié{ramos} com{ido}'],['ustedes','hubie{ran} habl{ado}','hubie{ran} com{ido}'],['ellos / ellas','hubie{ran} habl{ado}','hubie{ran} com{ido}']] }
@@ -13726,15 +13892,15 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
       },
       { id:'pp02', num:'03', title:'La máquina: de dónde sale "hubiera"', type:'derive',
         instr:'Sigue la cadena.', expl:'"Hubiera" no es una forma nueva: sale de la misma regla del pretérito que ya conoces.', instrIc:'⚙️',
-        ask:'¿Cuál es la forma de subjuntivo pasado?',
+        ask:'¿Cuál es la forma de imperfecto del subjuntivo?',
         stepLabels:['1 · Infinitivo','2 · "Ellos" del pretérito','3 · Quita el -ron','4 · Añade -ra'],
         rounds:[
           {chain:['haber','hubieron','hubie-','hubiera'], options:['hubiera','habría','había'],
            note:'La misma regla de siempre. Ojo con las tres formas que se parecen: hubiera (subjuntivo), habría (condicional), había (imperfecto).'},
           {chain:['haber','hubieron','hubie-','hubiéramos'], options:['hubiéramos','habríamos','habíamos'],
-           note:'La forma de nosotros lleva acento escrito, igual que en todos los subjuntivos pasados.'},
+           note:'La forma de nosotros lleva acento escrito, igual que en todos los imperfectos del subjuntivo.'},
           {chain:['tener','tuvieron','tuvie-','tuviera'], options:['tuviera','tendría','tenía'],
-           note:'Comparación útil: "tuviera" (subjuntivo pasado simple) vs "hubiera tenido" (pluscuamperfecto de subjuntivo).'},
+           note:'Comparación útil: "tuviera" (imperfecto del subjuntivo simple) vs "hubiera tenido" (pluscuamperfecto del subjuntivo).'},
           {chain:['decir','dijeron','dije-','dijera'], options:['dijera','diría','decía'],
            note:'"Dijera" = si lo dijera ahora. "Hubiera dicho" = si lo hubiera dicho entonces.'},
           {chain:['ser','fueron','fue-','fuera'], options:['fuera','sería','era'],
@@ -13785,7 +13951,7 @@ INICIO: Salúdalo con entusiasmo y hazle la primera pregunta: "¿Alguna vez has 
         ]
       },
       { id:'pp04', num:'05', title:'¿Todavía se puede cambiar?', type:'dragclassify',
-        instr:'¿Todavía se puede cambiar? Clasifica.', expl:'Hipótesis sobre el presente → subjuntivo pasado simple. Sobre el pasado (ya sin remedio) → hubiera + participio.', instrIc:'🔒',
+        instr:'¿Todavía se puede cambiar? Clasifica.', expl:'Hipótesis sobre el presente → imperfecto del subjuntivo simple. Sobre el pasado (ya sin remedio) → hubiera + participio.', instrIc:'🔒',
         choices:[
           {key:'abierto', ic:'🔓', label:'Todavía posible', hint:'si tuviera… → presente o futuro'},
           {key:'cerrado', ic:'🔒', label:'Ya no tiene remedio', hint:'si hubiera tenido… → pasado cerrado'}
@@ -14310,7 +14476,7 @@ function nearReason(escrito, correcta){
 
 /* ── Corrección flexible de quizzes (dic 2026) ──
    Acepta: la respuesta modelo, las alternativas de q.alt, el pronombre sujeto
-   delante ("tú vayas"), espacios dobles y, en las clases de subjuntivo pasado,
+   delante ("tú vayas"), espacios dobles y, en las clases de imperfecto del subjuntivo,
    la forma en -se de cualquier respuesta en -ra ("tuviese" = "tuviera").
    Tildes y mayúsculas SÍ cuentan: si solo falla eso, es "¡Casi!" y no suma. */
 const LQE_PRON_STRICT=/^(yo|tú|él|ella|usted|nosotros|nosotras|ustedes|ellos|ellas)\s+/i;
@@ -16133,7 +16299,7 @@ function renderSubjWheel(sec){
     const late=(Date.now()-c.start)>(sec.seconds||30)*1000;
     clearInterval(st.timer);
     if(hasForm && hasTrig){ const pts=late?1:2; st.pts+=pts; fb.className='sw-fb ok'; fb.innerHTML=(late?'⏰ Correcto, pero tarde · +1':'✅ ¡Correcto! +2')+'<br><i>'+c.t.t+' '+c.p.p+' <b>'+c.form+'</b>…</i>'; }
-    else { fb.className='sw-fb no'; fb.innerHTML='❌ '+(hasForm?'Falta el disparador «'+c.t.t+'».':(usedOther?'Ojo: el disparador está en '+(c.t.past?'pasado → subjuntivo pasado':'presente → subjuntivo presente')+'. ':'')+'La forma correcta es <b>'+c.form+'</b>'+(c.alt?' (o <b>'+c.alt+'</b>)':'')+'.')+'<br><i>'+c.t.t+' '+c.p.p+' <b>'+c.form+'</b>…</i>'; }
+    else { fb.className='sw-fb no'; fb.innerHTML='❌ '+(hasForm?'Falta el disparador «'+c.t.t+'».':(usedOther?'Ojo: el disparador está en '+(c.t.past?'pasado → imperfecto del subjuntivo':'presente → subjuntivo presente')+'. ':'')+'La forma correcta es <b>'+c.form+'</b>'+(c.alt?' (o <b>'+c.alt+'</b>)':'')+'.')+'<br><i>'+c.t.t+' '+c.p.p+' <b>'+c.form+'</b>…</i>'; }
     box.querySelector('.sw-pts b').textContent=st.pts;
     inp.disabled=true; box.querySelector('.sw-ans').hidden=true; const sp=box.querySelector('.sw-spin'); sp.hidden=false;
     const N=sec.rounds||10;
@@ -21567,7 +21733,7 @@ function initTopic(id){
       function esc(s){ return String(s).replace(/"/g,'&quot;'); }
       function half(kind,r,st){
         const lbl = kind==='cond'
-          ? 'La condición<br>si + subjuntivo pasado'
+          ? 'La condición<br>si + imperfecto del subjuntivo'
           : 'El resultado<br>condicional';
         const text = kind==='cond' ? r.ifText : r.thenText;
         const ans  = kind==='cond' ? r.ifAnswer : r.thenAnswer;
@@ -21639,7 +21805,7 @@ function initTopic(id){
               actMiss(wrap,ci);
               fbEl.className='cd-fb no';
               fbEl.textContent = kind==='cond'
-                ? 'Todavía no… después de "si" nunca va el condicional. Va el subjuntivo pasado.'
+                ? 'Todavía no… después de "si" nunca va el condicional. Va el imperfecto del subjuntivo.'
                 : 'Todavía no… el resultado va en condicional (-ía), no en subjuntivo.';
             }
           });
@@ -25036,7 +25202,7 @@ window.LQENav=(function(){
     const who=(slug(studentName()).replace(/-/g,'').toUpperCase().slice(0,4))||'LQE';
     return `NAV26-${who}-${r}`;
   }
-  /* opts.ver: 'gp' (revelación del Gran Premio en 2 pasos: Vocabulary boost → cupón, sin links de venta; la tarjeta de Navidad ahora sale de la gran piñata del 24) · 'cupon' (solo el cupón) · 'exp' (cupón + ir a los viajes, cuando el alumno tocó Experiencias) */
+  /* opts.ver: 'gp' (revelación del Gran Premio en 3 pasos: Vocabulary boost → 🎧 la Canción de la semana se transforma en el Afinador de oído → cupón, sin links de venta; la tarjeta de Navidad ahora sale de la gran piñata del 24) · 'cupon' (solo el cupón) · 'exp' (cupón + ir a los viajes, cuando el alumno tocó Experiencias) */
   function showReward(id,quiet,opts){
     if(id==='xmas'){ if(xcGot()) xcOpen('lqe'); else toast('🌟 Rompe la gran piñata de Nochebuena para recibir tu tarjeta'); return; }
     const s=load(); let inner='', cls='nav-rw'; opts=opts||{};
@@ -25059,15 +25225,19 @@ window.LQENav=(function(){
     else if(id==='cupon'){
       const ver=opts.ver||'gp', pct=h(config.descuento||'10%');
       if(ver==='gp'){ cls='nav-rw nav-gp'; syncVocabFlag();
-        const dots=k=>`<div class="gp-dots">${[1,2].map(n=>`<i class="${n===k?'on':''}"></i>`).join('')}<span>Premio ${k} de 2</span></div>`;
+        const dots=k=>`<div class="gp-dots">${[1,2,3].map(n=>`<i class="${n===k?'on':''}"></i>`).join('')}<span>Premio ${k} de 3</span></div>`;
         inner=`<div class="nav-ff-ico">🎁</div><h2 class="nav-ff-t">¡Tu Gran Premio sorpresa!</h2>
-        <p class="nav-ff-s">Completaste el Calendario de Adviento.${today()===25?' ¡Feliz Navidad!':''} Tu premio tiene <b>dos partes</b>:</p>
+        <p class="nav-ff-s">Completaste el Calendario de Adviento.${today()===25?' ¡Feliz Navidad!':''} Tu premio tiene <b>tres partes</b>:</p>
         <div class="gp-step on" data-gp-step="1">${dots(1)}
           <div class="gp-part"><div class="gp-h"><span>🚀</span><div><b>Vocabulary boost</b><small>Ya está abierto en tu inicio</small></div></div>
             <p>Phrasal verbs, verbos con muchos significados, falsos amigos, preposiciones, conectores y más. Descubre, practica, repasa y juega hasta lograr la <b>A+</b>.</p>
             <a class="nav-btn" href="${h(vocabUrl())}" target="_blank" rel="noopener">Abrir Vocabulary boost →</a></div>
           <div class="nav-ff-btns"><button class="nav-btn nav-btn-big" data-gp-next="2">Siguiente premio →</button></div></div>
         <div class="gp-step" data-gp-step="2">${dots(2)}
+          <div class="gp-part"><div class="gp-h"><span>🎧</span><div><b data-tf-t>Una sorpresa para tu oído</b><small>Tu canción de la semana cambia</small></div></div>
+            <div class="afx-tfstage" data-tf-stage></div><p class="gp-note" data-tf-s></p><div data-tf-l hidden>${AFIN.TF_LIST}</div></div>
+          <div class="nav-ff-btns"><button class="nav-btn nav-btn-big" data-gp-next="3" data-tf-go hidden>Siguiente premio: tu cupón →</button></div></div>
+        <div class="gp-step" data-gp-step="3">${dots(3)}
           <div class="gp-part"><div class="gp-h"><span>🎟️</span><div><b>Cupón de ${pct}</b><small>Para un viaje de inmersión LQE en 2027</small></div></div>
             ${couponHTML(s)}
             <p class="gp-note">Queda guardado en tu portal. Úsalo solo si algún día te interesa un viaje: lo encuentras en «Experiencias de inmersión».</p></div>
@@ -25092,7 +25262,9 @@ window.LQENav=(function(){
     const o=overlay(inner,cls);
     o.querySelectorAll('[data-gp-next]').forEach(b=>b.addEventListener('click',()=>{
       const k=b.dataset.gpNext; o.querySelectorAll('[data-gp-step]').forEach(st=>st.classList.toggle('on',st.dataset.gpStep===k));
-      if(k==='3') wireXmas(o); o.querySelector('.nav-ovl-box')?.scrollTo?.(0,0); }));
+      if(k==='2'){ const stg=o.querySelector('[data-tf-stage]'); if(stg&&!stg.dataset.on){ stg.dataset.on='1';
+        AFIN.transform(stg,t=>{ const p=o.querySelector('[data-tf-s]'); if(p) p.innerHTML=t; },()=>{ const tt=o.querySelector('[data-tf-t]'); if(tt) tt.textContent='¡Tu Afinador de oído!'; const l=o.querySelector('[data-tf-l]'); if(l) l.hidden=false; const g=o.querySelector('[data-tf-go]'); if(g) g.hidden=false; }); } }
+      o.querySelector('.nav-ovl-box')?.scrollTo?.(0,0); }));
     if(id==='xmas') wireXmas(o);
     o.querySelector('[data-nav-exp]')?.addEventListener('click',()=>{ o.remove(); if(window.lqeOpenExpModal) window.lqeOpenExpModal(); });
     if(id==='maleta') wirePostal(o);
@@ -25455,7 +25627,7 @@ window.LQENav=(function(){
     const T=config.viaje_titulo||'Equinoccio de primavera', F=config.viaje_fechas||'19 – 25 de marzo de 2027', L=config.viaje_lugares||'Cuetzalan · El Tajín · Veracruz';
     const ini=String(config.viaje_inicio||'2027-03-19').split('-').map(Number), d=Math.ceil((Date.UTC(ini[0],ini[1]-1,ini[2],6)-(Date.now()+offset))/864e5);   // fecha REAL (no la simulada de la vista del maestro)
     const cd=d>1?`Sale en ${d} días`:d===1?'¡Sale mañana!':d===0?'¡Sale hoy!':'¡De viaje!';
-    return `<button class="pn-t pn-vi pn-wide pn-trip" data-hm-exp>
+    return `<button class="pn-t pn-vi pn-wide pn-full pn-trip" data-hm-exp>
       <span class="trip-bg" aria-hidden="true">${TRIP_IMG_A?`<img class="trip-a" src="${TRIP_IMG_A}" alt="">`:''}${TRIP_IMG_B?`<img class="trip-b" src="${TRIP_IMG_B}" alt="">`:''}</span>
       <svg class="trip-fly" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path id="tripPath" d="M-20 70 C 90 8, 220 80, 420 6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 7" class="trip-trail"/></svg>
       <span class="trip-plane" aria-hidden="true">✈️</span>
@@ -25484,7 +25656,7 @@ window.LQENav=(function(){
         :`<button class="lqq-card pn-wide" data-hm-tile="quest" aria-label="Language Quest: Español">${inner}</button>`)
       :`<button class="lqq-card lqq-locked pn-wide" data-hm-lock="${LAST}" aria-label="Language Quest: Español — se abre con la puerta ${LAST}">${inner}</button>`;
   }
-  const TALLER_T=[['pres','Presente','#F2761B'],['pret','Pretérito','#D93A3A'],['imp','Imperfecto','#2F6FE4'],['fut','Futuro simple','#7CB342'],['cond','Condicional','#8E5BD6'],['subp','Subjuntivo presente','#E0447A'],['subi','Subjuntivo imperfecto','#5C6BC0']];
+  const TALLER_T=[['pres','Presente','#F2761B'],['pret','Pretérito','#D93A3A'],['imp','Imperfecto','#2F6FE4'],['fut','Futuro simple','#7CB342'],['cond','Condicional','#8E5BD6'],['subp','Subjuntivo presente','#E0447A'],['subi','Imperfecto del subjuntivo','#5C6BC0']];
   function tallerUrl(){ return config.taller_url || 'taller.html'; }
   function pnRead(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
   /* 🎯 metas visibles: gimnasio = fuerza 80 % (aciertos al primer intento); una máquina queda «dominada» con 8+ reps y 80 %+ */
@@ -25681,7 +25853,6 @@ window.LQENav=(function(){
            :'',   // con la puerta 12 se abren juntos: una sola sorpresa
       vocOk?''
            :pnTile({cls:'pn-gp',lock:ADV,ico:ICO.gift,label:'Gran Premio',vis:'<span class="pn-gift" aria-hidden="true">🎁</span>',big:'Sorpresa',sub:lockSub(ADV)}),   // nada se revela antes de la puerta 25
-      ligaTileHTML(),
       songTileHTML(),
       (ino&&ist.started&&!ist.done)?'<div class="pn-t pn-stolen pn-wide" data-ino-slot><span class="pn-feath" aria-hidden="true">🪶 🪶</span><b>¡La palomita se llevó tu juego!</b><span class="pn-t-sub">Encuentra los errores del portal para recuperarlo.</span></div>':
       lqqCard(jOk,s),
@@ -25759,8 +25930,8 @@ window.LQENav=(function(){
         ?['.lqq-card','Regalo de Reyes','Otra sorpresa secreta 👑. Se revela el Día de Reyes, al completar las 37 puertas del calendario (hasta el 6 de enero). Mientras más puertas abras, más cerca estás.']
         :['.lqq-card','Regalo de Reyes','¡Tu Regalo de Reyes ya es tuyo! Toca la tarjeta para jugar.'],
       ['.pn-go-ws','Worksheets','Hojas de trabajo de cada clase para imprimir o descargar. Practica también en papel.'],
-      ['.pn-lg','Liga de la semana','Cada minuto que practicas de verdad te sube en el Templo Mayor, de Xólotl hasta Quetzalcóatl. Tu meta es 10 minutos al día. Tus compañeros te ven con tu nickname y tu nahual. La tabla se reinicia cada lunes.'],
-      ['.pn-so','Canción de la semana','Escucha la canción, completa la letra con las palabras del banco (ojo: hay palabras extra que no van), vota y deja un comentario. Tu maestro lo lee antes de publicarlo.'],
+      ['.pn-lgs','Liga de la semana','Cada minuto que practicas de verdad te sube en el Templo Mayor, de Xólotl hasta Quetzalcóatl. Tu meta es 10 minutos al día. Tus compañeros te ven con tu nickname y tu nahual. La tabla se reinicia cada lunes.'],
+      [document.querySelector('.pn-af')?'.pn-af':'.pn-so',document.querySelector('.pn-af')?'Afinador de oído':'Canción de la semana',document.querySelector('.pn-af')?'Cada semana una canción en 3 rondas: escuchar, escribir y frases. Cada acierto afina tu oído (gana hertz) y cada ronda te nomina a los Diapasón Awards. Escucha la canción,':'Escucha la canción, completa la letra con las palabras del banco (ojo: hay palabras extra que no van), vota y deja un comentario. Tu maestro lo lee antes de publicarlo.'],
       ['.pn-trip','Viajes de inmersión','La próxima salida de LQE a México, con su cuenta regresiva. Tócala para ver las fechas, los lugares y todas las experiencias.'],
       ['.pn-bo','Mi boleta','Las calificaciones de tus clases. ¡Listo! Puedes repetir esta guía con el botón «❓ Guía».']
     ].map(g=>({el:document.querySelector(g[0]),t:g[1],p:g[2]})).filter(x=>x.el);
@@ -26348,8 +26519,13 @@ window.LQENav=(function(){
   const dayStr=()=>MXF.format(new Date(nowMX()));
   function weekStart(f){ const p=f.split('-').map(Number), d=new Date(Date.UTC(p[0],p[1]-1,p[2])); d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7); return d.toISOString().slice(0,10); }
   function weekDays(w){ const p=w.split('-').map(Number); return [0,1,2,3,4,5,6].map(i=>new Date(Date.UTC(p[0],p[1]-1,p[2]+i)).toISOString().slice(0,10)); }
-  function myTime(){ const d=(pnRead('lqe_tiempo')||{}).d||{}, t=dayStr(), w=weekStart(t); let wk=0; const dias={};
-    weekDays(w).forEach(k=>{ if(k<=t && d[k]){ wk+=d[k]; dias[k]=Math.floor(d[k]/60); } }); return {hoy:Math.floor((d[t]||0)/60), sem:Math.floor(wk/60), w, t, dias}; }
+  /* ⏱️ el tiempo se suma entre aparatos: cada uno guarda sus segundos en /liga/<id>/dv/<aparato> y aquí se suman
+     los de los otros aparatos (copia local «lqe_tiempo_otros» = {w, d:{día:segundos}}) a los de este. */
+  function devId(){ let d=pnRead('lqe_dev'); if(!d){ d='d'+Math.random().toString(36).slice(2,10); try{ localStorage.setItem('lqe_dev',JSON.stringify(d)); }catch(e){} } return d; }
+  function otrosSet(dv,w){ const me=devId(), sum={}; Object.entries(dv||{}).forEach(([id,x])=>{ if(id===me||!x||x.w!==w||!x.d) return; Object.entries(x.d).forEach(([k,v])=>{ sum[k]=(sum[k]||0)+Math.max(0,+v||0); }); });
+    try{ localStorage.setItem('lqe_tiempo_otros',JSON.stringify({w,d:sum})); }catch(e){} }
+  function myTime(){ const d=(pnRead('lqe_tiempo')||{}).d||{}, t=dayStr(), w=weekStart(t), ot=pnRead('lqe_tiempo_otros')||{}, od=ot.w===w?(ot.d||{}):{}; let wk=0; const dias={}, tot=k=>(d[k]||0)+(od[k]||0);
+    weekDays(w).forEach(k=>{ const v=tot(k); if(k<=t && v){ wk+=v; dias[k]=Math.floor(v/60); } }); return {hoy:Math.floor(tot(t)/60), sem:Math.floor(wk/60), w, t, dias}; }
   const ligaOf=m=>{ const i=ligaIdx(m), L=LIGAS[i], nx=LIGAS[i+1]; return {n:L.n,c:L.c,d:L.d,i,sig:nx?[nx.n,nx.min]:null}; };
   /* En la Liga y en los comentarios se ve el NOMBRE DE USUARIO (apodo). Si todavía no elige uno:
      solo el primer nombre y, si escribió apellido, la inicial (Mariana R.). Nunca el nombre completo. */
@@ -26401,15 +26577,22 @@ window.LQENav=(function(){
   let ligaData=null, ligaAt=0;
   async function ligaFetch(){ if(ligaData && Date.now()-ligaAt<60000) return ligaData;
     try{ const r=await fetch(`${FB}/liga.json`); const d=r.ok?await r.json():null; ligaData=(d&&!d.error)?d:(ligaData||{}); }catch(e){ ligaData=ligaData||{}; }
+    try{ const me=ligaId(), rec=me&&ligaData[me]; if(rec&&rec.dv) otrosSet(rec.dv,weekStart(dayStr())); }catch(e){}
     ligaAt=Date.now(); return ligaData; }
   let ligaSent=0;
   function ligaPush(force){
     if(teacher()) return; const k=ligaId(), n=ligaName(); if(!k||!n) return;
-    const m=myTime(); if(!force && m.sem===ligaSent) return; ligaSent=m.sem;
+    const m0=myTime(); if(!force && m0.sem===ligaSent) return; ligaSent=m0.sem;
     const prev=pnRead('lqe_liga_key'); if(prev && prev!==k) fetch(`${FB}/liga/${encodeURIComponent(prev)}.json`,{method:'DELETE'}).catch(()=>{});
     try{ localStorage.setItem('lqe_liga_key',JSON.stringify(k)); }catch(e){}
-    fetch(`${FB}/liga/${encodeURIComponent(k)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({n,av:myAvatar()||null,min:m.sem,sem:m.w,dias:m.dias,li:rtMyLi(),lid:(()=>{ try{ return LQEProgress.order()[rtMyLi()]||null; }catch(e){ return null; } })(),t:{'.sv':'timestamp'}})})
-      .then(r=>{ if(!r.ok) console.warn('LQE liga: Firebase rechazó el guardado ('+r.status+'). Publica las reglas nuevas desde el portal del maestro.'); }).catch(()=>{});
+    const dev=devId(), w=weekStart(dayStr()), loc=(pnRead('lqe_tiempo')||{}).d||{}, mine={}; weekDays(w).forEach(x=>{ if(loc[x]) mine[x]=Math.round(loc[x]); });
+    // 1) lee los segundos de los otros aparatos · 2) guarda los de este y el total de la semana (PATCH: no borra lo de los otros)
+    fetch(`${FB}/liga/${encodeURIComponent(k)}/dv.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(dv=>{
+      dv=(dv&&!dv.error&&typeof dv==='object')?dv:{}; otrosSet(dv,w); const m=myTime(); ligaSent=m.sem;
+      const body={n,av:myAvatar()||null,min:m.sem,sem:m.w,dias:m.dias,li:rtMyLi(),lid:(()=>{ try{ return LQEProgress.order()[rtMyLi()]||null; }catch(e){ return null; } })(),t:{'.sv':'timestamp'}};
+      body['dv/'+dev]={w,d:mine}; Object.entries(dv).forEach(([id,x])=>{ if(id!==dev && (!x||x.w!==w)) body['dv/'+id]=null; });   // limpia semanas viejas
+      return fetch(`${FB}/liga/${encodeURIComponent(k)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    }).then(r=>{ if(r&&!r.ok) console.warn('LQE liga: Firebase rechazó el guardado ('+r.status+'). Publica las reglas nuevas desde el portal del maestro.'); }).catch(()=>{});
   }
   setInterval(()=>ligaPush(),180000);
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) ligaPush(); });
@@ -26472,7 +26655,7 @@ window.LQENav=(function(){
   ];
   function songCfg(){ const c=pnRead('lqe_rocola_cfg'); if(c && c.titulo && c.letra) return c; const t=dayStr(); return SONGS_DEF.find(s=>!s.hasta||t<=s.hasta); }
   const songKey=c=>c.clave||slug(c.titulo)||'cancion';
-  function songParse(c){ const gaps=[]; const lines=String(c.letra||'').split(/\n/).map(l=>l.split(/(\[[^\]]+\])/).map(p=>{ const m=p.match(/^\[([^\]]+)\]$/); if(m){ gaps.push(m[1].trim()); return {g:gaps.length-1}; } return {t:p}; })); return {lines,gaps}; }
+  function songParse(c){ const gaps=[]; const lines=String(c.letra||'').replace(/\(\(|\)\)/g,'').replace(/\{([^}]+)\}/g,'$1').split(/\n/).map(l=>l.split(/(\[[^\]]+\])/).map(p=>{ const m=p.match(/^\[([^\]]+)\]$/); if(m){ gaps.push(m[1].trim()); return {g:gaps.length-1}; } return {t:p}; })); return {lines,gaps}; }
   function songState(c){ const all=pnRead('lqe_rocola')||{}; return all[songKey(c)]||{ok:[],voto:0,com:0}; }
   function songSave(c,s){ const all=pnRead('lqe_rocola')||{}; all[songKey(c)]=s; try{ localStorage.setItem('lqe_rocola',JSON.stringify(all)); }catch(e){} }
   /* 🎵 reporte para el maestro: /adviento/<CODIGO__nombre>/rocola = {k,ti,ok,of,v,c,t} (solo la canción actual; solo si cambió) */
@@ -26484,10 +26667,452 @@ window.LQENav=(function(){
         .then(x=>{ if(x.ok) try{ localStorage.setItem('lqe_rocola_rep',JSON.stringify(sig)); }catch(e){} }).catch(()=>{});
     }catch(e){} }
   async function songFetch(){ try{ const r=await fetch(`${FB}/rocola.json`); if(!r.ok) return; const d=await r.json(); if(d && !d.error && d.titulo && d.letra){ localStorage.setItem('lqe_rocola_cfg',JSON.stringify(d)); } else if(d===null) localStorage.removeItem('lqe_rocola_cfg'); }catch(e){} }
-  function songTileHTML(){ const c=songCfg(), n=songParse(c).gaps.length, st=songState(c), ok=Math.min(st.ok.length,n);
+
+  function oldSongTileHTML(){ const c=songCfg(), n=songParse(c).gaps.length, st=songState(c), ok=Math.min(st.ok.length,n);
     const vivo=n>0&&ok<n;   // 🎵 mientras falte, el botón «vive»: el disco gira más rápido, ecualizador y un brinquito cada tanto
     return pnTile({cls:'pn-so'+(vivo?' sg-live':''),href:'#/cancion',deco:DECO.so,ico:ICO_SO,label:'Canción de la semana',big:ok>=n&&n?'¡Completa!':`${ok} / ${n}`,sub:`${ok>=n&&n?'':'palabras · '}${h(c.titulo)}`,bar:n?Math.round(ok/n*100):0,
       extra:vivo?'<span class="sg-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>':''}); }
+
+  /*<AFINADOR>*/
+  /* ══ 🎧 AFINADOR DE OÍDO (la «Canción de la semana» se transforma en el Gran Premio del 25) ══
+     · 3 rondas por canción: 1) 6 palabras con banco · 2) 12 palabras escritas · 3) 4 frases. 1 Hz por palabra y 3 Hz por frase
+       a la primera; la mitad después de un error. Hertz sin límite (octavas: Do 262 … La 440 … La 880 …).
+     · Cada canción nueva publicada desafina 10 Hz a todos (una vez por canción; nunca debajo de Do 262).
+     · 🎬 Diapasón Awards: cada ronda nomina; al terminar la ronda 3, gala: se gana con ≥80 % de los hertz de la ronda.
+       Ronda 1: Mejor nuevo oído (canciones 1–3) · Revelación del año (4–6) · Mejor performance (7+). Ronda 2: Mejor acto en español.
+       Ronda 3: Oído del año. Extra: Premio a la trayectoria (desde la 7.ª, con 3 canciones seguidas) · Leyenda (cada 12 canciones).
+     · El maestro puede marcar en la letra {palabra} (ronda 2) y ((frase)) (ronda 3); lo que no marque, se elige solo.
+     Avance: localStorage «lqe_af» = {v,hz,seen[],cur,done,streak,tro{},songs{clave:{r,got[],noms{},res[]}},tf,dtn}
+     → Firebase /afinador/<código__nombre> = {s:{…}, n, hz, done, tro, k, r, t} (el maestro lo ve en su panel). */
+  const AFIN=(function(){
+    const LET='A-Za-zÁÉÍÓÚÜÑáéíóúüñ', WIN=.8, DETUNE=10;
+    const STOP=new Set('el la los las un una unos unas de del al a y o u e en con por para que se su sus mi mis tu tus me te le les lo es son está están ser como cómo pero ay no si sí ya muy más entre sobre desde hasta hacia porque cuando donde dónde este esta esto todo toda'.split(' '));
+    const CATS=['Mejor nuevo oído','Revelación del año','Mejor performance','Mejor acto en español','Oído del año','Premio a la trayectoria','Leyenda'];
+    const CATIC={'Mejor nuevo oído':'🌱','Revelación del año':'🌟','Mejor performance':'🎼','Mejor acto en español':'👂','Oído del año':'🎧','Premio a la trayectoria':'🏛️','Leyenda':'🌠'};
+    const RINFO=[null,
+      {t:'Ronda 1 · Escuchar',s:'6 palabras del banco',task:'🎧 Escucha y elige las 6 palabras que faltan. Ojo: en el banco hay palabras que no van.',max:6},
+      {t:'Ronda 2 · Escribir',s:'12 palabras sin banco',task:'✍️ Escucha otra vez y escribe las 12 palabras que faltan. Presiona Enter (o ✓) para revisar cada una.',max:12},
+      {t:'Ronda 3 · Frases',s:'4 frases completas',task:'🎤 Última vez: escribe las 4 frases que faltan. Se perdona un error pequeño de letra.',max:12}];
+
+    /* ── notas y octavas (sin límite) ── */
+    const NB=[['Do',261.63],['Re',293.66],['Mi',329.63],['Fa',349.23],['Sol',392],['La',440],['Si',493.88]];
+    const octOf=hz=>Math.max(0,Math.floor(Math.log2(Math.max(hz,262)/261.6)));
+    function noteOf(hz){ const k=octOf(hz), m=Math.pow(2,k); let n=NB[0]; NB.forEach(l=>{ if(hz>=Math.round(l[1]*m)) n=l; }); return [n[0],Math.round(n[1]*m),k+1]; }
+    const laOf=k=>440*Math.pow(2,k), doOf=k=>Math.round(261.63*Math.pow(2,k));
+    const nextLa=hz=>{ const k=octOf(hz); return hz<laOf(k)?laOf(k):laOf(k+1); };
+    function angOf(hz){ const k=octOf(hz), d=doOf(k), la=laOf(k); if(hz<la) return Math.max(-50,-(la-hz)/(la-d)*50); return Math.min(8,(hz-la)/(doOf(k+1)-la)*8); }
+    const fmt=v=>v%1?v.toFixed(1):String(v);
+
+    /* ── estado ── */
+    const lsk=()=>teacher()?'lqe_af_prev':'lqe_af';
+    function S(){ let s=pnRead(lsk()); if(!s||typeof s!=='object') s={}; s.v=+s.v||0; s.hz=+s.hz||262; s.seen=Array.isArray(s.seen)?s.seen:[]; s.songs=s.songs&&typeof s.songs==='object'?s.songs:{}; s.tro=s.tro&&typeof s.tro==='object'?s.tro:{}; s.done=+s.done||0; s.streak=+s.streak||0; return s; }
+    let pushT=null;
+    function save(s){ s.v=(s.v||0)+1; try{ localStorage.setItem(lsk(),JSON.stringify(s)); }catch(e){} if(teacher()) return; clearTimeout(pushT); pushT=setTimeout(()=>push(s),2500); }
+    function push(s){ const k=fbKey(); if(!k) return; const c=songCfg(), key=songKey(c), so=s.songs[key]||{};
+      fetch(`${FB}/afinador/${encodeURIComponent(k)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({s,n:shortName()||'',hz:Math.round(s.hz),done:s.done,streak:s.streak,tro:s.tro,k:key,ti:String(c.titulo||'').slice(0,80),r:so.r||1,got:(so.got||[]).slice(1).map(x=>Math.round(x*2)/2),t:{'.sv':'timestamp'}})}).catch(()=>{}); }
+    let pulled=false;
+    async function pull(){ if(pulled||teacher()) return; pulled=true; const k=fbKey(); if(!k) return;
+      try{ const r=await fetch(`${FB}/afinador/${encodeURIComponent(k)}/s.json`); if(!r.ok) return; const d=await r.json(); if(!d||d.error||typeof d!=='object') return;
+        const l=S(); if((+d.v||0)>l.v){ try{ localStorage.setItem(lsk(),JSON.stringify(d)); }catch(e){} } }catch(e){} }
+    const ok=()=>teacher()||allOpen()||hitoOk(load(),'cupon');
+    /* canción nueva → se desafina (una vez por canción) y se rompe la racha si no terminó la anterior */
+    function sync(){ const s=S(), key=songKey(songCfg()); if(s.seen.includes(key)) return s;
+      if(s.seen.length){ const prev=s.songs[s.cur]; if(!prev||(prev.r||1)<=3) s.streak=0;
+        const from=Math.round(s.hz), to=Math.max(262,from-DETUNE); if(to<from){ s.hz=to; s.dtn={from,to,key}; } }
+      s.seen.push(key); s.seen=s.seen.slice(-30); s.cur=key;
+      const keep=s.seen.slice(-3); Object.keys(s.songs).forEach(k=>{ if(!keep.includes(k)) delete s.songs[k]; });
+      save(s); return s; }
+    function song(s,key){ if(!s.songs[key]) s.songs[key]={r:1,got:[0,0,0,0],noms:{}}; return s.songs[key]; }
+    function catFor(s,r){ const nth=s.done+1; if(r===1) return nth<=3?'Mejor nuevo oído':nth<=6?'Revelación del año':'Mejor performance'; return r===2?'Mejor acto en español':'Oído del año'; }
+    const troTotal=s=>Object.values(s.tro).reduce((a,b)=>a+(+b||0),0);
+
+    /* ── la letra → 3 rondas ── */
+    function parse(c){
+      const raw=String(c.letra||'').replace(/\(\(/g,'\u0001').replace(/\)\)/g,'\u0002');
+      const re=new RegExp(`\\u0001|\\u0002|\\[[^\\]]+\\]|\\{[^}]+\\}|[${LET}]+|[^${LET}\\[\\{\\u0001\\u0002]+`,'g'), isW=new RegExp(`^[${LET}]+$`);
+      const man=[]; let inPh=-1;
+      const lines=raw.split('\n').map((l,li)=>{ const out=[]; inPh=-1;
+        (l.match(re)||[]).forEach(t=>{ if(t==='\u0001'){ inPh=man.length; man.push({li,s:null,e:null}); return; } if(t==='\u0002'){ inPh=-1; return; }
+          const m1=t.match(/^\[(.+)\]$/), m2=t.match(/^\{(.+)\}$/), w=m1?m1[1]:m2?m2[1]:t;
+          const tok={t:w,word:!!(m1||m2)||isW.test(w),g1:!!m1,g2:!!m2,li,ti:out.length};
+          if(inPh>=0 && tok.word){ const P=man[inPh]; if(P.s==null) P.s=tok.ti; P.e=tok.ti; }
+          out.push(tok); });
+        return out; });
+      const g1=[]; lines.forEach(L=>L.forEach(t=>{ if(t.g1) g1.push(t); }));
+      const used=new Set(); lines.forEach(L=>L.forEach(t=>{ if(t.g1||t.g2) used.add(t.t.toLowerCase()); }));
+      const cnt={}; lines.forEach(L=>L.forEach(t=>{ if(t.word){ const k=t.t.toLowerCase(); cnt[k]=(cnt[k]||0)+1; } }));
+      let g2n=0; lines.forEach(L=>L.forEach(t=>{ if(t.g2) g2n++; }));
+      let guard=0;
+      while(g2n<6 && guard++<40){ for(const L of lines){ if(g2n>=6) break;
+        const c2=L.filter(t=>t.word&&!t.g1&&!t.g2&&t.t.length>=4&&!/\s/.test(t.t)&&!STOP.has(t.t.toLowerCase())&&!used.has(t.t.toLowerCase()))
+          .sort((a,b)=>((cnt[a.t.toLowerCase()]>1)-(cnt[b.t.toLowerCase()]>1))||b.t.length-a.t.length)[0];
+        if(c2){ c2.g2=true; used.add(c2.t.toLowerCase()); g2n++; } } }
+      // frases: las marcadas por el maestro primero; luego automáticas (3 a 5 palabras, de líneas repartidas, sin repetirse)
+      const nw=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-zñ]+/).filter(Boolean);
+      const share3=(a,b)=>{ const x=nw(a), y=' '+nw(b).join(' ')+' '; for(let k=0;k+3<=x.length;k++) if(y.indexOf(' '+x.slice(k,k+3).join(' ')+' ')>=0) return true; return false; };
+      const txt=(li,s,e)=>lines[li].slice(s,e+1).map(t=>t.t).join('').trim();
+      const ph=[], usedL=new Set();
+      man.filter(P=>P.s!=null).forEach(P=>{ if(ph.length<4){ ph.push({li:P.li,s:P.s,e:P.e,a:txt(P.li,P.s,P.e)}); usedL.add(P.li); } });
+      const cand=lines.map((L,li)=>{ const parts=[]; let cur=[];
+        L.forEach((t,ti)=>{ if(!t.word && /[,;.:!?¡¿]/.test(t.t)){ if(cur.length) parts.push(cur); cur=[]; } else if(t.word) cur.push(ti); }); if(cur.length) parts.push(cur);
+        return parts.filter(p=>p.length>=3).map(p=>p.length<=5?p:p.slice(-5)).sort((a,b)=>b.length-a.length).map(p=>({li,s:p[0],e:p[p.length-1],a:txt(li,p[0],p[p.length-1])})); });
+      const n=lines.length;
+      [0,1,2,3].map(k=>Math.round(k*(n-1)/3)).forEach(tgt=>{ if(ph.length>=4) return;
+        for(let d=0; d<n; d++){ for(const li of [tgt+d,tgt-d]){ if(li<0||li>=n||usedL.has(li)) continue;
+          const c3=cand[li].find(c=>!ph.some(p=>share3(p.a,c.a))); if(c3){ usedL.add(li); ph.push(c3); return; } } } });
+      ph.sort((a,b)=>a.li-b.li||a.s-b.s);
+      ph.forEach((c3,k)=>lines[c3.li].slice(c3.s,c3.e+1).forEach(t=>t.ph=k));
+      return {lines,g1,ph,extra:String(c.extra||'').split(',').map(x=>x.trim()).filter(Boolean)};
+    }
+
+    /* ── dibujos: afinador, diapasón y trofeo ── */
+    function devSVG(id,hz,cls){ const u=id+'_', n=noteOf(hz), a=angOf(hz), on=a>=0;
+      const ticks=Array.from({length:11},(_,i)=>{ const d=-50+i*10, r=d*Math.PI/180, L=i===5?16:i%5?8:12;
+        return `<line x1="${(120+Math.sin(r)*88).toFixed(1)}" y1="${(150-Math.cos(r)*88).toFixed(1)}" x2="${(120+Math.sin(r)*(88-L)).toFixed(1)}" y2="${(150-Math.cos(r)*(88-L)).toFixed(1)}" stroke="${Math.abs(d)<=5?'#5cebc0':'#9fd8c5'}" stroke-width="${i===5?3:2}" stroke-linecap="round"/>`; }).join('');
+      const r1=-6*Math.PI/180, r2=6*Math.PI/180;
+      return `<svg class="afx-dev ${cls||''}" id="${id}" viewBox="0 0 240 300" aria-hidden="true">
+        <defs><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3342"/><stop offset="1" stop-color="#11161f"/></linearGradient>
+        <radialGradient id="${u}s" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#14402f"/><stop offset="1" stop-color="#06140f"/></radialGradient></defs>
+        <rect x="20" y="20" width="200" height="262" rx="30" fill="url(#${u}b)" stroke="#4a5670" stroke-width="3"/>
+        <rect x="36" y="42" width="168" height="124" rx="14" fill="url(#${u}s)" stroke="#0a0f15" stroke-width="3"/>
+        <path d="M${(120+Math.sin(r1)*92).toFixed(1)} ${(150-Math.cos(r1)*92).toFixed(1)} A92 92 0 0 1 ${(120+Math.sin(r2)*92).toFixed(1)} ${(150-Math.cos(r2)*92).toFixed(1)}" stroke="#5cebc0" stroke-width="6" fill="none" opacity=".7"/>${ticks}
+        <text x="44" y="112" font-size="20" fill="#9fd8c5" font-weight="800">♭</text><text x="184" y="112" font-size="20" fill="#9fd8c5" font-weight="800">♯</text>
+        <text class="afx-lcd" x="120" y="138" text-anchor="middle" font-size="9" fill="#5cebc0" opacity=".8">LA 440</text>
+        <g class="afx-ndl" style="--a:${a}deg;transform:rotate(${a}deg)"><line x1="120" y1="150" x2="120" y2="66" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/></g>
+        <circle cx="120" cy="150" r="7" fill="#e8ecf4"/><circle cx="120" cy="150" r="3" fill="#5a6678"/>
+        <text class="afx-lcd afx-dn" x="120" y="214" text-anchor="middle" font-size="40" fill="#fff" font-weight="700">${n[0]}</text>
+        <text class="afx-lcd afx-dhz" x="120" y="236" text-anchor="middle" font-size="15" fill="#b8ffe8">${Math.round(hz)} Hz</text>
+        <circle class="afx-dl" cx="86" cy="260" r="6" fill="${on?'#4a2a2a':'#ff6b6b'}"/><circle class="afx-dc" cx="120" cy="260" r="7" fill="${on?'#5cebc0':'#1f3f36'}"/><circle cx="154" cy="260" r="6" fill="#4a2a2a"/></svg>`; }
+    function forkSVG(id){ return `<svg class="afx-fork" id="${id}" viewBox="0 0 80 260" aria-hidden="true"><defs><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#8a93a6"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#8a93a6"/></linearGradient></defs>
+      <rect class="afx-p1" x="14" y="10" width="11" height="140" rx="5.5" fill="url(#${id}g)"/><rect class="afx-p2" x="55" y="10" width="11" height="140" rx="5.5" fill="url(#${id}g)"/>
+      <path d="M14 140 Q14 172 40 172 Q66 172 66 140 L55 140 Q55 160 40 160 Q25 160 25 140Z" fill="url(#${id}g)"/><rect x="35" y="168" width="10" height="80" rx="5" fill="url(#${id}g)"/><ellipse cx="40" cy="250" rx="9" ry="6" fill="#6a7385"/></svg>`; }
+    function devSet(svg,hz,ms){ if(!svg) return; const n=noteOf(hz), on=angOf(hz)>=0, nd=svg.querySelector('.afx-ndl'); nd.style.setProperty('--a',angOf(hz)+'deg'); nd.style.transition=`transform ${ms||700}ms cubic-bezier(.3,1.5,.5,1)`; nd.style.transform=`rotate(${angOf(hz)}deg)`;
+      svg.querySelector('.afx-dn').textContent=n[0]; svg.querySelector('.afx-dhz').textContent=Math.round(hz)+' Hz'; svg.querySelector('.afx-dl').setAttribute('fill',on?'#4a2a2a':'#ff6b6b'); svg.querySelector('.afx-dc').setAttribute('fill',on?'#5cebc0':'#1f3f36'); }
+    let tid=0;
+    function troSVG(ic,cls){ const id='aftg'+(++tid), ley=ic==='🌠';
+      const st=ley?'<stop offset="0" stop-color="#7cc4f0"/><stop offset=".35" stop-color="#fff"/><stop offset=".6" stop-color="#ff9ad0"/><stop offset="1" stop-color="#8e5bd6"/>':'<stop offset="0" stop-color="#b8862a"/><stop offset=".45" stop-color="#fff3c4"/><stop offset=".7" stop-color="#f2c14e"/><stop offset="1" stop-color="#a8761f"/>';
+      return `<svg class="afx-tro${ley?' ley':''} ${cls||''}" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1">${st}</linearGradient></defs>
+        <path d="M60 8l4 9 10 1-7.5 6.5 2.5 10-9-5.5-9 5.5 2.5-10L46 18l10-1z" fill="url(#${id})"/>
+        <rect x="38" y="40" width="10" height="82" rx="5" fill="url(#${id})"/><rect x="72" y="40" width="10" height="82" rx="5" fill="url(#${id})"/>
+        <path d="M38 112q0 26 22 26t22-26h-10q0 16-12 16t-12-16z" fill="url(#${id})"/><rect x="55" y="134" width="10" height="20" fill="url(#${id})"/>
+        <rect x="40" y="152" width="40" height="10" rx="3" fill="url(#${id})"/><rect x="22" y="162" width="76" height="30" rx="5" fill="#3a2410"/><rect x="30" y="169" width="60" height="16" rx="3" fill="url(#${id})"/>
+        <text x="60" y="181" text-anchor="middle" font-size="11">${ic||'🎵'}</text></svg>`; }
+
+    /* ── 🔊 sonidos (sintetizados) ── */
+    const AC=()=>{ try{ return azAudio(); }catch(e){ return null; } };
+    let REV=null;
+    function nbuf(sec,ch){ const a=AC(), b=a.createBuffer(ch||1,Math.max(1,Math.floor(a.sampleRate*sec)),a.sampleRate); for(let c=0;c<(ch||1);c++){ const d=b.getChannelData(c); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; } return b; }
+    function reverb(){ if(REV) return REV; const a=AC(), len=Math.floor(a.sampleRate*1.6), b=a.createBuffer(2,len,a.sampleRate);
+      for(let c=0;c<2;c++){ const d=b.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3); }
+      const cv=a.createConvolver(); cv.buffer=b; const wet=a.createGain(); wet.gain.value=.35; cv.connect(wet); wet.connect(a.destination); REV=cv; return cv; }
+    function out(node,pan,rv){ const a=AC(); let n=node; if(a.createStereoPanner&&pan!=null){ const p=a.createStereoPanner(); p.pan.value=pan; n.connect(p); n=p; } n.connect(a.destination); if(rv) n.connect(reverb()); }
+    function tone(f,t,d,type,v,f2){ try{ const a=AC(); if(!a) return; const o=a.createOscillator(), g=a.createGain(), T=a.currentTime+t; o.type=type||'sine'; o.frequency.setValueAtTime(f,T); if(f2) o.frequency.exponentialRampToValueAtTime(f2,T+d);
+      g.gain.setValueAtTime(.0001,T); g.gain.exponentialRampToValueAtTime(v||.15,T+.01); g.gain.exponentialRampToValueAtTime(.0001,T+d); o.connect(g); g.connect(a.destination); o.start(T); o.stop(T+d+.05); }catch(e){} }
+    function bell(f,t,v,d){ const a=AC(); [[1,1],[2,.32],[3.01,.12],[4.2,.05]].forEach(([m,k])=>{ const o=a.createOscillator(), g=a.createGain(); o.frequency.value=f*m;
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v*k,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+(d||1.4)/m); o.connect(g); out(g,null,true); o.start(t); o.stop(t+(d||1.4)+.1); }); }
+    function snare(t,v){ const a=AC(), s=a.createBufferSource(), hp=a.createBiquadFilter(), g=a.createGain(); s.buffer=nbuf(.12); hp.type='highpass'; hp.frequency.value=1800;
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.002); g.gain.exponentialRampToValueAtTime(.0001,t+.09); s.connect(hp); hp.connect(g); out(g,0,true); s.start(t); s.stop(t+.12);
+      const o=a.createOscillator(), og=a.createGain(); o.type='triangle'; o.frequency.setValueAtTime(220,t); o.frequency.exponentialRampToValueAtTime(160,t+.05); og.gain.setValueAtTime(v*.5,t); og.gain.exponentialRampToValueAtTime(.0001,t+.06); o.connect(og); out(og,0); o.start(t); o.stop(t+.07); }
+    function kick(t,v){ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(42,t+.18); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0001,t+.45); o.connect(g); out(g,0); o.start(t); o.stop(t+.5); }
+    function crash(t,v){ const a=AC(), s=a.createBufferSource(), hp=a.createBiquadFilter(), g=a.createGain(); s.buffer=nbuf(2.2,2); hp.type='highpass'; hp.frequency.value=4500;
+      g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0001,t+2.1); s.connect(hp); hp.connect(g); out(g,null,true); s.start(t); }
+    const snd={
+      ding(){ try{ tone(440,0,2.4,'sine',.22); tone(880,0,1,'sine',.04); }catch(e){} },
+      wah(){ tone(440,0,1.1,'sawtooth',.05,392); tone(446,0,1.1,'sawtooth',.04,380); },
+      ok(){ tone(880,0,.18,'sine',.08); }, no(){ tone(180,0,.2,'square',.04); },
+      click(){ tone(1900,0,.05,'square',.05); },
+      afinado(){ try{ const a=AC(), t=a.currentTime+.02;
+        [[440,0],[452,-.4]].forEach(([f,p])=>{ const o=a.createOscillator(), g=a.createGain(); o.frequency.setValueAtTime(f,t); o.frequency.linearRampToValueAtTime(440,t+.55);
+          g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.09,t+.05); g.gain.setValueAtTime(.09,t+.5); g.gain.exponentialRampToValueAtTime(.0001,t+.9); o.connect(g); out(g,p); o.start(t); o.stop(t+.95); });
+        [440,554.37,659.25,880].forEach((f,i)=>bell(f,t+.58+i*.035,.12,1.8)); [1760,2217.46].forEach((f,i)=>bell(f,t+.75+i*.06,.035,.6)); }catch(e){} },
+      nominado(){ try{ const a=AC(), t=a.currentTime+.02; kick(t,.55); const tim=a.createOscillator(), tg=a.createGain(); tim.frequency.setValueAtTime(98,t); tim.frequency.exponentialRampToValueAtTime(82,t+.6); tg.gain.setValueAtTime(.35,t); tg.gain.exponentialRampToValueAtTime(.0001,t+1.2); tim.connect(tg); out(tg,0,true); tim.start(t); tim.stop(t+1.3);
+        const lp=a.createBiquadFilter(), mg=a.createGain(); lp.type='lowpass'; lp.Q.value=2; lp.frequency.setValueAtTime(350,t+.1); lp.frequency.exponentialRampToValueAtTime(3200,t+.9); lp.frequency.exponentialRampToValueAtTime(900,t+2.2);
+        mg.gain.setValueAtTime(.0001,t+.1); mg.gain.exponentialRampToValueAtTime(.09,t+.5); mg.gain.setValueAtTime(.09,t+1.4); mg.gain.exponentialRampToValueAtTime(.0001,t+2.4); lp.connect(mg); out(mg,null,true);
+        [220,277.18,329.63,440,554.37].forEach(f=>[-6,0,6].forEach(dt=>{ const o=a.createOscillator(); o.type='sawtooth'; o.frequency.value=f; o.detune.value=dt; o.connect(lp); o.start(t+.1); o.stop(t+2.5); }));
+        [1760,2637].forEach((f,i)=>bell(f,t+1+i*.08,.03,.7)); }catch(e){} },
+      ganador(){ try{ const a=AC(), t=a.currentTime+.02; crash(t,.12); [440,554.37,659.25,880,1108.73].forEach((f,i)=>bell(f,t+i*.05,.1,2)); }catch(e){} },
+      nota(){ try{ const a=AC(), t=a.currentTime+.02; bell(880,t,.1,1.2); bell(1318.5,t+.12,.08,1.3); }catch(e){} },
+      redoble(sec){ try{ const a=AC(), t0=a.currentTime+.03; let t=t0, k=0; while(t<t0+sec){ const p=(t-t0)/sec; snare(t,.06+.22*p*p+(k%2?0:.03)); t+=.042+Math.random()*.006; k++; } kick(t0+sec,.7); crash(t0+sec,.16); }catch(e){} },
+      aplausos(sec,v){ try{ const a=AC(), t0=a.currentTime+.02, n=Math.round(sec*(v>.08?260:120)), lp=a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=7000; out(lp,null,true);
+        for(let i=0;i<n;i++){ const u=Math.random(), t=t0+sec*(u<.15?u*1.2:u), env=Math.min(1,(t-t0)/.25)*Math.max(.15,1-(t-t0)/sec*.8);
+          const s=a.createBufferSource(), bp=a.createBiquadFilter(), g=a.createGain(); s.buffer=nbuf(.03); bp.type='bandpass'; bp.frequency.value=900+Math.random()*1900; bp.Q.value=.8+Math.random()*.9;
+          const pk=(v||.1)*env*(.4+Math.random()*.6); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(pk,t+.0015); g.gain.exponentialRampToValueAtTime(.0001,t+.018+Math.random()*.02); s.connect(bp); bp.connect(g);
+          if(a.createStereoPanner){ const pn=a.createStereoPanner(); pn.pan.value=Math.random()*1.6-.8; g.connect(pn); pn.connect(lp); } else g.connect(lp); s.start(t); s.stop(t+.05); } }catch(e){} },
+      whoosh(sec){ try{ const a=AC(), s=a.createBufferSource(), bp=a.createBiquadFilter(), g=a.createGain(); s.buffer=nbuf(sec,2); bp.type='bandpass'; bp.Q.value=1.2;
+        bp.frequency.setValueAtTime(300,a.currentTime); bp.frequency.exponentialRampToValueAtTime(5000,a.currentTime+sec); g.gain.setValueAtTime(.0001,a.currentTime); g.gain.exponentialRampToValueAtTime(.18,a.currentTime+sec*.9); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+sec);
+        s.connect(bp); bp.connect(g); out(g,null,true); s.start(); }catch(e){} },
+      boom(){ try{ const a=AC(); kick(a.currentTime+.01,.6); bell(880,a.currentTime+.02,.12,1.6); }catch(e){} }
+    };
+    const reduce=()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+
+    /* ── tarjeta de inicio ── */
+    function tileInner(s,hz,sfx,live){ const c=songCfg(), n=noteOf(hz), so=s.songs[songKey(c)]||{r:1}, R=['Ronda 1','Ronda 2','Ronda 3'], tt=troTotal(s);
+      return `<span class="afx-l"><span class="afx-h">🎧 Afinador de oído</span>
+        <span class="afx-song">Canción de la semana: <b>${h(c.titulo)}</b></span>
+        <span class="afx-big">${n[0]}<small>${Math.round(hz)} Hz</small></span>
+        ${live&&tt?`<span class="afx-trob">🏆 ${tt} ${tt===1?'premio':'premios'}</span>`:''}
+        <span class="afx-sub">Octava ${n[2]} · te faltan <b>${Math.ceil(nextLa(hz)-hz)} Hz</b> para La ${nextLa(hz)}</span>
+        <span class="afx-rd">${R.map((r,i)=>`<span class="${so.r>i+1?'ok':so.r===i+1?'cur':''}">${so.r>i+1?'✓ ':''}${r}</span>`).join('')}</span>
+        <span class="afx-btn">🎧 ${so.r>3?'Escucharla otra vez':so.r>1?'Seguir afinando':'Afinar con la canción'}</span></span>
+        <span class="afx-r" aria-hidden="true">${forkSVG('afFk'+sfx)}${devSVG('afDv'+sfx,hz,live?'afx-idle':'')}</span>${live?'<span class="afx-bub" aria-hidden="true">🎵 ¡Aquí está!</span><span class="afx-new" data-af-new></span>':''}`; }
+    function tileHTML(){ const s=sync(), so=s.songs[songKey(songCfg())]||{r:1};
+      return `<a class="pn-t pn-af" href="#/cancion" data-af${so.r<=3?' data-roc-guia':''}>${tileInner(s,s.dtn?s.dtn.from:s.hz,'Tile',true)}</a>`; }
+    /* desafinación al llegar una canción nueva (se ve una vez en la tarjeta de inicio) */
+    function detuneShow(root){ const s=S(); if(!s.dtn) return; const el=root.querySelector('.pn-af'); if(!el) return; const d=s.dtn; delete s.dtn; save(s);
+      setTimeout(()=>{ if(!document.body.contains(el)) return; const svg=el.querySelector('.afx-dev'), nd=svg.querySelector('.afx-ndl');
+        svg.classList.remove('afx-idle'); nd.style.setProperty('--a0',angOf(d.from)+'deg'); nd.style.setProperty('--a',angOf(d.to)+'deg'); nd.style.transform=`rotate(${angOf(d.to)}deg)`; svg.classList.add('afx-dtn');
+        svg.querySelector('.afx-dn').textContent=noteOf(d.to)[0]; svg.querySelector('.afx-dhz').textContent=d.to+' Hz';
+        const big=el.querySelector('.afx-big'); if(big) big.innerHTML=`${noteOf(d.to)[0]}<small>${d.to} Hz</small>`;
+        snd.wah(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+        const b=el.querySelector('[data-af-new]'); b.innerHTML=`🎸 <b>¡Nueva canción: ${h(songCfg().titulo)}!</b><br>Tu oído se desafinó un poquito: ${noteOf(d.from)[0]} ${d.from} → ${noteOf(d.to)[0]} ${d.to} Hz. ¡Afínalo con la nueva canción!`; b.classList.add('on');
+        setTimeout(()=>{ b.classList.remove('on'); svg.classList.remove('afx-dtn'); svg.classList.add('afx-idle'); },5600); },900); }
+
+    /* ── animación al tocar la tarjeta (diapasón → afinador mide tu oído) ── */
+    let T=[]; const later=(ms,fn)=>T.push(setTimeout(fn,ms));
+    function intro(go){
+      if(reduce()){ go(); return; } T.forEach(clearTimeout); T=[];
+      const s=S(), o=document.createElement('div'); o.className='afx-ax';
+      o.innerHTML=`<button type="button" class="afx-x" aria-label="Saltar">✕</button><div class="afx-ax-box"><div class="afx-ax-row">${forkSVG('afFkBig')}${devSVG('afDvBig',262,'')}</div><div class="afx-ax-st" aria-live="polite"></div></div>`;
+      document.body.appendChild(o); requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')));
+      const dev=o.querySelector('.afx-dev'), fork=o.querySelector('.afx-fork'), st=o.querySelector('.afx-ax-st'); dev.querySelector('.afx-ndl').style.transform='rotate(-50deg)';
+      const fin=()=>{ T.forEach(clearTimeout); T=[]; o.classList.remove('on'); setTimeout(()=>o.remove(),350); go(); };
+      o.querySelector('.afx-x').addEventListener('click',fin);
+      later(550,()=>{ fork.classList.add('hit'); st.textContent='🍴 El diapasón da la nota perfecta…'; });
+      later(800,()=>{ snd.ding(); fork.classList.add('afx-ring'); const r=fork.getBoundingClientRect(), b=o.querySelector('.afx-ax-box').getBoundingClientRect();
+        for(let k=0;k<3;k++) later(k*280,()=>{ const w=document.createElement('span'); w.className='afx-wave'; w.style.left=(r.left-b.left+r.width/2)+'px'; w.style.top=(r.top-b.top+r.height*.25)+'px'; o.querySelector('.afx-ax-box').appendChild(w); setTimeout(()=>w.remove(),1500); });
+        st.innerHTML='🎵 <b>La 440</b>: así suena un oído afinado'; });
+      later(1900,()=>{ st.textContent='🎧 Midiendo tu oído…'; [30,-42,22,-30,8].forEach((d,i)=>later(i*220,()=>{ const nd=dev.querySelector('.afx-ndl'); nd.style.transition='transform .2s'; nd.style.transform=`rotate(${d}deg)`; snd.click(); })); });
+      later(3100,()=>{ fork.classList.remove('afx-ring'); devSet(dev,s.hz,900); const n=noteOf(s.hz); st.innerHTML=`Tu oído está en <b>${n[0]} · ${Math.round(s.hz)} Hz</b>. ¡A afinarlo hacia La ${nextLa(s.hz)}!`; });
+      later(4700,fin);
+    }
+
+    /* ── 🎬 nominación y gala ── */
+    function nominate(cat,last){ const o=document.createElement('div'); o.className='afx-nom';
+      o.innerHTML=`<div class="afx-nom-c" role="dialog" aria-modal="true"><div class="afx-nom-st">${Array.from({length:12},(_,i)=>`<i style="left:${Math.round(Math.random()*100)}%;top:${Math.round(Math.random()*100)}%;animation-delay:${(Math.random()*1.2).toFixed(2)}s">${['✨','⭐','🌟'][i%3]}</i>`).join('')}</div>
+        <div class="afx-nom-k">🎬 DIAPASÓN AWARDS ${YEAR()}</div><div class="afx-nom-t">¡Has sido nominado!</div><div>en la categoría</div><div class="afx-nom-cat">${CATIC[cat]} ${h(cat)}</div>
+        <p class="afx-nom-s">${last?'¡Ya tienes tus 3 nominaciones! La gala está por empezar…':'Los ganadores se anuncian en la gala, al terminar la ronda 3.'}</p><button type="button" class="afx-nom-ok">¡Gracias! 🙌</button></div>`;
+      document.body.appendChild(o); requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on'))); snd.afinado(); setTimeout(snd.nominado,950);
+      const close=()=>{ o.classList.remove('on'); setTimeout(()=>o.remove(),300); }; o.querySelector('.afx-nom-ok').onclick=close; o.addEventListener('click',e=>{ if(e.target===o) close(); }); }
+    const YEAR=()=>Math.max(2027,new Date().getFullYear());
+    function gala(res,onClose){
+      T.forEach(clearTimeout); T=[]; const me=shortName()||'Tú', av=myAvatar();
+      const g=document.createElement('div'); g.className='afx-gala';
+      g.innerHTML=`<button type="button" class="afx-x" aria-label="Saltar la gala">✕</button><div class="afx-spot"></div><div class="afx-floor"></div><div class="afx-cur l"></div><div class="afx-cur r"></div>
+        <div class="afx-gbox"><div class="afx-gk">🎬 DIAPASÓN AWARDS ${YEAR()} · GALA</div><div class="afx-gt"></div><div class="afx-genv"></div><div class="afx-gwin"></div><div class="afx-gbtns"></div></div><div class="afx-conf"></div>`;
+      document.body.appendChild(g); const $=q=>g.querySelector(q);
+      const confetti=()=>{ $('.afx-conf').innerHTML=Array.from({length:70},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${['#ffd36b','#ff5fa0','#5cebc0','#7cc4f0','#fff'][Math.floor(Math.random()*5)]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(2+Math.random()*1.5).toFixed(2)}s"></i>`).join(''); setTimeout(()=>{ if($('.afx-conf')) $('.afx-conf').innerHTML=''; },4200); };
+      const close=()=>{ T.forEach(clearTimeout); T=[]; g.classList.remove('on'); setTimeout(()=>g.remove(),400); onClose&&onClose(); };
+      $('.afx-x').onclick=close;
+      $('.afx-gt').innerHTML='Esta noche, en los <b>Diapasón Awards</b>…';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add('on'))); snd.aplausos(1.4,.06);
+      later(1200,()=>g.classList.add('open'));
+      let k=0;
+      const next=()=>{ if(k>=res.length) return final(); const x=res[k++]; $('.afx-gwin').innerHTML=''; $('.afx-gbtns').innerHTML='';
+        $('.afx-gt').innerHTML=x.ley?`Y por completar <b>${x.ley*12} canciones</b>, la distinción más alta de la noche: <b>🌠 Leyenda${x.ley>1?' ×'+x.ley:''}</b> es para…`
+          :x.tray?'Y por su constancia, el <b>🏛️ Premio a la trayectoria</b> es para…':`Y el premio a <b>${CATIC[x.cat]} ${h(x.cat)}</b> es para…`;
+        $('.afx-genv').innerHTML=`<div class="afx-env shake"><div class="afx-env-b"></div><div class="afx-env-card">${x.win?h(me):'¡Casi!'}</div><div class="afx-env-f"></div><div class="afx-env-s">LQE</div></div>`;
+        snd.redoble(1.7);
+        later(1800,()=>{ const e=$('.afx-env'); e.classList.remove('shake'); e.classList.add('open');
+          later(700,()=>{ if(x.win){ $('.afx-gwin').innerHTML=`<div class="afx-gname">${av&&NAH[av]?avatarSVG(av,40,'afx-gav'):''}¡${h(me)}!</div>${troSVG(CATIC[x.cat],'afx-tro-in')}`; snd.aplausos(2.4,.14); snd.ganador(); confetti(); }
+            else { $('.afx-gwin').innerHTML=`<div class="afx-glose">Esta vez no… <b>¡pero estuviste nominado!</b><br><span class="afx-pin">📌 Nominado · ${h(x.cat)}</span><br><small>Sacaste ${Math.round(x.pct*100)} % en esa ronda: para ganar necesitas 80 %.</small></div>`; snd.aplausos(1,.05); }
+            $('.afx-gbtns').innerHTML=`<button type="button" data-g-next>${k<res.length?'Siguiente sobre →':'Ver mis resultados →'}</button>`;
+            $('[data-g-next]').onclick=()=>{ T.forEach(clearTimeout); T=[]; next(); }; later(5200,()=>{ const b=$('[data-g-next]'); if(b) b.click(); }); }); }); };
+      const final=()=>{ const w=res.filter(x=>x.win), n=res.filter(x=>!x.tray).length;
+        $('.afx-gt').innerHTML=w.length?`🏆 ¡Esta noche ganaste <b>${w.length} ${w.length===1?'premio':'premios'}</b>!`:'🎬 ¡Gracias por venir a la gala!'; $('.afx-genv').innerHTML='';
+        $('.afx-gwin').innerHTML=`<div class="afx-gtros">${w.map(x=>troSVG(CATIC[x.cat])).join('')}</div><div class="afx-gsum">${n} nominaciones · <b>${w.length}</b> ${w.length===1?'premio':'premios'}</div>`;
+        $('.afx-gbtns').innerHTML=`<button type="button" data-g-vit>🏆 Ver mi vitrina</button>${w.length?'<button type="button" class="g2" data-g-cert>📲 Mi certificado</button>':''}<button type="button" class="g2" data-g-close>Cerrar</button>`;
+        $('[data-g-vit]').onclick=()=>{ close(); setTimeout(()=>{ const v=document.querySelector('[data-af-vit]'); if(v) v.scrollIntoView({behavior:'smooth'}); },450); };
+        $('[data-g-close]').onclick=close; const cb=$('[data-g-cert]'); if(cb) cb.onclick=()=>cert(w.map(x=>x.cat));
+        if(w.length){ confetti(); snd.aplausos(2,.1); } };
+      later(2900,next);
+    }
+    async function cert(cats){ const W=1080,H=1350, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+      const g=x.createRadialGradient(W/2,H*.35,50,W/2,H/2,H*.8); g.addColorStop(0,'#4a1a3a'); g.addColorStop(1,'#08030c'); x.fillStyle=g; x.fillRect(0,0,W,H);
+      x.strokeStyle='#d4a12a'; x.lineWidth=10; x.strokeRect(40,40,W-80,H-80); x.lineWidth=2; x.strokeRect(62,62,W-124,H-124);
+      x.textAlign='center'; x.fillStyle='#ffd36b'; x.font='800 34px "Instrument Sans", sans-serif'; x.fillText('🎬  DIAPASÓN AWARDS '+YEAR(),W/2,150);
+      const svg=troSVG(CATIC[cats[0]]).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="360" height="600" ');
+      await new Promise(r=>{ const im=new Image(); im.onload=()=>{ x.drawImage(im,W/2-180,190,360,600); r(); }; im.onerror=r; im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); });
+      x.fillStyle='#fff'; x.font='800 76px "Bricolage Grotesque", sans-serif'; x.fillText(shortName()||'Estudiante LQE',W/2,890);
+      x.fillStyle='#f3e2bf'; x.font='500 34px "Instrument Sans", sans-serif'; x.fillText(cats.length>1?'Ganador de los premios':'Ganador del premio',W/2,950);
+      x.fillStyle='#ffd36b'; x.font='800 46px "Bricolage Grotesque", sans-serif'; cats.slice(0,3).forEach((k,i)=>x.fillText(k,W/2,1020+i*60));
+      x.fillStyle='#c9b8e6'; x.font='500 28px "Instrument Sans", sans-serif'; x.fillText('Afinador de oído · '+songCfg().titulo,W/2,1230);
+      c.toBlob(b=>{ if(!b) return; const f=new File([b],'diapason-awards.png',{type:'image/png'});
+        if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],text:'🎬 ¡Gané en los Diapasón Awards de LQE!'}).catch(()=>{});
+        else { const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='diapason-awards.png'; document.body.appendChild(a); a.click(); a.remove(); } },'image/png'); }
+    function vitHTML(s){ const ly=s.tro['Leyenda']||0, prog=s.done%12, tt=troTotal(s);
+      return `<div class="afx-vit" data-af-vit><h3>🏆 Mi vitrina · Diapasón Awards</h3><p>${tt?`${tt} ${tt===1?'premio':'premios'} en total. Las categorías que te faltan se ven en sombra.`:'Todavía no tienes premios. Termina las 3 rondas de una canción para ir a la gala.'}</p>
+        <div class="afx-ley ${ly?'':'off'}"><div class="afx-ley-glow"></div>${ly>1?`<span class="afx-x2">×${ly}</span>`:''}${troSVG('🌠')}<b>🌠 Leyenda</b>
+          <small>${ly?`¡Eres Leyenda${ly>1?' ×'+ly:''}! Siguiente Leyenda en ${12-prog} ${12-prog===1?'canción':'canciones'}.`:`La gran meta: completa <b>12 canciones</b> · llevas ${prog} de 12`}</small><span class="afx-ley-bar"><i style="width:${Math.round(prog/12*100)}%"></i></span></div>
+        <div class="afx-shelf">${CATS.filter(c=>c!=='Leyenda').map(c=>{ const n=s.tro[c]||0; return `<div class="${n?'':'off'}">${n>1?`<span class="afx-x2">×${n}</span>`:''}${troSVG(CATIC[c])}<b>${h(c)}</b>${n?'':'<small>🔒</small>'}</div>`; }).join('')}</div></div>`; }
+
+    /* ── ▶️ video con controles (API de YouTube): desde el inicio · ⏪ 5 s · 🐢 0.75× ── */
+    let ytP=null, ytReady=null;
+    function ytApi(){ if(window.YT&&window.YT.Player) return Promise.resolve(); if(ytReady) return ytReady;
+      ytReady=new Promise(res=>{ const prev=window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady=function(){ try{ prev&&prev(); }catch(e){} res(); };
+        const sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=()=>res(); document.head.appendChild(sc); setTimeout(res,8000); });
+      return ytReady; }
+    function ytMount(box,vid,titulo){ ytP=null;
+      if(!vid){ box.innerHTML=`<a class="rk-yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(titulo)}" target="_blank" rel="noopener">▶ Escúchala en YouTube</a>`; return; }
+      box.innerHTML=`<div class="rk-video"><div id="afYT"></div></div><div class="afx-ctl" hidden><button type="button" data-yt="0">⏮ Desde el inicio</button><button type="button" data-yt="b">⏪ 5 s</button><button type="button" data-yt="s">🐢 0.75×</button></div>`;
+      ytApi().then(()=>{ const el=box.querySelector('#afYT'); if(!el) return;
+        if(!(window.YT&&window.YT.Player)){ el.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="${h(titulo)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`; return; }
+        ytP=new YT.Player(el,{videoId:vid,host:'https://www.youtube-nocookie.com',playerVars:{rel:0,playsinline:1,modestbranding:1},events:{onReady:()=>{ const ctl=box.querySelector('.afx-ctl'); if(ctl) ctl.hidden=false; }}});
+        box.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',()=>{ if(!ytP||!ytP.seekTo) return; const k=b.dataset.yt;
+          try{ if(k==='0'){ ytP.seekTo(0,true); ytP.playVideo(); } else if(k==='b'){ ytP.seekTo(Math.max(0,(ytP.getCurrentTime()||0)-5),true); ytP.playVideo(); }
+            else { const slow=ytP.getPlaybackRate&&ytP.getPlaybackRate()<1; ytP.setPlaybackRate(slow?1:.75); b.classList.toggle('on',!slow); b.textContent=slow?'🐢 0.75×':'🐢 0.75× ✓'; } }catch(e){} })); }); }
+
+    /* ── 🎧 la página: 3 rondas ── */
+    const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zñ0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+    const exact=x=>String(x||'').toLowerCase().replace(/[¿?¡!.,;:"«»]/g,' ').replace(/\s+/g,' ').trim();
+    function lev(a,b){ const d=Array.from({length:a.length+1},(_,i)=>[i]); for(let j=1;j<=b.length;j++) d[0][j]=j;
+      for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; }
+    function page(root,socialHTML,socialWire){
+      pull().finally(()=>{ if(location.hash.replace(/^#\/?/,'')!=='cancion') return; render(root,socialHTML,socialWire); });
+    }
+    function render(root,socialHTML,socialWire){
+      const c=songCfg(), key=songKey(c), s=sync(), so=song(s,key); save(s);
+      const M=parse(c);
+      root.innerHTML=`<div class="pg rk afx-pg">${pgHead('🎧','Afinador de oído',`<b>${h(c.titulo)}</b>${c.artista?' · '+h(c.artista):''}`)}
+        <div class="afx-hd" data-af-hd>${devSVG('afDvPg',s.hz,'afx-idle')}<div><b>🎧 Tu oído: <span data-af-hz>${noteOf(s.hz)[0]} · ${Math.round(s.hz)} Hz</span></b><small>Octava ${noteOf(s.hz)[2]} · meta: La ${nextLa(s.hz)}</small></div></div>
+        <div class="afx-steps" data-af-steps></div>
+        <div data-af-yt></div>
+        <div class="afx-task" data-af-task></div><div class="afx-lyr" data-af-lyr></div><div class="afx-bank" data-af-bank></div><div class="afx-fb" data-af-fb aria-live="polite"></div><div data-af-end></div>
+        ${vitHTML(s).replace('data-af-vit','data-af-vit data-af-vitbox')}
+        ${socialHTML}</div>`;
+      wireStrip(root); socialWire&&socialWire();
+      ytMount(root.querySelector('[data-af-yt]'),ytId(c.yt),c.titulo+' '+(c.artista||''));
+      const $=q=>root.querySelector(q);
+      const paintVit=()=>{ const v=$('[data-af-vitbox]'); if(v) v.outerHTML=vitHTML(S()).replace('data-af-vit','data-af-vit data-af-vitbox'); };
+      const setHz=(hz)=>{ devSet($('#afDvPg'),hz,600); $('[data-af-hz]').textContent=`${noteOf(hz)[0]} · ${Math.round(hz)} Hz`; };
+      let miss=new Set(), roundGot=0;
+      const gain=(v)=>{ const s2=S(), so2=song(s2,key), old=s2.hz; s2.hz+=v; so2.got[so2.r]=(so2.got[so2.r]||0)+v; roundGot+=v; save(s2);
+        const svg=$('#afDvPg'); svg.classList.remove('afx-idle'); setHz(s2.hz);
+        const p=document.createElement('span'); p.className='afx-plus'; p.textContent='+'+fmt(v)+' Hz'; $('[data-af-hd]').appendChild(p); setTimeout(()=>p.remove(),1000);
+        const a=noteOf(old), b=noteOf(s2.hz); if(a[0]!==b[0]||a[2]!==b[2]){ toast(`🎉 ¡Subiste de nota! Ahora estás en <b>${b[0]}${b[2]>1?' · octava '+b[2]:''}</b>`); snd.nota(); } };
+      const draw=()=>{
+        const s2=S(), so2=song(s2,key), r=so2.r; miss=new Set(); roundGot=0; $('[data-af-end]').innerHTML=''; $('[data-af-fb]').textContent='';
+        $('[data-af-steps]').innerHTML=[1,2,3].map(k=>`<div class="afx-step ${r>k?'ok':r===k?'cur':'lock'}"><b>${RINFO[k].t}</b><small>${RINFO[k].s}</small></div>`).join('');
+        if(r>3){ $('[data-af-task]').textContent=''; $('[data-af-lyr]').innerHTML=''; $('[data-af-bank]').innerHTML='';
+          const won=(so2.res||[]).filter(x=>x.win).map(x=>x.cat), tot=(so2.got[1]||0)+(so2.got[2]||0)+(so2.got[3]||0);
+          $('[data-af-end]').innerHTML=`<div class="afx-done">🎶 <b>¡Canción afinada!</b><b class="afx-hz">+${fmt(Math.round(tot*2)/2)} Hz</b><div>Tu oído está en <b>${noteOf(s2.hz)[0]} · ${Math.round(s2.hz)} Hz</b>.</div>
+            <div class="afx-sum">🎬 En esta canción: <b>${Object.keys(so2.noms||{}).length} nominaciones</b> · 🏆 <b>${won.length} ${won.length===1?'premio':'premios'}</b>${won.length?': '+won.map(h).join(', '):''}</div>
+            ${so2.res?'<button type="button" data-af-regala>🎭 Ver la gala otra vez</button>':''}<p class="afx-next">La próxima canción te espera. Mientras, ¡puedes escucharla otra vez!</p></div>`;
+          const rg=$('[data-af-regala]'); if(rg) rg.onclick=()=>gala(so2.res,paintVit); return; }
+        $('[data-af-task]').textContent=RINFO[r].task;
+        const items=[];
+        $('[data-af-lyr]').innerHTML=M.lines.map(L=>{ let o='';
+          L.forEach((t,ti)=>{ if(r===3){ const P=t.ph!=null?M.ph[t.ph]:null; if(P&&ti>=P.s&&ti<=P.e){ if(ti===P.s){ const id=items.length; items.push({a:P.a,pts:3}); o+=`<input class="afx-gap afx-ph" data-i="${id}" aria-label="Frase ${id+1}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">`; } return; } o+=h(t.t); return; }
+            const isG=r===1?t.g1:(t.g1||t.g2);
+            if(isG){ const id=items.length; items.push({a:t.t,pts:1}); o+=r===1?`<button type="button" class="afx-gap" data-i="${id}" aria-label="Espacio ${id+1}">?</button>`:`<input class="afx-gap" data-i="${id}" aria-label="Palabra ${id+1}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" style="width:${Math.max(74,t.t.length*13+20)}px">`; }
+            else o+=h(t.t); });
+          return `<span class="afx-ln">${o}</span>`; }).join('');
+        const left=()=>$('[data-af-lyr]').querySelectorAll('.afx-gap:not(.ok)').length;
+        const finish=()=>{ setTimeout(()=>{ const s3=S(), so3=song(s3,key), max=RINFO[r].max, cat=catFor(s3,r); so3.noms[r]={cat,pct:Math.min(1,roundGot/max)}; save(s3);
+          $('[data-af-end]').innerHTML=`<div class="afx-done">✅ <b>${RINFO[r].t}: ¡completa!</b><b class="afx-hz">+${fmt(roundGot)} Hz</b><div>${roundGot>=max?'¡Todo a la primera! 🎯':`De ${max} Hz posibles (los que fallaste cuentan la mitad).`}</div>
+            <span class="afx-nomtag">🎬 Nominado: ${CATIC[cat]} ${h(cat)}</span><br><button type="button" data-af-next>${r<3?`🎧 Escuchar otra vez → Ronda ${r+1}`:'🎭 ¡Que empiece la gala!'}</button></div>`;
+          $('[data-af-next]').onclick=()=>{ const s4=S(), so4=song(s4,key);
+            if(r<3){ so4.r=r+1; save(s4); draw(); window.scrollTo({top:0,behavior:'smooth'}); try{ if(ytP&&ytP.seekTo){ ytP.seekTo(0,true); ytP.pauseVideo(); } }catch(e){} return; }
+            // 🎭 gala: se calculan los premios (una sola vez por canción)
+            const nth=s4.done+1, res=[1,2,3].map(k=>({cat:so4.noms[k].cat,win:so4.noms[k].pct>=WIN,pct:so4.noms[k].pct}));
+            if(nth>=7 && s4.streak>=2) res.push({cat:'Premio a la trayectoria',win:true,tray:true});
+            if(nth%12===0) res.push({cat:'Leyenda',win:true,tray:true,ley:nth/12});
+            res.forEach(x=>{ if(x.win) s4.tro[x.cat]=(s4.tro[x.cat]||0)+1; }); s4.done=nth; s4.streak++; so4.r=4; so4.res=res; save(s4);
+            draw(); gala(res,paintVit); };
+          $('[data-af-end]').scrollIntoView({behavior:'smooth',block:'center'}); snd.ok(); nominate(cat,r===3); },350); };
+        const score=(i,el)=>{ const it=items[i], v=miss.has(i)?it.pts/2:it.pts; gain(v); snd.ok(); el.classList.remove('no','sel'); el.classList.add('ok'); if(!left()) finish(); };
+        const fb=$('[data-af-fb]');
+        if(r===1){
+          const words=items.map(x=>x.a).concat(M.extra).sort(()=>Math.random()-.5);
+          $('[data-af-bank]').innerHTML=`<div class="afx-bank-l">Banco de palabras · toca un espacio y luego la palabra</div>`+words.map(w=>`<button type="button" class="afx-w">${h(w)}</button>`).join('');
+          let sel=null; const gaps=[...$('[data-af-lyr]').querySelectorAll('.afx-gap')];
+          const choose=gp=>{ gaps.forEach(x=>x.classList.remove('sel')); sel=gp; if(gp) gp.classList.add('sel'); }; choose(gaps[0]);
+          gaps.forEach(gp=>gp.addEventListener('click',()=>{ if(!gp.classList.contains('ok')) choose(gp); }));
+          $('[data-af-bank]').querySelectorAll('.afx-w').forEach(b=>b.addEventListener('click',()=>{ if(!sel) return; const i=+sel.dataset.i;
+            if(norm(b.textContent)===norm(items[i].a)){ sel.textContent=items[i].a; b.classList.add('used'); const first=!miss.has(i); score(i,sel); fb.textContent=first?'✅ ¡A la primera! +1 Hz':'✅ ¡Ahora sí!'; choose(gaps.find(x=>!x.classList.contains('ok'))||null); }
+            else { miss.add(i); snd.no(); sel.classList.remove('no'); void sel.offsetWidth; sel.classList.add('no'); fb.textContent='🎧 Esa no es. Vuelve a escuchar esa parte (⏪ 5 s).'; } }));
+        } else {
+          $('[data-af-bank]').innerHTML='';
+          const ins=[...$('[data-af-lyr]').querySelectorAll('input.afx-gap')];
+          ins.forEach(inp=>{ const check=()=>{ if(inp.classList.contains('ok')) return; const v=inp.value.trim(); if(!v) return; const i=+inp.dataset.i, a=items[i].a;
+              const good=r===2?norm(v)===norm(a):lev(norm(v),norm(a))<=(norm(a).length>18?2:1);
+              if(good){ inp.value=a; inp.readOnly=true; const first=!miss.has(i); score(i,inp);
+                fb.innerHTML=exact(v)!==exact(a)?`✅ ¡Bien! Así se escribe: <b>${h(a)}</b> <span class="afx-acc">ojo con el acento o la letra</span>`:(first?`✅ ¡A la primera! +${items[i].pts} Hz`:'✅ ¡Ahora sí!');
+                const nx=ins.find(x=>!x.classList.contains('ok')); if(nx) nx.focus(); }
+              else { miss.add(i); snd.no(); inp.classList.remove('no'); void inp.offsetWidth; inp.classList.add('no'); fb.textContent=r===2?'🎧 Todavía no. Escucha esa parte otra vez (⏪ 5 s).':'🎧 Casi… revisa las palabras de esa frase.'; } };
+            inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); check(); } }); inp.addEventListener('change',check); });
+        }
+      };
+      draw();
+    }
+
+    /* ── 🎁 Gran Premio: la tarjeta de «Canción de la semana» se voltea y se convierte en el afinador ── */
+    const VINYL='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#120a12"/><circle cx="40" cy="40" r="29" fill="none" stroke="#3a2438" stroke-width="2"/><circle cx="40" cy="40" r="22" fill="none" stroke="#3a2438" stroke-width="2"/><circle cx="40" cy="40" r="12" fill="#ff7aa8"/><circle cx="40" cy="40" r="3" fill="#120a12"/></svg>';
+    function transform(stage,txt,done){ T.forEach(clearTimeout); T=[];
+      const c=songCfg(), n=songParse(c).gaps.length, st0=songState(c), okw=Math.min((st0.ok||[]).length,n), s=S();
+      stage.innerHTML=`<div class="afx-flip"><div class="afx-flip-in"><div class="afx-flip-f"><div class="afx-ot"><span class="afx-ot-h">♫ Canción de la semana</span><span class="afx-ot-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <b class="afx-ot-big">${okw} / ${n}</b><span class="afx-ot-sub">palabras · ${h(c.titulo)}</span><span class="afx-ot-bar"><span style="width:${n?Math.max(4,Math.round(okw/n*100)):0}%"></span></span><span class="afx-ot-vin">${VINYL}</span></div></div>
+        <div class="afx-flip-b"><div class="pn-af afx-static">${tileInner(s,262,'Gp',false)}</div></div></div></div><div class="afx-fl"></div><div class="afx-sp"></div>`;
+      const flip=stage.querySelector('.afx-flip'), sp=stage.querySelector('.afx-sp'), fl=stage.querySelector('.afx-fl'), dv=()=>stage.querySelector('#afDvGp'), fk=()=>stage.querySelector('#afFkGp');
+      const sparks=k=>{ sp.innerHTML=Array.from({length:k},()=>{ const a=Math.random()*6.28, d=110+Math.random()*130; return `<i style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;animation-delay:${(Math.random()*.4).toFixed(2)}s">${['✨','⭐','♪','♫','🎧'][Math.floor(Math.random()*5)]}</i>`; }).join(''); };
+      txt('Tu tarjeta de la <b>Canción de la semana</b>…');
+      if(reduce()){ flip.classList.add('go'); txt('Desde hoy, la canción de cada semana <b>entrena tu oído</b>.'); done&&done(); return; }
+      later(1300,()=>{ txt('…se está transformando ✨'); flip.classList.add('charge'); snd.whoosh(1.7); sparks(14); });
+      later(2300,()=>sparks(18));
+      later(2900,()=>{ flip.classList.remove('charge'); flip.classList.add('go'); });
+      later(3250,()=>{ fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); snd.boom(); sparks(26); });
+      later(4300,()=>{ const f=fk(); if(!f) return; f.classList.add('hit'); setTimeout(()=>{ snd.ding(); f.classList.add('afx-ring'); },260); txt('🍴 <b>La 440</b>: la nota con la que se afina el mundo…'); });
+      later(5100,()=>{ devSet(dv(),440,1000); setTimeout(snd.afinado,450); });
+      later(6500,()=>{ const f=fk(); if(f) f.classList.remove('afx-ring'); devSet(dv(),262,1100); txt('Tu oído empieza en <b>Do · 262 Hz</b>. ¡Tu meta: <b>La 440</b>!'); });
+      later(7700,()=>{ txt('Desde hoy, la canción de cada semana <b>entrena tu oído</b>.'); snd.aplausos(1.6,.07); const s2=S(); s2.tf=Date.now(); save(s2); done&&done(); });
+    }
+    const TF_LIST='<ul class="afx-tfl"><li>🎧 <b>3 rondas</b> con cada canción: escuchar, escribir y frases.</li><li>🎚️ Cada acierto <b>afina tu oído</b>: gana hertz y sube de nota hasta La 440… y más.</li><li>🎬 Cada ronda te <b>nomina a los Diapasón Awards</b>, y al final hay gala.</li><li>💬 Los votos y comentarios de la canción siguen ahí.</li></ul>';
+    /* para quien recibe el afinador sin el Gran Premio (portal abierto desde el 10 de enero): la transformación se ve una vez al entrar */
+    let tfTry=0;
+    function tfOnce(){ const s=S(); if(s.tf||teacher()||!ok()||hitoOk(load(),'cupon')) return; if(document.querySelector('[data-tf-stage]')) return;
+      if(document.querySelector('.nav-ovl,.pn-gd,.pn-rv,.afx-ax,.afx-gala,.afx-nom')||location.hash.replace(/^#\/?/,'')!==''){ if(tfTry++<10) setTimeout(tfOnce,4000); return; }
+      const o=overlay(`<div class="nav-ff-ico">🎁</div><h2 class="nav-ff-t" data-tf-t>Una sorpresa para tu oído</h2><div class="afx-tfstage" data-tf-stage></div><p class="nav-ff-s" data-tf-s></p><div data-tf-l hidden>${TF_LIST}</div>
+        <div class="nav-ff-btns"><button class="nav-btn nav-btn-big" data-nav-close data-tf-go hidden>🎧 ¡A afinar!</button></div>`,'nav-rw nav-gp');
+      transform(o.querySelector('[data-tf-stage]'),t=>{ o.querySelector('[data-tf-s]').innerHTML=t; },()=>{ o.querySelector('[data-tf-t]').textContent='🎧 ¡Tu Afinador de oído!'; o.querySelector('[data-tf-l]').hidden=false; o.querySelector('[data-tf-go]').hidden=false; }); }
+
+    /* clic en la tarjeta → animación del diapasón → página */
+    document.addEventListener('click',e=>{ if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey) return;
+      const a=e.target.closest&&e.target.closest('[data-af]'); if(!a) return; e.preventDefault(); e.stopPropagation(); guiaStop();
+      intro(()=>{ if(location.hash!=='#/cancion') location.hash='#/cancion'; }); },true);
+
+    /* 🎶 notas guía hacia la tarjeta de la canción (si falta hacerla) */
+    let gT=null, gIO=null, pill=null;
+    function guiaStop(){ clearInterval(gT); gT=null; if(gIO){ gIO.disconnect(); gIO=null; } if(pill){ pill.remove(); pill=null; } document.querySelectorAll('.afx-gn').forEach(n=>n.remove()); }
+    function guia(root){
+      guiaStop(); const el=root.querySelector('[data-roc-guia]'); if(!el||reduce()) return;
+      const busy=()=>!!document.querySelector('.nav-ovl,.pn-gd,.pn-rv,.xc-ov,.afx-ax,.afx-gala,.afx-nom,.lu-ov,.sl-ov,.ms-ov,.az-ov,.pn-app-wrap')||document.hidden;
+      const fly=()=>{ if(!document.body.contains(el)){ guiaStop(); return; } if(busy()) return;
+        const r=el.getBoundingClientRect(), tx=r.left+scrollX+r.width*.72, ty=r.top+scrollY+r.height*.45, vw=innerWidth;
+        for(let i=0;i<12;i++){ const n=document.createElement('i'); n.className='afx-gn'; n.setAttribute('aria-hidden','true'); n.textContent=['♪','♫','〰','🎵'][i%4];
+          const sx=Math.random()*vw*.9+vw*.05, sy=scrollY+60+Math.random()*innerHeight*.7; n.style.left=sx+'px'; n.style.top=sy+'px'; document.body.appendChild(n);
+          const dx=tx-sx, dy=ty-sy, w=(Math.random()<.5?-1:1)*(60+Math.random()*80);
+          n.animate([{transform:'translate(0,0) scale(.2)',opacity:0},{transform:'translate(0,-14px) scale(1.15) rotate(-10deg)',opacity:1,offset:.12},
+            {transform:`translate(${dx*.35+w}px,${dy*.35-30}px) rotate(12deg)`,opacity:1,offset:.45},{transform:`translate(${dx*.75-w*.5}px,${dy*.75}px) scale(.9) rotate(-8deg)`,opacity:1,offset:.78},
+            {transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:0}],{duration:2600+Math.random()*900,delay:i*140,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>n.remove(); }
+        setTimeout(()=>{ if(!document.body.contains(el)) return; el.classList.remove('glow'); void el.offsetWidth; el.classList.add('glow'); },3000); };
+      pill=document.createElement('button'); pill.type='button'; pill.className='afx-gpill'; pill.innerHTML='🎵 Sigue las notas: ¡la canción de la semana te espera! <b>↓</b>';
+      pill.addEventListener('click',()=>el.scrollIntoView({behavior:'smooth',block:'center'})); document.body.appendChild(pill);
+      let seen=false;
+      try{ gIO=new IntersectionObserver(es=>{ const vis=es[0].isIntersecting; if(pill) pill.classList.toggle('on',!vis&&!busy()); if(vis&&!seen){ seen=true; setTimeout(fly,400); } },{threshold:.35}); gIO.observe(el); }catch(e){}
+      setTimeout(fly,1600); gT=setInterval(fly,25000);
+    }
+    window.addEventListener('hashchange',()=>{ if(location.hash.replace(/^#\/?/,'')!=='') guiaStop(); });
+    function wireHome(root){ guia(root); if(ok()){ detuneShow(root); setTimeout(tfOnce,1500); } }
+    return {ok,tileHTML,page,transform,wireHome,TF_LIST,parse,sync};
+  })();
+  /*</AFINADOR>*/
+
+  /* la tarjeta de la canción: «Canción de la semana» de siempre hasta el Gran Premio; después, el Afinador de oído */
+  function songTileHTML(){ if(AFIN.ok()) return AFIN.tileHTML();
+    const c=songCfg(), n=songParse(c).gaps.length, st=songState(c), done=n>0&&Math.min(st.ok.length,n)>=n, t=oldSongTileHTML();
+    return done?t:t.replace('<a class="pn-t pn-so','<a data-roc-guia class="pn-t pn-so'); }
+
+
   function ytId(u){ u=String(u||'').trim(); if(/^[\w-]{11}$/.test(u)) return u; const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/); return m?m[1]:''; }
 
   /* ── 📲 instalar el portal como app (pantalla de inicio) ── */
@@ -26519,6 +27144,20 @@ window.LQENav=(function(){
   }
 
   /* ── al pintar el panel: portada del juego, liga y canción (datos de la nube) ── */
+  /* 🧩 sin huecos: si una fila de tarjetas queda incompleta, la última tarjeta de esa fila se estira (lo demás no se mueve) */
+  function pnFillGrid(root){ const g=root.querySelector('.pn-grid'); if(!g) return;
+    const run=()=>{ if(!document.body.contains(g)) { removeEventListener('resize',onR); return; }
+      [...g.children].forEach(el=>{ if(el.dataset.fill){ el.style.gridColumn=''; delete el.dataset.fill; } });
+      const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length; if(cols<2) return;
+      for(let k=0;k<8;k++){ const gr=g.getBoundingClientRect(), cw=(gr.width-(cols-1)*parseFloat(getComputedStyle(g).columnGap||0))/cols, rows={};
+        [...g.children].filter(el=>el.offsetParent!==null&&!el.classList.contains('pn-full')).forEach(el=>{ const r=el.getBoundingClientRect(), y=Math.round(r.top-gr.top); (rows[y]=rows[y]||[]).push({el,r}); });
+        const ys=Object.keys(rows).map(Number).sort((a,b)=>a-b); let fixed=false;
+        for(const y of ys){ const L=rows[y].sort((a,b)=>a.r.left-b.r.left), used=L.reduce((s2,x)=>s2+Math.round((x.r.width+parseFloat(getComputedStyle(g).columnGap||0))/(cw+parseFloat(getComputedStyle(g).columnGap||0))),0);
+          if(used<cols){ const last=L[L.length-1], span=Math.round((last.r.width+parseFloat(getComputedStyle(g).columnGap||0))/(cw+parseFloat(getComputedStyle(g).columnGap||0)));
+            last.el.style.gridColumn=`span ${span+cols-used}`; last.el.dataset.fill='1'; fixed=true; break; } }
+        if(!fixed) break; } };
+    let t=null; const onR=()=>{ clearTimeout(t); t=setTimeout(run,150); };
+    requestAnimationFrame(run); addEventListener('resize',onR); }
   function pnWire(root){
     pwaWire(root);
     if(!teacher() && studentName() && ((!myApodo() && !pnRead('lqe_apodo_asked')) || (!myAvatar() && !pnRead('lqe_nahual_asked'))) && !document.querySelector('.nav-ovl,.pn-rv,.pn-gd') && !inoActive()) setTimeout(()=>{ if(!document.querySelector('.nav-ovl,.pn-rv,.pn-gd')) profileDialog(true); },1600);
@@ -26531,6 +27170,7 @@ window.LQENav=(function(){
       box.innerHTML=ligaListHTML(r,'lgs-row')+(r.rows.length===1?'<li class="lg-empty">Todavía nadie más ha practicado esta semana. ¡Ponte a la cabeza!</li>':''); ligaAnimate(box);
       root.querySelector('[data-lgs-pos]').textContent='#'+r.pos; { const L=ligaOf(r.m.sem), b=root.querySelector('[data-lgs-lg]'); b.textContent='Liga '+L.n; root.querySelector('[data-lgs-gl]').innerHTML=glyphSVG(L.i,38); root.querySelector('.pn-lgs-me').style.setProperty('--lg',L.c); } root.querySelector('[data-lgs-min]').textContent=`${r.m.sem} min esta semana${r.rows.length>1?' · de '+r.rows.length+' alumnos':''}`;
       root.querySelector('[data-lgs-chart]').innerHTML=ligaChartSVG(r); setTimeout(()=>ligaUp(r.m),900); });
+    AFIN.wireHome(root); pnFillGrid(root);
     songFetch().then(()=>{ try{ const c=songCfg(), all=pnRead('lqe_rocola')||{}; if(c&&all[songKey(c)]) songReport(c,all[songKey(c)]); }catch(e){} });
   }
 
@@ -27823,7 +28463,7 @@ window.LQENav=(function(){
             ['Ayer nosotros comió en un restaurante.','comió','comimos','Con «nosotros»: <b>comimos</b>.'],['Gracias para la ayuda.','para','por','Para agradecer se dice <b>gracias por</b>.'],['Salgo de casa por las ocho.','por','a','Para la hora exacta: <b>a</b> las ocho.'],['Mi mamá estaba cansado después del viaje.','cansado','cansada','«mamá» es femenino: <b>cansada</b>.'],
             ['La semana pasada ellos viajaron a México y visitaba Cuetzalan.','visitaba','visitaron','Acción terminada, como «viajaron»: <b>visitaron</b>.'],['Nunca he comer chapulines.','comer','comido','Presente perfecto: he + <b>comido</b>.']]},
     B1:{fr:['Espero que tengas un buen viaje a México.','Si tuviera más tiempo, aprendería a bailar.','Es importante que practiques todos los días.','Me alegra que hayas venido a la fiesta.','Ojalá que no llueva mañana en Cuetzalan.','Cuando llegues a casa, llámame por favor.','No creo que el museo esté abierto hoy.','Habría ido contigo, pero estaba enfermo.','Quiero que me cuentes cómo te fue.','Aunque estaba cansado, terminó el proyecto.'],
-        er:[['Espero que tienes un buen viaje.','tienes','tengas','Después de «espero que» va subjuntivo: <b>tengas</b>.'],['Si tendría más tiempo, aprendería a bailar.','tendría','tuviera','Si + imperfecto de subjuntivo: si <b>tuviera</b>.'],['Es importante que practicas todos los días.','practicas','practiques','«Es importante que» pide subjuntivo: <b>practiques</b>.'],
+        er:[['Espero que tienes un buen viaje.','tienes','tengas','Después de «espero que» va subjuntivo: <b>tengas</b>.'],['Si tendría más tiempo, aprendería a bailar.','tendría','tuviera','Si + imperfecto del subjuntivo: si <b>tuviera</b>.'],['Es importante que practicas todos los días.','practicas','practiques','«Es importante que» pide subjuntivo: <b>practiques</b>.'],
             ['Siempre pienso de ti cuando escucho esta canción.','de','en','Se dice <b>pensar en</b> alguien.'],['Ojalá que no llueve mañana.','llueve','llueva','«Ojalá que» pide subjuntivo: <b>llueva</b>.'],['Cuando llegarás a casa, llámame.','llegarás','llegues','Cuando + futuro va en subjuntivo: cuando <b>llegues</b>.'],['No creo que el museo está abierto hoy.','está','esté','«No creo que» pide subjuntivo: <b>esté</b>.'],
             ['Me alegra que has venido a la fiesta.','has','hayas','«Me alegra que» pide subjuntivo: <b>hayas</b> venido.'],['Quiero que me cuentas cómo te fue.','cuentas','cuentes','«Quiero que» pide subjuntivo: <b>cuentes</b>.'],['Sueño de viajar a México.','de','con','Se dice <b>soñar con</b> algo.']]}};
   const cbBand=li=>li<9?'A1':li<20?'A2':'B1';
@@ -28156,6 +28796,7 @@ window.LQENav=(function(){
       if(r.rows.length===1) box.insertAdjacentHTML('beforeend','<li class="lg-empty">Todavía nadie más ha practicado esta semana. ¡Ponte a la cabeza!</li>'); });
   }
   function songPage(){
+    if(AFIN.ok()){ const c0=songCfg(), k0=songKey(c0); AFIN.page(app,rkSocialHTML(songState(c0)),()=>rkSocialWire(c0,k0)); return; }
     const c=songCfg(), key=songKey(c), {lines,gaps}=songParse(c), st=songState(c), id=ytId(c.yt);
     const used=st.ok.slice(), bank=gaps.map((w,i)=>({w,i})).filter(x=>!used.includes(x.i)).map(x=>x.w)
       .concat(String(c.extra||'').split(',').map(s=>s.trim()).filter(Boolean)).sort(()=>Math.random()-.5);
@@ -28169,16 +28810,19 @@ window.LQENav=(function(){
         <div class="rk-bank-l">Banco de palabras · toca un espacio y luego la palabra</div>
         <div class="rk-bank">${bank.map(w=>`<button class="rk-w">${h(w)}</button>`).join('')}</div>
       </div>
-      <div class="rk-card"><div class="rk-k"><b>¿Qué te pareció?</b></div>
+      ${rkSocialHTML(st)}</div>`;
+    wireStrip(app); songReport(c,st); rkSocialWire(c,key);
+    LQ_SONG_REST(c,key,gaps);
+  }
+  function rkSocialHTML(st){ return `<div class="rk-card"><div class="rk-k"><b>¿Qué te pareció?</b></div>
         <div class="rk-votes"><button class="rk-v${st.voto===1?' on':''}" data-v="1">👍 Me gustó <small data-vc="1"></small></button><button class="rk-v${st.voto===-1?' on':''}" data-v="-1">👎 No mucho <small data-vc="-1"></small></button></div>
       </div>
       <div class="rk-card"><div class="rk-k"><b>Comentarios</b></div>
         <div class="rk-form"><textarea maxlength="280" placeholder="Escribe en español qué te pareció la canción…" data-rk-txt></textarea>
           <div class="rk-form-b"><small>Tu maestro lee los comentarios antes de publicarlos.</small><button class="nav-btn" data-rk-send>Enviar</button></div><div class="rk-msg" data-rk-msg></div></div>
         <div class="rk-coms" data-rk-coms><div class="lg-empty">Cargando comentarios…</div></div>
-      </div>
-    </div>`;
-    wireStrip(app); songReport(c,st);
+      </div>`; }
+  function LQ_SONG_REST(c,key,gaps){
     let act=null; const next=()=>{ const g=[...app.querySelectorAll('.rk-gap:not(.ok)')]; app.querySelectorAll('.rk-gap').forEach(x=>x.classList.remove('act')); act=g[0]||null; if(act) act.classList.add('act'); };
     next();
     app.querySelectorAll('.rk-gap').forEach(b=>b.addEventListener('click',()=>{ if(b.classList.contains('ok')) return; app.querySelectorAll('.rk-gap').forEach(x=>x.classList.remove('act')); act=b; b.classList.add('act'); }));
@@ -28189,6 +28833,8 @@ window.LQENav=(function(){
         if(s.ok.length>=gaps.length){ boom(70); toast('🎶 ¡Completaste la canción!'); } next();
       } else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); act.classList.remove('no'); void act.offsetWidth; act.classList.add('no'); }
     }));
+  }
+  function rkSocialWire(c,key){
     const votes=async()=>{ try{ const r=await fetch(`${FB}/rocola_votos/${encodeURIComponent(key)}.json`); const d=r.ok?await r.json():null; let up=0,dn=0;
       Object.values(d&&!d.error?d:{}).forEach(v=>{ if(v===1) up++; else if(v===-1) dn++; });
       const me=teacher()?0:(songState(c).voto||0), mine=ligaId()&&d&&d[ligaId()]; if(!mine && me){ me===1?up++:dn++; }

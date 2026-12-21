@@ -4505,9 +4505,9 @@ const MENU = [
       {n:'Triggers de subjuntivo', id:'triggers-subjuntivo'},
       {n:'Subjuntivo presente', id:'subjuntivo-deseos'},
       {n:'Condicional', id:'condicional'},
-      {n:'Subjuntivo pasado', id:'subjuntivo-pasado'},
-      {n:'Condicional + subjuntivo pasado', id:'condicional-subjuntivo-pasado'},
-      {n:'Las dos conjugaciones del subjuntivo pasado', id:'dos-conjugaciones-subjuntivo-pasado'},
+      {n:'Imperfecto del subjuntivo', id:'subjuntivo-pasado'},
+      {n:'Condicional + imperfecto del subjuntivo', id:'condicional-subjuntivo-pasado'},
+      {n:'Las dos conjugaciones del imperfecto del subjuntivo', id:'dos-conjugaciones-subjuntivo-pasado'},
       {n:'Subjuntivo del pasado imperfecto', id:'subjuntivo-pasado-imperfecto'},
       {n:'Subjuntivo del pasado perfecto', id:'subjuntivo-pasado-perfecto'}
     ]},
@@ -9464,13 +9464,13 @@ const LESSONS = [
     hero:{
       eyebrow:'Español · B1 · Modo indicativo',
       titleHTML:'<em>Condicional</em>: el tiempo del "would"',
-      lead:'El condicional es el tiempo de lo <b style="color:#a78bfa">hipotético</b> y de la <b>cortesía</b>: <i>yo viajaría</i>, <i>¿podrías ayudarme?</i>. Es facilísimo de formar — la terminación se pega al <b>infinitivo completo</b>, sin quitarle nada. Aquí lo aprendes solo; en la siguiente lección lo combinas con el subjuntivo pasado para hacer oraciones con "si".',
+      lead:'El condicional es el tiempo de lo <b style="color:#a78bfa">hipotético</b> y de la <b>cortesía</b>: <i>yo viajaría</i>, <i>¿podrías ayudarme?</i>. Es facilísimo de formar — la terminación se pega al <b>infinitivo completo</b>, sin quitarle nada. Aquí lo aprendes solo; en la siguiente lección lo combinas con el imperfecto del subjuntivo para hacer oraciones con "si".',
       pills:['🎭 infinitivo + ía','🤝 Cortesía: ¿podrías…?','💭 Hipótesis: yo que tú…','⚠️ No es subjuntivo, es indicativo']
     },
     blocks:[
       { type:'conj', num:'01', title:'La fórmula: infinitivo + ía',
         sub:'El condicional es el tiempo más fácil de formar del español: NO quitas la terminación del infinitivo. Le pegas -ía directamente, y las tres conjugaciones usan exactamente las mismas terminaciones.',
-        tip:{label:'⚠️ Ojo: no es subjuntivo', html:'Aunque esta lección vive en el bloque del subjuntivo, el condicional es <b>modo indicativo</b>. Está aquí porque lo vas a necesitar para las oraciones con <b>"si"</b>: <i>Si tuviera dinero, <b>viajaría</b>.</i> El "si" lleva subjuntivo pasado; la otra mitad lleva condicional.'},
+        tip:{label:'⚠️ Ojo: no es subjuntivo', html:'Aunque esta lección vive en el bloque del subjuntivo, el condicional es <b>modo indicativo</b>. Está aquí porque lo vas a necesitar para las oraciones con <b>"si"</b>: <i>Si tuviera dinero, <b>viajaría</b>.</i> El "si" lleva imperfecto del subjuntivo; la otra mitad lleva condicional.'},
         tables:[
           { title:'Condicional simple', tag:'UNA SOLA TERMINACIÓN', color:'acc', hint:'-ar, -er e -ir usan las mismas terminaciones, pegadas al infinitivo entero:',
             head:['Persona','hablar','comer','vivir'],
@@ -9530,7 +9530,7 @@ const LESSONS = [
           {sentence:'¿Puedes ayudarme?', answer:'dir', note:'Presente: no es grosero, pero es directo. Entre amigos está perfecto.'},
           {sentence:'¿Podrías ayudarme?', answer:'ama', note:'Condicional: la forma estándar de pedir un favor con cortesía.'},
           {sentence:'Quiero un café, por favor.', answer:'dir', note:'Presente: correcto, aunque en un restaurante suena algo seco.'},
-          {sentence:'Querría un café, por favor.', answer:'ama', note:'Condicional: mucho más suave. También se usa "quisiera" (subjuntivo pasado).'},
+          {sentence:'Querría un café, por favor.', answer:'ama', note:'Condicional: mucho más suave. También se usa "quisiera" (imperfecto del subjuntivo).'},
           {sentence:'¿Me pasas la sal?', answer:'dir', note:'Presente: normal en familia o con amigos.'},
           {sentence:'¿Me pasarías la sal?', answer:'ama', note:'Condicional: más formal, ideal con desconocidos.'},
           {sentence:'Debes descansar más.', answer:'dir', note:'Presente: suena a orden o regaño.'},
@@ -9571,7 +9571,7 @@ const LESSONS = [
       {"type": "transform", "num": "11", "title": "Lo que dijo: el futuro visto desde el pasado", "sub": "Cuando cuentas lo que alguien dijo, su futuro se vuelve condicional. Lee la frase original y pide a tu alumno que la cuente antes de mostrarle la respuesta.", "labels": ["Lo que dijo (futuro)", "Lo cuentas (condicional)"], "pairs": [{"pres": "Ana: «%p%Voy a llamarte%p%.»", "fut": "Ana dijo que %f%me llamaría%f%."}, {"pres": "Luis: «%p%Vendré%p% a la fiesta.»", "fut": "Luis dijo que %f%vendría%f% a la fiesta."}, {"pres": "Mis papás: «Te %p%compraremos%p% un celular.»", "fut": "Mis papás dijeron que me %f%comprarían%f% un celular."}, {"pres": "Mi jefe: «%p%Habrá%p% una reunión el lunes.»", "fut": "Mi jefe dijo que %f%habría%f% una reunión el lunes."}, {"pres": "Sofía: «Te lo %p%diré%p% después.»", "fut": "Sofía me prometió que me lo %f%diría%f% después."}, {"pres": "El doctor: «%p%Saldrás%p% del hospital el viernes.»", "fut": "El doctor me dijo que %f%saldría%f% del hospital el viernes."}, {"pres": "Yo: «%p%Haré%p% la tarea.»", "fut": "Le dije a mi maestro que %f%haría%f% la tarea."}]},
       {"type": "qapairs", "num": "12", "title": "El detective: ¿qué habrá pasado?", "sub": "Anoche alguien se comió el pastel de cumpleaños de la abuela. 🕵️ El condicional también sirve para adivinar lo que probablemente pasó («Serían las diez» = It was probably about ten). Compara: sobre el presente usamos el futuro (¿Dónde estará?); sobre el pasado, el condicional (¿Dónde estaría?). Une cada pista con su hipótesis.", "pairs": [{"ic": "🕙", "q": "Nadie vio la hora, pero ya estaba oscuro.", "a": "Serían las diez."}, {"ic": "🪟", "q": "La ventana de la cocina estaba abierta.", "a": "El culpable entraría por la ventana."}, {"ic": "🐾", "q": "Hay huellas pequeñas de lodo en el piso.", "a": "Sería Firulais, el perro."}, {"ic": "🍰", "q": "Del pastel solo quedan migajas.", "a": "El culpable tendría mucha hambre."}, {"ic": "🧒", "q": "Tu primo tiene chocolate en la cara.", "a": "Comería un poco de pastel también."}, {"ic": "📵", "q": "La abuela no contestó el teléfono anoche.", "a": "Estaría dormida."}, {"ic": "🔑", "q": "La puerta no estaba forzada.", "a": "El culpable tendría la llave."}]},
       {"type": "livetext", "num": "13", "title": "Yo que tú…: los consejos de ____", "liveKey": "yo-que-tu", "titleFill": true, "sub": "Tu alumno es el consejero de «Pregúntale a LQE»: responde problemas con <b>Yo que tú…</b>, <b>Deberías…</b> y <b>Te recomendaría…</b>. Su texto llega aquí; léanlo juntos y corrígelo en voz alta.", "guide": ["😩 Mi compañero de cuarto nunca lava los platos y la cocina está horrible.", "📱 Paso seis horas al día en el celular y ya no puedo dormir.", "💸 Gasto todo mi dinero en comida rápida y no ahorro nada.", "🗣️ Quiero practicar español, pero me da vergüenza hablar.", "💔 Mi mejor amiga se cambió de ciudad y me siento solo.", "🐶 Mi perro ladra toda la noche y mis vecinos están enojados."]},
-      {"type": "flashq", "num": "14", "title": "¿Qué harías si…?", "sub": "Veinte tarjetas boca abajo. Tu alumno dice un número, tú volteas la tarjeta y él contesta con el condicional: <i>Si ganara la lotería, yo compraría…</i> Abajo tienes una pregunta de seguimiento. El «si…» es subjuntivo pasado: por ahora solo corrige el condicional.", "legend": "Tu alumno dice un número · tú tocas la tarjeta · se voltea la situación.", "empty": "Pídele un número del 1 al 20 y toca esa tarjeta para voltearla.", "items": [{"ic": "💰", "q": "Si ganaras la lotería…", "follow": "¿Qué sería lo primero que comprarías?"}, {"ic": "👻", "q": "Si fueras invisible por un día…", "follow": "¿Adónde irías primero?"}, {"ic": "🐶", "q": "Si pudieras hablar con los animales…", "follow": "¿Con qué animal hablarías y qué le preguntarías?"}, {"ic": "⏳", "q": "Si pudieras viajar en el tiempo…", "follow": "¿A qué época irías? ¿Qué cambiarías?"}, {"ic": "🏝️", "q": "Si vivieras solo en una isla desierta…", "follow": "¿Qué tres cosas llevarías?"}, {"ic": "🦸", "q": "Si tuvieras un superpoder…", "follow": "¿Qué superpoder escogerías y para qué lo usarías?"}, {"ic": "🏛️", "q": "Si fueras presidente de tu país por un día…", "follow": "¿Qué ley cambiarías primero?"}, {"ic": "🎬", "q": "Si fueras una estrella de cine…", "follow": "¿En qué película te gustaría actuar?"}, {"ic": "🌎", "q": "Si pudieras vivir en cualquier país…", "follow": "¿Dónde vivirías y por qué?"}, {"ic": "🧞", "q": "Si encontraras una lámpara mágica…", "follow": "¿Qué tres deseos pedirías?"}, {"ic": "📵", "q": "Si no existieran los celulares…", "follow": "¿Cómo te comunicarías con tus amigos?"}, {"ic": "🗣️", "q": "Si hablaras español perfectamente…", "follow": "¿Qué harías diferente en tu vida?"}, {"ic": "🍕", "q": "Si solo pudieras comer una comida toda la vida…", "follow": "¿Cuál escogerías y por qué?"}, {"ic": "🚀", "q": "Si pudieras viajar al espacio…", "follow": "¿Qué es lo primero que harías allá arriba?"}, {"ic": "🦖", "q": "Si vieras un dinosaurio en la calle…", "follow": "¿Correrías, le tomarías una foto o lo seguirías?"}, {"ic": "🏫", "q": "Si fueras el maestro de tu clase por un día…", "follow": "¿Qué tarea dejarías? ¿Qué cambiarías?"}, {"ic": "🧳", "q": "Si pudieras irte de viaje mañana…", "follow": "¿Adónde irías y con quién?"}, {"ic": "🐉", "q": "Si tuvieras un dragón como mascota…", "follow": "¿Cómo se llamaría y qué harían juntos?"}, {"ic": "🌙", "q": "Si pudieras no dormir nunca…", "follow": "¿Qué harías con tanto tiempo?"}, {"ic": "🎁", "q": "Si pudieras darle un regalo a cualquier persona…", "follow": "¿A quién se lo darías y qué sería?"}]},
+      {"type": "flashq", "num": "14", "title": "¿Qué harías si…?", "sub": "Veinte tarjetas boca abajo. Tu alumno dice un número, tú volteas la tarjeta y él contesta con el condicional: <i>Si ganara la lotería, yo compraría…</i> Abajo tienes una pregunta de seguimiento. El «si…» es imperfecto del subjuntivo: por ahora solo corrige el condicional.", "legend": "Tu alumno dice un número · tú tocas la tarjeta · se voltea la situación.", "empty": "Pídele un número del 1 al 20 y toca esa tarjeta para voltearla.", "items": [{"ic": "💰", "q": "Si ganaras la lotería…", "follow": "¿Qué sería lo primero que comprarías?"}, {"ic": "👻", "q": "Si fueras invisible por un día…", "follow": "¿Adónde irías primero?"}, {"ic": "🐶", "q": "Si pudieras hablar con los animales…", "follow": "¿Con qué animal hablarías y qué le preguntarías?"}, {"ic": "⏳", "q": "Si pudieras viajar en el tiempo…", "follow": "¿A qué época irías? ¿Qué cambiarías?"}, {"ic": "🏝️", "q": "Si vivieras solo en una isla desierta…", "follow": "¿Qué tres cosas llevarías?"}, {"ic": "🦸", "q": "Si tuvieras un superpoder…", "follow": "¿Qué superpoder escogerías y para qué lo usarías?"}, {"ic": "🏛️", "q": "Si fueras presidente de tu país por un día…", "follow": "¿Qué ley cambiarías primero?"}, {"ic": "🎬", "q": "Si fueras una estrella de cine…", "follow": "¿En qué película te gustaría actuar?"}, {"ic": "🌎", "q": "Si pudieras vivir en cualquier país…", "follow": "¿Dónde vivirías y por qué?"}, {"ic": "🧞", "q": "Si encontraras una lámpara mágica…", "follow": "¿Qué tres deseos pedirías?"}, {"ic": "📵", "q": "Si no existieran los celulares…", "follow": "¿Cómo te comunicarías con tus amigos?"}, {"ic": "🗣️", "q": "Si hablaras español perfectamente…", "follow": "¿Qué harías diferente en tu vida?"}, {"ic": "🍕", "q": "Si solo pudieras comer una comida toda la vida…", "follow": "¿Cuál escogerías y por qué?"}, {"ic": "🚀", "q": "Si pudieras viajar al espacio…", "follow": "¿Qué es lo primero que harías allá arriba?"}, {"ic": "🦖", "q": "Si vieras un dinosaurio en la calle…", "follow": "¿Correrías, le tomarías una foto o lo seguirías?"}, {"ic": "🏫", "q": "Si fueras el maestro de tu clase por un día…", "follow": "¿Qué tarea dejarías? ¿Qué cambiarías?"}, {"ic": "🧳", "q": "Si pudieras irte de viaje mañana…", "follow": "¿Adónde irías y con quién?"}, {"ic": "🐉", "q": "Si tuvieras un dragón como mascota…", "follow": "¿Cómo se llamaría y qué harían juntos?"}, {"ic": "🌙", "q": "Si pudieras no dormir nunca…", "follow": "¿Qué harías con tanto tiempo?"}, {"ic": "🎁", "q": "Si pudieras darle un regalo a cualquier persona…", "follow": "¿A quién se lo darías y qué sería?"}]},
       {"type": "livetext", "num": "15", "title": "La ruleta de ____", "liveKey": "que-harias", "titleFill": true, "sub": "En su portal, tu alumno gira una ruleta de situaciones imaginarias y escribe qué haría en cada una. Sus respuestas llegan aquí.", "guide": ["💰 Si ganaras la lotería…", "👻 Si fueras invisible por un día…", "🐶 Si pudieras hablar con los animales…", "⏳ Si pudieras viajar en el tiempo…", "🏝️ Si vivieras solo en una isla desierta…", "🦸 Si tuvieras un superpoder…"]},
       {"type": "livetext", "num": "16", "title": "El viaje soñado de ____", "liveKey": "viaje-sonado", "titleFill": true, "sub": "Tu alumno imagina el próximo viaje de inmersión: qué haría en Cuetzalan y en El Tajín, con por lo menos seis verbos en condicional. Su texto llega aquí.", "guide": ["🌧️ ¿Qué ropa llevarías? En la sierra llueve mucho y hay neblina.", "💦 ¿Qué lugares visitarías? Las cascadas, las grutas, la zona arqueológica de Yohualichan…", "🌮 ¿Qué comerías? Tlayoyos, café de la sierra, pan de Cuetzalan…", "🛍️ ¿Qué comprarías en el mercado del domingo? ¿Para quién?", "🪶 ¿Te atreverías a ver a los voladores de cerca? ¿Qué sentirías?", "🗣️ En Cuetzalan mucha gente habla náhuatl. ¿Qué palabras te gustaría aprender? ¿Con quién platicarías?", "🏛️ En El Tajín, ¿qué foto tomarías? ¿Qué le preguntarías al guía?"]},
       { type:'practicechoice', num:'17', title:'Practica',
@@ -9622,21 +9622,21 @@ const LESSONS = [
     ]
   },
   {
-    id:'subjuntivo-pasado', icon:'🕰️', name:'Subjuntivo pasado', cat:'subjuntivo',
-    level:'B1–B2', mins:50, status:'ready', tags:['subjuntivo','imperfecto de subjuntivo','pretérito','-ra'],
-    desc:'El imperfecto de subjuntivo: cómo se forma a partir de la tercera persona del plural del pretérito.',
+    id:'subjuntivo-pasado', icon:'🕰️', name:'Imperfecto del subjuntivo', cat:'subjuntivo',
+    level:'B1–B2', mins:50, status:'ready', tags:['subjuntivo','imperfecto del subjuntivo','pretérito','-ra'],
+    desc:'El imperfecto del subjuntivo: cómo se forma a partir de la tercera persona del plural del pretérito.',
     hero:{
       eyebrow:'Español · B1–B2 · Modo subjuntivo',
-      titleHTML:'<em>Subjuntivo pasado</em>: la regla del pretérito',
+      titleHTML:'<em>Imperfecto del subjuntivo</em>: la regla del pretérito',
       lead:'Cuando el disparador está en <b>pasado</b>, el subjuntivo también se va al pasado: <i>Quería que <b>vinieras</b></i>. Y aquí viene la mejor noticia del subjuntivo: se forma con <b style="color:#a78bfa">una sola regla, sin excepciones</b> — todos los verbos del español, incluso los más irregulares, salen de la forma <b>"ellos" del pretérito</b>.',
       pills:['🕰️ ellos hablaron → hablara','✅ Cero excepciones','🔗 Disparador en pasado','💭 También para deseos imposibles']
     },
     blocks:[
       { type:'conj', num:'01', title:'La regla de oro: sale del pretérito',
         sub:'Toma la forma "ellos" del pretérito, quítale -ron y añade las terminaciones. Funciona con TODOS los verbos del español, sin una sola excepción.',
-        tip:{label:'✅ El tiempo sin excepciones', html:'El presente de subjuntivo tiene seis irregulares que hay que memorizar. El <b>imperfecto de subjuntivo no tiene ninguno</b>. Si sabes el pretérito de "ellos", ya sabes este tiempo entero.<br><br><i>ellos <b>hablaron</b> → habla<b>ra</b> · ellos <b>tuvieron</b> → tuvie<b>ra</b> · ellos <b>fueron</b> → fue<b>ra</b> · ellos <b>dijeron</b> → dije<b>ra</b></i>'},
+        tip:{label:'✅ El tiempo sin excepciones', html:'El presente de subjuntivo tiene seis irregulares que hay que memorizar. El <b>imperfecto del subjuntivo no tiene ninguno</b>. Si sabes el pretérito de "ellos", ya sabes este tiempo entero.<br><br><i>ellos <b>hablaron</b> → habla<b>ra</b> · ellos <b>tuvieron</b> → tuvie<b>ra</b> · ellos <b>fueron</b> → fue<b>ra</b> · ellos <b>dijeron</b> → dije<b>ra</b></i>'},
         tables:[
-          { title:'Imperfecto de subjuntivo', tag:'TERMINACIONES', color:'acc', hint:'Quita el -ron de "ellos" del pretérito y añade:',
+          { title:'Imperfecto del subjuntivo', tag:'TERMINACIONES', color:'acc', hint:'Quita el -ron de "ellos" del pretérito y añade:',
             head:['Persona','hablar (hablaron)','tener (tuvieron)'],
             rows:[['yo','habla{ra}','tuvie{ra}'],['tú','habla{ras}','tuvie{ras}'],['él / ella','habla{ra}','tuvie{ra}'],
                   ['nosotros','hablá{ramos}','tuvié{ramos}'],['ustedes','habla{ran}','tuvie{ran}'],['ellos / ellas','habla{ran}','tuvie{ran}']] }
@@ -9663,9 +9663,9 @@ const LESSONS = [
           ]}
         ]
       },
-      { type:'derive', num:'03', title:'La máquina del subjuntivo pasado',
+      { type:'derive', num:'03', title:'La máquina del imperfecto del subjuntivo',
         sub:'Siempre los mismos tres pasos, para cualquier verbo del español. Los irregulares no son más difíciles: simplemente heredan la irregularidad del pretérito.',
-        ask:'¿Cuál es la forma de subjuntivo pasado para "yo"?',
+        ask:'¿Cuál es la forma de imperfecto del subjuntivo para "yo"?',
         stepLabels:['1 · Infinitivo','2 · "Ellos" del pretérito','3 · Quita el -ron','4 · Añade -ra'],
         rounds:[
           {chain:['hablar','hablaron','habla-','hablara'], options:['hablara','hablaría','hablaba'],
@@ -9677,7 +9677,7 @@ const LESSONS = [
           {chain:['tener','tuvieron','tuvie-','tuviera'], options:['tuviera','tendría','tenía'],
            note:'¡La magia de la regla! "Tener" es irregular en pretérito (tuvieron) y esa irregularidad pasa entera: tuviera. No hay nada nuevo que memorizar.'},
           {chain:['ser','fueron','fue-','fuera'], options:['fuera','sería','era'],
-           note:'"Ser" e "ir" comparten el mismo pretérito (fueron), así que también comparten el subjuntivo pasado: fuera sirve para los dos.'},
+           note:'"Ser" e "ir" comparten el mismo pretérito (fueron), así que también comparten el imperfecto del subjuntivo: fuera sirve para los dos.'},
           {chain:['decir','dijeron','dije-','dijera'], options:['dijera','diría','decía'],
            note:'"Dijeron" (con J) → dijera. Los verbos con J en pretérito no llevan la I: dijeran, no "dijieran".'},
           {chain:['poder','pudieron','pudie-','pudiera'], options:['pudiera','podría','podía'],
@@ -9694,11 +9694,11 @@ const LESSONS = [
         sub:'La regla de concordancia: el tiempo del disparador manda. Si el primer verbo está en presente, el subjuntivo va en presente; si está en pasado, el subjuntivo va en pasado. Lee solo el primer verbo y decide.',
         choices:[
           {key:'pres', ic:'🔤', label:'Subjuntivo presente', hint:'el disparador está en presente: quiero, espero, dudo…'},
-          {key:'pas', ic:'🕰️', label:'Subjuntivo pasado', hint:'el disparador está en pasado: quería, esperaba, dudé…'}
+          {key:'pas', ic:'🕰️', label:'Imperfecto del subjuntivo', hint:'el disparador está en pasado: quería, esperaba, dudé…'}
         ],
         rounds:[
           {sentence:'Quiero que me ______ la verdad.', answer:'pres', note:'"Quiero" está en presente → digas (presente de subjuntivo).'},
-          {sentence:'Quería que me ______ la verdad.', answer:'pas', note:'"Quería" está en pasado → dijeras (subjuntivo pasado). Es la misma frase movida al pasado.'},
+          {sentence:'Quería que me ______ la verdad.', answer:'pas', note:'"Quería" está en pasado → dijeras (imperfecto del subjuntivo). Es la misma frase movida al pasado.'},
           {sentence:'Espero que ______ buen tiempo.', answer:'pres', note:'"Espero" en presente → haga.'},
           {sentence:'Esperaba que ______ buen tiempo.', answer:'pas', note:'"Esperaba" en pasado → hiciera.'},
           {sentence:'Dudo que ellos ______ venir.', answer:'pres', note:'"Dudo" en presente → puedan.'},
@@ -9710,7 +9710,7 @@ const LESSONS = [
         ]
       },
       { type:'phrases', num:'05', title:'Frases modelo',
-        sub:'La terminación del subjuntivo pasado va resaltada. Fíjate en que el primer verbo siempre está en pasado.',
+        sub:'La terminación del imperfecto del subjuntivo va resaltada. Fíjate en que el primer verbo siempre está en pasado.',
         items:[
           {t:'Quería que tú vinie{ras} conmigo.', tr:'I wanted you to come with me.'},
           {t:'Esperaba que ellos llega{ran} a tiempo.', tr:'I was hoping they would arrive on time.'},
@@ -9722,7 +9722,7 @@ const LESSONS = [
           {t:'Nos pidieron que llegá{ramos} temprano.', tr:'They asked us to arrive early.'}
         ]
       },
-      { type:'qapairs', num:'06', title:'¿Para qué sirve el subjuntivo pasado?',
+      { type:'qapairs', num:'06', title:'¿Para qué sirve el imperfecto del subjuntivo?',
         sub:'Une cada ejemplo con su uso. Además de la concordancia de tiempos, este tiempo tiene dos trabajos muy útiles por su cuenta.',
         pairs:[
           {ic:'🔗', q:'Quería que vinieras a mi fiesta.', a:'CONCORDANCIA — el disparador está en pasado, así que el subjuntivo también.'},
@@ -9731,11 +9731,11 @@ const LESSONS = [
           {ic:'🙋', q:'Me pidieron que llegara temprano.', a:'PETICIÓN REPORTADA — alguien pidió algo en el pasado.'},
           {ic:'💭', q:'Si tuviera dinero, viajaría.', a:'CONDICIÓN IRREAL — la mitad del "si" en una hipótesis.'},
           {ic:'😔', q:'No creía que fuera tan difícil.', a:'DUDA EN PASADO — negación de certeza, movida al pasado.'},
-          {ic:'🎭', q:'Actuaba como si fuera el jefe.', a:'COMO SI — siempre lleva subjuntivo pasado, sin excepción.'}
+          {ic:'🎭', q:'Actuaba como si fuera el jefe.', a:'COMO SI — siempre lleva imperfecto del subjuntivo, sin excepción.'}
         ]
       },
       { type:'flashq', num:'07', title:'Cuando era niño, mis papás querían que…',
-        sub:'Recuerdos de la infancia: disparador en <b>pasado</b> + <b>subjuntivo pasado</b>. <b>Mis papás querían que yo comiera verduras.</b> <b>No permitían que…</b> <b>Me pedían que…</b>',
+        sub:'Recuerdos de la infancia: disparador en <b>pasado</b> + <b>imperfecto del subjuntivo</b>. <b>Mis papás querían que yo comiera verduras.</b> <b>No permitían que…</b> <b>Me pedían que…</b>',
         legend:'Tu alumno dice un número · tú tocas la tarjeta · él responde en voz alta.',
         items:[
           { ic:'🧸', q:'Tu cuarto: Los juguetes, la cama, el desorden… ¿Qué querían tus papás?', follow:'Mis papás querían que… · Me pedían que… · No permitían que… · Prohibían que…' },
@@ -9749,7 +9749,7 @@ const LESSONS = [
         ]
       },
       { type:'flashq', num:'08', title:'El chisme',
-        sub:'Reportar una orden en pasado: <b>«Ven»</b> → <b>Me dijo que viniera</b>. El imperativo se vuelve subjuntivo pasado.',
+        sub:'Reportar una orden en pasado: <b>«Ven»</b> → <b>Me dijo que viniera</b>. El imperativo se vuelve imperfecto del subjuntivo.',
         legend:'Tu alumno dice un número · tú tocas la tarjeta · él responde en voz alta.',
         items:[
           { ic:'🎉', q:'Ana: «¡Ven a mi fiesta!» → Ana me dijo que ___ (venir) a su fiesta.', follow:'→ Ana me dijo que <b>viniera</b> a su fiesta.' },
@@ -9765,7 +9765,7 @@ const LESSONS = [
         ]
       },
       { type:'flashq', num:'09', title:'Como si…',
-        sub:'<b>Como si</b> siempre lleva subjuntivo pasado: <b>Habla como si fuera el jefe.</b> Tu alumno completa y luego inventa otra.',
+        sub:'<b>Como si</b> siempre lleva imperfecto del subjuntivo: <b>Habla como si fuera el jefe.</b> Tu alumno completa y luego inventa otra.',
         legend:'Tu alumno dice un número · tú tocas la tarjeta · él responde en voz alta.',
         items:[
           { ic:'🕶️', q:'Camina por la oficina como si ___ (ser) una estrella de cine.', follow:'→ Camina por la oficina como si <b>fuera</b> una estrella de cine.' },
@@ -9781,21 +9781,21 @@ const LESSONS = [
         ]
       },
       { type:'flashq', num:'10', title:'Ojalá… (deseos imposibles)',
-        sub:'<b>Ojalá</b> + subjuntivo pasado = deseo difícil o imposible ahora: <b>Ojalá tuviera vacaciones.</b>',
+        sub:'<b>Ojalá</b> + imperfecto del subjuntivo = deseo difícil o imposible ahora: <b>Ojalá tuviera vacaciones.</b>',
         legend:'Tu alumno dice un número · tú tocas la tarjeta · él responde en voz alta.',
         items:[
-          { ic:'🌧️', q:'Está lloviendo. Querías ir a la playa hoy. ¿Qué deseas?', follow:'Ojalá… + subjuntivo pasado' },
-          { ic:'📱', q:'Tu celular es muy viejo. Se apaga cada cinco minutos. ¿Qué deseas?', follow:'Ojalá… + subjuntivo pasado' },
-          { ic:'🏢', q:'Estás en la oficina. Y quieres estar de vacaciones. ¿Qué deseas?', follow:'Ojalá… + subjuntivo pasado' },
-          { ic:'🎟️', q:'No tienes dinero. El concierto de tu cantante favorito es mañana. ¿Qué deseas?', follow:'Ojalá… + subjuntivo pasado' },
-          { ic:'🇲🇽', q:'Vives lejos de México. Extrañas los tacos y a tu familia. ¿Qué deseas?', follow:'Ojalá… + subjuntivo pasado' },
-          { ic:'🐶', q:'No puedes tener perro. Tu departamento no acepta mascotas. ¿Qué deseas?', follow:'Ojalá… + subjuntivo pasado' },
-          { ic:'🀄', q:'No hablas chino. Vas a viajar a China el mes que viene. ¿Qué deseas?', follow:'Ojalá… + subjuntivo pasado' },
-          { ic:'⏳', q:'Se acabó el fin de semana. Mañana es lunes otra vez. ¿Qué deseas?', follow:'Ojalá… + subjuntivo pasado' }
+          { ic:'🌧️', q:'Está lloviendo. Querías ir a la playa hoy. ¿Qué deseas?', follow:'Ojalá… + imperfecto del subjuntivo' },
+          { ic:'📱', q:'Tu celular es muy viejo. Se apaga cada cinco minutos. ¿Qué deseas?', follow:'Ojalá… + imperfecto del subjuntivo' },
+          { ic:'🏢', q:'Estás en la oficina. Y quieres estar de vacaciones. ¿Qué deseas?', follow:'Ojalá… + imperfecto del subjuntivo' },
+          { ic:'🎟️', q:'No tienes dinero. El concierto de tu cantante favorito es mañana. ¿Qué deseas?', follow:'Ojalá… + imperfecto del subjuntivo' },
+          { ic:'🇲🇽', q:'Vives lejos de México. Extrañas los tacos y a tu familia. ¿Qué deseas?', follow:'Ojalá… + imperfecto del subjuntivo' },
+          { ic:'🐶', q:'No puedes tener perro. Tu departamento no acepta mascotas. ¿Qué deseas?', follow:'Ojalá… + imperfecto del subjuntivo' },
+          { ic:'🀄', q:'No hablas chino. Vas a viajar a China el mes que viene. ¿Qué deseas?', follow:'Ojalá… + imperfecto del subjuntivo' },
+          { ic:'⏳', q:'Se acabó el fin de semana. Mañana es lunes otra vez. ¿Qué deseas?', follow:'Ojalá… + imperfecto del subjuntivo' }
         ]
       },
       { type:'flashq', num:'11', title:'Me sorprendió que…',
-        sub:'Emoción en pasado + subjuntivo pasado: <b>Me sorprendió que…</b>, <b>Me dio tristeza que…</b>, <b>Me encantó que…</b>',
+        sub:'Emoción en pasado + imperfecto del subjuntivo: <b>Me sorprendió que…</b>, <b>Me dio tristeza que…</b>, <b>Me encantó que…</b>',
         legend:'Tu alumno dice un número · tú tocas la tarjeta · él responde en voz alta.',
         items:[
           { ic:'🏆', q:'Noticia: «México ganó el Mundial de futbol».', follow:'Ej.: Me sorprendió que México <b>ganara</b> el Mundial.' },
@@ -9811,7 +9811,7 @@ const LESSONS = [
         ]
       },
       { type:'flashq', num:'12', title:'Buscábamos a alguien que…',
-        sub:'Algo que no sabías si existía (o que no existía) en el pasado → subjuntivo pasado: <b>No había nadie que supiera nadar.</b>',
+        sub:'Algo que no sabías si existía (o que no existía) en el pasado → imperfecto del subjuntivo: <b>No había nadie que supiera nadar.</b>',
         legend:'Tu alumno dice un número · tú tocas la tarjeta · él responde en voz alta.',
         items:[
           { ic:'🏨', q:'Necesitábamos un hotel que ___ (tener) alberca.', follow:'→ Necesitábamos un hotel que <b>tuviera</b> alberca. · ¿Y tú qué buscabas?' },
@@ -9827,7 +9827,7 @@ const LESSONS = [
         ]
       },
       { type:'flashq', num:'13', title:'La máquina del tiempo',
-        sub:'Si + subjuntivo pasado + condicional: <b>Si viviera en Roma, sería gladiador.</b>',
+        sub:'Si + imperfecto del subjuntivo + condicional: <b>Si viviera en Roma, sería gladiador.</b>',
         legend:'Tu alumno dice un número · tú tocas la tarjeta · él responde en voz alta.',
         items:[
           { ic:'🏛️', q:'La antigua Roma: Gladiadores, emperadores, el Coliseo… ¿Qué harías si vivieras ahí?', follow:'Si viviera en… · Si fuera… · Si tuviera… + condicional' },
@@ -9846,7 +9846,7 @@ const LESSONS = [
         wheel:{"triggers": [{"ic": "🙏", "t": "Quiero que", "no": ["yo"], "past": false}, {"ic": "🙏", "t": "Quería que", "no": ["yo"], "past": true}, {"ic": "🤞", "t": "Espero que", "no": ["yo"], "past": false}, {"ic": "🤞", "t": "Esperaba que", "no": ["yo"], "past": true}, {"ic": "🤔", "t": "Dudo que", "no": ["yo"], "past": false}, {"ic": "🤔", "t": "Dudaba que", "no": ["yo"], "past": true}, {"ic": "❗", "t": "Es importante que", "no": [], "past": false}, {"ic": "❗", "t": "Era importante que", "no": [], "past": true}, {"ic": "👩", "t": "Mi mamá me pide que", "no": ["tú", "él", "ella", "nosotros", "ustedes", "ellos"], "past": false}, {"ic": "👩", "t": "Mi mamá me pidió que", "no": ["tú", "él", "ella", "nosotros", "ustedes", "ellos"], "past": true}, {"ic": "😊", "t": "Me alegra que", "no": ["yo"], "past": false}, {"ic": "😊", "t": "Me alegró que", "no": ["yo"], "past": true}], "persons": [{"p": "yo", "i": 0}, {"p": "tú", "i": 1}, {"p": "él", "i": 2}, {"p": "ella", "i": 2}, {"p": "nosotros", "i": 3}, {"p": "ustedes", "i": 4}, {"p": "ellos", "i": 5}], "verbs": [{"inf": "ser", "ic": "🧍", "forms": ["sea", "seas", "sea", "seamos", "sean", "sean"], "past": ["fuera", "fueras", "fuera", "fuéramos", "fueran", "fueran"], "pastAlt": ["fuese", "fueses", "fuese", "fuésemos", "fuesen", "fuesen"]}, {"inf": "ir", "ic": "🚶", "forms": ["vaya", "vayas", "vaya", "vayamos", "vayan", "vayan"], "past": ["fuera", "fueras", "fuera", "fuéramos", "fueran", "fueran"], "pastAlt": ["fuese", "fueses", "fuese", "fuésemos", "fuesen", "fuesen"]}, {"inf": "estar", "ic": "📍", "forms": ["esté", "estés", "esté", "estemos", "estén", "estén"], "past": ["estuviera", "estuvieras", "estuviera", "estuviéramos", "estuvieran", "estuvieran"], "pastAlt": ["estuviese", "estuvieses", "estuviese", "estuviésemos", "estuviesen", "estuviesen"]}, {"inf": "saber", "ic": "🧠", "forms": ["sepa", "sepas", "sepa", "sepamos", "sepan", "sepan"], "past": ["supiera", "supieras", "supiera", "supiéramos", "supieran", "supieran"], "pastAlt": ["supiese", "supieses", "supiese", "supiésemos", "supiesen", "supiesen"]}, {"inf": "dar", "ic": "🎁", "forms": ["dé", "des", "dé", "demos", "den", "den"], "past": ["diera", "dieras", "diera", "diéramos", "dieran", "dieran"], "pastAlt": ["diese", "dieses", "diese", "diésemos", "diesen", "diesen"]}, {"inf": "tener", "ic": "🤲", "forms": ["tenga", "tengas", "tenga", "tengamos", "tengan", "tengan"], "past": ["tuviera", "tuvieras", "tuviera", "tuviéramos", "tuvieran", "tuvieran"], "pastAlt": ["tuviese", "tuvieses", "tuviese", "tuviésemos", "tuviesen", "tuviesen"]}, {"inf": "hacer", "ic": "🛠️", "forms": ["haga", "hagas", "haga", "hagamos", "hagan", "hagan"], "past": ["hiciera", "hicieras", "hiciera", "hiciéramos", "hicieran", "hicieran"], "pastAlt": ["hiciese", "hicieses", "hiciese", "hiciésemos", "hiciesen", "hiciesen"]}, {"inf": "decir", "ic": "💬", "forms": ["diga", "digas", "diga", "digamos", "digan", "digan"], "past": ["dijera", "dijeras", "dijera", "dijéramos", "dijeran", "dijeran"], "pastAlt": ["dijese", "dijeses", "dijese", "dijésemos", "dijesen", "dijesen"]}, {"inf": "venir", "ic": "👋", "forms": ["venga", "vengas", "venga", "vengamos", "vengan", "vengan"], "past": ["viniera", "vinieras", "viniera", "viniéramos", "vinieran", "vinieran"], "pastAlt": ["viniese", "vinieses", "viniese", "viniésemos", "viniesen", "viniesen"]}, {"inf": "poner", "ic": "📦", "forms": ["ponga", "pongas", "ponga", "pongamos", "pongan", "pongan"], "past": ["pusiera", "pusieras", "pusiera", "pusiéramos", "pusieran", "pusieran"], "pastAlt": ["pusiese", "pusieses", "pusiese", "pusiésemos", "pusiesen", "pusiesen"]}, {"inf": "salir", "ic": "🚪", "forms": ["salga", "salgas", "salga", "salgamos", "salgan", "salgan"], "past": ["saliera", "salieras", "saliera", "saliéramos", "salieran", "salieran"], "pastAlt": ["saliese", "salieses", "saliese", "saliésemos", "saliesen", "saliesen"]}, {"inf": "poder", "ic": "💪", "forms": ["pueda", "puedas", "pueda", "podamos", "puedan", "puedan"], "past": ["pudiera", "pudieras", "pudiera", "pudiéramos", "pudieran", "pudieran"], "pastAlt": ["pudiese", "pudieses", "pudiese", "pudiésemos", "pudiesen", "pudiesen"]}, {"inf": "querer", "ic": "❤️", "forms": ["quiera", "quieras", "quiera", "queramos", "quieran", "quieran"], "past": ["quisiera", "quisieras", "quisiera", "quisiéramos", "quisieran", "quisieran"], "pastAlt": ["quisiese", "quisieses", "quisiese", "quisiésemos", "quisiesen", "quisiesen"]}, {"inf": "hablar", "ic": "🗣️", "forms": ["hable", "hables", "hable", "hablemos", "hablen", "hablen"], "past": ["hablara", "hablaras", "hablara", "habláramos", "hablaran", "hablaran"], "pastAlt": ["hablase", "hablases", "hablase", "hablásemos", "hablasen", "hablasen"]}, {"inf": "comer", "ic": "🍽️", "forms": ["coma", "comas", "coma", "comamos", "coman", "coman"], "past": ["comiera", "comieras", "comiera", "comiéramos", "comieran", "comieran"], "pastAlt": ["comiese", "comieses", "comiese", "comiésemos", "comiesen", "comiesen"]}, {"inf": "vivir", "ic": "🏠", "forms": ["viva", "vivas", "viva", "vivamos", "vivan", "vivan"], "past": ["viviera", "vivieras", "viviera", "viviéramos", "vivieran", "vivieran"], "pastAlt": ["viviese", "vivieses", "viviese", "viviésemos", "viviesen", "viviesen"]}, {"inf": "trabajar", "ic": "💼", "forms": ["trabaje", "trabajes", "trabaje", "trabajemos", "trabajen", "trabajen"], "past": ["trabajara", "trabajaras", "trabajara", "trabajáramos", "trabajaran", "trabajaran"], "pastAlt": ["trabajase", "trabajases", "trabajase", "trabajásemos", "trabajasen", "trabajasen"]}, {"inf": "estudiar", "ic": "📚", "forms": ["estudie", "estudies", "estudie", "estudiemos", "estudien", "estudien"], "past": ["estudiara", "estudiaras", "estudiara", "estudiáramos", "estudiaran", "estudiaran"], "pastAlt": ["estudiase", "estudiases", "estudiase", "estudiásemos", "estudiasen", "estudiasen"]}]}
       },
       { type:'practicechoice', num:'15', title:'Practica',
-        sub:'Elige la forma correcta del subjuntivo pasado. Cuidado con las trampas: varias opciones son condicional o imperfecto de indicativo.',
+        sub:'Elige la forma correcta del imperfecto del subjuntivo. Cuidado con las trampas: varias opciones son condicional o imperfecto de indicativo.',
         quiz:[
           {before:'Quería que tú', verb:'venir', after:'a mi fiesta.', tense:'acc', person:'tú', options:['vinieras','vendrías','venías'], answer:'vinieras'},
           {before:'Esperaba que ellos', verb:'llegar', after:'a tiempo.', tense:'acc', person:'ellos', options:['llegaran','llegarían','llegaban'], answer:'llegaran'},
@@ -9882,7 +9882,7 @@ const LESSONS = [
             ] },
           { icon:'⚠️', title:'No confundir', label:'TRAMPAS', color:'#f472b6',
             items:[
-              {ic:'🕰️',es:'hablara',en:'subjuntivo pasado'},
+              {ic:'🕰️',es:'hablara',en:'imperfecto del subjuntivo'},
               {ic:'🎭',es:'hablaría',en:'condicional (would speak)'},
               {ic:'📅',es:'hablaba',en:'imperfecto (used to speak)'}
             ] }
@@ -9891,26 +9891,26 @@ const LESSONS = [
     ]
   },
   {
-    id:'condicional-subjuntivo-pasado', icon:'🔀', name:'Condicional + subjuntivo pasado', cat:'subjuntivo',
-    level:'B2', mins:50, status:'ready', tags:['si','condicional','subjuntivo pasado','hipótesis'],
-    desc:'Las oraciones con "si": si + subjuntivo pasado, condicional. La estructura para hablar de lo que no es real.',
+    id:'condicional-subjuntivo-pasado', icon:'🔀', name:'Condicional + imperfecto del subjuntivo', cat:'subjuntivo',
+    level:'B2', mins:50, status:'ready', tags:['si','condicional','imperfecto del subjuntivo','hipótesis'],
+    desc:'Las oraciones con "si": si + imperfecto del subjuntivo, condicional. La estructura para hablar de lo que no es real.',
     hero:{
       eyebrow:'Español · B2 · Modo subjuntivo',
       titleHTML:'Oraciones con <em>si</em>: lo que no es real',
-      lead:'Ya tienes las dos piezas: el <b style="color:#a78bfa">subjuntivo pasado</b> y el <b style="color:var(--past)">condicional</b>. Ahora se unen en la estructura más útil del nivel B2: <i>Si <b>tuviera</b> dinero, <b>viajaría</b>.</i> Sirve para hablar de situaciones imaginarias, dar consejos y soñar despierto.',
-      pills:['🔀 Si + subjuntivo pasado, condicional','🚫 Nunca "si tendría"','💭 Hipótesis irreales','🔁 Las mitades se pueden invertir']
+      lead:'Ya tienes las dos piezas: el <b style="color:#a78bfa">imperfecto del subjuntivo</b> y el <b style="color:var(--past)">condicional</b>. Ahora se unen en la estructura más útil del nivel B2: <i>Si <b>tuviera</b> dinero, <b>viajaría</b>.</i> Sirve para hablar de situaciones imaginarias, dar consejos y soñar despierto.',
+      pills:['🔀 Si + imperfecto del subjuntivo, condicional','🚫 Nunca "si tendría"','💭 Hipótesis irreales','🔁 Las mitades se pueden invertir']
     },
     blocks:[
       { type:'conj', num:'01', title:'La estructura: dos mitades, dos tiempos',
         sub:'Una oración con "si" tiene dos mitades y cada una tiene su tiempo fijo. La mitad del "si" nunca lleva condicional — ese es el error número uno de los estudiantes.',
-        tip:{label:'🚫 La regla que nunca se rompe', html:'Después de <b>"si"</b> NUNCA va el condicional. Va el <b>subjuntivo pasado</b>.<br><br>✅ <i>Si <b>tuviera</b> dinero, <b>viajaría</b>.</i><br>❌ <i>Si <b>tendría</b> dinero, viajaría.</i><br><br>Truco para recordarlo: la terminación <b>-ía</b> solo aparece en la mitad que <b>no</b> lleva "si". Las dos mitades se pueden invertir sin cambiar nada: <i><b>Viajaría</b> si <b>tuviera</b> dinero.</i>'},
+        tip:{label:'🚫 La regla que nunca se rompe', html:'Después de <b>"si"</b> NUNCA va el condicional. Va el <b>imperfecto del subjuntivo</b>.<br><br>✅ <i>Si <b>tuviera</b> dinero, <b>viajaría</b>.</i><br>❌ <i>Si <b>tendría</b> dinero, viajaría.</i><br><br>Truco para recordarlo: la terminación <b>-ía</b> solo aparece en la mitad que <b>no</b> lleva "si". Las dos mitades se pueden invertir sin cambiar nada: <i><b>Viajaría</b> si <b>tuviera</b> dinero.</i>'},
         tables:[
           { title:'Las dos mitades', tag:'ESTRUCTURA', color:'acc', hint:'Cada mitad tiene su tiempo obligatorio:',
             head:['Mitad','Tiempo','Ejemplo'],
-            rows:[['si + condición','subjuntivo pasado','Si yo tuvie{ra} dinero…'],
+            rows:[['si + condición','imperfecto del subjuntivo','Si yo tuvie{ra} dinero…'],
                   ['resultado','condicional','…viajar{ía} por el mundo.'],
                   ['(invertido)','condicional + si','Viajar{ía} si tuvie{ra} dinero.'],
-                  ['si + condición','subjuntivo pasado','Si tú estudia{ras} más…'],
+                  ['si + condición','imperfecto del subjuntivo','Si tú estudia{ras} más…'],
                   ['resultado','condicional','…aprobar{ías} el examen.'],
                   ['(invertido)','condicional + si','Aprobar{ías} si estudia{ras} más.']] }
         ],
@@ -9920,7 +9920,7 @@ const LESSONS = [
       { type:'conjmatch', num:'02', title:'Empareja la conjugación',
         sub:'Elige un verbo y empareja las seis personas con su forma.',
         groups:[
-          { label:'Si… (subjuntivo pasado)', verbs:[
+          { label:'Si… (imperfecto del subjuntivo)', verbs:[
             {inf:'tener', en:'to have · si…', ic:'🤲', forms:['tuviera','tuvieras','tuviera','tuviéramos','tuvieran','tuvieran']},
             {inf:'ser', en:'to be · si…', ic:'🧍', forms:['fuera','fueras','fuera','fuéramos','fueran','fueran']},
             {inf:'poder', en:'can · si…', ic:'💪', forms:['pudiera','pudieras','pudiera','pudiéramos','pudieran','pudieran']},
@@ -9939,7 +9939,7 @@ const LESSONS = [
         ]
       },
       { type:'sibuilder', num:'03', title:'Construye la oración con "si"',
-        sub:'Cada oración tiene dos mitades. Elige la forma correcta de cada una: la mitad del "si" va en subjuntivo pasado, la del resultado en condicional. Ojo con las trampas — siempre hay una opción con la forma equivocada.',
+        sub:'Cada oración tiene dos mitades. Elige la forma correcta de cada una: la mitad del "si" va en imperfecto del subjuntivo, la del resultado en condicional. Ojo con las trampas — siempre hay una opción con la forma equivocada.',
         rounds:[
           {ifText:'Si yo ___ dinero,', ifVerb:'tener', ifOptions:['tuviera','tendría','tengo'], ifAnswer:'tuviera',
            thenText:'___ por todo el mundo.', thenVerb:'viajar', thenOptions:['viajaría','viajara','viajo'], thenAnswer:'viajaría',
@@ -9976,20 +9976,20 @@ const LESSONS = [
         ]
       },
       { type:'dragclassify', num:'04', title:'¿Posible o imposible?',
-        sub:'No todas las oraciones con "si" llevan subjuntivo. Si la condición es realista, se usa presente + futuro. Si es imaginaria o improbable, se usa subjuntivo pasado + condicional. Clasifica cada una.',
+        sub:'No todas las oraciones con "si" llevan subjuntivo. Si la condición es realista, se usa presente + futuro. Si es imaginaria o improbable, se usa imperfecto del subjuntivo + condicional. Clasifica cada una.',
         choices:[
           {key:'real', ic:'✅', label:'Posible (real)', hint:'si + presente, futuro: puede pasar de verdad'},
-          {key:'irreal', ic:'💭', label:'Imaginario (irreal)', hint:'si + subjuntivo pasado, condicional'}
+          {key:'irreal', ic:'💭', label:'Imaginario (irreal)', hint:'si + imperfecto del subjuntivo, condicional'}
         ],
         rounds:[
           {sentence:'Si tengo tiempo, iré al cine.', answer:'real', note:'Es posible que tenga tiempo → presente + futuro. Nada de subjuntivo.'},
-          {sentence:'Si tuviera tiempo, iría al cine.', answer:'irreal', note:'Da a entender que NO tengo tiempo → subjuntivo pasado + condicional.'},
+          {sentence:'Si tuviera tiempo, iría al cine.', answer:'irreal', note:'Da a entender que NO tengo tiempo → imperfecto del subjuntivo + condicional.'},
           {sentence:'Si llueve mañana, nos quedamos en casa.', answer:'real', note:'Llover mañana es perfectamente posible → presente.'},
-          {sentence:'Si lloviera en el desierto, todo florecería.', answer:'irreal', note:'Muy improbable → subjuntivo pasado + condicional.'},
+          {sentence:'Si lloviera en el desierto, todo florecería.', answer:'irreal', note:'Muy improbable → imperfecto del subjuntivo + condicional.'},
           {sentence:'Si estudias, apruebas.', answer:'real', note:'Una verdad general: presente + presente. También es "real".'},
           {sentence:'Si yo fuera presidente, cambiaría muchas cosas.', answer:'irreal', note:'No soy presidente → hipótesis pura.'},
           {sentence:'Si me llamas, te contesto.', answer:'real', note:'Perfectamente posible → presente.'},
-          {sentence:'Si pudiera volar, no usaría el coche.', answer:'irreal', note:'Imposible físicamente → subjuntivo pasado + condicional.'},
+          {sentence:'Si pudiera volar, no usaría el coche.', answer:'irreal', note:'Imposible físicamente → imperfecto del subjuntivo + condicional.'},
           {sentence:'Si hace sol el sábado, vamos a la playa.', answer:'real', note:'Es una condición realista sobre el futuro cercano.'},
           {sentence:'Si supiera hablar chino, trabajaría en Shanghái.', answer:'irreal', note:'No sé chino → irreal.'}
         ]
@@ -10020,7 +10020,7 @@ const LESSONS = [
         ]
       },
       { type:'practicechoice', num:'07', title:'Practica',
-        sub:'Elige la forma correcta. Recuerda: si + subjuntivo pasado; resultado + condicional. Nunca al revés.',
+        sub:'Elige la forma correcta. Recuerda: si + imperfecto del subjuntivo; resultado + condicional. Nunca al revés.',
         quiz:[
           {before:'Si yo', verb:'tener', after:'más dinero, viajaría más.', tense:'acc', person:'yo', options:['tuviera','tendría','tengo'], answer:'tuviera'},
           {before:'Si tú estudiaras más,', verb:'aprobar', after:'el examen.', tense:'acc', person:'tú', options:['aprobarías','aprobaras','apruebas'], answer:'aprobarías'},
@@ -10040,7 +10040,7 @@ const LESSONS = [
         categories:[
           { icon:'🔀', title:'La estructura', label:'FÓRMULA', color:'#a78bfa',
             items:[
-              {ic:'💭',es:'si + subjuntivo pasado',en:'if + past subjunctive'},
+              {ic:'💭',es:'si + imperfecto del subjuntivo',en:'if + past subjunctive'},
               {ic:'🎭',es:'condicional',en:'would + verb'},
               {ic:'🔁',es:'se pueden invertir',en:'either half can go first'},
               {ic:'🚫',es:'nunca "si tendría"',en:'never "si" + conditional'}
@@ -10062,13 +10062,13 @@ const LESSONS = [
     ]
   },
   {
-    id:'dos-conjugaciones-subjuntivo-pasado', icon:'👯', name:'Las dos conjugaciones del subjuntivo pasado', cat:'subjuntivo',
-    level:'B2', mins:35, status:'ready', tags:['subjuntivo pasado','-ra','-se','registro'],
-    desc:'El subjuntivo pasado tiene dos formas totalmente válidas: -ra y -se. Cuándo son intercambiables y cuándo no.',
+    id:'dos-conjugaciones-subjuntivo-pasado', icon:'👯', name:'Las dos conjugaciones del imperfecto del subjuntivo', cat:'subjuntivo',
+    level:'B2', mins:35, status:'ready', tags:['imperfecto del subjuntivo','-ra','-se','registro'],
+    desc:'El imperfecto del subjuntivo tiene dos formas totalmente válidas: -ra y -se. Cuándo son intercambiables y cuándo no.',
     hero:{
       eyebrow:'Español · B2 · Modo subjuntivo',
       titleHTML:'<em>-ra</em> y <em>-se</em>: dos formas, un solo tiempo',
-      lead:'El subjuntivo pasado es el único tiempo del español con <b>dos conjugaciones completas</b>: <i>hablara</i> y <i>hablase</i>. Significan exactamente lo mismo y las dos son correctas. La de <b style="color:#a78bfa">-ra</b> domina en América y en el habla diaria; la de <b>-se</b> suena más formal y literaria, y es común en España.',
+      lead:'El imperfecto del subjuntivo es el único tiempo del español con <b>dos conjugaciones completas</b>: <i>hablara</i> y <i>hablase</i>. Significan exactamente lo mismo y las dos son correctas. La de <b style="color:#a78bfa">-ra</b> domina en América y en el habla diaria; la de <b>-se</b> suena más formal y literaria, y es común en España.',
       pills:['👯 hablara = hablase','🌎 -ra domina en América','📖 -se es más literaria','⚠️ Dos casos donde solo vale -ra']
     },
     blocks:[
@@ -10202,11 +10202,11 @@ const LESSONS = [
   },
   {
     id:'subjuntivo-pasado-imperfecto', icon:'📖', name:'Subjuntivo del pasado imperfecto', cat:'subjuntivo',
-    level:'B2', mins:50, status:'ready', tags:['imperfecto de subjuntivo','contexto','lectura','usos'],
-    desc:'Práctica profunda del imperfecto de subjuntivo en contexto real: lectura, usos avanzados y contraste con el indicativo.',
+    level:'B2', mins:50, status:'ready', tags:['imperfecto del subjuntivo','contexto','lectura','usos'],
+    desc:'Práctica profunda del imperfecto del subjuntivo en contexto real: lectura, usos avanzados y contraste con el indicativo.',
     hero:{
       eyebrow:'Español · B2 · Modo subjuntivo',
-      titleHTML:'El <em>imperfecto de subjuntivo</em> en contexto',
+      titleHTML:'El <em>imperfecto del subjuntivo</em> en contexto',
       lead:'Ya sabes formarlo (<i>hablaron → hablara</i>). Esta lección es la <b style="color:#a78bfa">práctica de verdad</b>: reconocerlo dentro de un texto, distinguirlo del indicativo cuando se parecen, y dominar los cuatro contextos donde aparece sin que haya un "que" evidente delante.',
       pills:['📖 Búscalo en un texto','🎭 como si + subjuntivo','🔍 Antecedente desconocido','⏳ para que · antes de que']
     },
@@ -10215,7 +10215,7 @@ const LESSONS = [
         sub:'Un recordatorio de treinta segundos antes de entrar en el uso: sale de la forma "ellos" del pretérito, sin excepciones.',
         tip:{label:'⚡ Repaso exprés', html:'<i>ellos habla<b>ron</b> → habla<b>ra</b></i> · <i>ellos tuvie<b>ron</b> → tuvie<b>ra</b></i> · <i>ellos fue<b>ron</b> → fue<b>ra</b></i>.<br><br>Si dudas de una forma, conjuga primero el pretérito de "ellos" y quítale el -ron. Nunca falla.'},
         tables:[
-          { title:'Imperfecto de subjuntivo', tag:'REPASO', color:'acc', hint:'Las terminaciones, una vez más:',
+          { title:'Imperfecto del subjuntivo', tag:'REPASO', color:'acc', hint:'Las terminaciones, una vez más:',
             head:['Persona','hablar','poder','ir/ser'],
             rows:[['yo','habla{ra}','pudie{ra}','fue{ra}'],['tú','habla{ras}','pudie{ras}','fue{ras}'],['él / ella','habla{ra}','pudie{ra}','fue{ra}'],
                   ['nosotros','hablá{ramos}','pudié{ramos}','fué{ramos}'],['ustedes','habla{ran}','pudie{ran}','fue{ran}'],['ellos / ellas','habla{ran}','pudie{ran}','fue{ran}']] }
@@ -10239,7 +10239,7 @@ const LESSONS = [
         ]
       },
       { type:'findverbs', num:'03', title:'El viaje que nunca hice',
-        sub:'Lee el texto en voz alta con la clase. Pide que identifiquen los verbos en imperfecto de subjuntivo — al hacer clic, se resaltan. Hay ocho. Ojo: el texto también tiene condicionales e imperfectos de indicativo que se parecen mucho.',
+        sub:'Lee el texto en voz alta con la clase. Pide que identifiquen los verbos en imperfecto del subjuntivo — al hacer clic, se resaltan. Hay ocho. Ojo: el texto también tiene condicionales e imperfectos de indicativo que se parecen mucho.',
         title2:'El viaje que nunca hice',
         title2Icon:'✈️',
         totalVerbs:8,
@@ -10269,17 +10269,17 @@ const LESSONS = [
            note:'Correcto: "querían" es pasado, así que el subjuntivo también se va al pasado.'},
           {s:'"Soñaba" y "trabajaba" son imperfectos de subjuntivo.', v:false,
            note:'No: son imperfectos de INDICATIVO. No hay disparador delante y describen hechos reales del pasado.'},
-          {s:'"Como si" siempre va seguido de subjuntivo pasado.', v:true,
-           note:'Correcto: "como si" nunca lleva indicativo. Siempre subjuntivo pasado o pluscuamperfecto.'},
+          {s:'"Como si" siempre va seguido de imperfecto del subjuntivo.', v:true,
+           note:'Correcto: "como si" nunca lleva indicativo. Siempre imperfecto del subjuntivo o pluscuamperfecto.'},
           {s:'"Compraría" es subjuntivo porque va después de "si pudiera".', v:false,
            note:'No: "compraría" es CONDICIONAL. Es la segunda mitad de la oración con "si" — la que nunca lleva subjuntivo.'}
         ]
       },
-      { type:'dragclassify', num:'04', title:'¿Indicativo o subjuntivo pasado?',
+      { type:'dragclassify', num:'04', title:'¿Indicativo o imperfecto del subjuntivo?',
         sub:'La trampa de este nivel: muchas frases se parecen y solo el contexto decide. Si el hablante da el hecho por real y conocido, va en indicativo. Si lo pone en duda, lo desea o lo busca sin saber si existe, va en subjuntivo.',
         choices:[
           {key:'ind', ic:'📅', label:'Indicativo', hint:'un hecho real y conocido del pasado'},
-          {key:'sub', ic:'🌀', label:'Subjuntivo pasado', hint:'deseo, duda, o algo no confirmado'}
+          {key:'sub', ic:'🌀', label:'Imperfecto del subjuntivo', hint:'deseo, duda, o algo no confirmado'}
         ],
         rounds:[
           {sentence:'Conocía a un chico que hablaba cinco idiomas.', answer:'ind', note:'El chico existe y lo conocía → indicativo. "Hablaba" es imperfecto de indicativo.'},
@@ -10295,9 +10295,9 @@ const LESSONS = [
         ]
       },
       { type:'qapairs', num:'05', title:'Los cuatro contextos sin "que" evidente',
-        sub:'Además de los disparadores clásicos, hay contextos que exigen subjuntivo pasado por su propia estructura. Une cada ejemplo con su regla.',
+        sub:'Además de los disparadores clásicos, hay contextos que exigen imperfecto del subjuntivo por su propia estructura. Une cada ejemplo con su regla.',
         pairs:[
-          {ic:'🎭', q:'Hablaba como si fuera el dueño.', a:'COMO SI — siempre subjuntivo pasado, sin excepción.'},
+          {ic:'🎭', q:'Hablaba como si fuera el dueño.', a:'COMO SI — siempre imperfecto del subjuntivo, sin excepción.'},
           {ic:'🔍', q:'Buscaba una casa que tuviera jardín.', a:'ANTECEDENTE DESCONOCIDO — no sabe si esa casa existe.'},
           {ic:'⏳', q:'Te llamé para que no te preocuparas.', a:'PARA QUE — finalidad: la acción todavía no había ocurrido.'},
           {ic:'🚪', q:'Salimos antes de que empezara a llover.', a:'ANTES DE QUE — siempre subjuntivo, nunca indicativo.'},
@@ -10320,7 +10320,7 @@ const LESSONS = [
         ]
       },
       { type:'practicechoice', num:'07', title:'Practica',
-        sub:'Elige la forma correcta. Aquí se mezclan indicativo, subjuntivo pasado y condicional — lee el contexto completo antes de decidir.',
+        sub:'Elige la forma correcta. Aquí se mezclan indicativo, imperfecto del subjuntivo y condicional — lee el contexto completo antes de decidir.',
         quiz:[
           {before:'Hablaba como si', verb:'ser', after:'el dueño.', tense:'acc', person:'él', options:['fuera','era','sería'], answer:'fuera'},
           {before:'Buscaba una casa que', verb:'tener', after:'jardín.', tense:'acc', person:'ella', options:['tuviera','tenía','tendría'], answer:'tuviera'},
@@ -10358,7 +10358,7 @@ const LESSONS = [
             ] },
           { icon:'⚠️', title:'No confundir', label:'TRAMPAS', color:'#f472b6',
             items:[
-              {ic:'🌀',es:'hablara',en:'subjuntivo pasado'},
+              {ic:'🌀',es:'hablara',en:'imperfecto del subjuntivo'},
               {ic:'📅',es:'hablaba',en:'imperfecto de indicativo'},
               {ic:'🎭',es:'hablaría',en:'condicional'}
             ] }
@@ -10368,7 +10368,7 @@ const LESSONS = [
   },
   {
     id:'subjuntivo-pasado-perfecto', icon:'⏮️', name:'Subjuntivo del pasado perfecto', cat:'subjuntivo',
-    level:'B2–C1', mins:50, status:'ready', tags:['pluscuamperfecto de subjuntivo','hubiera','arrepentimiento','si'],
+    level:'B2–C1', mins:50, status:'ready', tags:['pluscuamperfecto del subjuntivo','hubiera','arrepentimiento','si'],
     desc:'Hubiera + participio: el tiempo del arrepentimiento y de lo que ya no se puede cambiar.',
     hero:{
       eyebrow:'Español · B2–C1 · Modo subjuntivo',
@@ -10378,10 +10378,10 @@ const LESSONS = [
     },
     blocks:[
       { type:'conj', num:'01', title:'La fórmula: hubiera + participio',
-        sub:'Ya conoces las dos piezas: el subjuntivo pasado de "haber" y el participio. Solo hay que juntarlas. El participio, como siempre con haber, es invariable.',
-        tip:{label:'🧩 Dos piezas que ya tienes', html:'<b>Pieza 1:</b> "haber" en subjuntivo pasado. Sale de la regla de siempre: <i>ellos hubie<b>ron</b> → hubie<b>ra</b></i>.<br><b>Pieza 2:</b> el participio (habl<b>ado</b>, com<b>ido</b>, hech<b>o</b>) — el mismo que usas con "he" y con "había".<br><br>Y como siempre con haber, el participio <b>nunca</b> cambia de género ni de número.'},
+        sub:'Ya conoces las dos piezas: el imperfecto del subjuntivo de "haber" y el participio. Solo hay que juntarlas. El participio, como siempre con haber, es invariable.',
+        tip:{label:'🧩 Dos piezas que ya tienes', html:'<b>Pieza 1:</b> "haber" en imperfecto del subjuntivo. Sale de la regla de siempre: <i>ellos hubie<b>ron</b> → hubie<b>ra</b></i>.<br><b>Pieza 2:</b> el participio (habl<b>ado</b>, com<b>ido</b>, hech<b>o</b>) — el mismo que usas con "he" y con "había".<br><br>Y como siempre con haber, el participio <b>nunca</b> cambia de género ni de número.'},
         tables:[
-          { title:'Pluscuamperfecto de subjuntivo', tag:'HUBIERA + PARTICIPIO', color:'acc', hint:'Se puede decir hubiera o hubiese — las dos formas valen:',
+          { title:'Pluscuamperfecto del subjuntivo', tag:'HUBIERA + PARTICIPIO', color:'acc', hint:'Se puede decir hubiera o hubiese — las dos formas valen:',
             head:['Persona','hablar','comer'],
             rows:[['yo','hubie{ra} habl{ado}','hubie{ra} com{ido}'],['tú','hubie{ras} habl{ado}','hubie{ras} com{ido}'],['él / ella','hubie{ra} habl{ado}','hubie{ra} com{ido}'],
                   ['nosotros','hubié{ramos} habl{ado}','hubié{ramos} com{ido}'],['ustedes','hubie{ran} habl{ado}','hubie{ran} com{ido}'],['ellos / ellas','hubie{ran} habl{ado}','hubie{ran} com{ido}']] }
@@ -10406,15 +10406,15 @@ const LESSONS = [
       },
       { type:'derive', num:'03', title:'La máquina: de dónde sale "hubiera"',
         sub:'"Hubiera" no es una forma nueva que memorizar: sale de la misma regla del pretérito que ya conoces. Compruébalo paso a paso.',
-        ask:'¿Cuál es la forma de subjuntivo pasado de "haber"?',
+        ask:'¿Cuál es la forma de imperfecto del subjuntivo de "haber"?',
         stepLabels:['1 · Infinitivo','2 · "Ellos" del pretérito','3 · Quita el -ron','4 · Añade -ra'],
         rounds:[
           {chain:['haber','hubieron','hubie-','hubiera'], options:['hubiera','habría','había'],
            note:'La misma regla de siempre. Ojo con las tres formas que se parecen: hubiera (subjuntivo), habría (condicional), había (imperfecto).'},
           {chain:['haber','hubieron','hubie-','hubiéramos'], options:['hubiéramos','habríamos','habíamos'],
-           note:'La forma de nosotros lleva acento escrito, igual que en todos los subjuntivos pasados.'},
+           note:'La forma de nosotros lleva acento escrito, igual que en todos los imperfectos del subjuntivo.'},
           {chain:['tener','tuvieron','tuvie-','tuviera'], options:['tuviera','tendría','tenía'],
-           note:'Comparación útil: "tuviera" (subjuntivo pasado simple) vs "hubiera tenido" (pluscuamperfecto de subjuntivo).'},
+           note:'Comparación útil: "tuviera" (imperfecto del subjuntivo simple) vs "hubiera tenido" (pluscuamperfecto del subjuntivo).'},
           {chain:['decir','dijeron','dije-','dijera'], options:['dijera','diría','decía'],
            note:'"Dijera" = si lo dijera ahora. "Hubiera dicho" = si lo hubiera dicho entonces.'},
           {chain:['ser','fueron','fue-','fuera'], options:['fuera','sería','era'],
@@ -10451,7 +10451,7 @@ const LESSONS = [
         ]
       },
       { type:'dragclassify', num:'05', title:'¿Todavía se puede cambiar?',
-        sub:'La diferencia clave del nivel: si la hipótesis es sobre el presente o el futuro, todavía es posible y se usa el subjuntivo pasado simple. Si es sobre el pasado, ya no tiene remedio y se usa hubiera + participio.',
+        sub:'La diferencia clave del nivel: si la hipótesis es sobre el presente o el futuro, todavía es posible y se usa el imperfecto del subjuntivo simple. Si es sobre el pasado, ya no tiene remedio y se usa hubiera + participio.',
         choices:[
           {key:'abierto', ic:'🔓', label:'Todavía posible', hint:'si tuviera… → presente o futuro'},
           {key:'cerrado', ic:'🔒', label:'Ya no tiene remedio', hint:'si hubiera tenido… → pasado cerrado'}
@@ -16136,7 +16136,7 @@ async function lqeSyncFechas(){
 
 /* ── Reglas de Firebase ── */
 const LSG_OPEN=['chats','sessions','presence','gato','batalla_naval'];      // chat, gato y batalla naval: se quedan como estaban
-const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif','reto','reto_buzon','combate','combate_buzon','arena','muro','muro_r','errores'].concat(LSG_OPEN);
+const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif','reto','reto_buzon','combate','combate_buzon','arena','muro','muro_r','errores','afinador'].concat(LSG_OPEN);
 function lsgRules(extra){
   const A="auth != null && root.child('admins').child(auth.uid).val() === true";
   const r={
@@ -16176,6 +16176,7 @@ function lsgRules(extra){
     "muro": { ".read": true, "$k": { ".write": true, ".validate": "!newData.exists() || ("+A+") || (newData.child('m').isString() && newData.child('m').val().length <= 160 && newData.child('oc').val() === data.child('oc').val() && now < 1798351200000)" } },
     "muro_r": { ".read": true, "$o": { "$k": { ".write": true, ".validate": "newData.val() === 'c' || newData.val() === 'a'" } } },
     "errores": { "$k": { ".read": true, ".write": true } },
+    "afinador": { "$k": { ".read": true, ".write": true } },
     "gym": { ".write": A,
       "rutinas":     { "$c": { ".read": true } },
       "historial":   { "$c": { ".read": true, ".write": true } },
@@ -16328,6 +16329,8 @@ function navPanelHTML(){
       <label>Enlace de YouTube<input id="rkY" placeholder="https://www.youtube.com/watch?v=…"></label>
       <label>Palabras extra para el banco (separadas por comas)<input id="rkX" placeholder="flores, cantando, ojos"></label>
       <label style="grid-column:1/-1">Letra con [palabras] para completar<textarea id="rkL" rows="6" style="width:100%;box-sizing:border-box;font:inherit;background:rgba(0,0,0,.28);color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px" placeholder="De la Sierra Morena, cielito lindo, vienen [bajando]"></textarea></label>
+      <div style="grid-column:1/-1;font-size:13px;line-height:1.5;opacity:.9">🎧 <b>Afinador de oído</b> (3 rondas): <b>[palabra]</b> = ronda 1 (pon 6) · opcional <b>{palabra}</b> = ronda 2 · opcional <b>((frase corta))</b> = ronda 3. Lo que no marques, el sistema lo elige solo.</div>
+      <div id="rkAfPrev" style="grid-column:1/-1;font-size:13px;line-height:1.6;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px"></div>
     </div>
     <div class="ac-tools"><button class="ac-btn save" id="rkSave">💾 Guardar canción</button><button class="ac-btn" id="rkClear">↩️ Usar la canción del portal</button><span class="ac-st" id="rkSt"></span></div>
     <div class="nvp-sub">💬 Comentarios por aprobar <button class="ac-btn" id="rkReload" style="margin-left:8px">🔄 Actualizar</button></div>
@@ -16338,6 +16341,9 @@ function navPanelHTML(){
     <div class="nvp-sub">🎧 ¿Quién ya hizo la canción? <span id="rkWhoT" style="font-weight:400;opacity:.8"></span></div>
     <div id="rkWhoSum" class="rkw-sum"></div>
     <div id="rkWho" class="nvp-rows"><div class="nvp-empty">Cargando…</div></div>
+    <div class="nvp-sub">🎧 Afinador de oído · hertz, rondas y Diapasón Awards <button class="ac-btn" id="afReload" style="margin-left:8px">🔄 Actualizar</button></div>
+    <div class="nvp-s">Cada alumno recibe su Afinador con el Gran Premio del 25 (o el 10 de enero, cuando el portal se abre completo). Cada canción nueva que guardes desafina 10 Hz a todos.</div>
+    <div id="afTab" class="nvp-rows"><div class="nvp-empty">Cargando…</div></div>
     <div class="nvp-sub">🏆 Liga de esta semana (minutos de práctica)</div>
     <div id="rkLiga" class="nvp-rows"><div class="nvp-empty">Cargando…</div></div>
   </div>`;
@@ -16498,6 +16504,7 @@ async function rkInit(){
   const F={titulo:'rkT',artista:'rkA',yt:'rkY',extra:'rkX',letra:'rkL'};
   try{ const r=await fetch(`${KEYS_DB}/rocola.json`); const d=await r.json(); if(d && !d.error) Object.entries(F).forEach(([k,id])=>{ document.getElementById(id).value=d[k]||''; });
     st.textContent=d&&d.titulo?'Canción actual: '+d.titulo:'Sin canción guardada (el portal usa la de temporada)'; }catch(e){ st.textContent='⚠️ Sin conexión'; }
+  setTimeout(()=>afPrevPaint(),0);
   document.getElementById('rkSave').addEventListener('click',async()=>{
     const body={}; Object.entries(F).forEach(([k,id])=>{ body[k]=document.getElementById(id).value.trim(); });
     if(!body.titulo||!body.letra){ st.className='ac-st bad'; st.textContent='Falta el título o la letra'; return; }
@@ -16513,7 +16520,78 @@ async function rkInit(){
   });
   document.getElementById('rkReload').addEventListener('click',()=>{ rkLoadPend(); rkLoadWho(); rkLoadLiga(); });
   rkLoadPend(); rkLoadWho(); rkLoadLiga();
+  ['rkL','rkX'].forEach(id=>document.getElementById(id).addEventListener('input',afPrevPaint)); afPrevPaint();
+  document.getElementById('afReload')?.addEventListener('click',afLoadTab); afLoadTab();
 }
+/* ── 🎧 Afinador de oído: vista previa de las 3 rondas (misma regla que el portal de alumnos) ── */
+const AFT=(function(){ const LET='A-Za-zÁÉÍÓÚÜÑáéíóúüñ';
+    const STOP=new Set('el la los las un una unos unas de del al a y o u e en con por para que se su sus mi mis tu tus me te le les lo es son está están ser como cómo pero ay no si sí ya muy más entre sobre desde hasta hacia porque cuando donde dónde este esta esto todo toda'.split(' '));
+    function parse(c){
+      const raw=String(c.letra||'').replace(/\(\(/g,'\u0001').replace(/\)\)/g,'\u0002');
+      const re=new RegExp(`\\u0001|\\u0002|\\[[^\\]]+\\]|\\{[^}]+\\}|[${LET}]+|[^${LET}\\[\\{\\u0001\\u0002]+`,'g'), isW=new RegExp(`^[${LET}]+$`);
+      const man=[]; let inPh=-1;
+      const lines=raw.split('\n').map((l,li)=>{ const out=[]; inPh=-1;
+        (l.match(re)||[]).forEach(t=>{ if(t==='\u0001'){ inPh=man.length; man.push({li,s:null,e:null}); return; } if(t==='\u0002'){ inPh=-1; return; }
+          const m1=t.match(/^\[(.+)\]$/), m2=t.match(/^\{(.+)\}$/), w=m1?m1[1]:m2?m2[1]:t;
+          const tok={t:w,word:!!(m1||m2)||isW.test(w),g1:!!m1,g2:!!m2,li,ti:out.length};
+          if(inPh>=0 && tok.word){ const P=man[inPh]; if(P.s==null) P.s=tok.ti; P.e=tok.ti; }
+          out.push(tok); });
+        return out; });
+      const g1=[]; lines.forEach(L=>L.forEach(t=>{ if(t.g1) g1.push(t); }));
+      const used=new Set(); lines.forEach(L=>L.forEach(t=>{ if(t.g1||t.g2) used.add(t.t.toLowerCase()); }));
+      const cnt={}; lines.forEach(L=>L.forEach(t=>{ if(t.word){ const k=t.t.toLowerCase(); cnt[k]=(cnt[k]||0)+1; } }));
+      let g2n=0; lines.forEach(L=>L.forEach(t=>{ if(t.g2) g2n++; }));
+      let guard=0;
+      while(g2n<6 && guard++<40){ for(const L of lines){ if(g2n>=6) break;
+        const c2=L.filter(t=>t.word&&!t.g1&&!t.g2&&t.t.length>=4&&!/\s/.test(t.t)&&!STOP.has(t.t.toLowerCase())&&!used.has(t.t.toLowerCase()))
+          .sort((a,b)=>((cnt[a.t.toLowerCase()]>1)-(cnt[b.t.toLowerCase()]>1))||b.t.length-a.t.length)[0];
+        if(c2){ c2.g2=true; used.add(c2.t.toLowerCase()); g2n++; } } }
+      // frases: las marcadas por el maestro primero; luego automáticas (3 a 5 palabras, de líneas repartidas, sin repetirse)
+      const nw=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-zñ]+/).filter(Boolean);
+      const share3=(a,b)=>{ const x=nw(a), y=' '+nw(b).join(' ')+' '; for(let k=0;k+3<=x.length;k++) if(y.indexOf(' '+x.slice(k,k+3).join(' ')+' ')>=0) return true; return false; };
+      const txt=(li,s,e)=>lines[li].slice(s,e+1).map(t=>t.t).join('').trim();
+      const ph=[], usedL=new Set();
+      man.filter(P=>P.s!=null).forEach(P=>{ if(ph.length<4){ ph.push({li:P.li,s:P.s,e:P.e,a:txt(P.li,P.s,P.e)}); usedL.add(P.li); } });
+      const cand=lines.map((L,li)=>{ const parts=[]; let cur=[];
+        L.forEach((t,ti)=>{ if(!t.word && /[,;.:!?¡¿]/.test(t.t)){ if(cur.length) parts.push(cur); cur=[]; } else if(t.word) cur.push(ti); }); if(cur.length) parts.push(cur);
+        return parts.filter(p=>p.length>=3).map(p=>p.length<=5?p:p.slice(-5)).sort((a,b)=>b.length-a.length).map(p=>({li,s:p[0],e:p[p.length-1],a:txt(li,p[0],p[p.length-1])})); });
+      const n=lines.length;
+      [0,1,2,3].map(k=>Math.round(k*(n-1)/3)).forEach(tgt=>{ if(ph.length>=4) return;
+        for(let d=0; d<n; d++){ for(const li of [tgt+d,tgt-d]){ if(li<0||li>=n||usedL.has(li)) continue;
+          const c3=cand[li].find(c=>!ph.some(p=>share3(p.a,c.a))); if(c3){ usedL.add(li); ph.push(c3); return; } } } });
+      ph.sort((a,b)=>a.li-b.li||a.s-b.s);
+      ph.forEach((c3,k)=>lines[c3.li].slice(c3.s,c3.e+1).forEach(t=>t.ph=k));
+      return {lines,g1,ph,extra:String(c.extra||'').split(',').map(x=>x.trim()).filter(Boolean)};
+    }
+
+
+  return {parse};
+})();
+function afPrevPaint(){ const box=document.getElementById('rkAfPrev'); if(!box) return; const L=document.getElementById('rkL').value, X=document.getElementById('rkX').value;
+  if(!L.trim()){ box.innerHTML='<span style="opacity:.7">Escribe la letra para ver las 3 rondas.</span>'; return; }
+  let M; try{ M=AFT.parse({letra:L,extra:X}); }catch(e){ box.textContent='⚠️ No pude leer la letra.'; return; }
+  const g1=[], g2=[]; M.lines.forEach(Ln=>Ln.forEach(t=>{ if(t.g1) g1.push(t.t); else if(t.g2) g2.push(t.t); }));
+  const chip=(w,c)=>`<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;background:${c};color:#111;font-weight:700">${nvpEsc(w)}</span>`;
+  box.innerHTML=`<div><b>🎧 Ronda 1 · banco (${g1.length}${g1.length!==6?' — se recomiendan 6':''}):</b> ${g1.map(w=>chip(w,'#7ff5cf')).join('')||'—'}</div>
+    <div style="margin-top:4px"><b>✍️ Ronda 2 · las de la ronda 1 + estas ${g2.length}:</b> ${g2.map(w=>chip(w,'#ffd36b')).join('')||'—'}</div>
+    <div style="margin-top:4px"><b>🎤 Ronda 3 · frases (${M.ph.length}):</b> ${M.ph.map(p=>chip(p.a,'#ff9cbe')).join('')||'—'}</div>`; }
+/* ── 🎧 tabla del afinador: hertz, rondas y premios de cada alumno ── */
+const AF_IC={'Mejor nuevo oído':'🌱','Revelación del año':'🌟','Mejor performance':'🎼','Mejor acto en español':'👂','Oído del año':'🎧','Premio a la trayectoria':'🏛️','Leyenda':'🌠'};
+function afNote(hz){ const NB=[['Do',261.63],['Re',293.66],['Mi',329.63],['Fa',349.23],['Sol',392],['La',440],['Si',493.88]], k=Math.max(0,Math.floor(Math.log2(Math.max(hz,262)/261.6))), m=Math.pow(2,k); let n=NB[0]; NB.forEach(l=>{ if(hz>=Math.round(l[1]*m)) n=l; }); return n[0]+(k?' (oct. '+(k+1)+')':''); }
+async function afLoadTab(){ const box=document.getElementById('afTab'); if(!box) return; box.innerHTML='<div class="nvp-empty">Cargando…</div>';
+  try{ const r=await fetch(`${KEYS_DB}/afinador.json`); if(r.status===401||r.status===403){ box.innerHTML=`<div class="nvp-empty bad">${nvpRulesMsg('leer el afinador')}</div>`; return; }
+    const d=(await r.json())||{}; if(d.error){ box.innerHTML=`<div class="nvp-empty bad">${nvpRulesMsg('leer el afinador')}</div>`; return; }
+    const L=Object.entries(d).filter(([k,v])=>v&&typeof v==='object').map(([k,v])=>Object.assign({key:k},v)).sort((a,b)=>(b.hz||0)-(a.hz||0));
+    box.innerHTML=L.length?`<div class="nvp-row" style="font-weight:800;opacity:.8"><div class="nvp-who">Alumno</div><div style="min-width:110px">Oído</div><div style="min-width:150px">Canción actual · rondas</div><div style="flex:1;min-width:160px">Diapasón Awards</div><div style="min-width:120px">Leyenda · racha</div></div>`
+      +L.map(v=>{ const rd=[1,2,3].map(k=>(v.r||1)>k?'✅':(v.r||1)===k?'▶️':'⚪').join(''), got=(v.got||[]).map(x=>x==null?0:x), tro=v.tro||{}, tot=Object.values(tro).reduce((a,b)=>a+(+b||0),0);
+        return `<div class="nvp-row"><div class="nvp-who"><b>${nvpEsc(v.n||v.key)}</b><span>${nvpEsc(v.key)}</span></div>
+          <div style="min-width:110px"><b>${afNote(v.hz||262)}</b> · ${v.hz||262} Hz</div>
+          <div style="min-width:150px">${nvpEsc(v.ti||v.k||'')}<br>${rd} <small style="opacity:.75">${got.length?got.join(' / ')+' Hz':''}</small></div>
+          <div style="flex:1;min-width:160px">${tot?`🏆 <b>${tot}</b> · `+Object.entries(tro).map(([c,n])=>`${AF_IC[c]||'🏆'}${n>1?'×'+n:''}`).join(' '):'<span style="opacity:.6">sin premios aún</span>'}</div>
+          <div style="min-width:120px">🌠 ${(v.done||0)%12}/12${(tro['Leyenda']||0)?' · ×'+tro['Leyenda']:''} · 🔥 ${v.streak||0}</div></div>`; }).join('')
+      :'<div class="nvp-empty">Todavía ningún alumno tiene su Afinador de oído (se abre con el Gran Premio del 25).</div>';
+  }catch(e){ box.innerHTML='<div class="nvp-empty bad">⚠️ Sin conexión con la nube.</div>'; } }
+
 
 /* ══════════ 🏠 PANEL DE CONTROL DEL MAESTRO ══════════
    Barra lateral con todas las secciones + tablero de inicio con lo que
@@ -19005,7 +19083,7 @@ function initLesson(l){
     function esc(s){ return String(s).replace(/"/g,'&quot;'); }
     function half(kind,r,st){
       const lbl = kind==='cond'
-        ? 'La condición<br>si + subjuntivo pasado'
+        ? 'La condición<br>si + imperfecto del subjuntivo'
         : 'El resultado<br>condicional';
       const text = kind==='cond' ? r.ifText : r.thenText;
       const ans  = kind==='cond' ? r.ifAnswer : r.thenAnswer;
@@ -19077,7 +19155,7 @@ function initLesson(l){
             bn.classList.remove('no'); void bn.offsetWidth; bn.classList.add('no');
             fbEl.className='cd-fb no';
             fbEl.textContent = kind==='cond'
-              ? 'Todavía no… después de "si" nunca va el condicional. Va el subjuntivo pasado.'
+              ? 'Todavía no… después de "si" nunca va el condicional. Va el imperfecto del subjuntivo.'
               : 'Todavía no… el resultado va en condicional (-ía), no en subjuntivo.';
           }
         });

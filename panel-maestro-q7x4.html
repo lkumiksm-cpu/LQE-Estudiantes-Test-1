@@ -4411,6 +4411,29 @@ body.ss-nuevo #app{position:relative;z-index:1}
   .swt-out{text-align:center;font-size:28px;color:var(--bone);min-height:1.3em}
   .swt-out b{color:var(--accent)}
 
+  /* 📟 Uso de la IA */
+  .lcp-tiles.us-tl .lcp-tile b{font-size:clamp(23px,2.5vw,29px);white-space:nowrap}
+  .us-mes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.us-mes b{min-width:140px;text-align:center;font-size:15px;color:var(--bone)}.us-mes button{min-width:40px;justify-content:center}
+  .us-paso{border-color:rgba(226,162,76,.6)}.us-paso ol{margin:0;padding-left:20px;display:grid;gap:9px;font-size:14.5px;line-height:1.5;color:var(--bone)}.us-paso code{background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 7px}.us-paso a{color:var(--pres)}
+  .us-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+  .us-sw{position:relative;width:62px;height:34px;border-radius:99px;border:1px solid var(--line);background:#2a3346;cursor:pointer;padding:0;transition:background .2s}
+  .us-sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#f1f5f9;transition:transform .2s}.us-sw[aria-checked=true]{background:#15803d}.us-sw[aria-checked=true] i{transform:translateX(28px)}.us-sw:disabled{opacity:.5;cursor:wait}
+  .us-top b{display:block;font-size:17px;color:var(--bone)}.us-top span{font-size:14px;color:var(--bone-dim);line-height:1.45}
+  .us-f{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}.us-f label{font-size:13px;color:var(--bone-dim);display:grid;gap:5px}
+  .us-f input{width:150px;background:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:16px;color:var(--bone);box-sizing:border-box}
+  .us-sim{margin-top:12px;font-size:14px;line-height:1.5;color:var(--bone);background:var(--ink);border-radius:10px;padding:10px 13px}.us-st{font-size:13.5px;color:var(--bone-dim);min-height:1.3em;margin-top:8px}.us-st.bad{color:#f472b6}.us-st.ok{color:#4ade80}
+  .us-ch{position:relative;height:190px;margin:6px 0 24px 46px;border-bottom:1px solid #46536e}
+  .us-gl{position:absolute;left:0;right:0;border-top:1px solid rgba(136,153,184,.16)}.us-gl span{position:absolute;right:100%;top:-8px;padding-right:8px;font:11px "Space Mono",monospace;color:var(--bone-dim);white-space:nowrap}
+  .us-bars{position:absolute;inset:0;display:flex;gap:2px;align-items:stretch}.us-b{position:relative;flex:1;min-width:0;border:0;background:none;padding:0;cursor:default}
+  .us-b i{position:absolute;left:0;right:0;margin:auto;bottom:0;max-width:24px;border-radius:4px 4px 0 0;background:var(--pres)}.us-b:hover i,.us-b:focus-visible i{background:#c9f6fd}.us-b em{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font:normal 11px "Space Mono",monospace;color:var(--bone-dim)}
+  .us-b.hoy em{color:var(--bone);font-weight:700}
+  .us-tip{position:absolute;z-index:3;pointer-events:none;background:#0c1019;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13px;line-height:1.4;color:var(--bone);white-space:nowrap;transform:translate(-50%,-100%)}
+  .us-seg{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.us-seg button{border:0;background:none;color:var(--bone-dim);font:600 13px "Instrument Sans",sans-serif;padding:7px 12px;cursor:pointer}.us-seg button.on{background:rgba(103,232,249,.16);color:var(--bone)}
+  .us-t td.n,.us-t th.n{text-align:right}.us-t td.n{font-variant-numeric:tabular-nums}.us-pill{display:inline-block;font:700 11px "Space Mono",monospace!important;border-radius:99px;padding:2px 8px;margin-top:3px;background:rgba(244,114,182,.16);color:#f9a8d4!important}
+  .us-act{display:grid;gap:9px;margin:0;padding:0;list-style:none}.us-act li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:14px;color:var(--bone)}.us-act li>span{font:12.5px "Space Mono",monospace;color:var(--bone-dim)}.us-act .lcp-bar{grid-column:1/-1;width:100%;margin:0}.us-act .lcp-bar i,.us-t .lcp-bar i{background:var(--pres)}
+  .us-ctl{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.us-ctl h3,.us-h3{margin:0 0 8px;font-size:15px;color:var(--bone)}
+  @media (max-width:760px){.us-mes{gap:6px}.us-mes b{min-width:112px}.us-mes .lcp-btn{padding:9px 11px}.us-b em.p{display:none}.us-f label,.us-f input{width:100%}.us-ch{margin-left:42px}}
+
   /* 📱 app del maestro en el teléfono */
   @media (max-width:760px){
     body{padding-bottom:env(safe-area-inset-bottom)}
@@ -12990,7 +13013,7 @@ Estas cinco reglas van ANTES que cualquier otra corrección.
         o = Object.assign({}, o, {body: JSON.stringify(b)});
       }
     }catch(e){}
-    return _fetch(CHAT_API, o).then(function(r){
+    return (async function(){ try{ const b=JSON.parse(o.body); if(!b.al){ b.al={m:await LQEAdmin.token()||'sin-sesion'}; b.act=b.act||'Panel del maestro'; o=Object.assign({},o,{body:JSON.stringify(b)}); } }catch(e){} return _fetch(CHAT_API, o); })().then(function(r){
       const ct = r.headers.get('content-type')||'';
       if(r.ok && ct.indexOf('json')>=0) return r;
       const motivo = r.status===404
@@ -16136,7 +16159,7 @@ async function lqeSyncFechas(){
 
 /* ── Reglas de Firebase ── */
 const LSG_OPEN=['chats','sessions','presence','gato','batalla_naval'];      // chat, gato y batalla naval: se quedan como estaban
-const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif','reto','reto_buzon','combate','combate_buzon','arena','muro','muro_r','errores','afinador','futuro','futuro_rep'].concat(LSG_OPEN);
+const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif','reto','reto_buzon','combate','combate_buzon','arena','muro','muro_r','errores','afinador','futuro','futuro_rep','uso_ia'].concat(LSG_OPEN);
 function lsgRules(extra){
   const A="auth != null && root.child('admins').child(auth.uid).val() === true";
   const r={
@@ -16179,6 +16202,7 @@ function lsgRules(extra){
     "afinador": { "$k": { ".read": true, ".write": true } },
     "futuro": { "$k": { ".read": true, ".write": true } },
     "futuro_rep": { ".write": A, "$k": { "$id": { ".write": "!data.exists()", ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 80 && newData.child('n').isString() && newData.child('n').val().length <= 60" } } },
+    "uso_ia": { "cfg": { ".write": A } },      // 📟 la cuenta solo la escribe el servidor de la IA
     "gym": { ".write": A,
       "rutinas":     { "$c": { ".read": true } },
       "historial":   { "$c": { ".read": true, ".write": true } },
@@ -16197,7 +16221,11 @@ async function lsgRulesApplied(){
     if(!(r.status===401||r.status===403)) return false;
     // …y dejar que los alumnos guarden sus propósitos (reglas del 31 de dic. 2026 en adelante). Al agregar nodos nuevos, probar aquí el más reciente
     const n=await LQEAdmin.raw(`${LQE_DB}/futuro/__prueba.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'null'});
-    return n.ok ? true : 'old';
+    if(!n.ok) return 'old';
+    // …y dejar que el maestro maneje el tope de la IA (reglas del 22 de dic. 2026 en adelante)
+    const tk=LQEAdmin.user()&&await LQEAdmin.isAdmin()==='yes'?await LQEAdmin.token():null;
+    if(tk){ const u=await LQEAdmin.raw(`${LQE_DB}/uso_ia/cfg/__prueba.json?auth=${encodeURIComponent(tk)}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'null'}); if(u.status===401||u.status===403) return 'old'; }
+    return true;
   }catch(e){ return null; }
 }
 
@@ -16272,7 +16300,7 @@ async function lsgRefresh(){
           <br><small>Diagnóstico: ${LQEAdmin.check()}</small>`)
     +li(sync?sync.ok:null,'4 · Contraseñas protegidas con huella', sync?(sync.ok?`${sync.n} huellas al día. Los alumnos ya no descargan la lista de contraseñas.`:'No se pudieron guardar las huellas.'):'Se hace solo cuando el paso 3 está listo.')
     +li(applied==='old'?false:applied,'5 · Reglas nuevas publicadas en Firebase', applied===true?'Nadie sin tu sesión puede leer ni cambiar la administración.'
-        :applied==='old'?'<b>Hay una versión nueva de las reglas</b> (para guardar las calificaciones de tus alumnos). Abre «Reglas de Firebase» aquí abajo, cópialas y publícalas otra vez.'
+        :applied==='old'?'<b>Hay una versión nueva de las reglas</b> (para manejar el tope de la IA desde 📟 Uso de la IA). Abre «Reglas de Firebase» aquí abajo, cópialas y publícalas otra vez.'
         :applied===false?((admin||adm==='denied')&&sync&&sync.ok?'Abre «Reglas de Firebase» aquí abajo, copia y pega en Firebase → Realtime Database → Reglas → Publicar.':'Haz primero los pasos 1 a 4.'):'Sin conexión.');
   document.getElementById('lsgUid')?.addEventListener('click',()=>{ navigator.clipboard&&navigator.clipboard.writeText(u.uid); });
   document.getElementById('lsgRe')?.addEventListener('click',lsgRefresh);
@@ -16729,6 +16757,7 @@ const LQEDash=(function(){
     {id:'navidad',      ico:'🎄', t:'Navidad',       href:'#/navidad'},
     {id:'gimnasio',     ico:'🏋️', t:'Gimnasio',      href:'#/gimnasio'},
     {id:'claves',       ico:'🔑', t:'Contraseñas',   href:'#/claves'},
+    {id:'uso',          ico:'📟', t:'Uso de la IA',  href:'#/uso'},
     {id:'seguridad',    ico:'🛡️', t:'Seguridad',     href:'#/seguridad'},
     {id:'herramientas', ico:'🧰', t:'Herramientas',  href:'#/herramientas'}
   ];
@@ -16768,7 +16797,7 @@ const LQEDash=(function(){
   }
   // Se llama en cada cambio de ruta: decide si se ve la barra y cuál está activa
   function onRoute(raw){
-    const map={'':'panel',panel:'panel',menu:'clases',clases:'clases',herramientas:'herramientas'};
+    const map={'':'panel',panel:'panel',menu:'clases',clases:'clases',herramientas:'herramientas',uso:'uso'};
     SECTIONS.forEach(s=>map[s]=s);
     const active=map[raw];
     document.body.classList.toggle('lcp-on', !!active);
@@ -16888,7 +16917,7 @@ const LQEDash=(function(){
     d.gym.forEach(x=>it.push({ico:'🏋️',t:`<b>${h(x.nombre||x.name||nameOf(x.code))}</b> pidió una rutina nueva del gimnasio`,a:'Asignar',href:'#/gimnasio'}));
     d.texts.slice(0,6).forEach(x=>it.push({ico:'✍️',t:`<b>${h(x.name)}</b> te envió un texto (${h(x.nodo.replace(/^texto-/,''))}) ${hace(x.updated)} — lo ves en la clase de ese tema`}));
     d.exp.slice(0,6).forEach(x=>it.push({ico:'✈️',t:`<b>${h(x.name||x.code||'Alguien')}</b> se interesó en los viajes 2027${x.date?' · '+fecha(Date.parse(x.date)):''}`,a:'Visto',seen:'exp:'+x.key}));
-    if(d.rulesOld) it.unshift({ico:'🛡️',t:'<b>Publica las reglas nuevas de Firebase</b> para que se guarden las calificaciones de tus alumnos.',a:'Ir',href:'#/seguridad'});
+    if(d.rulesOld) it.unshift({ico:'🛡️',t:'<b>Publica las reglas nuevas de Firebase</b> para poder manejar el tope de la IA.',a:'Ir',href:'#/seguridad'});
     if(d.idle.length) it.push({ico:'💤',t:`${d.idle.length===1?'1 alumno activo no ha':d.idle.length+' alumnos activos no han'} practicado en 2 semanas: ${d.idle.slice(0,5).map(x=>'<b>'+h(x.name||x.code)+'</b>').join(', ')}${d.idle.length>5?'…':''}`});
     if(!it.length) return `<div class="lcp-empty ok">✅ Todo al día. No hay nada pendiente.</div>`;
     return `<ul class="lcp-att">${it.map(x=>`<li><span class="lcp-ai">${x.ico}</span><span class="lcp-at">${x.t}</span>${x.a?(x.seen?`<button class="lcp-btn sm" data-seen="${h(x.seen)}">${x.a}</button>`:`<a class="lcp-btn sm" href="${x.href}"${x.f?` data-focus="${x.f}"`:''}>${x.a} →</a>`):''}</li>`).join('')}</ul>`;
@@ -17006,7 +17035,108 @@ const LQEDash=(function(){
     </div>`;
     paintNav('herramientas');
   }
-  return {onRoute, home, tools, keysSection, load, SECTIONS, openBoleta};
+  /* ══ 📟 USO DE LA IA #/uso ══
+     Lee uso_ia/m/<mes> (lo anota netlify/functions/chat.js) y maneja uso_ia/cfg: {on, dia, mes, al/<alumno>/{dia, pausa, xd, xn}}.
+     El tope nace apagado. La pausa de un alumno funciona siempre, con tope o sin él. */
+  const US_DIA=30;
+  let US={mes:'',v:{},cfg:{},st:null,modo:'um',err:null,cfgErr:false};
+  const usHoy=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const usd=um=>{ const x=(um||0)/1e6; return 'US$'+(x===0?'0':x<.1?x.toFixed(3):x<1000?x.toFixed(2):Math.round(x)); };
+  const usos=n=>`${n} ${n===1?'uso':'usos'}`;
+  const usDias=m=>{ const [y,x]=m.split('-').map(Number); return new Date(y,x,0).getDate(); };
+  const usMesT=m=>{ const [y,x]=m.split('-').map(Number); return MESES[x-1]+' '+y; };
+  const usArr=o=>{ const r={}; Object.entries(o||{}).forEach(([k,v])=>{ if(v) r[k]=v; }); return r; };      // Firebase a veces devuelve los días como lista
+  const usDD=k=>String(+k).padStart(2,'0');
+  function usNombre(k){ if(k==='MAESTRO') return {n:'Tú (maestro)',c:'pruebas y panel'};
+    const p=(data&&data.prog||[]).find(x=>x.key===k), [c,s]=k.split('__'); return {n:(p&&p.name)||(s?s.replace(/-/g,' ').replace(/(^| )[a-z]/g,x=>x.toUpperCase()):nameOf(c)), c}; }
+  function usFilas(){ return Object.entries(US.v.al||{}).map(([k,x])=>{ const d=usArr(x.d), L=Object.entries(d).map(([dd,y])=>({dd:usDD(dd),n:y.n||0,um:y.um||0})); return Object.assign({k,x,d:L,max:Math.max(0,...L.map(y=>y.n)),act:L.length,a:x.a||{}},usNombre(k),{usos:x.n||0,um:x.um||0,t:x.t||0}); }).sort((a,b)=>b.um-a.um); }
+  async function usLee(){ const [m,c]=await Promise.all([get('uso_ia/m/'+US.mes),get('uso_ia/cfg')]); US.err=m.err||null; US.v=m.v||{}; US.cfg=c.v||{}; }
+  async function usEstado(){ try{ const t=await LQEAdmin.token(), r=await fetch(CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({estado:1,al:{m:t}})}); US.st=await r.json(); }catch(e){ US.st={error:'sin conexión'}; } }
+  async function usGuarda(path,val){
+    let r=null; try{ r=await LQEAdmin.raw(`${LQE_DB}/uso_ia/cfg${path}.json?auth=${encodeURIComponent(await LQEAdmin.token()||'')}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(val)}); }catch(e){}
+    if(r&&r.ok){ const c=await get('uso_ia/cfg'); if(!c.err) US.cfg=c.v||{}; return ''; }
+    return !r?'⚠️ Sin conexión. No se guardó.':'⚠️ Firebase no dejó guardar. Ve a 🛡️ Seguridad, copia las reglas nuevas y publícalas.'; }
+  function usPasos(){ const s=US.st; if(!s||s.registro==='si') return '';
+    if(!s.registro) return `<div class="lcp-card us-paso"><div class="lcp-card-t">⚠️ No pude revisar el servidor de la IA</div><p class="lcp-empty">Contestó: ${h(s.error||'nada')}. Los datos de abajo pueden no estar al día.</p></div>`;
+    if(s.registro==='conexion') return `<div class="lcp-card us-paso"><p class="lcp-empty">⚠️ El servidor no alcanzó a conectarse con Firebase. Toca 🔄 Actualizar en un momento.</p></div>`;
+    return `<div class="lcp-card us-paso"><div class="lcp-card-t">${s.registro==='rechazada'?'⚠️ Firebase no aceptó la clave del servidor':'🔌 Falta un paso para empezar a medir'}</div><ol>
+      <li>Abre <a href="https://console.firebase.google.com/project/lqe---chat/settings/serviceaccounts/databasesecrets" target="_blank" rel="noopener">Firebase → Configuración del proyecto → Cuentas de servicio → Secretos de la base de datos ↗</a> y copia el secreto.</li>
+      <li>En <a href="https://app.netlify.com/" target="_blank" rel="noopener">Netlify ↗</a> abre tu sitio → Environment variables y crea la variable <code>LQE_FB_SECRET</code> <button class="lcp-btn sm" data-us-cp>📋 Copiar nombre</button>. Pega el secreto como valor.</li>
+      <li>Vuelve a publicar el sitio y toca 🔄 Actualizar aquí.</li></ol>
+      <p class="lcp-note" style="margin:12px 0 0">Ese secreto abre toda tu base de datos: pégalo solo en Netlify, nunca en un archivo ni en un chat. Mientras tanto, la IA funciona igual, pero no se lleva la cuenta.</p></div>`; }
+  function usTiles(F){ const hoy=usHoy(), esMes=hoy.slice(0,7)===US.mes, dd=hoy.slice(8), D=usArr(US.v.d), tot=US.v.tot||{}, h0=Object.entries(D).find(([k])=>usDD(k)===dd), hy=(esMes&&h0&&h0[1])||{}, al=F.filter(f=>f.k!=='MAESTRO');
+    const ds=Object.keys(D).map(Number).sort((a,b)=>a-b), n=esMes&&ds.length?+dd-ds[0]+1:0, proy=n>=3?(tot.um||0)*(1+(usDias(US.mes)-+dd)/n):null, sa=al.reduce((s,f)=>s+f.um,0);
+    const t=(a,b,c)=>`<div class="lcp-tile"><b>${a}</b><span>${b}</span><small>${c||''}</small></div>`;
+    return (esMes?t(usd(hy.um),'hoy',usos(hy.n||0)):'')+t(usd(tot.um),esMes?'este mes':'en '+usMesT(US.mes),usos(tot.n||0))
+      +(esMes?t(proy==null?'—':usd(proy),'a este ritmo, al cerrar el mes',proy==null?'se calcula con 3 días de datos':'estimado'):'')
+      +t(tot.n?usd(tot.um/tot.n):'—','cuesta cada uso','promedio')+t(al.length?usd(sa/al.length):'—','por alumno que la usa',`${al.length} ${al.length===1?'alumno':'alumnos'}`); }
+  function usGrafica(){ const D=usArr(US.v.d), N=usDias(US.mes), hoy=usHoy(), k=US.modo, V=Array.from({length:N},(_,i)=>{ const e=Object.entries(D).find(([x])=>+x===i+1); return {d:i+1,n:(e&&e[1].n)||0,um:(e&&e[1].um)||0}; });
+    const mx=Math.max(...V.map(x=>x[k])); if(!mx) return '<div class="lcp-empty">Todavía no hay usos anotados en este mes.</div>';
+    const p=Math.pow(10,Math.floor(Math.log10(mx))); let top=[1,2,4,5,10].map(x=>x*p).find(x=>x>=mx); if(k==='n') top=Math.max(2,top); const et=v=>k==='um'?usd(v):String(Math.round(v*10)/10);
+    return `<div class="us-ch" role="group" aria-label="${k==='um'?'Gasto':'Usos'} por día en ${usMesT(US.mes)}">${[1,.5].map(f=>`<div class="us-gl" style="bottom:${f*100}%"><span>${et(top*f)}</span></div>`).join('')}<div class="us-bars">${V.map(x=>`<button type="button" class="us-b${US.mes+'-'+usDD(x.d)===hoy?' hoy':''}" data-us-b="${x.d}|${x.um}|${x.n}" aria-label="${x.d} de ${usMesT(US.mes)}: ${usd(x.um)}, ${usos(x.n)}">${x[k]?`<i style="height:${Math.max(1.5,x[k]/top*100)}%"></i>`:''}${x.d===1||x.d%5===0?`<em${x.d%10===5?' class="p"':''}>${x.d}</em>`:''}</button>`).join('')}</div><div class="us-tip" hidden></div></div>`; }
+  function usTabla(F){ if(!F.length) return '<div class="lcp-empty">Cuando un alumno use el tutor, aparecerá aquí.</div>'; const T=(US.v.tot&&US.v.tot.um)||1, hoy=usHoy();
+    return `<div class="lcp-table-wrap"><table class="lcp-table us-t"><thead><tr><th>Alumno</th><th class="n">Gasto</th><th>Del total</th><th class="n">Usos</th><th class="n">Por día que la usó</th><th class="n">Día más alto</th><th>Última vez</th></tr></thead><tbody>${F.map(f=>{ const c=(US.cfg.al||{})[f.k]||{};
+      return `<tr class="lcp-row" data-us-al="${h(f.k)}" tabindex="0" title="Ver detalle y controles"><td><b>${h(f.n)}</b><span>${h(f.c)}</span>${c.pausa?' <span class="us-pill">⏸ IA en pausa</span>':''}${c.dia?` <span class="us-pill" style="background:rgba(103,232,249,.14);color:var(--pres)!important">límite ${+c.dia}</span>`:''}</td><td class="n">${usd(f.um)}</td><td><div class="lcp-bar"><i style="width:${Math.max(2,f.um/T*100)}%"></i></div><span>${Math.round(f.um/T*100)}%</span></td><td class="n">${f.usos}</td><td class="n">${f.act?(f.usos/f.act).toFixed(1).replace('.0',''):'—'}</td><td class="n">${f.max}</td><td>${hace(f.t)}</td></tr>`; }).join('')}</tbody></table></div>`; }
+  function usActs(A,lim){ const L=Object.entries(A).map(([k,v])=>({k,n:v.n||0,um:v.um||0})).sort((a,b)=>b.um-a.um), mx=L.length?L[0].um||1:1; if(!L.length) return '<div class="lcp-empty">Sin actividades todavía.</div>';
+    return `<ul class="us-act">${L.slice(0,lim).map(x=>`<li><b>${h(x.k)}</b><span>${usd(x.um)} · ${usos(x.n)}</span><div class="lcp-bar"><i style="width:${Math.max(1,x.um/mx*100)}%"></i></div></li>`).join('')}</ul>${L.length>lim?`<p class="lcp-note" style="margin:10px 0 0">y ${L.length-lim} más</p>`:''}`; }
+  function usSim(F){ const dia=Math.floor(+document.getElementById('usDia').value||0), mes=+document.getElementById('usMes').value||0, el=document.getElementById('usSim'), al=F.filter(f=>f.k!=='MAESTRO'); if(!al.length){ el.textContent='Cuando haya datos, aquí verás a cuántos alumnos habría frenado este tope.'; return; }
+    let q=0,v=0; if(dia) al.forEach(f=>{ const lim=((US.cfg.al||{})[f.k]||{}).dia||dia, z=f.d.filter(x=>x.n>lim).length; if(z){ q++; v+=z; } });
+    el.innerHTML=(dia?(q?`Con ${dia} usos al día, en ${usMesT(US.mes)} el tope habría frenado a <b>${q} ${q===1?'alumno':'alumnos'}</b> (${v} ${v===1?'vez':'veces'}).`:`Con ${dia} usos al día, en ${usMesT(US.mes)} el tope <b>no habría frenado a nadie</b>.`):'Sin límite diario.')+(mes?` El tope del mes va al <b>${Math.round(((US.v.tot||{}).um||0)/1e4/mes)}%</b>.`:''); }
+  function usPinta(){
+    const F=usFilas(), on=US.cfg.on===true, A={}; F.forEach(f=>Object.entries(f.a).forEach(([k,v])=>{ const x=A[k]=A[k]||{n:0,um:0}; x.n+=v.n||0; x.um+=v.um||0; }));
+    const b=document.getElementById('usBody'); if(!b) return;
+    b.innerHTML=`${US.err?`<div class="lcp-card us-paso"><p class="lcp-empty bad">⚠️ ${US.err===401||US.err===403?'Firebase no aceptó tu sesión. Entra otra vez en <a href="#/seguridad">🛡️ Seguridad</a>.':'No pude leer los datos. Revisa tu conexión.'}</p></div>`:''}${usPasos()}
+      <div class="lcp-tiles us-tl">${usTiles(F)}</div>
+      <div class="lcp-card"><div class="lcp-card-t">${on?'🟢':'⚪'} Tope de uso</div>
+        <div class="us-top"><button class="us-sw" role="switch" aria-checked="${on}" aria-label="Tope de uso" id="usOn"><i></i></button><div><b>${on?'Activado':'Desactivado'}</b><span>${on?'Al llegar al tope, el alumno ve un aviso y puede seguir con los ejercicios que no usan IA.':'Solo estás observando: nadie tiene límite.'}</span></div></div>
+        <div class="us-f"><label>Usos al día por alumno<input id="usDia" type="number" min="0" step="1" inputmode="numeric" value="${US.cfg.dia==null?US_DIA:+US.cfg.dia}"></label><label>Gasto máximo al mes, todo el portal (US$)<input id="usMes" type="number" min="0" step="1" inputmode="decimal" placeholder="Sin límite" value="${US.cfg.mes>0?+US.cfg.mes:''}"></label><button class="lcp-btn ghost" id="usSave">Guardar cantidades</button></div>
+        <div class="us-sim" id="usSim"></div><div class="us-st" id="usSt" role="status"></div></div>
+      <div class="lcp-card"><div class="lcp-card-t">📅 Día por día<div class="us-seg"><button data-us-m="um" class="${US.modo==='um'?'on':''}">Gasto</button><button data-us-m="n" class="${US.modo==='n'?'on':''}">Usos</button></div></div><div id="usG">${usGrafica()}</div></div>
+      <div class="lcp-card"><div class="lcp-card-t">👥 Por alumno</div>${usTabla(F)}</div>
+      <div class="lcp-card"><div class="lcp-card-t">📚 En qué se usa</div>${usActs(A,12)}</div>
+      <p class="lcp-note">Un uso es una revisión del tutor, un mensaje del chat o un «Explícame». El gasto se calcula con los tokens reales de cada respuesta y los precios de Claude; tu factura puede variar un poco. No se guarda lo que escriben tus alumnos.</p>`;
+    usSim(F); ['usDia','usMes'].forEach(i=>document.getElementById(i).addEventListener('input',()=>usSim(F)));
+    const st=(t,c)=>{ const e=document.getElementById('usSt'); if(e){ e.textContent=t; e.className='us-st '+(c||''); } };
+    const cant=()=>({dia:Math.max(0,Math.floor(+document.getElementById('usDia').value||0)),mes:Math.max(0,+document.getElementById('usMes').value||0)});
+    const guarda=async(o,ok)=>{ st('Guardando…'); const e=await usGuarda('',o); if(e){ st(e,'bad'); return; } usPinta(); st(ok,'ok'); };
+    document.getElementById('usOn').addEventListener('click',e=>{ const c=cant(); if(!on&&!c.dia&&!c.mes){ st('Escribe primero cuántos usos al día o cuánto gasto al mes.','bad'); return; } e.currentTarget.disabled=true; guarda(Object.assign({on:!on},c),on?'✅ Tope desactivado. Nadie tiene límite.':'✅ Tope activado. Ya cuenta desde el siguiente uso.').finally(()=>{ const s=document.getElementById('usOn'); if(s) s.disabled=false; }); });
+    document.getElementById('usSave').addEventListener('click',()=>guarda(cant(),on?'✅ Guardado.':'✅ Guardado. El tope sigue desactivado.'));
+    b.querySelector('[data-us-cp]')?.addEventListener('click',e=>{ navigator.clipboard?.writeText('LQE_FB_SECRET'); e.target.textContent='✓ Copiado'; });
+    b.querySelectorAll('[data-us-m]').forEach(x=>x.addEventListener('click',()=>{ US.modo=x.dataset.usM; b.querySelectorAll('[data-us-m]').forEach(y=>y.classList.toggle('on',y===x)); document.getElementById('usG').innerHTML=usGrafica(); usTip(b); }));
+    b.querySelectorAll('[data-us-al]').forEach(x=>{ const a=()=>usAlumno(x.dataset.usAl); x.addEventListener('click',a); x.addEventListener('keydown',e=>{ if(e.key==='Enter') a(); }); });
+    usTip(b); }
+  function usTip(b){ const c=b.querySelector('.us-ch'); if(!c) return; const t=c.querySelector('.us-tip');
+    const ver=x=>{ const [d,um,n]=x.dataset.usB.split('|').map(Number); t.innerHTML=`<b>${usd(um)}</b> · ${usos(n)}<br>${d} de ${usMesT(US.mes)}`; t.hidden=false; const i=x.querySelector('i'), w=t.offsetWidth/2; t.style.left=Math.min(c.clientWidth-w,Math.max(w-40,x.offsetLeft+x.offsetWidth/2))+'px'; t.style.top=(i?i.offsetTop:c.clientHeight)-8+'px'; };
+    c.querySelectorAll('.us-b').forEach(x=>{ ['mouseenter','focus','click'].forEach(e=>x.addEventListener(e,()=>ver(x))); ['mouseleave','blur'].forEach(e=>x.addEventListener(e,()=>{ t.hidden=true; })); }); }
+  function usAlumno(k){
+    const f=usFilas().find(x=>x.k===k); if(!f) return; const c=(US.cfg.al||{})[k]||{}, hoy=usHoy(), xn=c.xd===hoy?(c.xn||0):0, yo=k==='MAESTRO';
+    document.getElementById('lcpModal')?.remove(); const m=document.createElement('div'); m.id='lcpModal'; m.className='lcp-modal';
+    m.innerHTML=`<div class="lcp-modal-box" role="dialog" aria-modal="true"><div class="lcp-modal-head"><div><div class="lcp-eyebrow">Uso de la IA · ${usMesT(US.mes)}</div><h2>${h(f.n)}</h2><div class="lcp-date">${usd(f.um)} · ${usos(f.usos)} en ${f.act} ${f.act===1?'día':'días'} · última vez ${hace(f.t)}</div></div></div>
+      <div class="lcp-modal-body"><h3 class="us-h3">En qué la usa</h3>${usActs(f.a,8)}
+      ${yo?'<p class="lcp-note">Tú no tienes tope.</p>':`<div class="us-ctl"><h3>Controles de este alumno</h3>
+        <div class="us-top"><button class="us-sw" role="switch" aria-checked="${!c.pausa}" aria-label="Puede usar la IA" data-us-p><i></i></button><div><b>${c.pausa?'IA en pausa':'Puede usar la IA'}</b><span>Funciona aunque el tope esté desactivado.</span></div></div>
+        <div class="us-f"><label>Su propio límite al día<input type="number" min="0" step="1" inputmode="numeric" data-us-d placeholder="El de todos" value="${c.dia||''}"></label><button class="lcp-btn ghost" data-us-g>Guardar límite</button><button class="lcp-btn ghost" data-us-x>➕ Dar 10 más hoy${xn?` (ya tiene +${xn})`:''}</button></div>
+        ${US.cfg.on===true?'':'<p class="lcp-note" style="margin:10px 0 0">El límite y los usos extra solo cuentan cuando actives el tope.</p>'}<div class="us-st" role="status"></div></div>`}</div>
+      <div class="lcp-modal-foot"><button class="lcp-btn" data-close>Cerrar</button></div></div>`;
+    document.body.appendChild(m); m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('[data-close]')) m.remove(); });
+    const g=async(o,ok)=>{ const s=m.querySelector('.us-st'); s.className='us-st'; s.textContent='Guardando…'; const e=await usGuarda('/al/'+encodeURIComponent(k),o); if(e){ s.textContent=e; s.classList.add('bad'); return; } usPinta(); if(!m.isConnected) return; usAlumno(k); const z=document.querySelector('#lcpModal .us-st'); if(z){ z.textContent=ok; z.classList.add('ok'); } };
+    m.querySelector('[data-us-p]')?.addEventListener('click',()=>g({pausa:c.pausa?null:true},c.pausa?'✅ Ya puede usar la IA.':'✅ IA en pausa para este alumno.'));
+    m.querySelector('[data-us-g]')?.addEventListener('click',()=>{ const n=Math.floor(+m.querySelector('[data-us-d]').value||0); g({dia:n>0?n:null},n>0?'✅ Su límite es de '+n+' al día.':'✅ Usa el límite de todos.'); });
+    m.querySelector('[data-us-x]')?.addEventListener('click',()=>g({xd:hoy,xn:xn+10},'✅ Tiene 10 usos más hoy.')); }
+  async function uso(){
+    document.body.classList.remove('in-lesson','view-catalog','view-lesson','view-landing','show-back'); window.scrollTo(0,0);
+    if(!US.mes) US.mes=usHoy().slice(0,7);
+    const pinta=()=>{ const [y,x]=US.mes.split('-').map(Number), t=document.getElementById('usMesT'); if(t) t.textContent=usMesT(US.mes); const s=document.getElementById('usSig'); if(s) s.disabled=US.mes>=usHoy().slice(0,7); };
+    app.innerHTML=`<div class="lcp-page"><div class="lcp-head"><div><div class="lcp-eyebrow">Panel del maestro</div><h1 class="lcp-h1">📟 Uso de la IA</h1><div class="lcp-date">Cuánto gasta cada alumno y en qué.</div></div>
+      <div class="us-mes"><button class="lcp-btn ghost" id="usAnt" aria-label="Mes anterior">‹</button><b id="usMesT"></b><button class="lcp-btn ghost" id="usSig" aria-label="Mes siguiente">›</button><button class="lcp-btn ghost" id="usRe">🔄 Actualizar</button></div></div><div id="usBody"><div class="lcp-empty">Cargando…</div></div></div>`;
+    pinta(); paintNav('uso');
+    if(!LQEAdmin.user()){ document.getElementById('usBody').innerHTML='<div class="lcp-login"><b>🔐 Inicia tu sesión de maestro</b><a class="lcp-btn" href="#/seguridad">Iniciar sesión →</a></div>'; return; }
+    const carga=async st=>{ const mes=US.mes; await Promise.all([usLee(),load(),st?usEstado():null]); if(mes===US.mes) usPinta(); };
+    const mueve=n=>{ const [y,x]=US.mes.split('-').map(Number), d=new Date(y,x-1+n,1); US.mes=d.getFullYear()+'-'+usDD(d.getMonth()+1); pinta(); carga(); };
+    document.getElementById('usAnt').addEventListener('click',()=>mueve(-1)); document.getElementById('usSig').addEventListener('click',()=>mueve(1)); document.getElementById('usRe').addEventListener('click',()=>carga(true));
+    await carga(true);
+  }
+  return {onRoute, home, tools, uso, keysSection, load, SECTIONS, openBoleta};
 })();
 
 /* ══ PANEL DE CONTRASEÑAS DE PRÁCTICAS ══════════════════════════
@@ -17664,7 +17794,7 @@ async function initKeys(sec){
       try{
         const crudo=window.__lqeFetch||fetch;
         r=await crudo(CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({systemPrompt:'Responde solo con la palabra: listo',
+          body:JSON.stringify({al:{m:await LQEAdmin.token()||'sin-sesion'}, act:'Prueba del servidor', systemPrompt:'Responde solo con la palabra: listo',
                                messages:[{role:'user',content:'prueba'}]})});
       }catch(e){
         di('<span class="no">✖ No pude ni conectarme.</span><br>'
@@ -21775,6 +21905,7 @@ function route(){
   LQEDash.onRoute(raw);
   if(raw===''||raw==='panel'){ LQEDash.home(); return; }
   if(raw==='herramientas'){ LQEDash.tools(); return; }
+  if(raw==='uso'){ LQEDash.uso(); return; }
   if(LQEDash.SECTIONS.includes(raw)){ initKeys(raw); return; }
   if(raw===''){ initLanding(); return; }
   if(raw==='menu'){ initLanding(true); return; }

@@ -4762,7 +4762,7 @@ html.xc-open{overflow:hidden}
 @media (min-width:860px){.cab-m1 .cab-sw{flex:1}.cab-m1 .cab-sw .g{font-size:46px;margin-bottom:8px}.cab-m1 .cab-sw button{font-size:18px}.cab{padding:16px}.cab-pan{grid-template-columns:minmax(0,1fr) 316px minmax(0,1.12fr)}.cab-win{height:204px}}
 @media (min-width:600px) and (max-width:859px){.cab-pan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cab-m1{grid-column:1/-1}.cab-m1 .cab-sw button{min-height:60px}}
 @media (max-width:560px){.cab{padding:9px;border-radius:24px}.cab-win{height:186px;padding:0 10px 14px;border-radius:20px 20px 30px 30px}.cab-esc{top:8px;width:84px;height:84px;margin-left:-42px;font-size:46px}.cab-esc .mt-maq{width:82px;height:82px}.cab-led{padding:8px 10px;gap:3px 9px}.cab-led b{font-size:14px}.cab-m1 .cab-sw button{min-height:66px}}
-@media (max-width:350px){.cab-dial{width:248px;--R:95px}.cab-pt{width:42px;height:42px;margin:-21px}.cab-kn{width:112px;height:112px;margin:-56px}}
+@media (max-width:350px){.cab-led{padding:8px;gap:3px 7px}.cab-led small{font-size:11px}.cab-led b,.cab-led b.pre{font-size:12px}.cab-dial{width:248px;--R:95px}.cab-pt{width:42px;height:42px;margin:-21px}.cab-kn{width:112px;height:112px;margin:-56px}}
 @media (prefers-reduced-motion:reduce){.cab,.cab *{animation:none!important;transition:none!important}.cab-est i{width:3px!important;height:3px!important}}
 .pg.mt:has(.cab){max-width:1000px}
 
@@ -8464,7 +8464,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
         opening:'¿Cómo es la ciudad donde vives?',
         city:{ic:'🌄', name:'Xalapa', sub:'VERACRUZ · MÉXICO'},
         questions:[
-          { q:'¿Cómo es Xalapa?', ic:'🏙️', verb:'ser',
+          { q:'¿Cómo es Xalapa?', tuya:'¿Cómo es tu ciudad?', ic:'🏙️', verb:'ser',
             lines:[
               {ic:'📏', t:'Xalapa <span class="v-ser">es</span> una ciudad mediana.'},
               {ic:'🎓', t:'<span class="v-ser">Es</span> una ciudad universitaria.'},
@@ -8478,7 +8478,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
               {ic:'🎓', cap:'Catedral de Xalapa', src:'https://commons.wikimedia.org/wiki/Special:FilePath/Catedral_de_la_ciudad_de_Xalapa_Veracruz_4.JPG?width=500'},
               {ic:'⛰️', cap:'Mural en Xalapa', src:'https://commons.wikimedia.org/wiki/Special:FilePath/Mural_en_Xalapa,_Veracruz.jpg?width=500'}
             ]},
-          { q:'¿Cómo es el clima?', ic:'🌦️', verb:'ser',
+          { q:'¿Cómo es el clima?', tuya:'¿Cómo es el clima en tu ciudad?', ic:'🌦️', verb:'ser',
             lines:[
               {ic:'🌫️', t:'El clima de Xalapa <span class="v-ser">es</span> húmedo y fresco todo el año.'},
               {ic:'🌸', t:'En primavera <span class="v-ser">es</span> templado y agradable.'},
@@ -8492,7 +8492,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
               {ic:'🌧️', cap:'Calles de Xalapa', src:'https://commons.wikimedia.org/wiki/Special:FilePath/Xalapa,_Ver._-_panoramio_-_pacomexico.jpg?width=500'},
               {ic:'☕', cap:'Pico de Orizaba desde Xalapa', src:'https://commons.wikimedia.org/wiki/Special:FilePath/Pico_de_Orizaba_desde_Xalapa.jpg?width=500'}
             ]},
-          { q:'¿Qué hay en Xalapa?', ic:'🗺️', verb:'haber',
+          { q:'¿Qué hay en Xalapa?', tuya:'¿Qué hay en tu ciudad?', ic:'🗺️', verb:'haber',
             lines:[
               {ic:'☕', t:'<span class="v-haber">Hay</span> muchos cafés.'},
               {ic:'🏛️', t:'<span class="v-haber">Hay</span> museos, como el Museo de Antropología.'},
@@ -8506,7 +8506,7 @@ INICIO: Saluda con entusiasmo y haz la primera pregunta: "¿Qué vas a hacer des
               {ic:'🏞️', cap:'Carnaval en Xalapa', src:'https://commons.wikimedia.org/wiki/Special:FilePath/Carnaval_en_Xalapa_2009_01.jpg?width=500'},
               {ic:'☕', cap:'Mural del Mercado Jáuregui', src:'https://commons.wikimedia.org/wiki/Special:FilePath/Mural_Lateral_del_Mercado_Jauregui_en_Xalapa,_Veracruz.jpg?width=500'}
             ]},
-          { q:'¿Dónde está Xalapa?', ic:'📍', verb:'estar',
+          { q:'¿Dónde está Xalapa?', tuya:'¿Dónde está tu ciudad?', ic:'📍', verb:'estar',
             lines:[
               {ic:'📍', t:'Xalapa <span class="v-estar">está</span> en Veracruz, México.'},
               {ic:'🌎', t:'<span class="v-estar">Está</span> en el este del país.'},
@@ -17062,6 +17062,20 @@ Estas cinco reglas van ANTES que cualquier otra corrección.
 (function(){
   const _fetch = window.fetch.bind(window);
   window.__lqeFetch = _fetch;   // sin tocar, para el panel de diagnóstico
+  /* 📟 Uso de la IA: cada petición dice qué alumno la hace y en qué actividad (nunca se guarda lo que escribió).
+     El servidor comprueba el código y lleva la cuenta en Firebase → uso_ia. */
+  async function firma(o){
+    try{
+      const b=JSON.parse(o.body); if(!b || b.al) return o;
+      if(!b.act){ const h=location.hash.replace(/^#\/?/,'').split('/')[0]; let n=''; try{ n=(LQEProgress.nameOf(h)!==h&&LQEProgress.nameOf(h))||''; }catch(e){} b.act=n||(h?h.charAt(0).toUpperCase()+h.slice(1):'Inicio'); }
+      let m=null; try{ if(localStorage.getItem('lqe_teacher_preview')==='1' && window.LQEMaestroToken) m=await window.LQEMaestroToken(); }catch(e){}
+      if(m) b.al={m};
+      else{ const a=loadAccess(), c=a&&a.code?String(a.code).toUpperCase():''; let n=''; try{ n=LQEProgress.get().name||''; }catch(e){}
+        const s=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,40);
+        b.al={c, k:s?c+'__'+s:c}; }
+      return Object.assign({}, o, {body: JSON.stringify(b)});
+    }catch(e){ return o; }
+  }
   window.fetch = function(url, opts){
     const esChat = typeof url==='string' && url.indexOf('/.netlify/functions/chat')>=0;
     if(!esChat) return _fetch(url, opts);
@@ -17073,9 +17087,12 @@ Estas cinco reglas van ANTES que cualquier otra corrección.
         o = Object.assign({}, o, {body: JSON.stringify(b)});
       }
     }catch(e){}
-    return _fetch(CHAT_API, o).then(function(r){
+    return firma(o).then(function(o2){ return _fetch(CHAT_API, o2); }).then(function(r){
       const ct = r.headers.get('content-type')||'';
-      if(r.ok && ct.indexOf('json')>=0) return r;
+      if(r.ok && ct.indexOf('json')>=0){
+        r.clone().json().then(function(d){ if(d && ['dia','mes','pausa'].includes(d.tope)) LQEProgress.toast(String(d.error).charAt(0).toUpperCase()+String(d.error).slice(1)); }).catch(function(){});
+        return r;
+      }
       const motivo = r.status===404
         ? 'no encontré el servidor de revisión (404). El sitio no tiene publicada la función de IA — revisa CHAT_API en el archivo.'
         : (r.ok ? 'el servidor contestó algo que no es JSON.' : 'el servidor contestó '+r.status+'.');
@@ -27846,7 +27863,8 @@ window.LQENav=(function(){
      Se abre el 31 de diciembre. Al pasado: errores (8 = tanque lleno). Al futuro: propósitos (ver más abajo).
      Registra cada respuesta equivocada (clases · gimnasio · taller · acelerador · calendario · posadas · retos) y la
      convierte en ejercicios nuevos, sin IA: elige · escríbelo · ¿cuál está bien?
-     Viajes: Hace un rato (hoy) · Ayer · La semana pasada (2–7 días) · Hace un mes (más de 7). Un error se repara cuando
+     Viajes: Hace 3 meses (60 días o más) · Hace un mes (8–59) · La semana pasada (2–7) · Ayer. Los errores de hoy solo
+     salen en el viaje sorpresa o corto. Un error se repara cuando
      el alumno lo contesta bien en DOS días distintos. Botón opcional «🤖 Explícame» (IA, máximo 5 al día por alumno).
      También lista las actividades de clase con calificación menor a 90 para volver a hacerlas.
      Avance: localStorage «lqe_mt» = {it:{id:{q,a,o,w,y,s,tp,t0,tl,n,ok:[días]}}, rep, v: viajes, far: días del viaje más lejano} → Firebase /errores/<código__nombre>. */
@@ -27888,10 +27906,10 @@ window.LQENav=(function(){
   const mtExact=s=>String(s||'').toLowerCase().replace(/[¿?¡!.,;:"«»]/g,'').replace(/\s+/g,' ').trim();
   function mtAgo(x){ const hoy=Date.parse(dayStr()), d=Date.parse(MXF.format(new Date(x.tl||Date.now()))); return Math.max(0,Math.round((hoy-d)/864e5)); }
   const MT_DEST=[
-    {k:'hoy', ic:'⏪', t:'Hace un rato', s:'Errores de hoy', f:a=>a===0, c:'#5cebc0'},
     {k:'ayer',ic:'🌙', t:'Ayer', s:'Errores de ayer', f:a=>a===1, c:'#7ee8fa'},
     {k:'sem', ic:'🗓️', t:'La semana pasada', s:'De 2 a 7 días', f:a=>a>=2&&a<=7, c:'#b9b0ff'},
-    {k:'mes', ic:'🏛️', t:'Hace un mes', s:'Más de una semana', f:a=>a>7, c:'#f2c14e'}];
+    {k:'mes', ic:'🏛️', t:'Hace un mes', s:'De 1 semana a 2 meses', f:a=>a>7&&a<60, c:'#f2c14e'},
+    {k:'tri', ic:'🏺', t:'Hace 3 meses', s:'Más de 2 meses', f:a=>a>=60, c:'#ff9f6b'}];
   function mtPend(){ const m=mtLoad(), hoy=dayStr(); return Object.entries(m.it).map(([id,x])=>Object.assign({id},x)).filter(x=>!(x.ok||[]).includes(hoy)); }
   function mtFormats(x){ const blank=x.q.indexOf('___')>=0, wr=(x.o||[]).filter(o=>mtNorm(o)!==mtNorm(x.a)), f=[];
     if(x.o&&x.o.length>1&&x.o.some(o=>mtNorm(o)===mtNorm(x.a))) f.push('elige'); if(blank) f.push('escribe'); if(blank&&!x.c&&(wr.length||(x.w&&mtNorm(x.w)!==mtNorm(x.a)))) f.push('cual'); return f; }
@@ -27943,9 +27961,9 @@ window.LQENav=(function(){
   function cabSon(f,d,v){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); bell(actx.currentTime+.01,f,d,v); }catch(e){} }
   function cabItems(){
     if(CAB.dir==='p'){ const L=mtListos(), n=L.length, lleno=n>=MT_VIAJE, N=mtNotas();
-      const ep=['mes','sem','ayer','hoy'].map(k=>{ const d=MT_DEST.find(x=>x.k===k), c=L.filter(x=>d.f(mtAgo(x))).length;
-        return {k,ic:d.ic,t:d.t,s:lleno&&c?`${c} ${c===1?'error':'errores'}`:d.s,n:c,no:!lleno||!c,why:!lleno?`🔒 Este destino se activa con el tanque lleno: ${MT_VIAJE} errores. Tienes ${n}.${n?' Mientras, haz un viaje corto 🎲':''}`:'No tienes errores pendientes de esa época. ¡Bien hecho! Gira la perilla a otro destino.',
-          led:k==='mes'?'ANTES DEL '+cabDia(-7):k==='sem'?cabDia(-7).replace(/ \d+$/,'')+' – '+cabDia(-2):cabDia(k==='ayer'?-1:0)}; });
+      const ep=['tri','mes','sem','ayer'].map(k=>{ const d=MT_DEST.find(x=>x.k===k), c=L.filter(x=>d.f(mtAgo(x))).length;
+        return {k,ic:d.ic,t:d.t,s:lleno&&c?`${c} ${c===1?'error':'errores'}`:d.s,n:c,no:!lleno||!c,why:!lleno?`🔒 Este destino se activa con el tanque lleno: ${MT_VIAJE} errores. Tienes ${n}.${n?' Mientras, haz un viaje corto 🎲':''}`:k==='tri'?'Todavía no hay errores de hace tanto tiempo. La máquina los guarda para un viaje más adelante. Gira la perilla a otro destino.':'No tienes errores pendientes de esa época. ¡Bien hecho! Gira la perilla a otro destino.',
+          led:k==='tri'?'ANTES DEL '+cabDia(-59):k==='mes'?cabDia(-59).replace(/ \d+$/,'')+' – '+cabDia(-8):k==='sem'?cabDia(-7).replace(/ \d+$/,'')+' – '+cabDia(-2):cabDia(-1)}; });
       ep.push({k:'todo',ic:'🎲',t:lleno?'Viaje sorpresa':'Viaje corto',s:n?`${n} ${n===1?'error':'errores'} de todas las épocas`:'De todas las épocas',n,no:!n,why:'¡Casi no te equivocas! La máquina descansa. Cada error que cometes en LQE la carga.',led:'¿? ¿?? ????'});
       if(N.length) ep.push({k:'act',ic:'📚',t:'Tus clases',s:`${N.length} ${N.length===1?'actividad':'actividades'} para mejorar`,N,led:'TUS CLASES'});
       return ep; }
@@ -28057,7 +28075,7 @@ window.LQENav=(function(){
     const s=mtIA(); if(s.n>=MT_IA_MAX){ el.innerHTML=`<p class="mt-ia">🤖 Ya usaste tus ${MT_IA_MAX} explicaciones de hoy. ¡Mañana hay más!</p>`; return; }
     s.n++; try{ localStorage.setItem('lqe_mt_ia',JSON.stringify(s)); }catch(e){}
     el.innerHTML='<p class="mt-ia">🤖 Pensando…</p>';
-    try{ const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    try{ const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ act:'Máquina del tiempo · Explícame',
         systemPrompt:'Eres un tutor de español amable para estudiantes angloparlantes (nivel A1–B1). El estudiante se equivocó en un ejercicio. Explica en máximo 3 frases cortas, en español sencillo, por qué la respuesta correcta es la correcta y en qué se equivocó. Al final agrega UNA frase breve en inglés entre paréntesis. Sin listas, sin títulos, sin saludos.',
         messages:[{role:'user',content:`Ejercicio: ${x.q}\nRespuesta correcta: ${x.a}\nYo contesté: ${w||x.w||'(no lo sé)'}`}]})});
       const j=await r.json(); const t=j&&j.content&&(j.content.find(b=>b.type==='text')||{}).text;
@@ -29971,8 +29989,10 @@ const LQEGrades=(function(){
     window.fetch=function(url,opts){
       if(typeof url!=='string' || url.indexOf('/.netlify/functions/chat')<0) return f0.apply(this,arguments);
       const run=runs.find(r=>r.el===lastSec);
-      if(!run || FREECHAT.includes(run.sec.type) || !kindOf(run.sec)) return f0.apply(this,arguments);
+      if(!run) return f0.apply(this,arguments);
       let o=opts||{};
+      try{ const b=JSON.parse(o.body); if(b && !b.act){ b.act=(LQEProgress.nameOf(run.topic)||run.topic)+' · '+String(run.sec.title||'').replace(/<[^>]+>/g,''); o=Object.assign({},o,{body:JSON.stringify(b)}); } }catch(e){}
+      if(FREECHAT.includes(run.sec.type) || !kindOf(run.sec)) return f0.call(this,url,o);
       try{ const b=JSON.parse(o.body); if(b && typeof b.systemPrompt==='string' && b.systemPrompt.indexOf('LQE-ERRORES')<0){ b.systemPrompt+=gradeRules(run); o=Object.assign({},o,{body:JSON.stringify(b)}); } }catch(e){}
       run.aiKey=run.voiceKey||aiItemKey(run);
       return f0.call(this,url,o).then(res=>res.clone().json().then(d=>{
@@ -30048,8 +30068,8 @@ const LQEGrades=(function(){
   const VOICE={
     timecards:{n:s=>s.examples.length, pick:true, lbl:i=>'Reloj '+(i+1), ask:'Di qué hora marca el reloj',
       ref:(s,i)=>{ const e=s.examples[i]; return 'El reloj '+(i+1)+' marca '+e.h+':'+String(e.m).padStart(2,'0')+'. Respuesta modelo: «'+e.t+'»'; }},
-    citycard:{n:s=>s.questions.length, pick:true, lbl:(i,s)=>strip(s.questions[i].q), ask:'Contesta la pregunta sobre TU ciudad',
-      ref:(s,i)=>{ const q=s.questions[i]; return 'Pregunta: «'+strip(q.q)+'» (verbo de la lección: '+(q.verb||'')+'). Ejemplo del portal sobre Xalapa: '+(q.lines||[]).map(l=>strip(l.t)).join(' '); }},
+    citycard:{n:s=>s.questions.length, pick:true, lbl:(i,s)=>strip(s.questions[i].tuya||s.questions[i].q), ask:'Contesta la pregunta sobre TU ciudad',
+      ref:(s,i)=>{ const q=s.questions[i]; return 'Pregunta: «'+strip(q.tuya||q.q)+'» (verbo de la lección: '+(q.verb||'')+'). El estudiante habla de SU propia ciudad, que puede ser cualquiera: no corrijas los datos ni esperes que hable de Xalapa. Ejemplo del portal, solo como modelo de gramática (sobre Xalapa): '+(q.lines||[]).map(l=>strip(l.t)).join(' '); }},
     videoreel:{n:s=>s.clips.length, cur:el=>{ const x=el.querySelector('.vrl-slide.on'); return x?+x.dataset.i:0; }, lbl:i=>'Video '+(i+1), ask:'Di qué está pasando en el video',
       ref:(s,i)=>{ const v=s.clips[i]; return 'Video '+(i+1)+': «'+v.q+'» Verbo: '+v.verb+' ('+v.kind+'). Respuesta esperada: «'+v.a+'»'+(v.a2?' o «'+v.a2+'»':'')+'.'; }},
     aparatos:{n:s=>s.devices.length, cur:el=>{ const x=el.querySelector('.apa-slide.on'); return x?+x.dataset.i:0; }, lbl:(i,s)=>'Aparato '+(i+1), ask:'Di la frase completa en imperfecto',
@@ -30311,6 +30331,7 @@ route();
     if(!r.ok||!j||!j.id_token){ if(r.status>=400&&r.status<500) lset(AUTH,null); return null; }
     s.idToken=j.id_token; s.refreshToken=j.refresh_token||s.refreshToken; s.exp=Date.now()+(parseInt(j.expires_in,10)-120)*1000; lset(AUTH,JSON.stringify(s)); return s;
   }
+  window.LQEMaestroToken=()=>session().then(s=>s&&s.idToken).catch(()=>null);   // el servidor de la IA reconoce así al maestro
   async function isAdmin(){   // true · false · null (sin conexión)
     try{ const s=await session(); if(!s) return false;
       const r=await fetch(`${DB}/admins/${encodeURIComponent(s.uid)}.json?auth=${encodeURIComponent(s.idToken)}`);

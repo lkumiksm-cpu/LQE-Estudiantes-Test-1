@@ -865,7 +865,8 @@ async function vzReview(c,btn){
  if(txt.split(/\s+/).length<3){out.textContent='Di (o escribe) una respuesta completa, de al menos una oración 🙂';return}
  btn.disabled=true;btn.textContent='Revisando…';out.textContent='…';
  try{
-  const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+  let al={c:yo.code,k:yo.key}; try{ const m=JSON.parse(localStorage.getItem('lqe_admin_auth')||'null'); if(localStorage.getItem('lqe_teacher_preview')==='1'&&m&&m.idToken) al={m:m.idToken}; }catch(e){}
+  const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ al, act:'Gimnasio · '+c.dataset.t,   // quién y en qué: para medir el uso de la IA
    systemPrompt:'Eres el coach de un gimnasio de gramática para anglohablantes que aprenden español. El alumno respondió EN VOZ ALTA (es una transcripción automática: ignora puntuación, mayúsculas y errores evidentes del dictado) a esta pregunta: «'+c.dataset.q+'». Debía usar: '+c.dataset.t+'.\n\nRevisa SOLO la gramática de ese tema ('+c.dataset.t+') y errores graves de concordancia que cambien el sentido. No corrijas estilo ni vocabulario si se entiende.\nResponde en español sencillo, con tono de coach motivador, máximo 3 líneas: si está bien, felicita y di qué hizo bien; si hay errores, señala cada error y da la forma correcta.\nAl final agrega SIEMPRE una última línea, exactamente así: [[LQE-ERRORES: N]] (N = número de errores del tema; 0 si está bien).',
    messages:[{role:'user',content:txt}]})});
   const d=await r.json(),raw=(d.content&&d.content.find&&(d.content.find(b=>b.type==='text')||{}).text)||'';

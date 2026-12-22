@@ -1302,7 +1302,7 @@ const STOP=new Set(['to','a','an','the','your','someone','something','up']);
 const words=s=>s.toLowerCase().replace(/[()\/…]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w));
 const clash=(a,b)=>{ const A=new Set(words(a)); return words(b).some(w=>A.has(w)); };
 let VOICE=null;
-function pickVoice(){ const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[]; VOICE=vs.find(v=>/es[-_]MX/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null; }
+function pickVoice(){ const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[]; VOICE=vs.find(v=>/es[-_]MX/i.test(v.lang))||vs.find(v=>/es[-_](US|419)/i.test(v.lang))||vs.find(v=>/^es[-_](?!ES)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null; }
 if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
 function say(t){ if(!window.speechSynthesis||!VOICE) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.voice=VOICE; u.lang=VOICE.lang; u.rate=.85; speechSynthesis.speak(u); }
 const setHud=t=>hud.innerHTML=t;

@@ -672,7 +672,7 @@ function seriesCheck(k){const card=document.querySelector(`.sec.on [data-k="${k}
  const ks=[...sec.querySelectorAll('[data-k]')].map(e=>e.dataset.k);if(!ks.every(x=>st[x]&&st[x].done))return;sec._done=1;
  setTimeout(()=>coach(pick(C.done).replace('{kg}',score-(sec._kg0||0))),900)}
 function stat(sk,ok){if(!TOPICS.some(t=>t.id===sk))return;guardaHist(sk,ok);const x=stats[sk]||(stats[sk]={ok:0,n:0});x.n++;if(ok)x.ok++}
-function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';const vs=speechSynthesis.getVoices();const v=vs.find(v=>/es-MX/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';const vs=speechSynthesis.getVoices();const v=vs.find(v=>/es[-_]MX/i.test(v.lang))||vs.find(v=>/es[-_](US|419)/i.test(v.lang))||vs.find(v=>/^es[-_](?!ES)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Escuchar">🔊</button>`;
 const cols=n=>n%3?'c2':'c3';
 const pickLv=(t,L)=>L==='all'||(L==='trap'?t.trap:t.lvl===L);

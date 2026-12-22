@@ -266,7 +266,7 @@ const cls=c=>c==='ar'?'ar':'er';
 let SOUND=true,AC=null,RUN=0;
 function tone(f,d,type='sine',v=.07){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const sOk=()=>{tone(660,.12);setTimeout(()=>tone(990,.2),90)},sBad=()=>tone(170,.28,'square',.04),sSnap=()=>tone(1300,.05,'triangle',.05),sWin=()=>[523,659,784,1046].forEach((f,k)=>setTimeout(()=>tone(f,.22),k*110));
-function say(t){if(!SOUND)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function say(t){if(!SOUND)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';const vs=speechSynthesis.getVoices(),v=vs.find(v=>/es[-_]MX/i.test(v.lang))||vs.find(v=>/es[-_](US|419)/i.test(v.lang))||vs.find(v=>/^es[-_](?!ES)/i.test(v.lang))||null;if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 $('#mute').onclick=()=>{SOUND=!SOUND;$('#mute').textContent=SOUND?'🔊':'🔇'};
 
 /* forma: raíz + guante + punta */

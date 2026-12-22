@@ -4432,6 +4432,16 @@ body.ss-nuevo #app{position:relative;z-index:1}
   .us-t td.n,.us-t th.n{text-align:right}.us-t td.n{font-variant-numeric:tabular-nums}.us-pill{display:inline-block;font:700 11px "Space Mono",monospace!important;border-radius:99px;padding:2px 8px;margin-top:3px;background:rgba(244,114,182,.16);color:#f9a8d4!important}
   .us-act{display:grid;gap:9px;margin:0;padding:0;list-style:none}.us-act li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:14px;color:var(--bone)}.us-act li>span{font:12.5px "Space Mono",monospace;color:var(--bone-dim)}.us-act .lcp-bar{grid-column:1/-1;width:100%;margin:0}.us-act .lcp-bar i,.us-t .lcp-bar i{background:var(--pres)}
   .us-ctl{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.us-ctl h3,.us-h3{margin:0 0 8px;font-size:15px;color:var(--bone)}
+  /* 🎮 Jugar en clase */
+  .jv-p{max-width:760px}.jv-h{font:800 19px "Bricolage Grotesque",system-ui,sans-serif;color:var(--bone);margin:0 0 12px}
+  .jv-al,.jv-ju{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;margin-bottom:10px}
+  .jv-al button,.jv-ju button{display:flex;align-items:center;gap:11px;text-align:left;border:0;border-radius:13px;padding:10px 12px;font:700 15px/1.2 system-ui,sans-serif;color:var(--bone);background:transparent;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;min-width:0}
+  .jv-al button span{min-width:0;overflow:hidden;text-overflow:ellipsis}.jv-al i,.jv-ju i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-size:17px}.jv-ju i{font-size:26px}
+  .jv-al small{display:block;font-weight:500;font-size:12.5px;color:var(--bone-dim);margin-top:2px}.jv-al small.p{color:#4ade80}
+  .jv-p button[aria-pressed="true"]{background:rgba(226,162,76,.16);box-shadow:inset 0 0 0 2px var(--accent)}
+  .jv-lb{display:block;font-size:13px;color:var(--bone-dim);margin:4px 0 5px}.jv-p select,.jv-q{width:100%;box-sizing:border-box;font:600 16px system-ui,sans-serif;color:var(--bone);background:var(--ink,#0b1220);border:1px solid var(--line);border-radius:11px;padding:12px}.jv-q{margin-bottom:11px}
+  .jv-go{width:100%;justify-content:center;font-size:17px!important;padding:14px!important}.jv-go:disabled{opacity:.5;cursor:default}
+  .jv-ab{border-color:var(--accent)}.jv-ab h2{font:800 23px "Bricolage Grotesque",system-ui,sans-serif;color:var(--bone);margin:0 0 5px}.jv-ab p{margin:0 0 6px;color:var(--bone)}.jv-ab .jv-st{color:var(--bone-dim)}.jv-ab .jv-st.ok{color:#4ade80}.jv-bs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
   @media (max-width:760px){.us-mes{gap:6px}.us-mes b{min-width:112px}.us-mes .lcp-btn{padding:9px 11px}.us-b em.p{display:none}.us-f label,.us-f input{width:100%}.us-ch{margin-left:42px}}
 
   /* 📱 app del maestro en el teléfono */
@@ -5782,7 +5792,7 @@ const LESSONS = [
         spanish:'Yo <b>voy a</b> comer tacos.'
       },
       { type:'conj', num:'04', title:'El verbo ir en presente',
-        showGato:true,
+        showGato:'ir',
         sub:'El verbo ir es completamente irregular. No sigue ningún patrón — hay que memorizarlo entero.',
         tables:[
           { title:'Ir · presente', tag:'IRREGULAR', color:'acc', hint:'Ninguna forma sigue el patrón regular. Memoriza las seis:',
@@ -8022,7 +8032,7 @@ const LESSONS = [
         ]
       },
       { type:'conj', num:'05', title:'El verbo tener en presente',
-        showGato:true,
+        showGato:'tener',
         sub:'Tener es irregular: cambia la raíz (e → ie) y la forma de yo es única.',
         tables:[
           { title:'Tener · presente', tag:'IRREGULAR', color:'pres', hint:'Fíjate en yo (tengo) y en el cambio e → ie:',
@@ -12558,10 +12568,10 @@ function blockNavalBattle(b){
     ${PRON.map(p=>`<div class="nb-grid-row-label">${p}</div>${cols.map(()=>'<div class="nb-cell"></div>').join('')}`).join('')}
   </div></div>`;
   const link=`<div style="margin-top:20px;text-align:center">
-    <a href="LQE-batalla-maestro.html" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:rgba(226,162,76,.15);border:2px solid var(--past);border-radius:12px;padding:12px 22px;text-decoration:none;font-family:'Bricolage Grotesque';font-weight:800;font-size:17px;color:var(--past);transition:.2s">
-      🚢 Jugar Batalla Naval en vivo con el estudiante →
+    <a href="#/juegos" onclick="LQEDash.juegoPre('naval','pret');return false" style="display:inline-flex;align-items:center;gap:10px;background:rgba(226,162,76,.15);border:2px solid var(--past);border-radius:12px;padding:12px 22px;text-decoration:none;font-family:'Bricolage Grotesque';font-weight:800;font-size:17px;color:var(--past);transition:.2s">
+      🚢 Jugar Batalla naval en vivo con tu alumno →
     </a>
-    <p style="font-family:'Space Mono';font-size:11px;color:var(--bone-dim);margin-top:8px">Se genera un código de sala — el estudiante lo escribe en LQE-batalla-estudiante.html y el tablero se sincroniza en tiempo real</p>
+    <p style="font-family:'Space Mono';font-size:11px;color:var(--bone-dim);margin-top:8px">Se abre 🎮 Jugar en clase: eliges a tu alumno y le llega tu invitación en su portal</p>
   </div>`;
   return sec(b, sub + tip + grid + link);
 }
@@ -12620,10 +12630,10 @@ function blockConj(b){
   const irr=b.irregulars?`<div style="margin-top:24px"><p class="irr-note">${b.irregulars.note}</p><div class="irr-row">${b.irregulars.items.map(x=>`<div class="irr"><b>${x.inf}</b><div class="f">${x.f}</div></div>`).join('')}</div></div>`:'';
   const g2 = b.tables.length===3?'grid3':(b.tables.length>1?'grid2':'');
   const gatoBtn=b.showGato?`<div style="margin-top:20px;text-align:center">
-    <a href="LQE-gato-maestro.html" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:rgba(226,162,76,.15);border:2px solid var(--past);border-radius:12px;padding:12px 22px;text-decoration:none;font-family:'Bricolage Grotesque';font-weight:800;font-size:17px;color:var(--past);transition:.2s">
-      🎮 Jugar Gato en vivo con el estudiante →
+    <a href="#/juegos" onclick="LQEDash.juegoPre('gato','${b.showGato}');return false" style="display:inline-flex;align-items:center;gap:10px;background:rgba(226,162,76,.15);border:2px solid var(--past);border-radius:12px;padding:12px 22px;text-decoration:none;font-family:'Bricolage Grotesque';font-weight:800;font-size:17px;color:var(--past);transition:.2s">
+      🎮 Jugar Gato en vivo con tu alumno →
     </a>
-    <p style="font-family:'Space Mono';font-size:11px;color:var(--bone-dim);margin-top:8px">El estudiante abre LQE-gato-estudiante.html — el tablero se sincroniza en tiempo real</p>
+    <p style="font-family:'Space Mono';font-size:11px;color:var(--bone-dim);margin-top:8px">Se abre 🎮 Jugar en clase: eliges a tu alumno y le llega tu invitación en su portal</p>
   </div>`:'';
   // b.centerTables: opcional — centra la(s) tabla(s) en vez de estirarlas a todo el ancho
   // (útil para tablas de una sola columna-grupo, como los cuadros de conjugación del imperativo)
@@ -16159,7 +16169,7 @@ async function lqeSyncFechas(){
 
 /* ── Reglas de Firebase ── */
 const LSG_OPEN=['chats','sessions','presence','gato','batalla_naval'];      // chat, gato y batalla naval: se quedan como estaban
-const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif','reto','reto_buzon','combate','combate_buzon','arena','muro','muro_r','errores','afinador','futuro','futuro_rep','uso_ia'].concat(LSG_OPEN);
+const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif','reto','reto_buzon','combate','combate_buzon','arena','muro','muro_r','errores','afinador','futuro','futuro_rep','uso_ia','vivo'].concat(LSG_OPEN);
 function lsgRules(extra){
   const A="auth != null && root.child('admins').child(auth.uid).val() === true";
   const r={
@@ -16203,6 +16213,12 @@ function lsgRules(extra){
     "futuro": { "$k": { ".read": true, ".write": true } },
     "futuro_rep": { ".write": A, "$k": { "$id": { ".write": "!data.exists()", ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 80 && newData.child('n').isString() && newData.child('n').val().length <= 60" } } },
     "uso_ia": { "cfg": { ".write": A } },      // 📟 la cuenta solo la escribe el servidor de la IA
+    "vivo": {      // 🎮 Juegos: la invitación del maestro («clase») solo la escribe el maestro; quién tiene abierto el portal solo lo ve el maestro
+      "sala":     { ".read": true, "$a": { ".write": true, ".validate": "!newData.exists() || (newData.child('n').isString() && newData.child('n').val().length <= 24 && newData.child('av').isString() && newData.child('av').val().length <= 12 && newData.child('ts').isNumber())" } },
+      "buzon":    { "$a": { ".read": true, "$b": { ".write": true, ".validate": "!newData.exists() || (newData.child('n').isString() && newData.child('n').val().length <= 24 && newData.child('p').isString() && newData.child('p').val().length <= 40)" } } },
+      "partidas": { "$p": { ".read": true, ".write": "$p.length >= 16" } },
+      "clase":    { ".write": A, "$a": { ".read": true } },
+      "portal":   { "$a": { ".write": true, ".validate": "!newData.exists() || newData.isNumber()" } } },
     "gym": { ".write": A,
       "rutinas":     { "$c": { ".read": true } },
       "historial":   { "$c": { ".read": true, ".write": true } },
@@ -16222,6 +16238,9 @@ async function lsgRulesApplied(){
     // …y dejar que los alumnos guarden sus propósitos (reglas del 31 de dic. 2026 en adelante). Al agregar nodos nuevos, probar aquí el más reciente
     const n=await LQEAdmin.raw(`${LQE_DB}/futuro/__prueba.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'null'});
     if(!n.ok) return 'old';
+    // …y dejar que los alumnos entren a la sala de Juegos (reglas del 23 de dic. 2026 en adelante)
+    const v=await LQEAdmin.raw(`${LQE_DB}/vivo/sala/__prueba.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'null'});
+    if(!v.ok) return 'old';
     // …y dejar que el maestro maneje el tope de la IA (reglas del 22 de dic. 2026 en adelante)
     const tk=LQEAdmin.user()&&await LQEAdmin.isAdmin()==='yes'?await LQEAdmin.token():null;
     if(tk){ const u=await LQEAdmin.raw(`${LQE_DB}/uso_ia/cfg/__prueba.json?auth=${encodeURIComponent(tk)}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'null'}); if(u.status===401||u.status===403) return 'old'; }
@@ -16300,7 +16319,7 @@ async function lsgRefresh(){
           <br><small>Diagnóstico: ${LQEAdmin.check()}</small>`)
     +li(sync?sync.ok:null,'4 · Contraseñas protegidas con huella', sync?(sync.ok?`${sync.n} huellas al día. Los alumnos ya no descargan la lista de contraseñas.`:'No se pudieron guardar las huellas.'):'Se hace solo cuando el paso 3 está listo.')
     +li(applied==='old'?false:applied,'5 · Reglas nuevas publicadas en Firebase', applied===true?'Nadie sin tu sesión puede leer ni cambiar la administración.'
-        :applied==='old'?'<b>Hay una versión nueva de las reglas</b> (para manejar el tope de la IA desde 📟 Uso de la IA). Abre «Reglas de Firebase» aquí abajo, cópialas y publícalas otra vez.'
+        :applied==='old'?'<b>Hay una versión nueva de las reglas</b> (para 🎮 Juegos: la sala, las invitaciones y las partidas). Abre «Reglas de Firebase» aquí abajo, cópialas y publícalas otra vez.'
         :applied===false?((admin||adm==='denied')&&sync&&sync.ok?'Abre «Reglas de Firebase» aquí abajo, copia y pega en Firebase → Realtime Database → Reglas → Publicar.':'Haz primero los pasos 1 a 4.'):'Sin conexión.');
   document.getElementById('lsgUid')?.addEventListener('click',()=>{ navigator.clipboard&&navigator.clipboard.writeText(u.uid); });
   document.getElementById('lsgRe')?.addEventListener('click',lsgRefresh);
@@ -16345,7 +16364,7 @@ function navPanelHTML(){
       <label>Condiciones del cupón<input id="nvpCond" placeholder="Válido para un viaje de inmersión LQE en 2027. Muéstralo a tu maestro al reservar."></label>
       <label>Enlace del Gimnasio gramatical<input id="nvpGym" placeholder="vacío = gimnasio.html del portal"></label>
       <label>Nombre del juego<input id="nvpJn" placeholder="El juego de LQE"></label>
-      <label>Enlace del juego<input id="nvpJu" placeholder="https://… (vacío = «Muy pronto»)"></label>
+      <label>Enlace del juego<input id="nvpJu" placeholder="vacío = language-quest.html del portal"></label>
       <label>Enlace de Worksheets<input id="nvpWs" placeholder="vacío = worksheets.html del portal"></label>
     </div>
     <div class="ac-tools"><button class="ac-btn save" id="nvpSave">💾 Guardar premios</button><span class="ac-st" id="nvpCfgSt">Cargando…</span></div>
@@ -16668,7 +16687,7 @@ async function afLoadTab(){ const box=document.getElementById('afTab'); if(!box)
    R = {dias:{'AAAA-MM-DD':{area:seg}}, ev:{id:{t,a,x}}, res:{gym,taller,acel,cancion,puertas,liga}, notas:[{t,tema,n,p,k}], hoy:'AAAA-MM-DD'} */
 const LQE_AREAS={
   clases:{n:'Clases',c:'#e2a24c',i:'📚'}, gym:{n:'Gimnasio',c:'#fb7c4a',i:'🏋️'}, taller:{n:'Taller',c:'#2fbf8f',i:'🧤'},
-  acel:{n:'Acelerador',c:'#67a8f9',i:'🚀'}, cancion:{n:'Canción',c:'#f472b6',i:'🎵'}, cal:{n:'Calendario',c:'#e0533b',i:'🎄'}, reto:{n:'Arena',c:'#e0533b',i:'🏟️'}, otro:{n:'Inicio y otros',c:'#8899b8',i:'🏠'}
+  acel:{n:'Acelerador',c:'#67a8f9',i:'🚀'}, cancion:{n:'Canción',c:'#f472b6',i:'🎵'}, cal:{n:'Calendario',c:'#e0533b',i:'🎄'}, reto:{n:'Arena',c:'#e0533b',i:'🏟️'}, juegos:{n:'Juegos',c:'#d9264d',i:'🎮'}, otro:{n:'Inicio y otros',c:'#8899b8',i:'🏠'}
 };
 function lqeRepEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 function lqeRepMin(s){ const m=Math.round((s||0)/60); return m<1&&s>0?'<1 min':m+' min'; }
@@ -16709,7 +16728,7 @@ function lqeReporteHTML(R,o){
     taller:()=>{ const t=res.taller; return t?`🧤 ${t.g} de 7 guantes · 💍 ${t.r} de 7 anillos${t.cur?` · trabajando: ${E(t.cur)}`:''}`:''; },
     acel:()=>{ const v=res.acel; if(!v) return ''; return v.km!=null?`${(+v.km).toLocaleString('es-MX')} / ${(+v.meta||2500).toLocaleString('es-MX')} km esta semana · ${v.mem||0} de ${v.tot||656} palabras memorizadas`:`${v.v} km/s · ${v.won} de 80 planetas · ${v.c} familias practicadas`; },
     cancion:()=>{ const c=res.cancion; return c?`${E(c.ti||'')} · ${c.ok}/${c.of} palabras${c.v===1?' · 👍':c.v===-1?' · 👎':''}`:''; },
-    cal:()=>res.puertas!=null?`${res.puertas} puertas abiertas`:'', reto:()=>'', otro:()=>''
+    cal:()=>res.puertas!=null?`${res.puertas} puertas abiertas`:'', reto:()=>'', juegos:()=>'', otro:()=>''
   };
   const areas=Object.keys(A).filter(g=>by[g]>0).sort((a,b)=>by[b]-by[a]);
   const where=`<div class="rp-card"><div class="rp-t">¿En qué practicó? <small>últimos 7 días</small></div>${areas.length?areas.map(g=>`<div class="rp-ar">
@@ -16756,6 +16775,7 @@ const LQEDash=(function(){
     {id:'alumnos',      ico:'👥', t:'Alumnos',       href:'#/alumnos'},
     {id:'navidad',      ico:'🎄', t:'Navidad',       href:'#/navidad'},
     {id:'gimnasio',     ico:'🏋️', t:'Gimnasio',      href:'#/gimnasio'},
+    {id:'juegos',       ico:'🎮', t:'Jugar en clase', href:'#/juegos'},
     {id:'claves',       ico:'🔑', t:'Contraseñas',   href:'#/claves'},
     {id:'uso',          ico:'📟', t:'Uso de la IA',  href:'#/uso'},
     {id:'seguridad',    ico:'🛡️', t:'Seguridad',     href:'#/seguridad'},
@@ -16797,7 +16817,7 @@ const LQEDash=(function(){
   }
   // Se llama en cada cambio de ruta: decide si se ve la barra y cuál está activa
   function onRoute(raw){
-    const map={'':'panel',panel:'panel',menu:'clases',clases:'clases',herramientas:'herramientas',uso:'uso'};
+    const map={'':'panel',panel:'panel',menu:'clases',clases:'clases',herramientas:'herramientas',uso:'uso',juegos:'juegos'};
     SECTIONS.forEach(s=>map[s]=s);
     const active=map[raw];
     document.body.classList.toggle('lcp-on', !!active);
@@ -17136,7 +17156,51 @@ const LQEDash=(function(){
     document.getElementById('usAnt').addEventListener('click',()=>mueve(-1)); document.getElementById('usSig').addEventListener('click',()=>mueve(1)); document.getElementById('usRe').addEventListener('click',()=>carga(true));
     await carga(true);
   }
-  return {onRoute, home, tools, uso, keysSection, load, SECTIONS, openBoleta};
+  /* ══ 🎮 Jugar en clase (#/juegos) ══
+     Invita a UN alumno a una partida: /vivo/partidas/<p> + /vivo/clase/<id> (solo la lee ese alumno; se vence en 1 hora).
+     El id es la misma huella anónima de la Liga. Abrir esta sección no avisa a nadie. */
+  const JV_J={gato:'Gato',naval:'Batalla naval'}, JV_T={ir:['Verbo ir, presente','gato'],tener:['Verbo tener, presente','gato'],pret:['Pretérito irregular'],subj:['Subjuntivo presente'],impf:['Imperfecto del subjuntivo']}, JV_IC={gato:'🐈‍⬛',naval:'🚢'};
+  const JV={k:null,j:'naval',t:'pret',todos:false,q:'',al:[],portal:{},sala:{},abierta:null,room:null,tm:0};
+  const jvNom=(j,t)=>`${JV_J[j]} · ${JV_T[t][0][0].toLowerCase()+JV_T[t][0].slice(1)}`, jvPut=(p,v)=>fetch(`${LQE_DB}/vivo/${p}.json`,v===null?{method:'DELETE'}:{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});
+  async function jvId(key){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lqe-liga:'+key)); return 'a'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24); }
+  function juegoPre(j,t){ JV.j=j; JV.t=t; location.hash='#/juegos'; }
+  async function jvLee(){ const [c,p,s]=await Promise.all([get('vivo/clase'),get('vivo/portal'),get('vivo/sala')]); JV.err=JV.sin||c.err||null; JV.portal=p.v||{}; JV.sala=s.v||{};
+    const ya=Object.entries(c.v||{}).filter(([id,v])=>v&&v.p&&JV_J[v.j]&&JV_T[v.t]&&Date.now()-(+v.ts||0)<36e5).sort((a,b)=>b[1].ts-a[1].ts)[0]; JV.abierta=ya?Object.assign({id:ya[0]},ya[1]):null;
+    JV.room=JV.abierta?((await get('vivo/partidas/'+JV.abierta.p)).v||null):null; }
+  /* los juegos se abren para los alumnos el 6 de enero (igual que juOpen en su portal) */
+  const jvAbierto=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>='2027-01-06';
+  const jvEsta=a=>!!(JV.portal[a.id]||JV.sala[a.id]), jvCorto=n=>String(n||'').split(' ')[0];
+  function jvPinta(){ const b=document.getElementById('jvBody'); if(!b) return;
+    if(JV.pronto){ b.innerHTML=`<div class="lcp-card jv-ab"><h2>Se abre el 6 de enero</h2><p>Juegos es una sorpresa que llega con Language Quest, el Regalo de Reyes: tus alumnos todavía no ven ningún anuncio. Desde ese día puedes invitar a cualquiera desde aquí.</p><p class="jv-st">Quien complete el calendario abre su regalo el 6. El 10 de enero se abre para todos. Mientras no lo tengan, sus lecciones conservan los tableros de siempre.</p>${JV.sin?'<p class="jv-st">Falta publicar las reglas nuevas de Firebase: están en 🛡️ Seguridad.</p>':''}<div class="jv-bs"><a class="lcp-btn" href="/?maestro&fecha=2027-01-10#/" target="_blank" rel="noopener">Ver cómo quedará →</a>${JV.sin?'<a class="lcp-btn ghost" href="#/seguridad">Ir a Seguridad →</a>':''}</div></div>`; return; }
+    if(JV.err){ b.innerHTML=`<div class="lcp-card"><b>Falta un paso para poder invitar</b><p class="lcp-note">Firebase todavía no tiene las reglas de los juegos. Ve a 🛡️ Seguridad, abre «Reglas de Firebase», cópialas y publícalas en Firebase.</p><a class="lcp-btn" href="#/seguridad">Ir a Seguridad →</a></div>`; return; }
+    if(JV.abierta){ const x=JV.abierta, a=JV.al.find(y=>y.id===x.id)||{n:(JV.room&&JV.room.b&&JV.room.b.n)||'Tu alumno',id:x.id}, on=(JV.room&&JV.room.on)||[], min=Math.max(1,Math.ceil((36e5-(Date.now()-x.ts))/6e4)), st=on[1]?['ok',`${jvCorto(a.n)} ya está en la partida.`]:jvEsta(a)?['ok',`${jvCorto(a.n)} tiene el portal abierto y ya le llegó el aviso.`]:['',`${jvCorto(a.n)} no tiene abierto el portal. El aviso le aparece en cuanto entre.`];
+      b.innerHTML=`<div class="lcp-card jv-ab"><h2>${h(a.n)} tiene tu invitación</h2><p>${jvNom(x.j,x.t)}. Nadie más la ve.</p><p class="jv-st ${st[0]}">${h(st[1])}</p><div class="jv-bs"><a class="lcp-btn" href="juegos.html#maestro=${encodeURIComponent(x.p)}" target="_blank" rel="noopener">Entrar a la partida →</a><button class="lcp-btn ghost" id="jvCierra">Cerrar invitación</button></div><p class="lcp-note">Si se te olvida cerrarla, se cierra sola en ${min} min.</p></div>`;
+      document.getElementById('jvCierra').onclick=async e=>{ e.target.disabled=true; await jvPut('clase/'+x.id,null).catch(()=>{}); await jvPut('partidas/'+x.p,null).catch(()=>{}); await jvLee(); jvPinta(); }; return; }
+    const q=JV.q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''), L=JV.al.filter(a=>!q||a.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)).sort((a,c)=>jvEsta(c)-jvEsta(a)||(c.up||0)-(a.up||0)), V=JV.todos||q?L:L.slice(0,8), el=JV.al.find(a=>a.key===JV.k); if(el&&!V.includes(el)&&!q) V.push(el);
+    b.innerHTML=`<div class="lcp-card"><h2 class="jv-h">¿Con quién vas a jugar?</h2>${JV.al.length>8?`<input class="jv-q" id="jvQ" type="search" placeholder="Buscar por nombre" aria-label="Buscar por nombre" value="${h(JV.q)}">`:''}
+      <div class="jv-al">${V.map(a=>`<button data-jk="${h(a.key)}" aria-pressed="${a.key===JV.k}"><i style="background:hsl(${[...a.n].reduce((s,c)=>s+c.charCodeAt(0)*7,0)%360} 45% 38%)">${h(a.n[0]||'?')}</i><span>${h(a.n)}<small class="${jvEsta(a)?'p':''}">${jvEsta(a)?'En el portal ahora':a.up?'Última vez: '+hace(a.up):'Sin conexión'}</small></span></button>`).join('')||'<p class="lcp-note">No encontré a nadie con ese nombre.</p>'}</div>${L.length>V.length?`<button class="lcp-btn ghost sm" id="jvTodos">Ver a los ${L.length}</button>`:''}</div>
+      <div class="lcp-card"><h2 class="jv-h">¿Qué van a jugar?</h2><div class="jv-ju">${Object.keys(JV_J).map(j=>`<button data-jj="${j}" aria-pressed="${j===JV.j}"><i>${JV_IC[j]}</i><span>${JV_J[j]}</span></button>`).join('')}</div><label class="jv-lb" for="jvT">Tema</label><select id="jvT">${Object.entries(JV_T).filter(([k,t])=>!t[1]||t[1]===JV.j).map(([k,t])=>`<option value="${k}" ${k===JV.t?'selected':''}>${t[0]}</option>`).join('')}</select></div>
+      <button class="lcp-btn jv-go" id="jvGo" ${el?'':'disabled'}>${el?`Invitar a ${h(el.n)}`:'Elige a un alumno'}</button><p class="lcp-note" id="jvN">Solo esa persona recibe la invitación. Abrir esta sección no le avisa a nadie.</p>`;
+    const re=(f,s)=>{ f(); jvPinta(); if(s) document.querySelector(s)?.focus(); };
+    b.querySelectorAll('[data-jk]').forEach(x=>x.onclick=()=>re(()=>JV.k=x.dataset.jk,`[data-jk="${CSS.escape(x.dataset.jk)}"]`)); b.querySelectorAll('[data-jj]').forEach(x=>x.onclick=()=>re(()=>{ JV.j=x.dataset.jj; if(JV_T[JV.t][1]&&JV_T[JV.t][1]!==JV.j) JV.t='pret'; },`[data-jj="${x.dataset.jj}"]`));
+    document.getElementById('jvT').onchange=e=>JV.t=e.target.value; const to=document.getElementById('jvTodos'); if(to) to.onclick=()=>re(()=>JV.todos=true);
+    const qi=document.getElementById('jvQ'); if(qi) qi.oninput=()=>{ JV.q=qi.value; const p=qi.selectionStart; jvPinta(); const n=document.getElementById('jvQ'); n.focus(); n.setSelectionRange(p,p); };
+    document.getElementById('jvGo').onclick=async e=>{ const a=JV.al.find(x=>x.key===JV.k); if(!a) return; e.target.disabled=true; e.target.textContent='Enviando…'; const p=[...crypto.getRandomValues(new Uint8Array(15))].map(x=>(x%36).toString(36)).join('')+Date.now().toString(36), ts={'.sv':'timestamp'}; let ok=false;
+      try{ const r=await jvPut('partidas/'+p,{a:{id:'maestro',n:'Tu maestro',av:'buho'},b:{id:a.id,n:String(a.ap||a.n).slice(0,24),av:a.av||'jaguar'},j:JV.j,t:JV.t,cl:true,ts}); if(r.ok){ const c=await jvPut('clase/'+a.id,{j:JV.j,t:JV.t,p,ts}); ok=c.ok; if(!ok) jvPut('partidas/'+p,null); } }catch(x){}
+      if(ok){ await jvLee(); jvPinta(); window.scrollTo(0,0); } else { jvPinta(); document.getElementById('jvN').textContent='⚠️ No se pudo enviar. Revisa tu sesión y las reglas en 🛡️ Seguridad.'; } }; }
+  async function juegos(){
+    document.body.classList.remove('in-lesson','view-catalog','view-lesson','view-landing','show-back'); window.scrollTo(0,0);
+    app.innerHTML=`<div class="lcp-page"><div class="lcp-head"><div><div class="lcp-eyebrow">Panel del maestro</div><h1 class="lcp-h1">🎮 Jugar en clase</h1><div class="lcp-date">Invita a un alumno a jugar contigo. Esto lo ves solo tú.</div></div></div><div id="jvBody" class="jv-p"><div class="lcp-empty">Cargando…</div></div></div>`; paintNav('juegos');
+    if(!LQEAdmin.user()){ document.getElementById('jvBody').innerHTML='<div class="lcp-login"><b>🔐 Inicia tu sesión de maestro</b><a class="lcp-btn" href="#/seguridad">Iniciar sesión →</a></div>'; return; }
+    const d=await load(), act=new Set(d.codes.filter(c=>c.active&&(!c.expires||c.expires>Date.now())).map(c=>String(c.code).toUpperCase()));
+    JV.al=await Promise.all(d.prog.filter(p=>p.name&&p.key&&(!act.size||act.has(String(p.code||'').toUpperCase()))).map(async p=>({key:p.key,n:p.name,ap:p.apodo,av:p.avatar,up:p.updated,id:await jvId(p.key)})));
+    JV.sin=await jvPut('sala/__prueba',null).then(r=>r.status===401||r.status===403).catch(()=>false);   // ¿ya están publicadas las reglas de /vivo?
+    clearInterval(JV.tm); JV.pronto=!jvAbierto(); if(JV.pronto){ jvPinta(); return; }
+    await jvLee(); jvPinta();
+    JV.tm=setInterval(async()=>{ if(location.hash!=='#/juegos'){ clearInterval(JV.tm); return; } if(document.hidden) return; const f=()=>JSON.stringify([JV.abierta,JV.room&&JV.room.on,JV.al.map(jvEsta),JV.err]), a=f(); await jvLee(); if(f()!==a&&location.hash==='#/juegos'&&document.activeElement?.id!=='jvT'){ const s=document.activeElement?.id; jvPinta(); if(s) document.getElementById(s)?.focus(); } },4000);
+    get('vivo/partidas').then(x=>Object.entries(x.v||{}).forEach(([p,v])=>{ if(!v||!(v.ts>Date.now()-DAY)) jvPut('partidas/'+p,null).catch(()=>{}); }));   // partidas olvidadas de más de un día
+  }
+  return {onRoute, home, tools, uso, juegos, juegoPre, keysSection, load, SECTIONS, openBoleta};
 })();
 
 /* ══ PANEL DE CONTRASEÑAS DE PRÁCTICAS ══════════════════════════
@@ -21846,7 +21910,7 @@ window.LQESeason=(function(){
     if(id==='gimnasio') return config.gimnasio_url || (STUDENT_SITE+'gimnasio.html');
     if(id==='worksheets') return config.worksheets_url||(STUDENT_SITE+'worksheets.html?maestro');
     if(id==='vocab') return config.vocab_url||(STUDENT_SITE+'vocabulary.html?maestro');
-    if(id==='quest') return config.juego_url||'';
+    if(id==='quest') return config.juego_url||(STUDENT_SITE+'language-quest.html?maestro');
     return '';
   }
   function homeHTML(){
@@ -21906,6 +21970,7 @@ function route(){
   if(raw===''||raw==='panel'){ LQEDash.home(); return; }
   if(raw==='herramientas'){ LQEDash.tools(); return; }
   if(raw==='uso'){ LQEDash.uso(); return; }
+  if(raw==='juegos'){ LQEDash.juegos(); return; }
   if(LQEDash.SECTIONS.includes(raw)){ initKeys(raw); return; }
   if(raw===''){ initLanding(); return; }
   if(raw==='menu'){ initLanding(true); return; }
@@ -21972,7 +22037,7 @@ const VERB_DB = {
   estudiar:  { g:'to study',   presente:['estudio','estudias','estudia','estudiamos','estudiáis','estudian'],             imperfecto:['estudiaba','estudiabas','estudiaba','estudiábamos','estudiabais','estudiaban'], subjuntivo:['estudie','estudies','estudie','estudiemos','estudiéis','estudien'] },
   terminar:  { g:'to finish',  presente:['termino','terminas','termina','terminamos','termináis','terminan'],             imperfecto:['terminaba','terminabas','terminaba','terminábamos','terminabais','terminaban'] },
   bailar:    { g:'to dance',   presente:['bailo','bailas','baila','bailamos','bailáis','bailan'],           imperfecto:['bailaba','bailabas','bailaba','bailábamos','bailabais','bailaban'] },
-  madrugar:  { g:'to get up early', presente:['madrugo','madrugas','madruga','madrugamos','madrugáis','madrogan'], imperfecto:['madrugaba','madrugabas','madrugaba','madrugábamos','madrugabais','madrugaban'] },
+  madrugar:  { g:'to get up early', presente:['madrugo','madrugas','madruga','madrugamos','madrugáis','madrugan'], imperfecto:['madrugaba','madrugabas','madrugaba','madrugábamos','madrugabais','madrugaban'] },
   necesitar: { g:'to need',    presente:['necesito','necesitas','necesita','necesitamos','necesitáis','necesitan'],       imperfecto:['necesitaba','necesitabas','necesitaba','necesitábamos','necesitabais','necesitaban'] },
   gustar:    { g:'to like (lit. to please)', presente:['gusto','gustas','gusta','gustamos','gustáis','gustan'], imperfecto:['gustaba','gustabas','gustaba','gustábamos','gustabais','gustaban'] },
   bajar:     { g:'to go down', presente:['bajo','bajas','baja','bajamos','bajáis','bajan'],                 imperfecto:['bajaba','bajabas','bajaba','bajábamos','bajabais','bajaban'] },

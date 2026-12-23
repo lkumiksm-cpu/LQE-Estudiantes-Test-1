@@ -19,6 +19,7 @@
 <link rel="manifest" href="panel-maestro-q7x4.webmanifest">
 <link rel="apple-touch-icon" href="panel-maestro-q7x4-180.png">
 <link rel="icon" href="panel-maestro-q7x4-192.png">
+<script src="lqe-plan.js"></script>
 <script>window.LQE_MOVIL=true;</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2280,6 +2281,49 @@
   .lcp-gb{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:26px;padding:0 7px;border-radius:8px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:14px;
     color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);vertical-align:middle}
   .lcp-row{cursor:pointer}
+  .pln{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:8px 32px;align-items:start;padding:6px 0 10px;font-family:"Instrument Sans",sans-serif;color:var(--bone);font-size:15px;line-height:1.5}
+  .pln-av{grid-column:1/-1;font-size:14px;color:var(--bone-dim)}
+  .pln h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(23px,3.2vw,29px);line-height:1.15;color:var(--bone);text-wrap:balance}
+  .pln h4{margin:30px 0 8px;font-family:"Bricolage Grotesque",sans-serif;font-size:18px;color:var(--bone)}
+  .pln p{margin:8px 0 0;max-width:62ch}
+  .pln-e{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px}
+  .pln-e th{text-align:left;font-weight:600;font-size:13px;color:var(--bone-dim);padding:0 10px 6px 0;border-bottom:1px solid var(--line)}
+  .pln-e td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}.pln-e td:nth-child(2){color:#f9a8d4}.pln-e td:nth-child(3){color:#4ade80;font-weight:600}
+  .pln-e tr.x td:first-child::after{content:"otro tipo de error";display:block;font-size:13px;color:var(--bone-dim)}
+  .pln-l{background:none;border:0;padding:9px 0;font:600 14px "Instrument Sans",sans-serif;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .pln dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px}.pln dt{font-weight:600;color:var(--bone-dim);font-size:14px;padding-top:1px}.pln dd{margin:0}
+  .pln-c{padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--accent) 10%,transparent)}.pln-c p{margin:0}.pln-c p+p{margin-top:8px}
+  .pln-t{list-style:none;margin:0;padding:0}.pln-t>li{padding:13px 0;border-bottom:1px solid var(--line)}.pln-t>li:first-child{border-top:1px solid var(--line)}
+  .pln-r{display:flex;align-items:flex-start;gap:14px}.pln-r>div:first-child{flex:1;min-width:0}.pln-r b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:16.5px;line-height:1.3}.pln-r small{display:block;font-size:14px;line-height:1.45;color:var(--bone-dim);margin-top:2px}
+  .pln-b{display:flex;gap:6px;flex:none}.pln-b button,.pln-o button{font:600 14px "Instrument Sans",sans-serif;padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--bone);cursor:pointer}.pln-b button.q{background:none;color:var(--bone-dim)}
+  .pln-b button:hover,.pln-o button:hover{border-color:var(--accent)}
+  .pln-o{display:grid;gap:6px;margin-top:12px}.pln-o button{text-align:left;font-weight:600;line-height:1.35}.pln-o button small{display:block;font-weight:400;font-size:13.5px;color:var(--bone-dim)}
+  .pln label{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px;margin:30px 0 8px}
+  .pln textarea{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--bone);padding:12px 14px;font:15px/1.5 "Instrument Sans",sans-serif}
+  .pln button:focus-visible,.pln textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .pln-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.pln-go .lcp-btn{padding:12px 18px;font-size:15px}.pln-ms{min-height:24px;margin-top:12px!important}
+  .pln-v{grid-column:2;grid-row:1/span 2;position:sticky;top:8px}.pln-pie{grid-column:1}.pln-v>span{display:block;font-size:14px;color:var(--bone-dim);margin-bottom:8px}
+  .pln-f{border-radius:26px;border:7px solid #0b0e15;background:#f6f1e7;color:#2a2018;padding:20px 16px 18px;font-size:14.5px;line-height:1.45}
+  .pln-f h5{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:21px;line-height:1.15;color:#2a2018}.pln-f p{margin:8px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+  .pln-f ol{list-style:none;margin:16px 0 0;padding:0}.pln-f li{padding:12px 0;border-top:1px solid #ddd2bf}.pln-f li b{display:block;font-size:15px;line-height:1.3}.pln-f li small{display:block;font-size:13px;color:#6b5a48}.pln-f li i{display:inline-block;font-style:normal;font-weight:700;font-size:13.5px;margin-top:8px;padding:7px 14px;border-radius:99px;background:#b8432b;color:#fff}
+  .pln-0{grid-column:1/-1;padding:34px 0 40px;max-width:56ch}.pln-0 .lcp-btn{margin-top:20px;padding:12px 18px;font-size:15px}
+  @media (max-width:820px){.pln{grid-template-columns:minmax(0,1fr)}.pln-v{grid-column:1;grid-row:auto;position:static;margin-top:26px}.pln-f{max-width:330px;box-sizing:border-box}}
+  @media (max-width:620px){.pln-r{flex-direction:column;gap:10px}.pln dl{grid-template-columns:1fr;gap:2px}.pln dd+dt{margin-top:10px}.pln-go .lcp-btn{width:100%;justify-content:center}}
+  .pln-r span{display:block;font-size:15px;line-height:1.4;margin-top:1px}.pln-f li strong{display:block;font-weight:600;font-size:14px;line-height:1.35;margin-top:2px}
+  .pln-d{margin-top:6px;font-size:14.5px}.pln-d summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14px;color:var(--accent)}.pln-d ul{margin:0;padding:0;list-style:none}.pln-d li{padding:4px 0}.pln-d p{color:var(--bone-dim);font-size:14px}
+  .pln-nota{font-size:14px;color:var(--bone-dim)}
+  .pln-top{grid-column:1/-1}.pln .pln-v{grid-row:2/span 2}@media (max-width:820px){.pln .pln-v{grid-row:auto}}
+  .pln-pr,.pln-es{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}.pln .pln-pr p,.pln .pln-es p{margin:0}
+  .pln-pr{padding-bottom:12px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--bone-dim)}.pln-pr b{color:var(--bone)}.pln-pr .lcp-btn{min-height:42px;font-size:14px}
+  .pln-es{margin:6px 0 12px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .pln-r em{display:block;font-style:normal;font-weight:600;font-size:14px;margin-top:5px;color:var(--accent)}.pln-r em.ok{color:#4ade80}.pln-b{flex-wrap:wrap;max-width:260px;justify-content:flex-end}
+  .pln .lcp-btn:disabled{opacity:.5;cursor:default}
+  .plc-q{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;font-size:15px}.plc-s{display:flex;flex-wrap:wrap;gap:6px}
+  .plc-s button{min-height:42px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--bone);font:600 14px "Instrument Sans",sans-serif;cursor:pointer}.plc-s button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#1b1206}
+  .plc-n{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:var(--bone-dim);max-width:70ch}.plc-av{color:#f9a8d4}
+  .plc-l{list-style:none;margin:14px 0 0;padding:0}.plc-l button{width:100%;display:grid;grid-template-columns:minmax(120px,1fr) auto minmax(0,2fr);gap:2px 18px;align-items:baseline;text-align:left;padding:12px 4px;border:0;border-top:1px solid var(--line);background:none;color:var(--bone);font:15px "Instrument Sans",sans-serif;cursor:pointer}.plc-l button:hover b{text-decoration:underline}.plc-l span,.plc-l small{font-size:14px;color:var(--bone-dim)}
+  .plc-s button:focus-visible,.plc-l button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:620px){.pln-b{max-width:none;justify-content:flex-start}.plc-l button{grid-template-columns:1fr}}
   .tm-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;font-size:15px;color:var(--bone)}
   .tm-msg{font-size:14.5px;color:var(--bone);min-height:20px}.tm-un{background:none;border:0;padding:6px;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .tm-sig{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
@@ -17009,6 +17053,109 @@ const LQEDash=(function(){
     const con=topics.filter(t=>t.st==='ok');
     return {topics, con:con.length, avg:con.length?con.reduce((a,t)=>a+t.avg,0)/con.length:null};
   }
+  /* ── 🧭 PLAN DE PRÁCTICA (IA) ── lo que se propone, cómo se lee cada dato y cuándo cuenta como hecho está en lqe-plan.js (lo usa también el servidor).
+     · access/planes/<clave>   = el plan que ve el alumno: lo pidió él (netlify/functions/plan.js) o se lo enviaste tú.
+     · access/planes_b/<clave> = tu propuesta guardada, solo para tu clase.
+     · access/planes_cfg       = quién puede pedir su plan {m: 0 nadie · 1 solo los que actives · 2 todos, al:{<clave>:1}}; adviento_config/plan_on le avisa al portal que ya hay alguien.
+     Con las reglas de siempre solo el maestro lee y escribe en access/planes*. Al alumno le contesta el servidor, sin diagnóstico. */
+  const PLN_MEM={};   // propuestas de esta visita que todavía no se guardan (para no volver a gastar IA al cerrar la ventana)
+  const plnV=o=>LQEPlan.V(o), plnN=(n,u,v)=>LQEPlan.n(n,u,v), plnNom=p=>LQEPlan.nom(p), plnK=p=>encodeURIComponent(p.key);
+  async function plnCrudo(p){ const L=Object.entries(LQEPlan.NODOS), r=await Promise.all(L.map(([,n])=>get(n+plnK(p)))), mal=r.find(x=>x.err); if(mal) throw mal.err; return Object.fromEntries(L.map(([n],i)=>[n,r[i].v])); }
+  async function plnIA(F){
+    const q=LQEPlan.pide(F); if(q.user.length>55000) q.user=q.user.slice(0,55000);
+    const r=await fetch(CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemPrompt:q.sys,messages:[{role:'user',content:q.user}],esquema:LQEPlan.ESQ,act:'Plan de práctica',al:{m:await LQEAdmin.token()||'sin-sesion'}})});
+    const d=await r.json().catch(()=>({error:'la IA no contestó a tiempo'})); if(d.error) throw 'ia:'+(typeof d.error==='string'?d.error:'la IA no pudo contestar');
+    if(d.stop_reason&&d.stop_reason!=='end_turn') throw 'ia:la respuesta llegó incompleta';
+    const s=(d.content||[]).filter(b=>b.type==='text').map(b=>b.text).pop()||'', i=s.indexOf('{'), j=s.lastIndexOf('}'); let o=null; try{ o=JSON.parse(s.slice(i,j+1)); }catch(e){}
+    const P=LQEPlan.revisa(F,q.E,o); if(!P) throw 'ia:la respuesta no traía un plan que se pueda usar'; return P;
+  }
+  const plnLee=v=>v&&v.T?Object.assign({},v,{T:plnV(v.T),O:plnV(v.O),err:plnV(v.err),ver:plnV(v.ver)}):null;   // Firebase no guarda las listas vacías
+  const plnMal=e=>typeof e==='string'&&e.startsWith('ia:')?`No salió el plan: ${e.slice(3)}.`:e===401||e===403?'Firebase no aceptó tu sesión. Revísala en 🛡️ Seguridad.':'No hay conexión. Inténtalo otra vez.';
+  const plnOn=(C,k)=>+C.m===2||(+C.m===1&&!!(C.al||{})[k]);
+  async function plnCfg(m){ await tmFb('access/planes_cfg/m','PUT',m); await tmFb('adviento_config/plan_on','PUT',m?1:0); }
+  const plnAvisa=(p,t,s)=>tmFb('notif/'+plnK(p)+'/plan_'+Date.now(),'PUT',{ic:'🧭',t,s,go:'#/plan',ts:{'.sv':'timestamp'}}).catch(()=>{});
+
+  async function plnAbre(p,box){ if(box.dataset.ya) return; box.dataset.ya=1; box.innerHTML='<div class="rp-empty">Cargando el plan…</div>'; let X;
+    try{ if(!window.LQEPlan) throw 'net'; const r=await Promise.all(['access/planes/'+plnK(p),'access/planes_b/'+plnK(p),'access/planes_cfg'].map(get)), mal=r.find(x=>x.err); if(mal) throw mal.err; X={p,box,A:plnLee(r[0].v),B:plnLee(r[1].v),C:r[2].v,R:await plnCrudo(p)}; }
+    catch(e){ if(!box.isConnected) return; box.innerHTML=`<div class="pln"><div class="pln-0"><h3>No se pudo abrir el plan de ${h(plnNom(p))}</h3><p>${h(plnMal(e))}</p><button class="lcp-btn">Intentar otra vez</button></div></div>`; box.querySelector('button').addEventListener('click',()=>{ delete box.dataset.ya; plnAbre(p,box); }); return; }
+    if(box.isConnected) plnVa(X); }
+  function plnVa(X,cual){ const M=PLN_MEM[X.p.key]; if(cual!=='act'&&M) plnPinta(X,M,'b'); else if(cual!=='b'&&X.A) plnPinta(X,X.A,'a'); else if(X.B) plnPinta(X,X.B,'b'); else plnInicio(X); }
+
+  /* ¿puede pedirlo? */
+  function plnPer(X){ const n=h(plnNom(X.p)), on=plnOn(X.C,X.p.key); return `<div class="pln-pr${on?' on':''}"><p>${+X.C.m===2?`<b>${n} puede pedir su plan.</b> Está activado para todos.`:on?`<b>${n} puede pedir su plan</b> desde su portal.`:`<b>${n} todavía no puede pedir su plan</b> desde su portal.`}</p>${+X.C.m===2?'':`<button class="lcp-btn ghost" data-pln-on>${on?'Desactivar':`Activar para ${n}`}</button>`}</div>`; }
+  function plnPerW(X,otra){ const b=X.box.querySelector('[data-pln-on]'); if(!b) return; b.addEventListener('click',async()=>{ const on=!plnOn(X.C,X.p.key); b.disabled=true; b.textContent='Guardando…';
+      try{ await tmFb('access/planes_cfg/al/'+plnK(X.p),on?'PUT':'DELETE',on?1:undefined); X.C.al=X.C.al||{}; if(on) X.C.al[X.p.key]=1; else delete X.C.al[X.p.key]; if(on&&!(+X.C.m)){ await plnCfg(1); X.C.m=1; } otra(); plcPinta(); X.box.querySelector('[data-pln-on]')?.focus(); }
+      catch(e){ b.disabled=false; b.textContent='No se guardó. Intentar otra vez'; } }); }
+
+  function plnInicio(X){ const n=h(plnNom(X.p)), box=X.box;
+    box.innerHTML=`<div class="pln">${plnPer(X)}<div class="pln-0"><h3>Todavía no hay un plan para ${n}</h3><p>La IA lee sus primeros intentos y sus errores, y propone qué herramientas usar esta semana y qué practicar en cada una. ${n} no ve nada hasta que se lo envíes.</p><button class="lcp-btn" data-pln-crea>Proponer un plan</button><p class="pln-ms" role="status"></p></div></div>`;
+    plnPerW(X,()=>plnInicio(X)); box.querySelector('[data-pln-crea]').addEventListener('click',e=>plnCrea(X,e.currentTarget)); }
+  const plnOc=new Set();
+  async function plnCrea(X,b){ const {p,box}=X; if(plnOc.has(p.key)) return; plnOc.add(p.key); const ms=box.querySelector('.pln-ms'), tx=b.textContent; b.disabled=true; b.textContent='Leyendo su trabajo…'; ms.textContent='';
+    let P=null, m=''; const rel=setTimeout(()=>{ b.textContent='Eligiendo herramientas…'; },2500);
+    try{ X.R=await plnCrudo(p); const F=LQEPlan.datos(p,tmDe(p.key),X.R); if(!F.basta) m=`Aún hay muy poco que leer. Hace falta un quiz terminado, 3 errores guardados o 10 repeticiones en el Gimnasio. Lleva ${plnN(F.err.length,'error','errores')} y ${plnN(F.reps,'repetición','repeticiones')}.`; else P=await plnIA(F); }
+    catch(e){ m=plnMal(e); }
+    clearTimeout(rel); plnOc.delete(p.key); if(P) PLN_MEM[p.key]=P; if(!box.isConnected) return;
+    if(P){ plnPinta(X,P,'b'); box.scrollTop=0; } else { b.disabled=false; b.textContent=tx; ms.textContent=m; } }
+
+  /* modo 'a' = el plan que ya ve el alumno (cada cambio le llega) · 'b' = una propuesta tuya */
+  function plnPinta(X,P,modo,aviso){
+    const {p,box}=X, act=modo==='a', E=X.A?LQEPlan.estado(X.A,X.R):null, est=Object.fromEntries((E?E.T:[]).map(x=>[x.id,x])), PT=LQEPlan.T;
+    const T=P.T.map(x=>({...x})), O=P.O.map(x=>({...x})), nm=plnNom(p); let todos=false, abre=-1; const igual=P.err.filter(x=>!x.x).length, ic=x=>PT[x.c][0], ti=x=>PT[x.c][1], he=x=>act&&est[x.id]&&est[x.id].ok;
+    const mas=(P.tot||0)-P.err.length, on=plnOn(X.C,p.key), dia=s=>new Date(s+'T12:00:00Z').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).replace(',','');
+    const cuando=!act?'':E.puede?`Terminó todo: ya puede pedir otro plan.`:E.todo?`Terminó todo. Puede pedir otro el ${dia(E.sig)}.`:`Puede pedir otro cuando termine todo${E.falta?`, a partir del ${dia(E.sig)}`:''}.`;
+    box.innerHTML=`<div class="pln"><div class="pln-top">${plnPer(X)}
+      ${act?`<div class="pln-es"><p><b>${P.by==='alumno'?`${h(nm)} lo pidió`:`Se lo enviaste`} el ${h(fecha(P.t))}. Lleva ${E.n} de ${E.T.length}.</b> ${h(cuando)}</p>${X.B||PLN_MEM[p.key]?'<button class="pln-l" data-pln-ver="b">Ver tu propuesta guardada</button>':''}</div>`
+        :X.A?`<div class="pln-es"><p><b>Esta es tu propuesta.</b> ${h(nm)} sigue viendo su plan actual (lleva ${E.n} de ${E.T.length}).</p><button class="pln-l" data-pln-ver="act">Ver su plan actual</button></div>`:''}</div>
+      <div><h3>${h(P.titulo)}</h3>${igual?`<p>Es la causa de ${igual} de ${P.err.length===1?'su único error guardado':`sus ${P.err.length} errores ${mas>0?'más repetidos':'guardados'}`}. ${h(P.dato||'')}</p>`:''}
+        <div data-pln-e></div>
+        ${P.ver.length||P.comp?`<h4>Qué más se ve</h4><dl>${P.ver.concat(P.comp?[['Falta comprobar',P.comp]]:[]).map(x=>`<dt>${h(x[0])}</dt><dd>${h(x[1])}</dd>`).join('')}</dl>`:''}
+        ${P.clase?`<h4>Para tu próxima clase</h4><div class="pln-c"><p>${h(P.clase)}</p></div>`:''}
+        <h4>Su semana</h4><ul class="pln-t"></ul>
+        <details class="pln-d"><summary>Herramientas que puede usar el plan</summary><ul>${Object.values(PT).map(x=>`<li><b>${x[0]} ${x[1]}</b>: ${x[2]}</li>`).join('')}</ul><p>Solo propone las que cada estudiante ya tiene abiertas. No inventa tareas ni pide textos largos.</p></details>
+        <label for="plnM">Mensaje para ${h(nm)}</label><textarea id="plnM" maxlength="400">${h(P.msj)}</textarea></div>
+      <aside class="pln-v"><span>Así lo ve${act?'':'ría'} ${h(nm)}</span><div class="pln-f"></div></aside>
+      <div class="pln-pie"><div class="pln-go">${act?'<button class="lcp-btn" data-pln-cam disabled>Guardar cambios</button>':`${on?`<button class="lcp-btn" data-pln-env>Enviar a ${h(nm)}</button>`:''}<button class="lcp-btn${on?' ghost':''}" data-pln-no>Guardar para mi clase</button>`}<button class="lcp-btn ghost" data-pln-otro>Proponer otro</button></div>
+        <p class="pln-ms" role="status">${aviso?h(aviso):!act&&P.g&&!PLN_MEM[p.key]?`La guardaste el ${h(fecha(P.g))}.`:''}</p>
+        <p class="pln-nota">${act?`${h(nm)} ve los cambios en cuanto los guardes. Una propuesta nueva no cambia su plan hasta que se la envíes.`:on?`Solo tú ves esta propuesta hasta que la envíes. Enviarla no le gasta su solicitud de la semana.`:`Solo tú ves esta propuesta. Para enviarla, primero actívale los planes a ${h(nm)}.`}</p></div></div>`;
+    const $=s=>box.querySelector(s), ms=$('.pln-ms'); let sin=false;
+    plnPerW(X,()=>plnPinta(X,P,modo)); $('[data-pln-ver]')?.addEventListener('click',e=>{ plnVa(X,e.currentTarget.dataset.plnVer); box.scrollTop=0; });
+    const err=()=>{ if(!P.err.length) return; $('[data-pln-e]').innerHTML=`<table class="pln-e"><thead><tr><th>Pregunta</th><th>Contestó</th><th>Era</th></tr></thead><tbody>${P.err.slice(0,todos?99:3).map(x=>`<tr${x.x&&igual?' class="x"':''}><td>${h(x.q)}</td><td>${h(x.w||'—')}</td><td>${h(x.a)}</td></tr>`).join('')}</tbody></table>${P.err.length>3?`<button class="pln-l" data-pln-t>${todos?'Ver menos':`Ver los ${P.err.length} errores`}</button>`:''}`;
+      const b=$('[data-pln-t]'); if(b) b.addEventListener('click',()=>{ todos=!todos; err(); $('[data-pln-t]').focus(); }); };
+    const vista=()=>{ $('.pln-f').innerHTML=`<h5>Mi plan</h5><p>${h($('#plnM').value.trim())}</p><ol>${T.map(x=>`<li><b>${he(x)?'✅':ic(x)} ${h(ti(x))}</b><strong>${h(LQEPlan.tu(x.q))}</strong><small>${h(x.e)}</small><i>${he(x)?'Hecha':x.m+' min'}</i></li>`).join('')}</ol>`; };
+    const ops=()=>`<div class="pln-o">${O.map((o,j)=>`<button data-o="${j}">${ic(o)} ${h(ti(o))}: ${h(o.q)}<small>${h(o.w)} ${o.m} min</small></button>`).join('')}</div>`;
+    const cambio=()=>{ sin=true; ms.textContent='Tienes cambios sin guardar.'; if(act) $('[data-pln-cam]').disabled=false; else { P.T=T; P.O=O; P.msj=$('#plnM').value.trim(); PLN_MEM[p.key]=P; } };
+    const lista=()=>{ $('.pln-t').innerHTML=T.map((x,i)=>`<li><div class="pln-r"><div><b>${ic(x)} ${h(ti(x))}</b><span>${h(x.q)}, ${x.m} min</span><small>${h(x.w)}</small>${he(x)?'<em class="ok">✓ Hecha</em>':act&&est[x.id]?`<em>${h(est[x.id].av||'Todavía no la hace')}</em>`:''}</div><div class="pln-b">${he(x)?'':`${O.length?`<button data-c="${i}" aria-expanded="${abre===i}">${abre===i?'Dejar esta':'Cambiar'}</button>`:''}${T.length>1?`<button class="q" data-q="${i}">Quitar</button>`:''}${act&&est[x.id]?`<button class="q" data-h="${i}">Marcar hecha</button>`:''}`}</div></div>${abre===i?ops():''}</li>`).join('')
+        +(T.length<4&&O.length?`<li><button class="pln-l" data-mas aria-expanded="${abre===9}">Agregar otra herramienta</button>${abre===9?ops():''}</li>`:'');
+      $('.pln-t').previousElementSibling.textContent=`Su semana: ${plnN(T.length,'actividad','actividades')}, ${T.reduce((s,x)=>s+x.m,0)} minutos`; vista(); };
+    $('.pln-t').addEventListener('click',async e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset; let camb=true;
+      if(d.h!=null){ const id=T[+d.h].id; b.disabled=true; b.textContent='Guardando…'; try{ await tmFb(`access/planes/${plnK(p)}/h/${encodeURIComponent(id.replace(/\./g,'_'))}`,'PUT',Date.now()); X.A.h=Object.assign({},X.A.h,{[id.replace(/\./g,'_')]:1}); if(sin){ est[id].ok=true; lista(); } else plnPinta(X,X.A,'a','Listo, cuenta como hecha.'); }catch(x){ b.disabled=false; b.textContent='Marcar hecha'; ms.textContent=plnMal(x); } return; }
+      if(d.c!=null){ abre=abre===+d.c?-1:+d.c; camb=false; } else if(d.q!=null){ O.push(T.splice(+d.q,1)[0]); abre=-1; } else if(d.mas!=null){ abre=abre===9?-1:9; camb=false; }
+      else if(d.o!=null){ const n=O.splice(+d.o,1)[0]; if(abre===9) T.push(n); else { O.push(T[abre]); T[abre]=n; } abre=-1; } if(camb) cambio(); lista(); });
+    $('#plnM').addEventListener('input',()=>{ cambio(); vista(); });
+    $('[data-pln-otro]').addEventListener('click',e=>plnCrea(X,e.currentTarget));
+    const pon=async(b,f)=>{ b.disabled=true; ms.textContent='Guardando…'; try{ await f(); }catch(x){ b.disabled=false; ms.textContent=x===401||x===403?'Firebase no aceptó el cambio. Revisa tu sesión en 🛡️ Seguridad.':'No se guardó. Revisa tu conexión e inténtalo otra vez.'; } };
+    $('[data-pln-no]')?.addEventListener('click',e=>pon(e.currentTarget,async()=>{ P.msj=$('#plnM').value.trim(); P.T=T; P.O=O; P.g=Date.now(); await tmFb('access/planes_b/'+plnK(p),'PUT',P); delete PLN_MEM[p.key]; X.B=P; plnPinta(X,P,'b','Listo, quedó guardada. La encuentras aquí cuando vuelvas a abrir esta pestaña.'); }));
+    $('[data-pln-cam]')?.addEventListener('click',e=>pon(e.currentTarget,async()=>{ const c={T,O,msj:$('#plnM').value.trim(),em:Date.now()}; await tmFb('access/planes/'+plnK(p),'PATCH',c); Object.assign(X.A,c); plnAvisa(p,'Tu maestro ajustó tu plan','Ábrelo para ver qué cambió.'); X.R=await plnCrudo(p).catch(()=>X.R); plnPinta(X,X.A,'a',`Listo. ${nm} ya ve los cambios.`); }));
+    let seguro=false; $('[data-pln-env]')?.addEventListener('click',e=>{ const b=e.currentTarget; if(X.A&&!E.todo&&!seguro){ seguro=true; b.textContent='Sí, reemplazar su plan'; ms.textContent=`${nm} tiene un plan a medias (${E.n} de ${E.T.length}). Si envías este, lo reemplaza.`; return; }
+      pon(b,async()=>{ const R=await plnCrudo(p), N=Object.assign({},P,{T,O,msj:$('#plnM').value.trim(),t:Date.now(),by:'maestro',b:LQEPlan.base(R)}); delete N.g; delete N.h; if(X.A&&X.A.pt) N.pt=X.A.pt; else delete N.pt;   // pt: cuándo pidió él su último plan; enviarle uno no se lo cambia
+        await tmFb('access/planes/'+plnK(p),'PUT',N); delete PLN_MEM[p.key]; tmFb('access/planes_b/'+plnK(p),'DELETE').catch(()=>{}); X.B=null; X.A=N; X.R=R; plnAvisa(p,'Tu maestro te envió un plan','Ya puedes ver qué practicar esta semana.'); plnPinta(X,N,'a',`Listo. ${nm} ya puede ver su plan.`); box.scrollTop=0; plcPinta(); }); });
+    err(); lista();
+  }
+
+  /* ── en Alumnos: quién puede pedir su plan y quién ya tiene uno ── */
+  async function plcPinta(){ const box=document.getElementById('plcBox'); if(!box) return; const [c,l]=await Promise.all([get('access/planes_cfg'),get('access/planes')]); if(!box.isConnected) return;
+    const tit='<div class="lcp-card-t">🧭 Planes de práctica</div>'; if(c.err||l.err){ box.innerHTML=tit+`<div class="lcp-empty">${h(plnMal(c.err||l.err))}</div>`; return; }
+    const m=+c.v.m||0, al=Object.keys(c.v.al||{}).map(tmP).filter(Boolean), L=Object.entries(l.v).map(([k,P])=>({k,P,p:tmP(k)})).filter(x=>x.p&&x.P&&x.P.T&&(!data.grupo||data.grupo(x.p)==='act')).sort((a,b)=>(b.P.t||0)-(a.P.t||0));
+    box.innerHTML=`${tit}<div class="plc-q"><span id="plcL">¿Quién puede pedir su plan?</span><div class="plc-s" role="group" aria-labelledby="plcL">${['Nadie','Solo los que active','Todos'].map((t,i)=>`<button data-plc="${i}" aria-pressed="${i===m}">${t}</button>`).join('')}</div></div>
+      <p class="plc-n" role="status">${m===2?'Cada estudiante lo pide desde su portada. Puede pedir otro cuando termina todo, y máximo uno por semana.':m===1?(al.length?`Activados: ${al.map(p=>h(p.name||p.key)).join(', ')}.`:'Todavía no activas a nadie.')+' Para activar a alguien, abre su reporte y entra a 🧭 Plan.':'Tus estudiantes siguen viendo el botón de Worksheets. Tú puedes proponer planes desde el reporte de cada quien, en 🧭 Plan.'}</p><p class="plc-n plc-av" hidden></p>
+      ${L.length?`<ul class="plc-l">${L.slice(0,30).map(x=>`<li><button data-plc-k="${h(x.k)}"><b>${h(x.p.name||x.k)}</b><span>${x.P.by==='alumno'?'Lo pidió':'Se lo enviaste'} el ${h(fecha(x.P.t))}</span><small>${h(x.P.titulo||'')}</small></button></li>`).join('')}</ul>`:''}`;
+    box.querySelectorAll('[data-plc]').forEach(b=>b.addEventListener('click',async()=>{ const i=+b.dataset.plc; if(i===m) return; box.querySelectorAll('[data-plc]').forEach(x=>x.disabled=true); try{ await plnCfg(i); await plcPinta(); document.querySelector(`#plcBox [data-plc="${i}"]`)?.focus(); }catch(e){ box.querySelectorAll('[data-plc]').forEach(x=>x.disabled=false); box.querySelector('.plc-n').textContent=e===401||e===403?'Firebase no aceptó el cambio. Revisa tu sesión en 🛡️ Seguridad.':'No se guardó. Revisa tu conexión e inténtalo otra vez.'; } }));
+    box.querySelectorAll('[data-plc-k]').forEach(b=>b.addEventListener('click',()=>openBoleta(b.dataset.plcK,(tmP(b.dataset.plcK)||{}).name,'pln')));
+    /* sin el secreto de Firebase en Netlify, el servidor no puede leer ni guardar planes */
+    if(m) try{ const r=await fetch(CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({estado:1,al:{m:await LQEAdmin.token()||'sin-sesion'}})}), d=await r.json(), a=box.querySelector('.plc-av'); if(a&&['falta','rechazada'].includes(d.registro)){ a.hidden=false; a.textContent='Todavía no pueden pedirlo: falta conectar el secreto de Firebase en Netlify. Los pasos están en 📟 Uso de la IA.'; } }catch(e){}
+  }
+
   function openBoleta(key,name,tab){
     const b=boletaOf(key);
     document.getElementById('lcpModal')?.remove();
@@ -17017,7 +17164,7 @@ const LQEDash=(function(){
     m.innerHTML=`<div class="lcp-modal-box rp-wide" role="dialog" aria-modal="true">
       <div class="lcp-modal-head"><div><div class="lcp-eyebrow">Reporte del alumno</div><h2>${h(name||key)}</h2><div class="lcp-date">${h(key)}</div></div>
         ${b?`<div class="lcp-modal-avg">${b.avg==null?'<span class="lcp-gb gris">···</span><span><small>en progreso</small></span>':`${badge(b.avg)}<span>${Math.round(b.avg)}%<br><small>${b.con===1?'1 tema calificado':b.con+' temas calificados'}</small></span>`}</div>`:''}</div>
-      <div class="rp-tabs-w"><div class="rp-tabs"><button data-rp-tab="act" class="on">📊 Actividad</button><button data-rp-tab="bol">📝 Boleta</button><button data-rp-tab="tem">🔓 Temas</button></div></div>
+      <div class="rp-tabs-w"><div class="rp-tabs"><button data-rp-tab="act" class="on">📊 Actividad</button><button data-rp-tab="bol">📝 Boleta</button><button data-rp-tab="tem">🔓 Temas</button><button data-rp-tab="pln">🧭 Plan</button></div></div>
       <div class="lcp-modal-body" data-rp-pane="act"><div class="rp-empty">Cargando la actividad…</div></div>
       <div class="lcp-modal-body" data-rp-pane="bol" hidden>${!b?'<div class="lcp-empty">Este alumno todavía no tiene calificaciones.</div>'
         :b.topics.map(t=>{ const G=[['q','Quiz',t.Q],['p','Ejercicios',t.p],['t','Escribir y hablar',t.t],['e','Esfuerzo (no cambia la calificación)',t.e]];
@@ -17026,6 +17173,7 @@ const LQEDash=(function(){
           ${G.filter(g=>g[2].length).map(([k,n,L])=>`<h4 class="lcp-bh">${n}</h4><ul>${L.map(({r})=>`<li>${k==='e'?'':k==='q'&&!(r.v>=4)?`<span class="lcp-gb gris">${letter(r.p)}</span>`:badge(r.p)}<span class="lcp-bn">${h(r.n||'Actividad '+(r.i+1))}</span><span class="lcp-bp">${k==='e'?(r.k==='exp'?'exploración':'participación'):k==='q'?(r.v>=4?`${r.a} de ${r.n2} a la primera${lqeIntentos(r).length>1?' · primer intento: '+lqeIntentos(r)[0]+' · después: '+lqeIntentos(r).slice(1).join(' → '):''}`:'anterior, sin intentos guardados'):r.p+'%'} · ${fecha(r.t)}</span>
             ${r.x?`<div class="lcp-bx">✍️ ${h(r.x)}</div>`:''}</li>`).join('')}</ul>`).join('')}</details>`; }).join('')}</div>
       <div class="lcp-modal-body" data-rp-pane="tem" hidden></div>
+      <div class="lcp-modal-body" data-rp-pane="pln" hidden></div>
       <div class="lcp-modal-foot"><span class="lcp-note">Quiz 40% (primera respuesta) · ejercicios 30% · escribir y hablar 30% · letra con el quiz y la mitad de los ejercicios</span><button class="lcp-btn" data-close>Cerrar</button></div></div>`;
     document.body.appendChild(m);
     m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('[data-close]')) m.remove(); });
@@ -17033,6 +17181,7 @@ const LQEDash=(function(){
       m.querySelectorAll('[data-rp-pane]').forEach(p=>{ p.hidden=p.dataset.rpPane!==bt.dataset.rpTab; }); }));
     const tp=tmP(key); if(tp) tmPinta(m.querySelector('[data-rp-pane="tem"]'),tp); else m.querySelector('[data-rp-tab="tem"]').hidden=true;
     m.querySelector('.lcp-modal-foot .lcp-note').style.visibility='hidden'; m.querySelectorAll('[data-rp-tab]').forEach(bt=>bt.addEventListener('click',()=>{ m.querySelector('.lcp-modal-foot .lcp-note').style.visibility=bt.dataset.rpTab==='bol'?'':'hidden'; }));
+    if(tp) m.querySelector('[data-rp-tab="pln"]').addEventListener('click',()=>plnAbre(tp,m.querySelector('[data-rp-pane="pln"]'))); else m.querySelector('[data-rp-tab="pln"]').hidden=true;
     if(tab) m.querySelector(`[data-rp-tab="${tab}"]`).click();
     reporteLoad(key,m.querySelector('[data-rp-pane="act"]'));
   }
@@ -17160,12 +17309,12 @@ const LQEDash=(function(){
     if(sec==='alumnos'){
       const ac=root.querySelector('.ac-box');
       if(ac && !document.getElementById('lcpProg')){
-        ac.insertAdjacentHTML('afterend',`<div class="lcp-card" id="tmBox"><div class="lcp-card-t">🔓 Abrir un tema</div><div class="lcp-empty">Cargando…</div></div><div class="lcp-card" id="lcpProg"><div class="lcp-card-t">📈 Progreso de tus alumnos
+        ac.insertAdjacentHTML('afterend',`<div class="lcp-card" id="tmBox"><div class="lcp-card-t">🔓 Abrir un tema</div><div class="lcp-empty">Cargando…</div></div><div class="lcp-card" id="plcBox"><div class="lcp-card-t">🧭 Planes de práctica</div><div class="lcp-empty">Cargando…</div></div><div class="lcp-card" id="lcpProg"><div class="lcp-card-t">📈 Progreso de tus alumnos
           <input class="lcp-search" id="lcpSearch" placeholder="Buscar alumno…"></div><div id="lcpProgAll"><div class="lcp-empty">Cargando…</div></div></div>`);
         load(true).then(d=>{
           const box=document.getElementById('lcpProgAll'); if(!box) return;
           let ver=null; const caja=document.getElementById('tmBox');
-          tmVarios(caja,d);
+          tmVarios(caja,d); plcPinta();
           /* sin buscar: un grupo a la vez. Al buscar, se busca en todos. */
           const paint=q=>{ q=(q||'').trim().toLowerCase(); const n=acCuenta(d.prog.map(d.grupo)), g=ver||acAuto(n), L=q?d.prog.filter(p=>(String(p.name)+' '+String(p.code)).toLowerCase().includes(q)):d.prog.filter(p=>d.grupo(p)===g);
             box.innerHTML=(q||!d.prog.length?'':acChips(n,g))+(L.length||!d.prog.length?progRows(L):`<div class="lcp-empty">${q?'No encontré a nadie con ese nombre o código.':g==='act'?'Tus alumnos activos aparecen aquí cuando entran al portal.':'Nadie en este grupo.'}</div>`); wireRows(box);

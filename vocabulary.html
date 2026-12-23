@@ -1605,6 +1605,8 @@ function lockScreen(){
 }
 document.getElementById('home').addEventListener('click',()=>VB_OK?home():lockScreen());
 VB_OK?home():lockScreen();
+/* 🧭 el plan de práctica abre una familia: vocabulary.html#fam=Conectores|Tiempo */
+try{ const m=location.hash.match(/^#fam=(.+)$/), [c,v]=m?decodeURIComponent(m[1]).split('|'):[]; const f=m&&VB_OK&&CATS.filter(x=>x.name===c).flatMap(x=>x.fams).find(x=>x.v===v); if(f) famMenu(f); }catch(e){}
 /* ☁️ avance de otros aparatos. DB es el mismo objeto en toda la página: se actualiza por dentro */
 if(window.LQENube) LQENube.usa('acel',d=>{ Object.assign(DB,d,{tot:TOT_PAL,kmp:KM_PAL,meta:META_SEM}); DB.fam=DB.fam||{}; DB.w=DB.w||{}; DB.best=DB.best||{}; if(VB_OK && app.querySelector('.cats4')) home(); return true; });
 </script>

@@ -9,6 +9,7 @@
 //  · Content-Length en BYTES (Buffer.byteLength): con acentos y ñ el largo en letras no coincide.
 //  · Límites de tamaño para que nadie mande textos gigantes a la API (cuidan tu saldo).
 //  · Si aun así llega sin texto, se responde con un error claro en lugar de vacío.
+//  · 🧭 Plan de práctica: el maestro puede pedir la respuesta con un formato fijo (body.esquema). A los alumnos se les ignora.
 //
 // 📟 Uso de la IA (22 dic. 2026):
 //  · Solo contesta a alumnos con código activo, o al maestro con su sesión.
@@ -26,6 +27,7 @@ const MAX_TOKENS = 4000;
 const MAX_SYSTEM = 15000;      // caracteres del prompt de sistema
 const MAX_TOTAL = 60000;       // caracteres de todos los mensajes juntos
 const MAX_MESSAGES = 40;
+const MAX_ESQUEMA = 5000;      // caracteres del formato de respuesta (solo maestro)
 const DB_HOST = 'lqe---chat-default-rtdb.firebaseio.com';
 
 // Dólares por millón de tokens = millonésimas de dólar por token: [entrada, salida, escribir caché, leer caché]
@@ -41,9 +43,11 @@ function costo(model, u) {
     + (u.cache_creation_input_tokens || 0) * p[2] + (u.cache_read_input_tokens || 0) * p[3]);
 }
 
-function callAnthropicAPI(apiKey, messages, systemPrompt) {
+function callAnthropicAPI(apiKey, messages, systemPrompt, esquema) {
   return new Promise((resolve, reject) => {
-    const payload = JSON.stringify({ model: MODEL, max_tokens: MAX_TOKENS, system: systemPrompt, messages });
+    const req0 = { model: MODEL, max_tokens: esquema ? 6000 : MAX_TOKENS, system: systemPrompt, messages };
+    if (esquema) req0.output_config = { effort: 'medium', format: { type: 'json_schema', schema: esquema } };
+    const payload = JSON.stringify(req0);
     const options = {
       hostname: 'api.anthropic.com', port: 443, path: '/v1/messages', method: 'POST',
       headers: {
@@ -193,7 +197,8 @@ exports.handler = async (event) => {
     const f = await freno(q, secret, dia);
     if (f) return di(200, { error: f.msg, tope: f.tipo });
 
-    const response = await callAnthropicAPI(apiKey, messages, systemPrompt || 'You are a helpful assistant.');
+    const esquema = q.maestro && body.esquema && typeof body.esquema === 'object' && JSON.stringify(body.esquema).length <= MAX_ESQUEMA ? body.esquema : null;
+    const response = await callAnthropicAPI(apiKey, messages, systemPrompt || 'You are a helpful assistant.', esquema);
     if (secret) await anotar(q, body.act, response, secret, dia);
     const hasText = Array.isArray(response.content) && response.content.some(b => b.type === 'text' && b.text);
     if (!hasText) {
@@ -206,3 +211,6 @@ exports.handler = async (event) => {
     return di(500, { error: error.message });
   }
 };
+
+// lo usa plan.js (🧭 plan de práctica del alumno)
+exports._plan = { quien, freno, anotar, fb, callAnthropicAPI, hoyMX };

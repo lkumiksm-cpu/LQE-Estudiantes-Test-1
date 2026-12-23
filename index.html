@@ -4618,6 +4618,23 @@ html[data-vt="back"]::view-transition-new(root){animation:vtInL .3s cubic-bezier
   .pn-ms-w::-webkit-scrollbar{display:none}.pn-ms{scroll-snap-align:start}
 }
 
+.pn-go-pl{background:#7ee8fa;color:#0b1f2a;border-color:#7ee8fa}
+.pl h2{margin:0 0 6px;font-size:22px;line-height:1.2;text-wrap:balance}.pl p{margin:0 0 10px;font-size:16px;line-height:1.5;max-width:60ch}.pl .pl-q{color:var(--ss-dim,#e8e2f5);font-size:15px}
+.pl .pl-m{font-size:18px;line-height:1.45}.pl .pl-ej{color:var(--ss-dim,#e8e2f5);font-size:15px;border-bottom:1px solid var(--ss-line,#4e3a77);padding-bottom:12px}
+.pl-b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;margin-top:8px;border:0;border-radius:14px;background:var(--ss-gold,#f2c14e);color:var(--ss-on-gold,#1d1330);font-family:inherit;font-weight:800;font-size:17px;line-height:1;text-decoration:none;cursor:pointer}
+.pl-av{display:flex;align-items:center;gap:14px;margin:18px 0 6px;font-size:16px}.pl-bar{flex:1;display:flex;gap:5px}.pl-bar i{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.14)}.pl-bar i.on{background:#34e0b0}
+.pl-l{list-style:none;margin:0;padding:0}.pl-l li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ss-line,#4e3a77)}
+.pl-i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.08)}.pl-l .ok .pl-i{background:#34e0b0;color:#06281f;font-weight:800}
+.pl-l small{display:block;font-size:14px;color:var(--ss-dim,#e8e2f5)}.pl-l b{display:block;font-size:18px;line-height:1.3}.pl-l p{margin:3px 0 0;font-size:15px;color:var(--ss-dim,#e8e2f5)}.pl-l em{display:block;font-style:normal;font-size:14px;font-weight:700;margin-top:5px;color:#a5f0ff}
+.pl-l .ok p{display:none}.pl-ok{font-size:15px;font-weight:800;color:#6ff0cb}
+.pl-ir{min-width:64px;min-height:46px;border:0;border-radius:13px;background:#7ee8fa;color:#0b1f2a;font-family:inherit;font-weight:800;font-size:16px;line-height:1;cursor:pointer}
+.pl-pie{padding:20px 0 0}.pl-re{background:none;border:0;padding:10px 4px;color:#a5f0ff;font-family:inherit;font-weight:700;font-size:15px;line-height:1;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.pl-er{color:#ffc2d6;min-height:24px}
+.pl button:focus-visible,.pl a:focus-visible{outline:3px solid #fff;outline-offset:2px}.pl button:disabled{opacity:.6;cursor:default}
+.pl-es{text-align:center;padding:40px 20px}.pl-es p{margin-inline:auto}.pl-br{font-size:64px;line-height:1;margin-bottom:14px;animation:plGira 2.4s ease-in-out infinite}@keyframes plGira{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}@media (prefers-reduced-motion:reduce){.pl-br{animation:none}}
+.ws-fin{display:flex;align-items:center;gap:10px 18px;margin-top:34px;padding:22px;border:2px solid var(--ss-gold,#f2c14e);border-radius:18px;background:rgba(255,255,255,.05)}.ws-fin>div{flex:1;min-width:0}.ws-fin-i{font-size:38px;line-height:1}
+.ws-fin b{display:block;font-size:20px;line-height:1.25}.ws-fin p{margin:4px 0 0;font-size:16px;line-height:1.45;color:var(--ss-dim,#e8e2f5)}
+.ws-fin a{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;padding:11px 22px;line-height:1.25;text-align:center;max-width:270px;border-radius:14px;background:var(--ss-gold,#f2c14e);color:var(--ss-on-gold,#1d1330);font-size:17px;font-weight:800;text-decoration:none}.ws-fin a small{text-wrap:balance;font-size:14.5px;font-weight:600;line-height:1.3}.ws-fin a:hover{filter:brightness(1.08)}.ws-fin a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:620px){.ws-fin{flex-wrap:wrap;padding:18px}.ws-fin>div{flex:1 1 60%}.ws-fin a{width:100%;max-width:none;box-sizing:border-box}}
 .pn-go-all,.pn-go-ws{white-space:nowrap;font-size:16px}.pn-go-ws{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;border:1.5px solid #7ee8fa;color:#a5f0ff;background:#7ee8fa14;border-radius:14px;padding:10px;font-weight:800;text-decoration:none}.pn-go-ws:hover{background:#7ee8fa26}
 /* #/liga: título «Tabla de la semana» sin encimarse con la primera fila */
 .pg .pn-h2{margin:24px 2px 12px;flex-wrap:wrap;row-gap:4px;line-height:1.25}
@@ -18696,6 +18713,7 @@ document.addEventListener('click',e=>{
   btn.textContent=open?'🙈 Ocultar respuesta modelo':(card.querySelector('.fv-oq-input')?'👁️ Comparar con la respuesta modelo':'👁️ Ver respuesta modelo');
 });
 
+function wsFin(ex){ let u=''; try{ u=window.LQENav?LQENav.ws(ex.id):''; }catch(e){} return u?`<div class="ws-fin"><span class="ws-fin-i" aria-hidden="true">🖨️</span><div><b>Worksheet de esta clase</b><p>Práctica extra de «${esc(ex.title)}» para hacer en papel. Puedes imprimirla o guardarla en PDF.</p></div><a href="${u}" target="_blank" rel="noopener">Abrir worksheet<small>Incluye ejercicios diferentes a los de la clase</small></a></div>`:''; }
 function topicHTML(ex){
   if(ex.sections){
     const secs=ex.sections.map((s,i)=>sectionBlock(s,i)).join('<hr class="divider">');
@@ -18716,7 +18734,7 @@ function topicHTML(ex){
       </div>`:
       `<div class="phero wrap fx-host"><div class="fx-layer" data-fx="${fxFor(ex.id||'')}"></div><div class="eyebrow">Ejercicios de práctica</div><h1>${esc(ex.title)}</h1><p>${esc(ex.sub)}</p></div>`;
     return `${hero}
-    <section class="les wrap">${secs}${chatBlock}</section>
+    <section class="les wrap">${secs}${chatBlock}${wsFin(ex)}</section>
     <footer class="wrap"><p><button class="flink" onclick="location.hash=''">← Volver al menú</button></p></footer>`;
   }
   // layout original para lecciones sin secciones
@@ -18739,7 +18757,7 @@ function topicHTML(ex){
     <button class="topic-chat-btn" id="chatOpenBtn" onclick="window.open('LQE-chat-estudiante.html','lqe-chat','width=420,height=650,resizable=yes')">Abrir chat →</button>
   </div>`:'';
   return `<div class="phero wrap"><div class="eyebrow">Ejercicios de práctica</div><h1>${esc(ex.title)}</h1><p>${esc(ex.sub)}</p></div>
-  <section class="les wrap"><hr class="divider">${items}<div class="score">Aciertos: 0 / ${(ex.quiz||[]).length}</div>${cityBlock}${chatBlock}</section>
+  <section class="les wrap"><hr class="divider">${items}<div class="score">Aciertos: 0 / ${(ex.quiz||[]).length}</div>${cityBlock}${chatBlock}${wsFin(ex)}</section>
   <footer class="wrap"><p><button class="flink" onclick="location.hash=''">← Volver al menú</button></p></footer>`;
 }
 function wireMatch(qId, aId, stId, rstId){
@@ -24798,14 +24816,14 @@ function route(){
   if(raw==='boleta' && window.LQEGrades){ LQEGrades.page(); return; }
   if(window.LQENav && (raw==='adviento'||raw.indexOf('adviento/')===0)){ window.LQENav.init(raw); return; }
   if(window.LQENav && (raw==='pinata'||raw==='rosca'||raw==='muro'||raw==='maquina') && (loadAccess()||localStorage.getItem('lqe_teacher_preview')==='1')){ window.LQENav.page(raw); return; }
-  if(window.LQENav && (raw==='liga'||raw==='cancion'||raw==='retos'||raw==='arena') && window.LQENav.canPage()){ window.LQENav.page(raw); return; }
+  if(window.LQENav && (raw==='liga'||raw==='cancion'||raw==='retos'||raw==='arena'||raw==='plan') && window.LQENav.canPage()){ window.LQENav.page(raw); return; }
   if(raw===''){ initLanding(); return; }
   if(raw==='clases'){ initClases(); return; }
   if(EXERCISES[raw]){ initTopic(raw); watchTopicCompletion(raw); if(window.LQEGrades) LQEGrades.attach(raw); return; }
   initLanding();
 }
 /* deslizar: más profundo = hacia la izquierda; regresar = hacia la derecha */
-function lqeDepth(h){ h=String(h||'').replace(/^[^#]*#?\/?/,''); if(!h) return 0; if(/^adviento\/\d+/.test(h)) return 2; return ['clases','liga','cancion','boleta','adviento','pinata','rosca','retos','arena'].includes(h)?1:2; }
+function lqeDepth(h){ h=String(h||'').replace(/^[^#]*#?\/?/,''); if(!h) return 0; if(/^adviento\/\d+/.test(h)) return 2; return ['clases','liga','cancion','boleta','adviento','pinata','rosca','retos','arena','plan'].includes(h)?1:2; }
 window.addEventListener('hashchange',e=>{
   const a=lqeDepth(e.oldURL||''), b=lqeDepth(location.href);
   let reduce=false; try{ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(x){}
@@ -25714,7 +25732,7 @@ window.LQENav=(function(){
         <p>Aprende los patrones de cada tiempo con la mano conjugadora: cada tiempo es un guante.</p>
         <a class="nav-btn" href="${h(tallerUrl())}" target="_blank" rel="noopener">Ir al taller →</a></div>
       <div class="gp-extra">🎁 ¡Y una sorpresa extra!</div>
-      <div class="gp-part"><div class="gp-h"><span>🖨️</span><div><b>Worksheets</b><small>También abiertas en tu menú principal</small></div></div>
+      <div class="gp-part"><div class="gp-h"><span>🖨️</span><div><b>Worksheets</b><small>Al final de cada clase, después del vocabulario</small></div></div>
         <p>Hojas para imprimir de cada tema que ya tienes abierto, con las respuestas al final para que te corrijas solo.</p>
         <a class="nav-btn" href="${h(wsUrl)}" target="_blank" rel="noopener">Ver mis worksheets →</a></div>
       <div class="nav-ff-btns"><button class="nav-btn-ghost" data-nav-close>Cerrar</button></div>`; }
@@ -26316,7 +26334,7 @@ window.LQENav=(function(){
           <div class="pn-bar pn-bar-w"><span style="width:${c.total?Math.round(c.d/c.total*100):0}%"></span></div>
           <div class="pn-go-s">${c.d} de ${c.total} temas completados</div></div>
           <a class="pn-grade" href="#/boleta" title="Mi boleta"><span class="pn-grade-r"><b>${letter}</b></span><small>${gsum.all==null?'tu promedio':Math.round(gsum.all)+'% promedio'}</small><span class="pn-grade-l">Mi boleta →</span></a></div>
-          <div class="pn-go-b">${c.id?`<a class="pn-go-btn" href="#/${h(c.id)}">Seguir practicando →</a>`:''}<a class="pn-go-all" href="#/clases">Todos los temas</a>${wsOk?`<a class="pn-go-ws" href="${h(config.worksheets_url||'worksheets.html')}" target="_blank" rel="noopener" data-hm-tile="worksheets">🖨️ Worksheets</a>`:''}</div>
+          <div class="pn-go-b">${c.id?`<a class="pn-go-btn" href="#/${h(c.id)}">Seguir practicando →</a>`:''}<a class="pn-go-all" href="#/clases">Todos los temas</a>${plBtn(wsOk)}</div>
           ${chips.length?`<div class="pn-go-m"><span>También a medias:</span>${chips.join('')}</div>`:''}
         </div>
         <div class="pn-side">${(t>=26 && t<=34 && window.LQENY)?LQENY.cardHTML(t,simFecha()):''}${pnEventHTML(s,t)}</div>
@@ -26372,7 +26390,8 @@ window.LQENav=(function(){
       document.querySelector('.lqq-card.lqq-locked')
         ?['.lqq-card','Regalo de Reyes','Es un secreto 🤫. Se revela el Día de Reyes, al completar las 37 puertas del calendario (hasta el 6 de enero). Mientras más puertas abras, más cerca estás.']
         :['.lqq-card','Regalo de Reyes','¡Tu Regalo de Reyes ya es tuyo! Toca la tarjeta para jugar.'],
-      ['.pn-go-ws','Worksheets','Hojas de trabajo de cada clase para imprimir o descargar. Practica también en papel.'],
+      ['.pn-go-ws:not(.pn-go-pl)','Worksheets','Hojas de trabajo de cada clase para imprimir o descargar. También están al final de cada clase, después del vocabulario.'],
+      ['.pn-go-pl','Mi plan','Pide tu plan de la semana: la IA elige qué practicar con lo que ya hiciste. Cuando terminas todo, y a partir de una semana, puedes pedir otro. Las Worksheets están al final de cada clase, después del vocabulario.'],
       ['.pn-lgs','Liga de la semana','Cada minuto que practicas de verdad te sube en el Templo Mayor, de Xólotl hasta Quetzalcóatl. Tu meta es 10 minutos al día. Tus compañeros te ven con tu nickname y tu nahual. La tabla se reinicia cada lunes.'],
       [document.querySelector('.pn-af')?'.pn-af':'.pn-so',document.querySelector('.pn-af')?'Afinador de oído':'Canción de la semana',document.querySelector('.pn-af')?'Cada semana una canción en 3 rondas: escuchar, escribir y frases. Cada acierto afina tu oído (gana hertz) y cada ronda te nomina a los Diapasón Awards. Escucha la canción,':'Escucha la canción, completa la letra con las palabras del banco (ojo: hay palabras extra que no van), vota y deja un comentario. Tu maestro lo lee antes de publicarlo.'],
       ['.pn-trip','Viajes de inmersión','La próxima salida de LQE a México, con su cuenta regresiva. Tócala para ver las fechas, los lugares y todas las experiencias.'],
@@ -26867,6 +26886,8 @@ window.LQENav=(function(){
     try{ if(!seen.bol && LQEGrades.summary().topics.some(t=>t.st==='ant')) out.push({k:'bol',ic:'📊',t:'Your report card has changed',s:BOL_EN,n:1,bol:1}); }catch(e){}
     // 🕰️ máquina del tiempo con el tanque lleno (máximo un aviso al día)
     try{ if(mtOpen() && seen.mt!==dayStr() && mtListos().length>=MT_VIAJE) out.push({k:'mt',ic:'🕰️',t:'La Máquina del tiempo está lista',s:'Ya juntaste suficientes errores para hacer un viaje al pasado.',n:1,mt:dayStr()}); }catch(e){}
+    // 🧭 terminó su plan y ya puede pedir otro
+    try{ const c=plCache(); if(!teacher()&&plOn()&&c&&c.tot&&c.puede&&seen.pl!==c.t) out.push({k:'pl',ic:'🧭',t:'Ya puedes pedir otro plan',s:'Terminaste el anterior.',n:1,pl:c.t}); }catch(e){}
     // 🎵 canción nueva (la primera vez solo se guarda la actual)
     try{ const c=songCfg(), sk=c?songKey(c):''; if(sk){ if(seen.song==null) bellSave({song:sk}); else if(seen.song!==sk) out.push({k:'song',ic:'🎵',t:'Nueva canción de la semana',s:`${c.titulo}${c.artista?' · '+c.artista:''}`,n:1,sk}); } }catch(e){}
     // 💬📝 avisos personales del maestro
@@ -26946,6 +26967,7 @@ window.LQENav=(function(){
       else if(x.rca){ bellSave({rca:x.rca}); location.hash='#/rosca'; }
       else if(x.bol){ bellSave({bol:1}); location.hash='#/boleta'; }
       else if(x.mt){ bellSave({mt:x.mt}); location.hash='#/maquina'; }
+      else if(x.pl){ bellSave({pl:x.pl}); location.hash='#/plan'; }
       else if(x.sk){ bellSave({song:x.sk}); location.hash='#/cancion'; }
       else if(x.nid){ bellSave({n:Object.assign({},sn.n||{},{[x.nid]:1})}); if(x.go) location.hash=x.go; }
       else if(x.aid){ bellSave({av:Object.assign({},sn.av||{},{[x.aid]:1})}); if(x.link==='#instalar') pwaInstall(); else if(x.link&&x.link[0]==='#') location.hash=x.link; else if(x.link) window.open(x.link,'_blank','noopener'); else bellNote(x.s); }
@@ -26960,7 +26982,7 @@ window.LQENav=(function(){
   }
   function bellMarkAll(){
     const it=bellItems(), sn=bellSeen(), o={viaje:tripSig(), n:Object.assign({},sn.n||{}), av:Object.assign({},sn.av||{})};
-    it.forEach(x=>{ if(x.k==='gym') o.gym=x.f; if(x.sk) o.song=x.sk; if(x.pnt) o.pnt=x.pnt; if(x.rca) o.rca=x.rca; if(x.mt) o.mt=x.mt; if(x.bol) o.bol=1; if(x.sol) o.sol=x.sol; if(x.cb){ o.cbk=Object.assign({},o.cbk||sn.cbk||{},{[x.k]:1}); } if(x.rt){ if(x.pend){ o.rtp=Object.assign({},o.rtp||sn.rtp||{},{[x.rt]:1}); } else { const v=rtVisto(); v[x.rt]=1; try{ localStorage.setItem('lqe_reto_visto',JSON.stringify(v)); }catch(e){} } } if(x.cb){ o.cbk=Object.assign({},o.cbk||sn.cbk||{},{[x.k]:1}); } if(x.rt){ if(x.pend){ o.rtp=Object.assign({},o.rtp||sn.rtp||{},{[x.rt]:1}); } else { const v=rtVisto(); v[x.rt]=1; try{ localStorage.setItem('lqe_reto_visto',JSON.stringify(v)); }catch(e){} } } if(x.nid) o.n[x.nid]=1; if(x.aid) o.av[x.aid]=1; if(x.w) o.liga=x.w; if(x.ex) o.exp=x.ex; if(x.hito) o.hitos=(sn.hitos||[]).concat(o.hitos||[],[x.hito]); });
+    it.forEach(x=>{ if(x.k==='gym') o.gym=x.f; if(x.sk) o.song=x.sk; if(x.pnt) o.pnt=x.pnt; if(x.rca) o.rca=x.rca; if(x.mt) o.mt=x.mt; if(x.pl) o.pl=x.pl; if(x.bol) o.bol=1; if(x.sol) o.sol=x.sol; if(x.cb){ o.cbk=Object.assign({},o.cbk||sn.cbk||{},{[x.k]:1}); } if(x.rt){ if(x.pend){ o.rtp=Object.assign({},o.rtp||sn.rtp||{},{[x.rt]:1}); } else { const v=rtVisto(); v[x.rt]=1; try{ localStorage.setItem('lqe_reto_visto',JSON.stringify(v)); }catch(e){} } } if(x.cb){ o.cbk=Object.assign({},o.cbk||sn.cbk||{},{[x.k]:1}); } if(x.rt){ if(x.pend){ o.rtp=Object.assign({},o.rtp||sn.rtp||{},{[x.rt]:1}); } else { const v=rtVisto(); v[x.rt]=1; try{ localStorage.setItem('lqe_reto_visto',JSON.stringify(v)); }catch(e){} } } if(x.nid) o.n[x.nid]=1; if(x.aid) o.av[x.aid]=1; if(x.w) o.liga=x.w; if(x.ex) o.exp=x.ex; if(x.hito) o.hitos=(sn.hitos||[]).concat(o.hitos||[],[x.hito]); });
     bellSave(o);
     try{ const s=JSON.parse(localStorage.getItem('lqe_new_seen')||'{}')||{}; it.forEach(x=>(x.secs||[]).forEach(sec=>{ s[x.id+'/'+sec.id]=Date.now(); })); localStorage.setItem('lqe_new_seen',JSON.stringify(s)); }catch(e){}
     try{ window.LQENew&&LQENew.decorate(); }catch(e){}
@@ -29684,6 +29706,63 @@ window.LQENav=(function(){
   setInterval(cbCheck,15000); setTimeout(cbCheck,5200);
 
   /*</COMBATE>*/
+  /* ── 🧭 MI PLAN #/plan ── el alumno pide su plan de la semana y la IA lo arma con lo que ya hizo.
+     Las reglas viven en el servidor (netlify/functions/plan.js): un plan nuevo solo si terminó TODO el anterior y ya pasó una semana.
+     Aquí solo llega su semana: nunca su diagnóstico ni sus porcentajes. Mientras el maestro no lo active, el botón sigue siendo el de Worksheets.
+     localStorage «lqe_plan» = {k, on, n, tot, todo, puede, basta, t}: para pintar el botón al instante. */
+  const PLK='lqe_plan';
+  let plD=null, plVez=0, plT=null, plArma=false, plHash='';
+  const plCache=()=>{ const c=pnRead(PLK); return c&&c.k===fbKey()?c:null; };
+  const plAbre=()=>+config.plan_on>0&&(upTo(load(),12)||allOpen());
+  const plOn=()=>plAbre()&&(teacher()||!!(plCache()||{}).on);
+  function plTxt(){ const c=teacher()?null:plCache(); if(!c||!c.tot) return !c||c.basta?'Pedir mi plan':'Mi plan'; return c.puede?'Pedir otro plan':c.todo?'Mi plan · ¡completo!':`Ver mi plan · ${c.n} de ${c.tot}`; }
+  const plWsUrl=id=>(config.worksheets_url||'worksheets.html')+(id?'#/'+id:'');
+  /* el botón de la portada: el plan si ya está activado; si no, Worksheets */
+  function plBtn(wsOk){ clearTimeout(plT); plT=setTimeout(plMira,900);
+    return plOn()?`<a class="pn-go-ws pn-go-pl" href="#/plan">🧭 ${plTxt()}</a>`:wsOk?`<a class="pn-go-ws" href="${h(plWsUrl())}" target="_blank" rel="noopener" data-hm-tile="worksheets">🖨️ Worksheets</a>`:''; }
+  function plPinta(){ const a=document.querySelector('.pn-go-b .pn-go-ws'); if(!a) return; const s=plBtn(true); if(a.outerHTML!==s) a.outerHTML=s; }
+  async function plPide(q){ const a=loadAccess(), k=fbKey(); if(!a||!a.code||!k) return {error:'escribe tu nombre en el portal para pedir tu plan'};
+    let d; try{ const r=await fetch('/.netlify/functions/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,al:{c:String(a.code).toUpperCase(),k}})}); d=await r.json(); }catch(e){ d={error:'no hay conexión; inténtalo otra vez'}; }
+    if(d.on===undefined) return d;   // falló la conexión: se queda lo que ya se sabía
+    plD=d; plVez=Date.now(); const c={k,on:!!d.on,n:d.n||0,tot:d.tot||0,todo:!!d.todo,puede:!!d.puede,basta:!!d.basta,t:d.plan?d.plan.t:0}; try{ localStorage.setItem(PLK,JSON.stringify(c)); }catch(e){} return d; }
+  /* antes de preguntar se sube lo que falte, para que lo recién hecho ya cuente */
+  async function plSube(){ try{ actPush(); const s=[]; if(window.LQENube) s.push(LQENube.todo()); if(mtLoad().p) s.push(mtPush()); await Promise.race([Promise.all(s),new Promise(r=>setTimeout(r,3500))]); await new Promise(r=>setTimeout(r,500)); }catch(e){} }
+  async function plMira(){ if(teacher()||!plAbre()||Date.now()-plVez<300000||location.hash.replace(/^#\/?/,'')) return; plVez=Date.now(); await plPide('ver'); plPinta(); }
+  const plDia=s=>new Date(s+'T12:00:00Z').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).replace(',','');
+  const PL_EJ={on:true,n:1,tot:3,falta:5,sig:'2027-01-18',basta:true,plan:{by:'alumno',msj:'¡Vas muy bien! Esta semana practica cómo contar lo que hiciste tú y lo que hizo otra persona.',T:[
+    {id:'t.pret',i:'🧤',n:'Taller de conjugación',q:'Guante rojo: pretérito',e:'Fíjate en la punta de «yo» y en la de «él/ella».',m:10,ok:true},{id:'g.gus',i:'🏋️',n:'Gimnasio',q:'Máquina «Gusta o gustan»',e:'Mira qué viene después: ¿una cosa o varias?',m:10,av:'Llevas 3 de 8 repeticiones',meta:'Cuenta con 8 repeticiones'},{id:'c.preterito.13',i:'📚',n:'Clases',q:'Quiz de «Pretérito»',e:'Hazlo sin ver tus notas.',m:10,meta:'Cuenta cuando la terminas'}]}};
+  function planPage(){ app.innerHTML=`<div class="pg pl">${pgHead('🧭','Mi plan','Qué practicar esta semana, elegido con lo que ya hiciste.')}<div data-pl aria-live="polite"></div></div>`;
+    if(teacher()) return plVe(PL_EJ,'Este es un ejemplo. Cada estudiante ve aquí su propio plan.'); if(plArma) return plEspera(); if(plD) plVe(plD); else plCaja('<p class="pl-q">Abriendo tu plan…</p>'); plActualiza(); }
+  const plCaja=s=>{ const b=app.querySelector('[data-pl]'); if(b) b.innerHTML=s; return b; };
+  async function plActualiza(){ await plSube(); const d=await plPide('ver'); if(!app.querySelector('[data-pl]')||plArma) return; if(d.on===undefined&&plD) return; plVe(d); }
+  function plVe(d,nota){ const P=d.plan; let s='';
+    if(d.on===false) s=`<div class="pnt-card"><h2>Tu plan todavía no está activado</h2><p>${h(d.error?mayus(d.error):'Tu maestro lo activa cuando esté listo para ti')}.</p><a class="pl-b" href="#/">Volver al inicio</a></div>`;
+    else if(d.on===undefined) s=`<div class="pnt-card"><h2>No se pudo abrir tu plan</h2><p>${h(mayus(d.error||'inténtalo otra vez'))}.</p><button class="pl-b" data-pl-re>Intentar otra vez</button></div>`;
+    else if(!P) s=d.basta?`<div class="pnt-card"><h2>Pide tu primer plan</h2><p>La IA lee tus ejercicios y elige de dos a cuatro actividades del portal para tu semana. No tienes que escribir nada.</p><p class="pl-q">Cuando termines todas, y a partir de una semana, podrás pedir otro.</p><button class="pl-b" data-pl-pide>Pedir mi plan</button><p class="pl-er" role="status">${d.error?h(mayus(d.error))+'.':''}</p></div>`
+      :`<div class="pnt-card"><h2>Primero, termina un quiz</h2><p>Tu plan se arma con lo que ya practicaste, y todavía hay muy poco. Termina el quiz de un tema y vuelve aquí.</p><a class="pl-b" href="#/clases">Ir a mis clases</a></div>`;
+    else { const n=d.n, t=d.tot, faltan=t-n, sig=d.falta?plDia(d.sig):'';
+      s=`${nota?`<p class="pl-ej">${h(nota)}</p>`:''}<p class="pl-m">${h(P.msj)}</p>
+        <div class="pl-av"><div class="pl-bar" role="img" aria-label="${n} de ${t} actividades hechas">${P.T.map((x,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><b>${d.todo?'¡Plan completo!':`${n} de ${t} hechas`}</b></div>
+        <ul class="pl-l">${P.T.map((x,i)=>`<li class="${x.ok?'ok':''}"><span class="pl-i" aria-hidden="true">${x.ok?'✓':x.i}</span><div><small>${h(x.n)} · ${x.m} min</small><b>${h(x.q)}</b><p>${h(x.e)}</p>${x.ok?'':`<em>${h(x.av||x.meta||'')}</em>`}</div>${x.ok?'<span class="pl-ok">Hecha</span>':`<button class="pl-ir" data-pl-ir="${i}" aria-label="Ir a ${h(x.n)}: ${h(x.q)}">Ir</button>`}</li>`).join('')}</ul>
+        <div class="pl-pie">${d.puede?`<h2>¿Lista tu siguiente semana?</h2><p>Terminaste todo. Ya puedes pedir un plan nuevo con lo que practicaste.</p><button class="pl-b" data-pl-pide>Pedir otro plan</button>`
+          :d.todo?`<p>Terminaste todo. Podrás pedir otro plan el <b>${h(sig)}</b>.</p>`
+          :`<p>${sig?`Podrás pedir otro plan cuando termines todo, a partir del <b>${h(sig)}</b>.`:`Te ${faltan===1?'falta una actividad':`faltan ${faltan} actividades`} para poder pedir otro plan.`}</p><p class="pl-q">Cada actividad se marca sola al terminarla. <button class="pl-re" data-pl-re>Actualizar</button></p>`}<p class="pl-er" role="status">${d.error?h(mayus(d.error))+'.':''}</p></div>`; }
+    const b=plCaja(s); if(!b) return; if(teacher()){ b.querySelectorAll('button').forEach(x=>x.disabled=true); return; }
+    b.querySelectorAll('[data-pl-pide]').forEach(x=>x.addEventListener('click',plNuevo));
+    b.querySelectorAll('[data-pl-re]').forEach(x=>x.addEventListener('click',async()=>{ x.disabled=true; x.textContent='Revisando…'; await plActualiza(); const y=app.querySelector('[data-pl-re]'); if(y){ y.disabled=false; y.textContent=y.classList.contains('pl-re')?'Actualizar':'Intentar otra vez'; } }));
+    b.querySelectorAll('[data-pl-ir]').forEach(x=>x.addEventListener('click',()=>plVa(P.T[+x.dataset.plIr]))); }
+  const mayus=s=>{ s=String(s||'').replace(/\.$/,''); return s.charAt(0).toUpperCase()+s.slice(1); };
+  function plEspera(){ plCaja('<div class="pnt-card pl-es"><div class="pl-br" aria-hidden="true">🧭</div><h2>Armando tu plan…</h2><p>Leo lo que practicaste y elijo qué te sirve más. Tarda hasta un minuto.</p></div>'); }
+  async function plNuevo(){ if(plArma) return; plArma=true; plEspera(); await plSube(); let d=await plPide('pedir');
+    /* si se cortó la conexión, el plan pudo quedar listo de todos modos */
+    if(d.on===undefined&&!teacher()){ await new Promise(r=>setTimeout(r,4000)); const v=await plPide('ver'); if(v.on!==undefined) d=v.plan&&Date.now()-v.plan.t<180000?v:Object.assign(v,{error:d.error}); }
+    plArma=false; if(app.querySelector('[data-pl]')){ plVe(d); if(d.nuevo) window.scrollTo(0,0); } }
+  /* «Ir» abre justo lo que hay que practicar */
+  function plVa(x){ const s=x.id.split('.');
+    if(s[0]==='c'){ location.hash='#/'+s[1]; let n=0; const v=setInterval(()=>{ const e=document.querySelector(`.est-sec[data-sidx="${+s[2]}"]`); if(e||++n>30){ clearInterval(v); if(e){ const y=()=>{ const d=[...document.querySelectorAll('header,.site-nav')].reduce((m,x)=>{ const p=getComputedStyle(x).position, r=x.getBoundingClientRect(); return (p==='sticky'||p==='fixed')&&r.top<=0&&r.height<200?Math.max(m,r.bottom):m; },0); window.scrollTo({top:e.getBoundingClientRect().top+scrollY-d-14,behavior:'instant'}); }; setTimeout(y,250); setTimeout(y,700); } } },100); return; }
+    if(s[0]==='mt') return void(location.hash='#/maquina'); if(s[0]==='af') return void(location.hash='#/cancion'); if(s[0]==='j') return jvToca();
+    plHash={g:'#maq='+s[1],t:'#guante='+s[1],a:'#fam='+encodeURIComponent(x.ir||'')}[s[0]]||''; try{ openApp({g:'gy',t:'ta',a:'ac',q:'lq'}[s[0]]); }finally{ plHash=''; } }
+
   /* ── páginas #/liga y #/cancion ── */
   const canPage=()=>newHome()||teacher();
   /* 🕰️🎧 la Máquina del tiempo y el Afinador son páginas, no paneles: llevan la misma franja «← Inicio» que las demás apps
@@ -29707,7 +29786,7 @@ window.LQENav=(function(){
     document.body.classList.toggle('pn-pg-app',!!ap); if(ap) document.getElementById('backAppT').textContent=ap==='mt'?'Máquina del tiempo':'Afinador de oído';
     document.body.classList.add('in-topic','show-back'); BACK_TO=''; setBack('← Volver al inicio');
     document.documentElement.style.setProperty('--accent','#e2a24c'); applyDecor();
-    if(raw==='liga') ligaPage(); else if(raw==='pinata') pinataPage(); else if(raw==='rosca') roscaPage(); else if(raw==='retos') rtPage(); else if(raw==='arena') cbPage(); else if(raw==='muro') muroPage(); else if(raw==='maquina') mtPage(); else songPage();
+    if(raw==='liga') ligaPage(); else if(raw==='pinata') pinataPage(); else if(raw==='rosca') roscaPage(); else if(raw==='retos') rtPage(); else if(raw==='arena') cbPage(); else if(raw==='muro') muroPage(); else if(raw==='maquina') mtPage(); else if(raw==='plan') planPage(); else songPage();
     window.scrollTo(0,0);
   }
   function pgHead(ico,t,s){ return `${teacherStrip()}<div class="pg-head"><h1 class="pg-t">${ico} ${t}</h1><p class="pg-s">${s}</p></div>`; }
@@ -29863,7 +29942,7 @@ window.LQENav=(function(){
      · Inicio ↔ Clases / Liga / Canción / un tema: la pantalla se desliza (View Transitions).
      · Gimnasio, Taller y Acelerador se abren en un panel que entra desde la derecha, con la misma barra de botones;
        «Inicio» (o el botón Atrás del teléfono) lo regresa deslizando. */
-  const APPS={gy:{t:'Gimnasio gramatical',ico:'gy',url:()=>gimUrl(),hito:12},ta:{t:'Taller de conjugación',ico:'ta',url:()=>tallerUrl(),hito:12},ac:{t:'Acelerador de vocabulario',ico:'ac',url:()=>vocabUrl(),hito:ADV},
+  const APPS={gy:{t:'Gimnasio gramatical',ico:'gy',url:()=>gimUrl()+plHash,hito:12},ta:{t:'Taller de conjugación',ico:'ta',url:()=>tallerUrl()+plHash,hito:12},ac:{t:'Acelerador de vocabulario',ico:'ac',url:()=>vocabUrl()+plHash,hito:ADV},
     ju:{t:'Juegos',ico:'ju',url:()=>'juegos.html'+(jvIr?'#'+jvIr:''),hito:37,solo:1},
     lq:{t:'LANGUAGE QUEST ESPAÑOL',ico:'ju',url:()=>lqUrl(),hito:37,solo:1}};   // solo: ocupa toda la pantalla, sin la barra
   const NAV_ORDER=['home','cl','gy','ta','ac','ju'];
@@ -29923,7 +30002,7 @@ window.LQENav=(function(){
   function closeApp(fromPop,then){
     if(!appEl) return;
     if(!fromPop && history.state && history.state.lqeApp){ appEl.dataset.then=then||''; history.back(); return; }
-    const el=appEl, fromOvl=!!el.dataset.fromOvl; let t=then||el.dataset.then||''; appEl=null; appCur=null; setTimeout(()=>{ jvFin(); jvPinta(); },300);
+    const el=appEl, fromOvl=!!el.dataset.fromOvl; let t=then||el.dataset.then||''; appEl=null; appCur=null; setTimeout(()=>{ jvFin(); jvPinta(); if(location.hash==='#/plan'&&!teacher()&&!plArma) plActualiza(); },300);
     if(fromOvl){ document.querySelectorAll('.nav-ovl[data-app-hid]').forEach(x=>{ x.style.display=''; delete x.dataset.appHid; }); if(t==='home') t=''; }   // de vuelta al premio
     document.documentElement.classList.remove('pn-app-open');
     el.querySelector('.pn-app').classList.remove('in'); el.querySelector('.pn-app-mnav').innerHTML='';   // la barra de abajo de la página ya está ahí, igualita
@@ -30353,7 +30432,7 @@ window.LQENav=(function(){
     applyDecor();
     if(!booted){ booted=true; syncClock(); pull(); }
   }
-  return {init, onRoute, juOpen, decorateLanding, renderHome, newHome, page:pnPage, canPage, _reveal:portalReveal, _guide:startGuide, applyDecor, season, campaignOpen:open, expClick, teaser, today, label, _state:load, _hitos:HITOS, _fanfare:()=>fanfare(EVENTOS.filter(e=>e.n<=Math.max(1,today())).pop()), _reward:showReward};
+  return {init, onRoute, ws:id=>upTo(load(),12)||allOpen()||teacher()?plWsUrl(id):'', juOpen, decorateLanding, renderHome, newHome, page:pnPage, canPage, _reveal:portalReveal, _guide:startGuide, applyDecor, season, campaignOpen:open, expClick, teaser, today, label, _state:load, _hitos:HITOS, _fanfare:()=>fanfare(EVENTOS.filter(e=>e.n<=Math.max(1,today())).pop()), _reward:showReward};
 })();
 
 /* ══════════ 🎓 CALIFICACIONES Y BOLETA (v4) ══════════
@@ -30467,7 +30546,7 @@ const LQEGrades=(function(){
     pct=Math.max(0,Math.min(100,Math.round(pct)));
     const k=kind||run.kind, prev=(load()[run.topic]||{})[run.sidx];
     const rec=Object.assign({p:pct, l:letter(pct), k, v:3, n:(run.sec.title||'Actividad').replace(/<[^>]+>/g,'').slice(0,80), t:Date.now()}, extra||{});
-    if(prev && prev.p===rec.p && prev.k===rec.k && prev.v===3 && !extra) { run.saved=true; return; }
+    if(prev && prev.p===rec.p && prev.k===rec.k && prev.v===3 && !extra && Date.now()-(prev.t||0)<600000) { run.saved=true; return; }
     save(run.topic, run.sidx, rec); run.saved=true;
     const msg=k==='part'?`📝 Actividad completada · <b>${rec.l}</b>`:k==='exp'?`📝 Exploraste todo · <b>${rec.l}</b>`:k==='ia'?`📝 Revisada por el tutor · <b>${rec.l}</b> (${pct}%)`:`📝 Calificación: <b>${rec.l}</b> (${pct}%)`;
     try{ LQEProgress.toast(msg); }catch(e){}

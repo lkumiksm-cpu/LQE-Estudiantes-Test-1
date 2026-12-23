@@ -784,6 +784,8 @@ function show(i){cur=Math.max(0,Math.min(DECK.length-1,i));if(cur>1&&DECK.length
  const nar=innerWidth<600;$('#next').textContent=cur===1?(nar?'Empezar →':'Empezar rutina →'):cur===0?'Entrar →':(nar?'Siguiente →':'Siguiente serie →');$('#prev').textContent=nar?'←':'← Anterior';
  if(DECK[cur].k==='review')review();const sec=$('#s'+cur);sec.scrollTop=0;if(cur>1){if(sec._kg0===undefined)sec._kg0=score;if(!sec._seen){sec._seen=1;setTimeout(()=>coach(pick(C.enter).replace('{t}',DECK[cur].tag)),500)}}else if(cur===1)setTimeout(()=>coach(rutMaquinas().length?'¡Bienvenido! Tu rutina de hoy está arriba: dale a «Hacer mi rutina».':'¡Bienvenido! Elige tu intensidad o arma tu propia rutina.'),400)}
 build(false);show(0);
+/* 🧭 el plan de práctica abre una máquina: gimnasio.html#maq=gus */
+setTimeout(()=>{const m=(location.hash.match(/^#maq=([a-z]+)$/)||[])[1];if(m&&TOPICS.some(t=>t.id===m)){sel.clear();sel.add(m);paintSel();start()}},0);
 
 /* ===== CALIFICAR ===== */
 /* 🕰️ los errores viajan a la Máquina del tiempo del portal (si la página está sola, esperan en «lqe_mt_cola») */

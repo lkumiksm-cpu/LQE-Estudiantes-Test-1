@@ -23,7 +23,7 @@
   /* ── cómo se une cada avance ── */
   function uneGym(a,b){ return cada(a,b,(x,y)=>num(y.n)>num(x.n)||(num(y.n)===num(x.n)&&num(y.t)>num(x.t))?y:x); }
   function uneTaller(a,b){ if(num(a.r)!==num(b.r)) return num(a.r)>num(b.r)?a:b;
-    const o=Object.assign({},b,a,{passed:une(a.passed,b.passed), steps:cada(a.steps,b.steps,(x,y)=>[0,1,2,3].map(i=>!!(ar(x)[i]||ar(y)[i]))), best:cada(a.best,b.best,Math.max), last:cada(b.last,a.last,(x,y)=>y),
+    const o=Object.assign({},b,a,{passed:une(a.passed,b.passed), steps:cada(a.steps,b.steps,(x,y)=>[0,1,2,3].map(i=>!!(ar(x)[i]||ar(y)[i]))), best:cada(a.best,b.best,Math.max), last:cada(b.last,a.last,(x,y)=>y), vez:cada(a.vez,b.vez,Math.max),
       irr:cada(a.irr,b.irr,(x,y)=>({best:Math.max(num(x.best),num(y.best)), ok:!!(x.ok||y.ok), n:Math.max(num(x.n),num(y.n)), last:num(y.n)>num(x.n)?y.last:x.last}))}); return o; }
   function uneAcel(a,b){ return Object.assign({},b,a,{
       fam:cada(a.fam,b.fam,(x,y)=>({seen:une(x.seen,y.seen), prac:mayor(x.prac,y.prac), rev:mayor(x.rev,y.rev)})), best:cada(a.best,b.best,Math.max),

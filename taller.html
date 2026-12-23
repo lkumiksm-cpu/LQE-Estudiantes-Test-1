@@ -341,7 +341,8 @@ function renderSteps(){
   document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===4&&!stepsOf(cur).every(Boolean))return;go(k)});
 }
 function go(k){step=k;RUN++;hint(0,false);try{speechSynthesis.cancel()}catch(e){}renderRoute();renderSteps();paintHand('ar');const hd=document.getElementById('hand');hd.classList.remove('rb');hd.classList.toggle('rb-got',ringOk(cur));if(T().rev)flipHand();[s1,s2,s3,s4,s5,s6][k]();if(innerWidth<780)scrollTo({top:0,behavior:'smooth'})}
-function doneStep(k){const s=stepsOf(cur);s[k]=true;save();renderSteps()}
+const hecho=()=>{ST.vez=ST.vez||{};ST.vez[TENSES[cur].id]=Date.now()};   // 🧭 lo mira el plan de práctica
+function doneStep(k){const s=stepsOf(cur);s[k]=true;hecho();save();renderSteps()}
 function nextBtn(k){return k<3?`<button class="cta" id="nx">Siguiente estación →</button>`:(stepsOf(cur).every(Boolean)?`<button class="cta" id="nx">¡A la prueba final! →</button>`:'')}
 function bindNext(k){const b=$('#nx');if(b)b.onclick=()=>go(k+1)}
 
@@ -516,7 +517,7 @@ function s5(){
     }
     function result(){
       paintHand('ar');
-      ST.best=ST.best||{};ST.best[t.id]=Math.max(ST.best[t.id]||0,pts);ST.last=ST.last||{};ST.last[t.id]=pts;save();
+      ST.best=ST.best||{};ST.best[t.id]=Math.max(ST.best[t.id]||0,pts);ST.last=ST.last||{};ST.last[t.id]=pts;hecho();save();
       if(pts>=NEED){
         if(!ST.passed.includes(t.id))ST.passed.push(t.id);save();sWin();renderRoute();renderSteps();
         const nx=TENSES[cur+1];
@@ -622,7 +623,7 @@ function s6(){
       $('#chk').onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
     }
     function result(){
-      ST.irr=ST.irr||{};const r=ST.irr[t.id]||(ST.irr[t.id]={best:0,ok:false,n:0});r.n++;r.best=Math.max(r.best,pts);r.last=pts;const won=pts>=RNEED&&!r.ok;if(pts>=RNEED)r.ok=true;save();renderRoute();renderSteps();
+      ST.irr=ST.irr||{};const r=ST.irr[t.id]||(ST.irr[t.id]={best:0,ok:false,n:0});r.n++;r.best=Math.max(r.best,pts);r.last=pts;const won=pts>=RNEED&&!r.ok;if(pts>=RNEED)r.ok=true;hecho();save();renderRoute();renderSteps();
       const rev=miss.length?`<div class="note" style="text-align:left"><b>Para repasar:</b> ${[...new Map(miss.map(m=>[m.inf+m.p,m])).values()].map(m=>`${PRON[m.p]} <b>${m.f}</b> (${m.inf})`).join(' · ')}</div>`:'';
       if(pts>=RNEED){sWin();document.getElementById('hand').classList.add('rb-got');
         $('#stage').innerHTML=`<div class="center"><div class="kicker">${pts} de 10${won?' · ¡nuevo anillo!':''}</div><div class="rb-ring" aria-hidden="true">💍</div><div class="big">${won?'Ganaste el anillo de rebeldes':'¡Otra vez perfecto!'}</div>
@@ -644,10 +645,13 @@ function s6(){
 /* solo con la vista de maestro verificada en el portal (sesión de maestro) */
 if(localStorage.getItem('lqe_teacher_preview')==='1')$('#unlock').hidden=false;
 $('#unlock').onclick=()=>{if(localStorage.getItem('lqe_teacher_preview')!=='1')return;TENSES.forEach((t,k)=>{if(k<TENSES.length-1&&!ST.passed.includes(t.id))ST.passed.push(t.id);ST.steps[t.id]=[true,true,true,true]});save();go(step)};
+/* 🧭 el plan de práctica abre un guante: taller.html#guante=pret */
+const fijo=TENSES.findIndex(t=>'#guante='+t.id===location.hash);
+if(fijo>=0&&unlocked(fijo))cur=fijo;
 /* ☁️ avance de otros aparatos: si llega antes de empezar, se coloca en el guante que sigue; si no, solo se actualizan los guantes */
 if(window.LQENube){let tocado=false;document.querySelector('main').addEventListener('pointerdown',()=>{tocado=true},{once:true,capture:true});
   LQENube.usa('taller',d=>{ST=d;ST.passed=ST.passed||[];ST.steps=ST.steps||{};if(tocado){renderRoute();renderSteps();return true}
-    cur=Math.max(0,TENSES.findIndex((t,k)=>unlocked(k)&&!passed(k)));if(TENSES.every((t,k)=>passed(k)))cur=TENSES.length-1;go(0);return true})}
+    cur=Math.max(0,TENSES.findIndex((t,k)=>unlocked(k)&&!passed(k)));if(TENSES.every((t,k)=>passed(k)))cur=TENSES.length-1;if(fijo>=0&&unlocked(fijo))cur=fijo;go(0);return true})}
 $('#reset').onclick=()=>{ST={passed:[],steps:{},irr:{},best:{},r:Date.now()};save();cur=0;go(0)};
 buildHand();go(0);
 </script>

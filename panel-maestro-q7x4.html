@@ -2280,6 +2280,25 @@
   .lcp-gb{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:26px;padding:0 7px;border-radius:8px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:14px;
     color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);vertical-align:middle}
   .lcp-row{cursor:pointer}
+  .tm-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;font-size:15px;color:var(--bone)}
+  .tm-msg{font-size:14.5px;color:var(--bone);min-height:20px}.tm-un{background:none;border:0;padding:6px;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .tm-sig{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .tm-sig small{display:block;font-size:13px;color:var(--bone-dim)}.tm-sig b{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;color:var(--bone)}
+  .tm-h{margin:12px 0 0;font-size:14px;font-weight:700;color:var(--bone-dim)}
+  .tm-l{list-style:none;margin:0;padding:0}.tm-l li{display:flex;align-items:center;gap:12px;min-height:46px;padding:4px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--bone)}
+  .tm-l .tm-n{flex:1;min-width:0}.tm-l li.tm-lock .tm-n{color:var(--bone-dim)}
+  .tm-e{width:92px;font-size:13.5px;color:var(--bone-dim)}.tm-l li.tm-open .tm-e{color:#67e8f9}.tm-l li.tm-done .tm-e{color:#4ade80}
+  .tm-b{display:flex;gap:6px;width:236px;justify-content:flex-end}.tm-b button{font:600 13.5px "Instrument Sans",sans-serif;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--bone);cursor:pointer}
+  .tm-b button:hover{border-color:var(--accent)}.tm-b button.q{background:none;color:var(--bone-dim)}.tm-b button:disabled{opacity:.5}
+  .tm-av{padding:12px 14px;border-radius:12px;border:1px solid #fb923c88;background:#fb923c18;font-size:14.5px;line-height:1.5;color:var(--bone);margin-bottom:10px}.tm-av a{color:inherit}
+  .tm-f{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end}.tm-f>label{flex:1 1 260px;display:grid;gap:6px;font-size:14px;color:var(--bone-dim)}
+  .tm-f select{font:600 15px "Instrument Sans",sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--bone);min-width:0;width:100%}
+  .tm-f fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}.tm-f legend{font-size:14px;color:var(--bone-dim);padding:0;margin-bottom:6px}.tm-f fieldset label{display:flex;align-items:center;gap:7px;font-size:15px;color:var(--bone);padding:8px 0;cursor:pointer}.tm-f input[type=radio]{accent-color:var(--accent);width:17px;height:17px}
+  .tm-al{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:16px 0}
+  .tm-p{text-align:left;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--bone);cursor:pointer;font-family:"Instrument Sans",sans-serif}.tm-p b{display:block;font-size:15px}.tm-p small{display:block;font-size:13px;line-height:1.35;color:var(--bone-dim)}
+  .tm-p[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}.tm-p.mas{color:var(--bone-dim);font-size:14px}
+  .tm-pie{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.lcp-btn:disabled{opacity:.5;cursor:default}
+  @media (max-width:620px){.tm-l li{flex-wrap:wrap;gap:4px 10px;padding:9px 0}.tm-l .tm-n{flex:1 1 60%}.tm-e{width:auto}.tm-b{width:100%;justify-content:flex-start}.tm-b:empty{display:none}.rp-tabs{flex-wrap:wrap}}
   .lcp-row:hover td{background:rgba(255,255,255,.03)}
   .lcp-modal{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,8,14,.75);backdrop-filter:blur(3px)}
   .lcp-modal-box{width:100%;max-width:720px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -16180,6 +16199,7 @@ function lsgRules(extra){
       ".write": A,
       "codes":  { "$code": { ".read": true } },
       "full":   { "$code": { ".read": true } },
+      "temas":  { "$k": { ".read": true } },      // 🔓 temas que abre el maestro: el alumno solo lee los suyos
       "unlock": { "$hash": { ".read": true } }
     },
     "progress": { "$k": { ".read": true, ".write": true } },
@@ -16238,6 +16258,8 @@ async function lsgRulesApplied(){
     // …y dejar que los alumnos guarden sus propósitos (reglas del 31 de dic. 2026 en adelante). Al agregar nodos nuevos, probar aquí el más reciente
     const n=await LQEAdmin.raw(`${LQE_DB}/futuro/__prueba.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'null'});
     if(!n.ok) return 'old';
+    // …y dejar que cada alumno lea los temas que le abre el maestro (reglas del 23 de dic. 2026 en adelante)
+    const te=await LQEAdmin.raw(`${LQE_DB}/access/temas/__prueba.json`); if(!te.ok) return 'old';
     // …y dejar que los alumnos entren a la sala de Juegos (reglas del 23 de dic. 2026 en adelante)
     const v=await LQEAdmin.raw(`${LQE_DB}/vivo/sala/__prueba.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'null'});
     if(!v.ok) return 'old';
@@ -16833,8 +16855,8 @@ const LQEDash=(function(){
     if(data && !force) return data;
     if(loading) return loading;
     loading=(async()=>{
-      const [codes,prog,gym,juego,exp,notas,rules]=await Promise.all([get('access/codes'),get('progress'),get('gym/solicitudes'),get('juego'),get('experiencias_interes'),get('notas'),
-        (typeof lsgRulesApplied==='function'?lsgRulesApplied():Promise.resolve(true))]);
+      const [codes,prog,gym,juego,exp,notas,rules,temas]=await Promise.all([get('access/codes'),get('progress'),get('gym/solicitudes'),get('juego'),get('experiencias_interes'),get('notas'),
+        (typeof lsgRulesApplied==='function'?lsgRulesApplied():Promise.resolve(true)),get('access/temas')]);
       const now=Date.now(), d={now, denied:!!(codes.err||prog.err)};
       const C=codes.v||{};
       d.codes=Object.entries(C).map(([c,r])=>Object.assign({code:c},r||{}));
@@ -16853,13 +16875,75 @@ const LQEDash=(function(){
       const vs=seen();
       d.exp=Object.entries(exp.v||{}).map(([k,v])=>Object.assign({key:k},v||{})).filter(x=>!vs['exp:'+x.key]).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
       d.pend=d.gym.length+d.texts.length+d.exp.length;
-      d.notas=notas.v||{}; d.rulesOld=(rules==='old');
+      d.notas=notas.v||{}; d.temas=temas.v||{}; d.rulesOld=(rules==='old');
       badges={alumnos:(d.soon.length+d.expired.length)?{n:d.soon.length+d.expired.length}:null,
               gimnasio:d.gym.length?{n:d.gym.length}:null,
               seguridad:(!LQEAdmin.user()||d.denied||d.rulesOld)?{n:'!',warn:true}:null};
       data=d; loading=null; return d;
     })();
     return loading;
+  }
+  /* ── 🔓 TEMAS: el maestro abre y cierra las prácticas de cada alumno (/access/temas/<clave>) ──
+     {hasta:id, ht:fecha → ese tema y los anteriores · mas:{id:fecha} → temas sueltos · no:{id:fecha} → cerrados}
+     Se suma a lo que ya abrió con contraseñas (progress.levelId). Misma lógica que LQEProgress.stateOf del portal. */
+  const TM_DESPUES=['was-going-to','ing-ed'];
+  function tmClave(p,ord){ const ids=ord.map(t=>t.id), i=ids.indexOf(p.levelId); if(i>=0) return i;
+    if(!(p.level>0)) return Math.max(0,...Object.values(p.completed||{}).map(x=>ids.indexOf(x)));
+    const old=ids.filter(x=>!TM_DESPUES.includes(x)); return Math.max(0,ids.indexOf(old[Math.min(p.level,old.length-1)])); }
+  function tmLista(p,T){ const ord=keysOrder(), ids=ord.map(t=>t.id); T=T||{}; const f=Math.max(tmClave(p,ord),ids.indexOf(T.hasta)), done=Object.values(p.completed||{});
+    return ord.map((t,i)=>Object.assign({i},t,{st:done.includes(t.id)?'done':p.full?'open':(T.no||{})[t.id]?'lock':(T.mas||{})[t.id]||i<=f?'open':'lock'})); }
+  const tmDe=k=>((data&&data.temas)||{})[k]||{}, tmP=k=>((data&&data.prog)||[]).find(p=>p.key===k);
+  const tmUlt=p=>{ const L=tmLista(p,tmDe(p.key)).filter(t=>t.st!=='lock'); return L.length?L[L.length-1]:null; };
+  const tmNid=(id,ts)=>'tema_'+id+'_'+ts;
+  async function tmFb(path,met,v){ const r=await fetch(`${LQE_DB}/${path}.json`,{method:met,headers:{'Content-Type':'application/json'},body:v===undefined?undefined:JSON.stringify(v)}); if(!r.ok) throw r.status; return r.json(); }
+  /* acc: 'abrir' (solo ese) · 'hasta' (ese y los anteriores) · 'cerrar' · 'poner' (regresa a un registro anterior). Devuelve cómo estaba, para deshacer. */
+  async function tmHaz(p,acc,id,prev){
+    const path='access/temas/'+encodeURIComponent(p.key), old=(await tmFb(path,'GET'))||{}, ts=Date.now(), ids=keysOrder().map(t=>t.id), n=ids.indexOf(id);
+    let T=JSON.parse(JSON.stringify(old)); T.mas=T.mas||{}; T.no=T.no||{}; const antes=tmLista(p,old), st=x=>antes[ids.indexOf(x)].st;
+    if(acc==='poner') T=prev||{};
+    else if(acc==='abrir'){ if(st(id)==='lock'){ const cerrado=T.no[id]; delete T.no[id]; if(!cerrado||tmLista(p,T)[n].st==='lock') T.mas[id]=ts; } }
+    else if(acc==='hasta'){ ids.slice(0,n+1).forEach(x=>{ delete T.no[x]; delete T.mas[x]; }); if(n>ids.indexOf(T.hasta)) T.hasta=id; T.ht=ts; }
+    else if(acc==='cerrar'){ delete T.mas[id]; if(tmLista(p,T)[n].st!=='lock') T.no[id]=ts; }
+    T.t=ts; await tmFb(path,'PUT',T); data.temas=data.temas||{}; data.temas[p.key]=T;
+    { const s=document.getElementById('lcpSearch'); if(s) s.dispatchEvent(new Event('input')); }   // «Va en» al momento en la tabla
+    const nuevos=tmLista(p,T).filter((t,i)=>t.st!=='lock'&&antes[i].st==='lock'), nk='notif/'+encodeURIComponent(p.key)+'/';
+    // aviso en la campanita del alumno (si no sale, el tema de todos modos ya quedó abierto)
+    if(nuevos.length&&acc!=='poner'){ const u=nuevos[nuevos.length-1]; T.nid=tmNid(u.id,ts); tmFb(path+'/nid','PUT',T.nid).catch(()=>{});
+      tmFb(nk+T.nid,'PUT',{ic:'🔓',t:nuevos.length===1?'Tu maestro te abrió un tema':`Tu maestro te abrió ${nuevos.length} temas`,s:nuevos.length===1?u.name:`Hasta «${u.name}»`,go:'#/'+u.id,ts:{'.sv':'timestamp'}}).catch(()=>{}); }
+    else if(acc==='poner'){ if(old.nid) tmFb(nk+old.nid,'DELETE').catch(()=>{}); }
+    else if(acc==='cerrar') tmFb(nk.slice(0,-1),'GET').then(v=>Object.keys(v||{}).filter(x=>x.startsWith('tema_'+id+'_')).forEach(x=>tmFb(nk+x,'DELETE').catch(()=>{}))).catch(()=>{});
+    return {old,nuevos};
+  }
+  const tmErr=e=>e===401||e===403?'⚠️ Firebase no aceptó el cambio. Revisa tu sesión en 🛡️ Seguridad.':'⚠️ No se guardó: revisa tu conexión e inténtalo otra vez.';
+  const tmAviso=()=>data&&data.rulesOld?'<div class="tm-av">Tus alumnos todavía no pueden recibir los temas que abras aquí. Publica primero las reglas nuevas en <a href="#/seguridad" data-close>🛡️ Seguridad</a>.</div>':'';
+  function tmPinta(box,p,msg,undo){
+    const L=tmLista(p,tmDe(p.key)), ab=L.filter(t=>t.st!=='lock'), sig=L.find(t=>t.st==='lock'&&!(tmDe(p.key).no||{})[t.id])||L.find(t=>t.st==='lock'), g=[];
+    L.forEach(t=>{ let b=g.find(x=>x.b===t.branch); if(!b) g.push(b={b:t.branch,L:[]}); b.L.push(t); });
+    box.innerHTML=`${tmAviso()}<div class="tm-top"><div><b>${ab.length} de ${L.length}</b> temas abiertos${p.full?' · acceso total':''}</div><div class="tm-msg" role="status">${msg||''}${undo?' <button class="tm-un" data-tm-un>Deshacer</button>':''}</div></div>
+      ${p.full?'<p class="lcp-note">Este alumno tiene acceso total: todo está abierto. Puedes quitarlo en 🔑 Contraseñas.</p>':sig?`<div class="tm-sig"><div><small>Tema que sigue</small><b>${h(sig.name)}</b></div><button class="lcp-btn" data-tm="abrir" data-id="${h(sig.id)}">Abrir</button></div>`:''}
+      ${g.map(b=>`<h4 class="tm-h">${h(b.b)}</h4><ul class="tm-l">${b.L.map(t=>`<li class="tm-${t.st}"><span class="tm-n">${h(t.name)}</span><span class="tm-e">${t.st==='done'?'Completado':t.st==='open'?'Abierto':'Cerrado'}</span><span class="tm-b">${p.full||t.st==='done'?'':t.st==='open'?(t.i?`<button data-tm="cerrar" data-id="${h(t.id)}">Cerrar tema</button>`:''):`<button data-tm="abrir" data-id="${h(t.id)}">Abrir</button><button class="q" data-tm="hasta" data-id="${h(t.id)}">Abrir hasta aquí</button>`}</span></li>`).join('')}</ul>`).join('')}`;
+    const haz=async(acc,id,prev)=>{ box.querySelectorAll('button').forEach(b=>b.disabled=true); const y=box.scrollTop; box.querySelector('.tm-msg').textContent='Guardando…';
+      try{ const r=await tmHaz(p,acc,id,prev), nom=id?L.find(t=>t.id===id).name:''; tmPinta(box,p,acc==='poner'?'✅ Quedó como estaba.':acc==='cerrar'?`✅ Cerraste «${h(nom)}».`:r.nuevos.length>1?`✅ Abriste ${r.nuevos.length} temas, hasta «${h(nom)}».`:`✅ Abriste «${h(nom)}».`,acc==='poner'?null:r.old); }
+      catch(e){ tmPinta(box,p,tmErr(e)); } box.scrollTop=y; };
+    box.querySelectorAll('[data-tm]').forEach(b=>b.addEventListener('click',()=>haz(b.dataset.tm,b.dataset.id)));
+    const un=box.querySelector('[data-tm-un]'); if(un) un.addEventListener('click',()=>haz('poner',null,undo));
+  }
+  /* abrir el mismo tema a varios alumnos (sección Alumnos) */
+  function tmVarios(box,d){
+    const P=d.prog.filter(p=>p.name&&!p.full), ord=keysOrder(), el=new Set(); let ver=8;
+    box.innerHTML=`<div class="lcp-card-t">🔓 Abrir un tema</div>${tmAviso()}${!P.length?'<div class="lcp-empty">Aquí aparecen tus alumnos después de entrar al portal por primera vez.</div>':`
+      <div class="tm-f"><label>Tema<select id="tmQ"><option value="">Elige un tema</option>${ord.map(t=>`<option value="${h(t.id)}">${h(t.name)}</option>`).join('')}</select></label>
+      <fieldset><legend>Qué abrir</legend><label><input type="radio" name="tmM" value="abrir" checked> Solo este tema</label><label><input type="radio" name="tmM" value="hasta"> Este y todos los anteriores</label></fieldset></div>
+      <div class="tm-al" id="tmAl"></div><div class="tm-pie"><button class="lcp-btn" id="tmGo" disabled>Elige tema y alumnos</button><span class="tm-msg" id="tmMs" role="status"></span></div>`}`;
+    if(!P.length) return; const q=box.querySelector('#tmQ'), go=box.querySelector('#tmGo'), al=box.querySelector('#tmAl'), ms=box.querySelector('#tmMs');
+    const pie=()=>{ const n=el.size; go.disabled=!q.value||!n; go.textContent=!q.value||!n?(!q.value?(n?'Elige un tema':'Elige tema y alumnos'):'Elige a quién'):n===1?`Abrir a ${tmP([...el][0]).name}`:`Abrir a ${n} alumnos`; };
+    const pinta=()=>{ al.innerHTML=P.slice(0,ver).map(p=>{ const t=q.value&&tmLista(p,tmDe(p.key)).find(x=>x.id===q.value), u=tmUlt(p); return `<button class="tm-p" data-k="${h(p.key)}" aria-pressed="${el.has(p.key)}"><b>${h(p.name)}</b><small>${t&&t.st!=='lock'?(t.st==='done'?'Ya lo completó':'Ya lo tiene abierto'):u?'Va en '+h(u.name):''}</small></button>`; }).join('')+(P.length>ver?`<button class="tm-p mas" data-mas>Ver los otros ${P.length-ver}</button>`:''); pie(); };
+    q.addEventListener('change',()=>{ ms.textContent=''; pinta(); });
+    al.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.hasAttribute('data-mas')) ver=999; else { const k=b.dataset.k; el.has(k)?el.delete(k):el.add(k); ms.textContent=''; } pinta(); });
+    go.addEventListener('click',async()=>{ const acc=box.querySelector('[name=tmM]:checked').value, id=q.value, nom=ord.find(t=>t.id===id).name, ks=[...el]; go.disabled=true; ms.textContent='Guardando…'; let ok=0, er=null; const mal=[];
+      for(const k of ks){ try{ await tmHaz(tmP(k),acc,id); ok++; el.delete(k); }catch(e){ er=e; mal.push(tmP(k).name); } }
+      pinta(); ms.innerHTML=mal.length?`${ok?`Se abrió a ${ok}. `:''}Falta: ${mal.map(h).join(', ')}. ${tmErr(er)}`:`✅ «${h(nom)}» quedó abierto ${ok===1?'a '+h(tmP(ks[0]).name):'a '+ok+' alumnos'}.`; });
+    pinta();
   }
   /* ── calificaciones (misma escala que la boleta del alumno) ── */
   const SCALE=[[97,'A+'],[93,'A'],[90,'A−'],[87,'B+'],[83,'B'],[80,'B−'],[77,'C+'],[73,'C'],[70,'C−'],[67,'D+'],[63,'D'],[60,'D−'],[0,'F']];
@@ -16879,7 +16963,7 @@ const LQEDash=(function(){
     topics.sort((a,b)=>(ord.indexOf(a.id)+1||999)-(ord.indexOf(b.id)+1||999));
     return {topics, avg:topics.reduce((a,t)=>a+t.avg,0)/topics.length};
   }
-  function openBoleta(key,name){
+  function openBoleta(key,name,tab){
     const b=boletaOf(key);
     document.getElementById('lcpModal')?.remove();
     if(!document.getElementById('rpCss')) document.head.insertAdjacentHTML('beforeend',`<style id="rpCss">${LQE_REP_CSS}<\/style>`);
@@ -16887,17 +16971,21 @@ const LQEDash=(function(){
     m.innerHTML=`<div class="lcp-modal-box rp-wide" role="dialog" aria-modal="true">
       <div class="lcp-modal-head"><div><div class="lcp-eyebrow">Reporte del alumno</div><h2>${h(name||key)}</h2><div class="lcp-date">${h(key)}</div></div>
         ${b?`<div class="lcp-modal-avg">${badge(b.avg)}<span>${Math.round(b.avg)}%<br><small>promedio general</small></span></div>`:''}</div>
-      <div class="rp-tabs-w"><div class="rp-tabs"><button data-rp-tab="act" class="on">📊 Actividad</button><button data-rp-tab="bol">📝 Boleta</button></div></div>
+      <div class="rp-tabs-w"><div class="rp-tabs"><button data-rp-tab="act" class="on">📊 Actividad</button><button data-rp-tab="bol">📝 Boleta</button><button data-rp-tab="tem">🔓 Temas</button></div></div>
       <div class="lcp-modal-body" data-rp-pane="act"><div class="rp-empty">Cargando la actividad…</div></div>
       <div class="lcp-modal-body" data-rp-pane="bol" hidden>${!b?'<div class="lcp-empty">Este alumno todavía no tiene calificaciones.</div>'
         :b.topics.map(t=>`<details class="lcp-bt"><summary>${badge(t.avg)}<b>${h(t.name)}</b><span>${Math.round(t.avg)}% · ${t.recs.length} actividades</span></summary>
           <ul>${t.recs.map(r=>`<li>${badge(r.p)}<span class="lcp-bn">${h(r.n||'Actividad '+(r.i+1))}</span><span class="lcp-bp">${r.k==='part'?'participación':r.k==='exp'?(r.p>=100?'exploración completa':r.p+'% · exploración'):r.k==='ia'?r.p+'% · revisión del tutor':r.p+'%'} · ${fecha(r.t)}</span>
             ${r.x?`<div class="lcp-bx">✍️ ${h(r.x)}</div>`:''}</li>`).join('')}</ul></details>`).join('')}</div>
+      <div class="lcp-modal-body" data-rp-pane="tem" hidden></div>
       <div class="lcp-modal-foot"><span class="lcp-note">Escala A+ … F · cuenta el último intento · escribir y hablar = participación</span><button class="lcp-btn" data-close>Cerrar</button></div></div>`;
     document.body.appendChild(m);
     m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('[data-close]')) m.remove(); });
     m.querySelectorAll('[data-rp-tab]').forEach(bt=>bt.addEventListener('click',()=>{ m.querySelectorAll('[data-rp-tab]').forEach(x=>x.classList.toggle('on',x===bt));
       m.querySelectorAll('[data-rp-pane]').forEach(p=>{ p.hidden=p.dataset.rpPane!==bt.dataset.rpTab; }); }));
+    const tp=tmP(key); if(tp) tmPinta(m.querySelector('[data-rp-pane="tem"]'),tp); else m.querySelector('[data-rp-tab="tem"]').hidden=true;
+    m.querySelector('.lcp-modal-foot .lcp-note').style.visibility='hidden'; m.querySelectorAll('[data-rp-tab]').forEach(bt=>bt.addEventListener('click',()=>{ m.querySelector('.lcp-modal-foot .lcp-note').style.visibility=bt.dataset.rpTab==='bol'?'':'hidden'; }));
+    if(tab) m.querySelector(`[data-rp-tab="${tab}"]`).click();
     reporteLoad(key,m.querySelector('[data-rp-pane="act"]'));
   }
   /* 📊 pestaña Actividad: /actividad/<clave> + las calificaciones con fecha de /notas */
@@ -16916,7 +17004,7 @@ const LQEDash=(function(){
   /* ── tablero de inicio ── */
   function progRows(list,limit){
     if(!list.length) return `<div class="lcp-empty">Todavía no hay progreso guardado. Aparece en cuanto tus alumnos practiquen en el portal.</div>`;
-    return `<div class="lcp-table-wrap"><table class="lcp-table"><thead><tr><th>Alumno</th><th>Promedio</th><th>Avance</th><th>Va en</th><th>Racha</th><th>Última vez</th></tr></thead><tbody>
+    return `<div class="lcp-table-wrap"><table class="lcp-table"><thead><tr><th>Alumno</th><th>Promedio</th><th>Avance</th><th>Va en</th><th>Racha</th><th>Última vez</th><th></th></tr></thead><tbody>
       ${list.slice(0,limit||999).map(p=>{
         const done=(p.completed||[]).length, tot=p.total||keysOrder().length||1, pct=Math.round(done/tot*100);
         const old=!p.updated||Date.now()-p.updated>14*DAY;
@@ -16924,9 +17012,9 @@ const LQEDash=(function(){
         return `<tr class="${old?'old':''} lcp-row" data-key="${h(p.key)}" data-name="${h(p.name||'')}" title="Ver reporte de actividad y boleta"><td><b>${h(p.name||'(sin nombre)')}</b><span>${h(p.code||p.key)}${p.full?' · 🔓 total':''}</span></td>
           <td>${bo?badge(bo.avg)+` <span>${Math.round(bo.avg)}%</span>`:'<span>—</span>'}</td>
           <td><div class="lcp-bar"><i style="width:${pct}%"></i></div><span>${done}/${tot} temas</span></td>
-          <td>${h(p.full?'Acceso total':topicName(p.level))}</td>
+          <td>${h(p.full?'Acceso total':(tmUlt(p)||{name:'—'}).name)}</td>
           <td>${(p.streak&&p.streak.days)?'🔥 '+p.streak.days:'—'}</td>
-          <td>${hace(p.updated)}</td></tr>`; }).join('')}
+          <td>${hace(p.updated)}</td><td><button class="lcp-btn sm" data-tm-de>🔓 Temas</button></td></tr>`; }).join('')}
       </tbody></table></div>`;
   }
   function attention(d){
@@ -16937,7 +17025,7 @@ const LQEDash=(function(){
     d.gym.forEach(x=>it.push({ico:'🏋️',t:`<b>${h(x.nombre||x.name||nameOf(x.code))}</b> pidió una rutina nueva del gimnasio`,a:'Asignar',href:'#/gimnasio'}));
     d.texts.slice(0,6).forEach(x=>it.push({ico:'✍️',t:`<b>${h(x.name)}</b> te envió un texto (${h(x.nodo.replace(/^texto-/,''))}) ${hace(x.updated)} — lo ves en la clase de ese tema`}));
     d.exp.slice(0,6).forEach(x=>it.push({ico:'✈️',t:`<b>${h(x.name||x.code||'Alguien')}</b> se interesó en los viajes 2027${x.date?' · '+fecha(Date.parse(x.date)):''}`,a:'Visto',seen:'exp:'+x.key}));
-    if(d.rulesOld) it.unshift({ico:'🛡️',t:'<b>Publica las reglas nuevas de Firebase</b> para poder manejar el tope de la IA.',a:'Ir',href:'#/seguridad'});
+    if(d.rulesOld) it.unshift({ico:'🛡️',t:'<b>Publica las reglas nuevas de Firebase</b> para que tus alumnos reciban los temas que les abras.',a:'Ir',href:'#/seguridad'});
     if(d.idle.length) it.push({ico:'💤',t:`${d.idle.length===1?'1 alumno activo no ha':d.idle.length+' alumnos activos no han'} practicado en 2 semanas: ${d.idle.slice(0,5).map(x=>'<b>'+h(x.name||x.code)+'</b>').join(', ')}${d.idle.length>5?'…':''}`});
     if(!it.length) return `<div class="lcp-empty ok">✅ Todo al día. No hay nada pendiente.</div>`;
     return `<ul class="lcp-att">${it.map(x=>`<li><span class="lcp-ai">${x.ico}</span><span class="lcp-at">${x.t}</span>${x.a?(x.seen?`<button class="lcp-btn sm" data-seen="${h(x.seen)}">${x.a}</button>`:`<a class="lcp-btn sm" href="${x.href}"${x.f?` data-focus="${x.f}"`:''}>${x.a} →</a>`):''}</li>`).join('')}</ul>`;
@@ -16966,6 +17054,7 @@ const LQEDash=(function(){
             <a href="#/alumnos" data-focus="acNewCode">＋ Dar de alta un alumno</a>
             <a href="#/alumnos" data-focus="acTrCode">🧪 Crear clase de prueba</a>
             <a href="${PORTAL}?maestro#/liga" target="_blank" rel="noopener">🏆 Ranking en vivo ↗</a>
+            <a href="#/alumnos" data-focus="tmBox">🔓 Abrir un tema</a>
             <a href="#/claves">🔑 Contraseñas de práctica</a>
             <a href="#/gimnasio">🏋️ Rutinas del gimnasio</a>
             <a href="${PORTAL}?maestro" target="_blank" rel="noopener">👁️ Ver portal de estudiantes ↗</a>
@@ -16995,7 +17084,7 @@ const LQEDash=(function(){
     wireFocus(app);
     app.querySelectorAll('[data-seen]').forEach(b=>b.addEventListener('click',()=>{ markSeen(b.dataset.seen); b.closest('li').remove(); data=null; }));
   }
-  function wireRows(root){ root.querySelectorAll('.lcp-row').forEach(tr=>tr.addEventListener('click',()=>openBoleta(tr.dataset.key,tr.dataset.name))); }
+  function wireRows(root){ root.querySelectorAll('.lcp-row').forEach(tr=>tr.addEventListener('click',e=>openBoleta(tr.dataset.key,tr.dataset.name,e.target.closest('[data-tm-de]')?'tem':''))); }
   function wireFocus(root){
     root.querySelectorAll('[data-focus]').forEach(a=>a.addEventListener('click',()=>{ try{ sessionStorage.setItem('lcp_focus',a.dataset.focus); }catch(e){} }));
   }
@@ -17020,10 +17109,11 @@ const LQEDash=(function(){
     if(sec==='alumnos'){
       const ac=root.querySelector('.ac-box');
       if(ac && !document.getElementById('lcpProg')){
-        ac.insertAdjacentHTML('afterend',`<div class="lcp-card" id="lcpProg"><div class="lcp-card-t">📈 Progreso de tus alumnos
+        ac.insertAdjacentHTML('afterend',`<div class="lcp-card" id="tmBox"><div class="lcp-card-t">🔓 Abrir un tema</div><div class="lcp-empty">Cargando…</div></div><div class="lcp-card" id="lcpProg"><div class="lcp-card-t">📈 Progreso de tus alumnos
           <input class="lcp-search" id="lcpSearch" placeholder="Buscar alumno…"></div><div id="lcpProgAll"><div class="lcp-empty">Cargando…</div></div></div>`);
         load(true).then(d=>{
           const box=document.getElementById('lcpProgAll'); if(!box) return;
+          tmVarios(document.getElementById('tmBox'),d);
           const paint=q=>{ q=(q||'').toLowerCase(); box.innerHTML=progRows(d.prog.filter(p=>!q||(String(p.name)+' '+String(p.code)).toLowerCase().includes(q))); wireRows(box); };
           paint(''); document.getElementById('lcpSearch').addEventListener('input',e=>paint(e.target.value));
           paintNav('alumnos');

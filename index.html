@@ -162,6 +162,7 @@
     display:flex;align-items:center;gap:10px;max-width:90vw;text-align:center}
   .lqe-toast.show{transform:translateX(-50%) translateY(0);opacity:1}
   .lqe-toast .tico{font-size:24px}
+  @media (max-width:760px){.lqe-toast{width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;bottom:112px;padding:12px 18px}.lqe-toast:not(.show){transform:translateX(-50%) translateY(200px)}}
 
   /* ══ Celebración de desbloqueo (candado + confeti) ══ */
   .lqe-celebrate{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;
@@ -2661,6 +2662,7 @@
   .key-row button:disabled{opacity:.55;cursor:default;transform:none}
   .key-msg{margin-top:12px;font-family:"Space Mono";font-size:13px;line-height:1.55;min-height:18px}
   .key-msg.ok{color:#4ade80}
+  .key-old summary{cursor:pointer;display:inline-block;padding:8px 12px;font-size:14px;color:var(--bone-dim);text-decoration:underline;text-underline-offset:3px}.key-old[open] summary{margin-bottom:8px}.key-box .key-box-s{font-family:"Instrument Sans",sans-serif;font-size:15px;margin-bottom:6px}
   .key-msg.no{color:#f472b6}
   /* mensaje al terminar el quiz */
   .next-key{margin-top:18px;background:var(--panel);border:2px solid rgba(226,162,76,.42);
@@ -5535,6 +5537,22 @@ button.lqq-card{ text-align:left; }
 
 .lqq-card.pn-wide{grid-column:span 2}
 .lqq-locked .lqq-play{font-size:15px}
+/* 🤫 Regalo de Reyes en secreto: tres siluetas y una estrella. ⚠️ No nombra ni muestra Language Quest: se revela con la animación del 6 de enero */
+.lqq-card.lqq-rey{filter:none;min-height:272px;padding-bottom:112px;background:radial-gradient(90% 80% at 78% 8%,rgba(255,224,138,.28),transparent 58%),linear-gradient(180deg,#120a2c 0%,#2a1552 58%,#5b2a5e 100%)}
+.lqq-rey .lqq-stars{animation:lqq-twinkle 3.4s ease-in-out infinite}
+.lqq-rey .lqq-title{color:#ffe08a;-webkit-text-fill-color:#ffe08a}
+.lqq-rey .lqq-sub{max-width:34ch}
+.lqq-rey .lqq-play{background:rgba(255,255,255,.14);border:1px solid rgba(255,224,138,.55);color:#fff}
+.lqq-rey-es{right:9%;top:13%;width:64px;height:64px;filter:drop-shadow(0 0 16px rgba(255,224,138,.9));animation:lqqReyEs 3.6s ease-in-out infinite}
+.lqq-rey-es svg,.lqq-rey-ca svg{display:block;width:100%;height:auto}
+.lqq-rey-du{left:0;right:0;bottom:0;height:58px;background:#0b0620;clip-path:polygon(0 38%,14% 20%,32% 12%,52% 26%,72% 14%,88% 22%,100% 10%,100% 100%,0 100%)}
+.lqq-rey-ca{right:5%;bottom:38px;display:flex!important;gap:6px;filter:brightness(0) drop-shadow(0 0 7px rgba(255,214,107,.55));animation:lqqReyCa 9s ease-in-out infinite alternate}
+.lqq-rey-ca svg{width:74px}
+.lqq-rey-ca .ry-pa{animation-duration:1.5s}
+@keyframes lqqReyEs{50%{transform:scale(1.14) rotate(6deg)}}
+@keyframes lqqReyCa{from{transform:translateX(12px)}to{transform:translateX(-22px)}}
+@media (max-width:600px){.lqq-rey-es{width:44px;height:44px;top:5%;right:7%}}
+@media (prefers-reduced-motion:reduce){.lqq-rey-es,.lqq-rey-ca,.lqq-rey-ca .ry-pa,.lqq-rey .lqq-stars{animation:none}}
 
 /* ══════════ 🎨 TEMPORADAS · Guadalupe-Reyes (12 dic – 6 ene) y después ══════════
    La clase la pone LQENav.applyDecor() según la fecha de la Ciudad de México:
@@ -6146,6 +6164,7 @@ async function initAccess(){
           const antes=LQEProgress.hasFull();
           const ahora=await LQEProgress.checkFullAccess(saved.code);
           if(antes!==ahora && !location.hash && typeof initLanding==='function') initLanding();
+          LQEProgress.pullTemas();
         }catch(e){}
         overlay.remove(); LQETerms.ensure(); return;
       }
@@ -6193,6 +6212,7 @@ async function initAccess(){
       LQEProgress.recordStreak();
       // ¿este alumno tiene acceso total marcado por el maestro?
       const full = await LQEProgress.checkFullAccess(code);
+      await LQEProgress.pullTemas(true);      // temas que el maestro ya le abrió desde su panel
       if(full) setTimeout(()=>LQEProgress.toast('🔓 Tienes acceso total: todas las prácticas están abiertas'), 1200);
       if(pull && pull.denied){
         setTimeout(()=>LQEProgress.toast('⚠️ No se pudo restaurar tu progreso anterior (problema de conexión con la nube). Si ya habías avanzado antes, avísale a tu maestro.'), 900);
@@ -6238,7 +6258,7 @@ async function doLogout(){
       new Promise(resolve=>setTimeout(resolve, 3000))
     ]);
   }catch{}
-  ['lqe_access_token','lqe_progress','lqe_streak','lqe_juegos_yo','lqe_juegos_fin','lqe_nb_scoreP','lqe_nb_scoreAI'].forEach(k=>{
+  ['lqe_access_token','lqe_temas','lqe_progress','lqe_streak','lqe_juegos_yo','lqe_juegos_fin','lqe_nb_scoreP','lqe_nb_scoreAI'].forEach(k=>{
     try{ localStorage.removeItem(k); }catch{}
   });
   location.reload();
@@ -14555,7 +14575,7 @@ function landingHTML(asClases){
       } else {
         cls='locked'; clickable=false;
         stateHtml=`<span class="tstate"><span class="lock-ico">🔒</span> Bloqueado</span>`
-          +`<span class="lock-req">Pídele la contraseña a tu maestro</span>`;
+          +`<span class="lock-req">Se abre después de tu clase</span>`;
       }
       return `<div class="topic ${cls}" ${clickable?`data-id="${t.id}" tabindex="0" role="button"`:`data-locked="${t.id}" tabindex="0" role="button"`}>`
         +`<span class="tnum">${String(i+1).padStart(2,'0')}</span>`
@@ -14644,9 +14664,9 @@ function landingHTML(asClases){
     })()}
   </div>
   <div class="wrap"><div class="mainmenu">${branches}</div>
-  <div class="land-note">Portal de estudiantes · tu maestro te da la contraseña de cada práctica al terminar el tema en clase</div>${frontierBoxHTML()}${(function(){
+  <div class="land-note">Portal de estudiantes · tu maestro abre cada práctica al terminar el tema en clase</div>${frontierBoxHTML()}${(function(){
     try{ if(LQEProgress.hasFull()||LQEProgress.isTeacher()) return ''; }catch(e){}
-    return `<div class="key-box"><div class="key-box-t">🔑 ¿Ya tomaste tu clase?</div><div class="key-box-s">Escribe la contraseña que te dio tu maestro para abrir tu práctica.</div><div class="key-row"><input id="keyInp" placeholder="contraseña de la práctica" autocomplete="off" spellcheck="false"><button id="keyBtn" type="button">Desbloquear</button></div><div class="key-msg" id="keyMsg"></div></div>`;
+    return `<div class="key-box"><div class="key-box-t">Tu maestro abre tus temas</div><div class="key-box-s">Después de tu clase, el tema aparece abierto aquí y te llega un aviso a la campanita. No tienes que escribir nada.</div><details class="key-old"><summary>Tengo una contraseña</summary><div class="key-row"><input id="keyInp" placeholder="contraseña de la práctica" autocomplete="off" spellcheck="false"><button id="keyBtn" type="button">Desbloquear</button></div><div class="key-msg" id="keyMsg"></div></details></div>`;
   })()}</div>
   <footer class="wrap"><p>LQE · Estudiantes</p><p class="lqe-copy">© 2026 LQE Immersive Spanish · All rights reserved · <a href="#" data-lqe-terms>Terms of Use</a></p></footer>`;
 }
@@ -14664,13 +14684,11 @@ function frontierBoxHTML(){
         <div class="updated-s">Tu maestro te abrió el portal completo: puedes practicar cualquier tema cuando quieras.
         Llevas <b>${d}</b> de <b>${ord.length}</b> prácticas.</div></div>`;
     }
-    const li=Math.min(LQEProgress.levelIdx(prog), ord.length-1);
-    const done=prog.completed||[];
-    const pend=ord.slice(0,li+1).filter(id=>!done.includes(id));
+    const est=id=>LQEProgress.stateOf(id,prog,ord), pend=ord.filter(id=>est(id)==='unlocked');
     if(!pend.length){
-      const nxt = li+1<ord.length ? LQEProgress.nameOf(ord[li+1]) : null;
+      const cer=ord.find(id=>est(id)==='locked'), nxt = cer ? LQEProgress.nameOf(cer) : null;
       return `<div class="updated-box"><div class="updated-t">✅ Estás al día</div>
-        <div class="updated-s">Terminaste todo lo que tu maestro te ha abierto.${nxt?` Lo que sigue es <b>${esc(nxt)}</b>: pídele la contraseña en tu próxima clase.`:' ¡Completaste el portal!'}</div></div>`;
+        <div class="updated-s">Terminaste todo lo que tu maestro te ha abierto.${nxt?` Lo que sigue es <b>${esc(nxt)}</b>: tu maestro lo abre después de tu clase.`:' ¡Completaste el portal!'}</div></div>`;
     }
     const first=LQEProgress.nameOf(pend[0]);
     return `<div class="updated-box" style="background:rgba(226,162,76,.09);border-color:rgba(226,162,76,.35)">
@@ -14729,9 +14747,7 @@ function renderMenu(asClases){
   });
   app.querySelectorAll('.topic[data-locked]').forEach(t=>{
     const ask=()=>{
-      LQEProgress.toast('🔒 Pídele a tu maestro la contraseña de «'+LQEProgress.nameOf(t.dataset.locked)+'»');
-      const box=document.getElementById('keyInp');
-      if(box){ box.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>box.focus(),450); }
+      LQEProgress.toast('🔒 Tu maestro abre «'+LQEProgress.nameOf(t.dataset.locked)+'» después de tu clase');
     };
     t.addEventListener('click',ask);
     t.addEventListener('keydown',e=>{if(e.key==='Enter')ask();});
@@ -18771,9 +18787,7 @@ function initTopic(id){
   if(!ex){ location.hash=''; return; }
   // ── Guarda de desbloqueo: no dejar entrar a temas bloqueados ──
   if(LQEProgress.stateOf(id) === 'locked'){
-    LQEProgress.toast('🔒 Pídele a tu maestro la contraseña de esta práctica');
-    const box=document.getElementById('keyInp');
-    if(box){ box.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>box.focus(),500); }
+    LQEProgress.toast('🔒 Tu maestro abre esta práctica después de tu clase');
     location.hash=''; return;
   }
   if(cycleTimer){clearInterval(cycleTimer);cycleTimer=null;}
@@ -24106,7 +24120,26 @@ const LQEProgress = (()=>{
     }
     return -1;
   }
-  function levelIdx(prog){
+  // ── TEMAS QUE ABRE EL MAESTRO DESDE SU PANEL (/access/temas/<CODIGO>__<nombre>) ──
+  // {hasta:id → ese tema y los anteriores, mas:{id:fecha} → temas sueltos, no:{id:fecha} → cerrados}
+  // Solo el maestro puede escribirlo. Aquí se guarda una copia para que funcione sin conexión.
+  const TEMAS_KEY='lqe_temas';
+  function temasKey(){ const c=currentCode(), s=slugName(get().name); return c&&s?c+'__'+s:null; }
+  function temas(){ try{ const t=JSON.parse(localStorage.getItem(TEMAS_KEY)||'null'); if(t&&t.k&&t.k===temasKey()) return t; }catch(e){} return {hasta:'',mas:{},no:{}}; }
+  async function pullTemas(callado){
+    if(isTeacher()) return false; const k=temasKey(); if(!k) return false;
+    let v; try{ const r=await fetch(`${FB_DB}/access/temas/${encodeURIComponent(k)}.json`); if(!r.ok) return false; v=(await r.json())||{}; }catch(e){ return false; }
+    if(v.error||k!==temasKey()) return false;
+    { const p=get(); if(idxOfLevel(p)<0){ p.level=claveIdx(p); p.levelId=order()[p.level]; save(p); } }   // fija hasta dónde iba, para que un tema suelto no recorra la frontera
+    const ord=order(), abiertos=()=>ord.filter(id=>stateOf(id)!=='locked'), antes=abiertos(), t={k,hasta:v.hasta||'',mas:v.mas||{},no:v.no||{}};
+    try{ localStorage.setItem(TEMAS_KEY,JSON.stringify(t)); }catch(e){ return false; }
+    const ya=abiertos(), nuevos=ya.filter(id=>!antes.includes(id)); if(!nuevos.length && ya.length===antes.length) return false;
+    if(nuevos.length && !callado) toast('🔓 Tu maestro te abrió '+(nuevos.length===1?'«'+nameOf(nuevos[0])+'»':nuevos.length+' temas nuevos'));
+    const h=location.hash.replace(/^#\/?/,''); if(h===''||h==='clases'){ const y=window.scrollY; try{ h==='clases'?initClases():initLanding(); window.scrollTo(0,y); }catch(e){} }
+    return true;
+  }
+  function levelIdx(prog){ return Math.max(claveIdx(prog), order().indexOf(temas().hasta)); }
+  function claveIdx(prog){
     prog = prog || get();
     const li = idxOfLevel(prog);
     if(li>=0) return li;
@@ -24164,6 +24197,10 @@ const LQEProgress = (()=>{
     if(isTeacher()) return 'unlocked';
     // ACCESO TOTAL: este alumno tiene abierto todo el portal
     if(hasFull(prog)) return 'unlocked';
+    // lo que el maestro abrió o cerró desde su panel, tema por tema
+    const T=temas();
+    if(T.no[id]) return 'locked';
+    if(T.mas[id]) return 'unlocked';
     // desbloqueado si está dentro de la frontera que abrió el maestro
     return idx <= levelIdx(prog) ? 'unlocked' : 'locked';
   }
@@ -24210,6 +24247,7 @@ const LQEProgress = (()=>{
     if(ord.indexOf(hit)<0) return {ok:false, msg:'Esa contraseña no es de ninguna práctica. Revísala con tu maestro.'};
     const idx=ord.indexOf(hit);
     const before=levelIdx();
+    if(temas().no[hit]) return {ok:false, msg:'Tu maestro cerró ese tema por ahora. Pregúntale en tu clase.'};
     if(idx<=before) return {ok:true, id:hit, name:nameOf(hit), jumped:0, already:true};
     setLevelIdx(idx);
     return {ok:true, id:hit, name:nameOf(hit), jumped:idx-before};
@@ -24235,7 +24273,7 @@ const LQEProgress = (()=>{
     const idx=ord.indexOf(id);
     const next=ord[idx+1];
     if(next){
-      toast('🎉 ¡Completaste "'+nameOf(id)+'"! Se desbloqueó: '+nameOf(next));
+      toast('🎉 ¡Completaste "'+nameOf(id)+'"! '+(stateOf(next)==='locked'?'Lo que sigue: ':'Ya tienes abierto: ')+nameOf(next));
     } else {
       toast('🏆 ¡Felicidades! Completaste todos los temas disponibles.');
     }
@@ -24320,7 +24358,7 @@ const LQEProgress = (()=>{
       avatar: state.avatar||'',
       completed: state.completed||[],
       level: (typeof state.level==='number' ? state.level : 0),   // frontera abierta por contraseña
-      levelId: state.levelId || null,                             // la misma frontera, por id de tema
+      levelId: state.levelId || order()[claveIdx(state)] || null,                             // la misma frontera, por id de tema
       full: state.full===true,                                    // acceso total a todo el portal
       streak: getStreak(),
       total: order().length,
@@ -24421,7 +24459,7 @@ const LQEProgress = (()=>{
     }catch{}
   }
 
-  return { get, save, order, stateOf, reqName, complete, setName, setApodo, setAvatar, toast, adoptAccessName, isTeacher, recordStreak, getStreak, cefrLevel, pullProgress, levelIdx, setLevelIdx, tryKey, nameOf, hasFull, setFull, checkFullAccess };
+  return { get, save, order, stateOf, reqName, complete, setName, setApodo, setAvatar, toast, adoptAccessName, isTeacher, recordStreak, getStreak, cefrLevel, pullProgress, levelIdx, setLevelIdx, tryKey, nameOf, hasFull, setFull, checkFullAccess, pullTemas };
 })();
 
 /* Detecta cuándo un tema queda "Completado".
@@ -24458,7 +24496,7 @@ function lqeUnlockCelebration(topicId, yaEstaba){
     return null;
   })() : null;
   // Con acceso total no hay contraseña que pedir: el siguiente tema ya está abierto.
-  const full = LQEProgress.hasFull();
+  const full = LQEProgress.hasFull() || (!!nextId && LQEProgress.stateOf(nextId)!=='locked');   // o ya se lo abrió su maestro
   const nextName = full ? null : nextNameRaw;
 
   // Overlay
@@ -24475,19 +24513,19 @@ function lqeUnlockCelebration(topicId, yaEstaba){
       <div class="lqe-cel-title">¡Práctica completada!</div>
       <div class="lqe-cel-sub">${
         nextName
-          ? `Lo que sigue es <b>${nextName}</b>.<br>Pídele la contraseña a tu maestro en tu próxima clase.`
+          ? `Lo que sigue es <b>${nextName}</b>.<br>Tu maestro lo abre después de tu clase.`
           : (full && nextNameRaw ? `Lo que sigue es <b>${nextNameRaw}</b> — ya lo tienes abierto. 🔓`
             : (yaEstaba ? '¡Repasaste este tema con puntaje perfecto!' : '¡Terminaste todos los temas disponibles! 🎉'))
       }</div>
       ${nextName?`
-      <div class="cel-key">
+      <details class="cel-key key-old"><summary>Tengo una contraseña</summary>
         <div class="key-row">
           <input id="celKeyInp" placeholder="contraseña de la siguiente práctica" autocomplete="off" spellcheck="false">
           <button id="celKeyBtn" type="button">Abrir</button>
         </div>
         <div class="key-msg" id="celKeyMsg"></div>
-      </div>`:''}
-      <button class="lqe-cel-btn" id="lqeCelBtn">${nextName?'Ahora no':'¡Genial!'}</button>
+      </details>`:''}
+      <button class="lqe-cel-btn" id="lqeCelBtn">¡Genial!</button>
     </div>`;
   document.body.appendChild(ov);
   requestAnimationFrame(()=>ov.classList.add('show'));
@@ -25485,7 +25523,7 @@ window.LQENav=(function(){
     {id:'nochevieja', n:31, ico:'🍇', t:'¡Feliz Año Nuevo!',
       s:'12 uvas, 12 propósitos… y una sorpresa de Año Nuevo 🎁'},
     {id:'reyes', n:37, ico:'👑', t:'¡Feliz Día de Reyes!',
-      s:'Último reto del maratón. Complétalo y recibe tu <b>Regalo de Reyes</b> 👑: el juego Language Quest'}
+      s:'Último reto del maratón. Complétalo y descubre qué te dejaron los Reyes 👑'}
   ];
   function evtSeen(){ try{ return JSON.parse(localStorage.getItem(LS_EVT+(teacher()?'_prev':''))||'{}'); }catch(e){ return {}; } }
   function evtMark(o){ try{ localStorage.setItem(LS_EVT+(teacher()?'_prev':''),JSON.stringify(o)); }catch(e){} }
@@ -25737,7 +25775,7 @@ window.LQENav=(function(){
       ${cOk?card('🎟️','Tu cupón 2027',true,'',null,'data-nav-cupon'):fin?'':card('🎁','Gran Premio sorpresa',false,'Completa los 25 retos de adviento')}
       ${xcGot()?card('🎄','Tu tarjeta de Navidad',true,'',null,'data-nav-xmas'):''}
       ${pOk||fin?card('🕰️','La máquina del tiempo',true,'',null,'data-nav-mt'):card('🍇','Sorpresa de Año Nuevo',false,'Completa las puertas 1–25 y la puerta 31')}
-      ${jOk?card('🎮','Juegos',true,'','juegos.html')+card('👑',h(juegoNombre()),true,'',lqUrl()):card('👑',h(juegoNombre()),false,'Regalo de Reyes · al terminar el calendario completo')}
+      ${jOk?card('🎮','Juegos',true,'','juegos.html')+card('👑',h(juegoNombre()),true,'',lqUrl()):card('👑','Regalo de Reyes',false,'Es un secreto · se revela al terminar el calendario completo')}
     </div>`;
   }
   function wireRewards(root){
@@ -25867,7 +25905,7 @@ window.LQENav=(function(){
 
   /* ══ Inicio nuevo por etapas (desde el 12 de diciembre) ══
      Clases (Indicativo/Subjuntivo) + premios del calendario como botones.
-     Premios: Gimnasio y Worksheets = puertas 1–12 · Vocabulary boost + cupón = 1–25 · tarjeta de Navidad = gran piñata (puerta 24) · máquina del tiempo = 1–25 y la 31 · Language Quest = 1–37 (Regalo de Reyes, sí se anuncia) y con él la sorpresa Juegos (no se anuncia).
+     Premios: Gimnasio y Worksheets = puertas 1–12 · Vocabulary boost + cupón = 1–25 · tarjeta de Navidad = gran piñata (puerta 24) · máquina del tiempo = 1–25 y la 31 · Language Quest = 1–37 (Regalo de Reyes: se anuncia el regalo, pero nunca qué es) y con él la sorpresa Juegos (no se anuncia).
      URLs en Firebase /adviento_config: gimnasio_url, worksheets_url, juego_url, juego_nombre,
      slang_instagram, slang_facebook, slang_tiktok. Si falta gimnasio_url se usa gimnasio.html
      (mismo folder del portal). */
@@ -25894,7 +25932,8 @@ window.LQENav=(function(){
      secret:{ico:'🎁', name:'Gran Premio sorpresa', sub:'Se revela al completar las 25 puertas de adviento'}},   // no se dice qué es hasta la puerta 25
     {id:'worksheets',hito:12, ico:'🖨️', name:'Worksheets',             sub:'Hojas para imprimir de cada clase',
      secret:{ico:'🎁', name:'Sorpresa', sub:'Se revela al completar las primeras 12 puertas'}},   // sorpresa extra del Gimnasio
-    {id:'quest',     hito:LAST, ico:'🎮', name:'Language Quest: Español', sub:'Juega y practica español'}
+    {id:'quest',     hito:LAST, ico:'🎮', name:'Language Quest: Español', sub:'Juega y practica español',
+     secret:{ico:'👑', name:'Regalo de Reyes', sub:'Es un secreto: se revela el 6 de enero'}}   // no se dice qué es hasta el 6 de enero
   ];
   function tileHref(id){
     if(id==='gimnasio') return gimUrl();
@@ -25977,18 +26016,28 @@ window.LQENav=(function(){
       ${hasCup?`<span class="trip-cup">🎟️ Tu cupón: −${pct}</span>`:''}
     </button>`;
   }
+  function lqqSecreta(s){
+    const n=doneCount(s,1,LAST), d=LAST-today(), tarde=after()&&!canDo(s);
+    const cuando=d>1?`Se revela en ${d} días`:d===1?'Se revela mañana':d===0?'Se revela hoy':tarde?`Se revela el ${label(LAST+GRACE+1)}`:'Completa tus puertas para descubrirlo';
+    return `<button class="lqq-card lqq-locked lqq-rey pn-wide" data-hm-lock="${LAST}" aria-label="Regalo de Reyes, secreto. ${cuando}. Llevas ${n} de ${LAST} puertas">
+      <span class="lqq-bg" aria-hidden="true"><span class="lqq-stars"></span><span class="lqq-rey-es"><svg viewBox="0 0 100 100"><path d="M50 2l9 32 32-9-23 25 23 25-32-9-9 32-9-32-32 9 23-25L9 25l32 9z" fill="#ffe08a"/></svg></span><span class="lqq-rey-du"></span><span class="lqq-rey-ca">${[1,2,3].map(()=>ryRey('#000','#000','#000')).join('')}</span></span>
+      <span class="lqq-top"><span class="lqq-chip">🤫 Secreto</span></span>
+      <span class="lqq-title">Regalo de Reyes</span>
+      <span class="lqq-sub">${d>0?'Los Reyes ya vienen en camino… y nadie sabe qué traen.':'Los Reyes te dejaron algo…'}<br><b>${cuando}</b></span>
+      <span class="lqq-play">🔒 ${n} / ${LAST} puertas</span></button>`;
+  }
   function lqqCard(ok,s){
-    const n=doneCount(s,1,LAST), url=lqUrl();
+    if(!ok) return lqqSecreta(s);
+    const url=lqUrl();
     const inner=`<span class="lqq-bg" aria-hidden="true"><span class="lqq-stars"></span><span class="lqq-glow"></span><span class="lqq-pyr"></span><span class="lqq-hill lqq-hill-a"></span><span class="lqq-hill lqq-hill-b"></span><span class="lqq-floor"></span><span class="lqq-papel"></span></span>
       <span class="lqq-top"><span class="lqq-chip">🎮 Juego 3D</span><span class="lqq-new">NUEVO</span></span>
       <span class="lqq-title">Language Quest:<span class="lqq-title-es">Español</span></span>
       <span class="lqq-sub">Un viaje de inmersión a México</span>
-      <span class="lqq-play">${ok?'Jugar <span class="lqq-arrow">▸</span>':`🔒 ${n} / ${LAST} puertas · Regalo de Reyes`}</span>
+      <span class="lqq-play">Jugar <span class="lqq-arrow">▸</span></span>
       ${LQQ_CAST?`<img class="lqq-cast" src="${LQQ_CAST}" alt="Los personajes del juego" decoding="async">`:''}
       <span class="lqq-sparks" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span><span class="lqq-shine" aria-hidden="true"></span>`;
-    return ok?(url?`<a class="lqq-card pn-wide" href="${h(url)}" target="_blank" rel="noopener" data-hm-tile="quest" aria-label="Language Quest: Español — entrar al juego">${inner}</a>`
-        :`<button class="lqq-card pn-wide" data-hm-tile="quest" aria-label="Language Quest: Español">${inner}</button>`)
-      :`<button class="lqq-card lqq-locked pn-wide" data-hm-lock="${LAST}" aria-label="Language Quest: Español — se abre con la puerta ${LAST}">${inner}</button>`;
+    return url?`<a class="lqq-card pn-wide" href="${h(url)}" target="_blank" rel="noopener" data-hm-tile="quest" aria-label="Language Quest: Español — entrar al juego">${inner}</a>`
+        :`<button class="lqq-card pn-wide" data-hm-tile="quest" aria-label="Language Quest: Español">${inner}</button>`;
   }
   const TALLER_T=[['pres','Presente','#F2761B'],['pret','Pretérito','#D93A3A'],['imp','Imperfecto','#2F6FE4'],['fut','Futuro simple','#7CB342'],['cond','Condicional','#8E5BD6'],['subp','Subjuntivo presente','#E0447A'],['subi','Imperfecto del subjuntivo','#5C6BC0']];
   function tallerUrl(){ return config.taller_url || 'taller.html'; }
@@ -26029,8 +26078,7 @@ window.LQENav=(function(){
   function pnTick(){ clearInterval(pnTimer); pnTimer=setInterval(()=>{ const els=document.querySelectorAll('[data-pn-cd]'); if(!els.length){ clearInterval(pnTimer); return; } els.forEach(el=>{ el.innerHTML=pnCdHTML(+el.dataset.pnCd); }); },1000); }
   function pnContinue(){
     try{ const ord=LQEProgress.order(), pr=LQEProgress.get(), done=pr.completed||[]; let id=null;
-      if(LQEProgress.isTeacher()||LQEProgress.hasFull(pr)) id=ord.find(x=>!done.includes(x))||null;
-      else { const li=Math.min(LQEProgress.levelIdx(pr),ord.length-1); id=ord.slice(0,li+1).find(x=>!done.includes(x))||null; }
+      id=ord.find(x=>LQEProgress.stateOf(x,pr,ord)==='unlocked')||null;
       return {id, name:id?LQEProgress.nameOf(id):null, d:done.filter(x=>ord.includes(x)).length, total:ord.length};
     }catch(e){ return {id:null,name:null,d:0,total:0}; }
   }
@@ -26281,7 +26329,7 @@ window.LQENav=(function(){
       ...(document.querySelector('.pn-ms-mt')?[['.pn-ms-mt','Máquina del tiempo','Al pasado: practicas tus errores hasta repararlos. Al futuro: cumples los 12 propósitos de tu copa y tu maestro lee tus reportes.']]:[]),
       ...(document.querySelector('.pn-ms-ju')?[['.pn-ms-ju','Juegos','Practica español jugando: reta a un compañero que esté en la sala o a la computadora. Si tu maestro te invita durante la clase, aquí mismo te avisa.']]:[]),
       document.querySelector('.lqq-card.lqq-locked')
-        ?['.lqq-card','Regalo de Reyes','El juego Language Quest 👑. Se abre el Día de Reyes, al completar las 37 puertas del calendario (hasta el 6 de enero). Mientras más puertas abras, más cerca estás.']
+        ?['.lqq-card','Regalo de Reyes','Es un secreto 🤫. Se revela el Día de Reyes, al completar las 37 puertas del calendario (hasta el 6 de enero). Mientras más puertas abras, más cerca estás.']
         :['.lqq-card','Regalo de Reyes','¡Tu Regalo de Reyes ya es tuyo! Toca la tarjeta para jugar.'],
       ['.pn-go-ws','Worksheets','Hojas de trabajo de cada clase para imprimir o descargar. Practica también en papel.'],
       ['.pn-lgs','Liga de la semana','Cada minuto que practicas de verdad te sube en el Templo Mayor, de Xólotl hasta Quetzalcóatl. Tu meta es 10 minutos al día. Tus compañeros te ven con tu nickname y tu nahual. La tabla se reinicia cada lunes.'],
@@ -26756,6 +26804,7 @@ window.LQENav=(function(){
     const get=async p=>{ try{ const r=await fetch(`${FB}/${p}.json`); const d=r.ok?await r.json():null; return d&&!d.error?d:null; }catch(e){ return undefined; } };
     const [n,av,cd]=await Promise.all([k?get('notif/'+encodeURIComponent(k)):null, get('avisos'), a&&a.code?get('access/codes/'+encodeURIComponent(String(a.code).toUpperCase())):null]);
     if(n!==undefined) bellNotif=n||{}; if(av!==undefined) bellAvisos=av||{}; if(cd!==undefined) bellCode=cd;
+    try{ await LQEProgress.pullTemas(); }catch(e){}
     try{ await rtBellSync(); }catch(e){}
     try{ await cbSync(); }catch(e){}
   }
@@ -29924,7 +29973,7 @@ window.LQENav=(function(){
     const s=load(), k=falta(s,n), pc=Math.round((n-k)/n*100), rey=n===LAST;
     const o=overlay(`<div class="ss-dlg-ico">🔒</div>
       <div class="ss-dlg-t">${rey?'Tu Regalo de Reyes':'Este premio todavía no es tuyo'}</div>
-      <p class="ss-dlg-p">${rey?'<b>'+h(juegoNombre())+'</b> se abre el <b>6 de enero</b>, cuando completes las 37 puertas de tu calendario.':'Es una sorpresa. Para descubrirla, completa las actividades del Calendario de Adviento.'} ${k===1?'Te falta <b>1 puerta</b>.':`Te faltan <b>${k} puertas</b>.`}</p>
+      <p class="ss-dlg-p">${rey?'Es un secreto 🤫. Se revela '+(today()<LAST?'el <b>6 de enero</b>, ':'')+'cuando completes las 37 puertas de tu calendario.':'Es una sorpresa. Para descubrirla, completa las actividades del Calendario de Adviento.'} ${k===1?'Te falta <b>1 puerta</b>.':`Te faltan <b>${k} puertas</b>.`}</p>
       <div class="hm-bar"><div style="width:${pc}%"></div></div>
       <div class="ss-dlg-btns"><a class="hm-btn" href="#/adviento" data-nav-close>Completar mis puertas →</a>
       <button class="ss-dlg-ghost" data-nav-close>Ahora no</button></div>`,'ss-dlg');

@@ -5906,6 +5906,7 @@ body.ss-nuevo #app{position:relative;z-index:1}
 .g10.done .g10-top{opacity:.6}
 @media (max-width:720px){ .g10-cols{grid-template-columns:1fr} .g10-col{min-height:0} .g10-top{flex-direction:column} .g10-add{padding:12px} }
 </style>
+<script src="lqe-nube.js"></script>
 <script>
 /* ══════════ 🎆 AÑO NUEVO (26 dic – 3 ene): cuenta regresiva + fuegos artificiales ══════════
    Lo usan LQENav (estudiantes) y LQESeason (maestro). La hora es la de la Ciudad de México. */
@@ -25954,7 +25955,8 @@ window.LQENav=(function(){
     tiktok:''                                   // vacío = oculto hasta tener la cuenta
   };
   function gimUrl(){ return config.gimnasio_url || 'gimnasio.html'; }
-  function juegoNombre(){ return config.juego_nombre || 'Language Quest: Español'; }
+  const LQ_NOMBRE='LANGUAGE QUEST ESPAÑOL';
+  function juegoNombre(){ const n=config.juego_nombre; return !n||/^language quest:? español$/i.test(n.trim()) ? LQ_NOMBRE : n; }   // el nombre anterior guardado en el panel también se muestra como el nuevo
   const FLOAT_WORDS=['¡Órale!','ahorita','iba a…','sobremesa','¿neta?','subjuntivo','Xalapa','🧳','🌮','📚','🏋️','✈️','¡Qué padre!','me late','🌶️','pretérito','🎮','¿mande?'];
   function floatHTML(){
     const sp=FLOAT_WORDS.map((w,i)=>{
@@ -25971,7 +25973,7 @@ window.LQENav=(function(){
      secret:{ico:'🎁', name:'Gran Premio sorpresa', sub:'Se revela al completar las 25 puertas de adviento'}},   // no se dice qué es hasta la puerta 25
     {id:'worksheets',hito:12, ico:'🖨️', name:'Worksheets',             sub:'Hojas para imprimir de cada clase',
      secret:{ico:'🎁', name:'Sorpresa', sub:'Se revela al completar las primeras 12 puertas'}},   // sorpresa extra del Gimnasio
-    {id:'quest',     hito:LAST, ico:'🎮', name:'Language Quest: Español', sub:'Juega y practica español',
+    {id:'quest',     hito:LAST, ico:'🎮', name:'LANGUAGE QUEST ESPAÑOL', sub:'Juega y practica español',
      secret:{ico:'👑', name:'Regalo de Reyes', sub:'Es un secreto: se revela el 6 de enero'}}   // no se dice qué es hasta el 6 de enero
   ];
   function tileHref(id){
@@ -26070,13 +26072,13 @@ window.LQENav=(function(){
     const url=lqUrl();
     const inner=`<span class="lqq-bg" aria-hidden="true"><span class="lqq-stars"></span><span class="lqq-glow"></span><span class="lqq-pyr"></span><span class="lqq-hill lqq-hill-a"></span><span class="lqq-hill lqq-hill-b"></span><span class="lqq-floor"></span><span class="lqq-papel"></span></span>
       <span class="lqq-top"><span class="lqq-chip">🎮 Juego 3D</span><span class="lqq-new">NUEVO</span></span>
-      <span class="lqq-title">Language Quest:<span class="lqq-title-es">Español</span></span>
+      <span class="lqq-title">LANGUAGE QUEST<span class="lqq-title-es">ESPAÑOL</span></span>
       <span class="lqq-sub">Un viaje de inmersión a México</span>
       <span class="lqq-play">Jugar <span class="lqq-arrow">▸</span></span>
       ${LQQ_CAST?`<img class="lqq-cast" src="${LQQ_CAST}" alt="Los personajes del juego" decoding="async">`:''}
       <span class="lqq-sparks" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span><span class="lqq-shine" aria-hidden="true"></span>`;
-    return url?`<a class="lqq-card pn-wide" href="${h(url)}" target="_blank" rel="noopener" data-hm-tile="quest" aria-label="Language Quest: Español — entrar al juego">${inner}</a>`
-        :`<button class="lqq-card pn-wide" data-hm-tile="quest" aria-label="Language Quest: Español">${inner}</button>`;
+    return url?`<a class="lqq-card pn-wide" href="${h(url)}" target="_blank" rel="noopener" data-hm-tile="quest" aria-label="LANGUAGE QUEST ESPAÑOL — entrar al juego">${inner}</a>`
+        :`<button class="lqq-card pn-wide" data-hm-tile="quest" aria-label="LANGUAGE QUEST ESPAÑOL">${inner}</button>`;
   }
   const TALLER_T=[['pres','Presente','#F2761B'],['pret','Pretérito','#D93A3A'],['imp','Imperfecto','#2F6FE4'],['fut','Futuro simple','#7CB342'],['cond','Condicional','#8E5BD6'],['subp','Subjuntivo presente','#E0447A'],['subi','Imperfecto del subjuntivo','#5C6BC0']];
   function tallerUrl(){ return config.taller_url || 'taller.html'; }
@@ -26797,8 +26799,10 @@ window.LQENav=(function(){
     const maq=Object.keys(hh).filter(k=>hh[k]&&hh[k].n).sort((a,b)=>hh[b].n-hh[a].n).slice(0,8).map(k=>({n:GYM_NAMES[k]||k,ok:hh[k].ok||0,r:hh[k].n}));
     let pu=0; try{ pu=Object.keys(load().doors||{}).length; }catch(e){}
     return {gym:{pct:g.pct,dom:g.dom,tot:GYM_N,maq}, taller:{g:ts.done,r:ts.rings,cur:ts.cur>=0&&TALLER_T[ts.cur]?TALLER_T[ts.cur][1]:''},
-      acel:{km:vs.km,meta:vs.meta,mem:vs.mem,tot:vs.tot,won:vs.won,c:vs.c}, cancion:c?{ti:c.titulo,ok:so?(so.ok||[]).length:0,of:songParse(c).gaps.length,v:so?so.voto||0:0}:null, puertas:pu};
+      acel:{km:vs.km,meta:vs.meta,mem:vs.mem,tot:vs.tot,won:vs.won,c:vs.c}, cancion:c?{ti:c.titulo,ok:so?(so.ok||[]).length:0,of:songParse(c).gaps.length,v:so?so.voto||0:0}:null, puertas:pu, quest:lqRes()};
   }
+  /* 🎮 Language Quest: en qué misión va (solo cuando ya se abrió) */
+  function lqRes(){ const s=pnRead('plaza_lqe_v1'); if(!s||!window.LQENube||localStorage.getItem('lqe_lq_open')!=='1') return null; const n=LQENube.hechas(s); return {n:Math.max(n,s.mx||0),va:n,sel:(s.chests||[]).length,of:9}; }
   function actPush(){
     try{
       if(teacher()) return; const k=fbKey(); if(!k || !studentName()) return;
@@ -26849,7 +26853,7 @@ window.LQENav=(function(){
   }
   function bellLigaSnap(r){ try{ if(teacher()||!r||!r.m||!(r.m.sem>0)) return; localStorage.setItem('lqe_liga_snap',JSON.stringify({w:r.m.w,pos:r.pos,n:r.rows.length,min:r.m.sem})); }catch(e){} }
   const BELL_HITOS=[['gimnasio','🎁','¡Se abrió tu primera sorpresa!','El Gimnasio gramatical y el Taller de conjugación ya son tuyos.'],
-    ['cupon','🎁','¡Se abrió tu Gran Premio!','Entra a verlo: es tuyo.'],['maleta','🕰️','¡Se activó la Máquina del tiempo!','Ya puedes viajar al pasado y al futuro.'],['juego','👑','¡Se abrió tu Regalo de Reyes!','Language Quest ya es tuyo… y hay una sorpresa más.']];
+    ['cupon','🎁','¡Se abrió tu Gran Premio!','Entra a verlo: es tuyo.'],['maleta','🕰️','¡Se activó la Máquina del tiempo!','Ya puedes viajar al pasado y al futuro.'],['juego','👑','¡Se abrió tu Regalo de Reyes!','LANGUAGE QUEST ESPAÑOL ya es tuyo… y hay una sorpresa más.']];
   const BOL_EN='It now shows what you get right on the first try, not just what you finish. Your grade may go down at first, and that’s normal. Retake each topic’s quiz without notes. If you don’t get the top grade, you can try again right away. Your best score counts.';
   function bellExtra(out,seen){
     if(jvClase) out.push({k:'jv',ic:'🎮',t:'Tu maestro te invita a jugar',s:jvNom(jvClase),n:1});
@@ -28117,16 +28121,31 @@ window.LQENav=(function(){
   const MT_IA_MAX=5, MT_MAX=220, MT_VIAJE=8;
   const mtKey=()=>teacher()?'lqe_mt_prev':'lqe_mt';
   function mtLoad(){ try{ const m=JSON.parse(localStorage.getItem(mtKey())||'null'); if(m&&m.it) return m; }catch(e){} return {it:{},rep:0}; }
-  let mtPushT=null;
-  function mtStore(m){ try{ localStorage.setItem(mtKey(),JSON.stringify(m)); }catch(e){} if(teacher()) return; clearTimeout(mtPushT); mtPushT=setTimeout(()=>mtPush(m),4000); }
-  function mtPush(m){ const k=fbKey(); if(!k) return; fetch(`${FB}/errores/${encodeURIComponent(k)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({it:m.it,rep:m.rep||0,v:m.v||0,far:m.far||0,t:{'.sv':'timestamp'}})}).catch(()=>{}); }
-  let mtPulled=false;
-  async function mtPull(){ if(mtPulled||teacher()) return; mtPulled=true; const k=fbKey(); if(!k) return;
-    try{ const r=await fetch(`${FB}/errores/${encodeURIComponent(k)}.json`); if(!r.ok) return; const d=await r.json(); if(!d||d.error) return;
-      const m=mtLoad(); let ch=false;
-      Object.entries(d.it||{}).forEach(([id,x])=>{ if(!x||typeof x!=='object'||!x.q||!x.a) return; const a=m.it[id]; if(!a || (x.tl||0)>(a.tl||0)){ m.it[id]=mtClean(x); ch=true; } });
-      ['rep','v','far'].forEach(z=>{ if((+d[z]||0)>(m[z]||0)){ m[z]=+d[z]; ch=true; } });
-      if(ch){ try{ localStorage.setItem(mtKey(),JSON.stringify(m)); }catch(e){} } }catch(e){} }
+  let mtPushT=null, mtDe=null, mtVer=0, mtBaja=null;
+  function mtStore(m){ if(!teacher()) m.p=1; try{ localStorage.setItem(mtKey(),JSON.stringify(m)); }catch(e){} if(teacher()) return; clearTimeout(mtPushT); mtPushT=setTimeout(mtPush,4000); }   // p=1: falta subirlo
+  /* ☁️ antes de subir se une con lo que hay en la nube: un aparato nuevo nunca borra los errores guardados */
+  async function mtPush(){ const k=fbKey(); if(!k||teacher()||!(await mtPull(true))||fbKey()!==k) return; const m=mtLoad(); if(!m.p) return; const s=JSON.stringify([m.it,m.rep,m.v,m.far]);
+    try{ const r=await fetch(`${FB}/errores/${encodeURIComponent(k)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({it:m.it,x:m.x||{},rep:m.rep||0,v:m.v||0,far:m.far||0,t:{'.sv':'timestamp'}})}); if(!r.ok) return; mtVer=((await r.json())||{}).t||0;
+      const y=mtLoad(); if(JSON.stringify([y.it,y.rep,y.v,y.far])===s){ delete y.p; localStorage.setItem(mtKey(),JSON.stringify(y)); } }catch(e){} }
+  /* x = errores ya reparados {id:fecha}: así otro aparato no los vuelve a poner. ver=true: solo se baja todo si alguien más subió algo */
+  function mtPull(ver){ if(teacher()) return Promise.resolve(false); const k=fbKey(); if(!k) return Promise.resolve(false); if(mtBaja) return mtBaja; if(mtDe===k&&!ver) return Promise.resolve(true);
+    const U=`${FB}/errores/${encodeURIComponent(k)}`;
+    return mtBaja=(async()=>{ try{
+      if(mtDe===k&&mtVer){ const r=await fetch(U+'/t.json'); if(!r.ok) return false; if((await r.json())===mtVer) return true; }
+      const r=await fetch(U+'.json'); if(!r.ok) return false; const d=(await r.json())||{}; if(d.error||fbKey()!==k) return false;
+      const m=mtLoad(), antes=JSON.stringify(m); m.x=m.x||{}; Object.entries(d.x||{}).forEach(([id,t])=>{ m.x[id]=Math.max(+t||0,m.x[id]||0); });
+      Object.entries(d.it||{}).forEach(([id,x])=>{ if(!x||typeof x!=='object'||!x.q||!x.a) return; const a=m.it[id]; if(!a||(x.tl||0)>(a.tl||0)) m.it[id]=mtClean(x);
+        else if((x.tl||0)===(a.tl||0)) a.ok=[...new Set((a.ok||[]).concat(Array.isArray(x.ok)?x.ok:[]))].sort().slice(0,3); });
+      ['rep','v','far'].forEach(z=>{ if((+d[z]||0)>(m[z]||0)) m[z]=+d[z]; });
+      Object.keys(m.x).forEach(id=>{ if(m.it[id]&&(m.it[id].tl||0)<=m.x[id]) delete m.it[id]; }); mtPoda(m);
+      const n=o=>Object.keys(o||{}).length; if(n(m.it)!==n(d.it)||(m.rep||0)>(+d.rep||0)||(m.v||0)>(+d.v||0)||n(m.x)>n(d.x)) m.p=1;   // aquí había algo que la nube no tiene
+      if(JSON.stringify(m)!==antes) try{ localStorage.setItem(mtKey(),JSON.stringify(m)); }catch(e){}
+      mtVer=+d.t||0; mtDe=k; return true; }catch(e){ return false; } finally{ mtBaja=null; } })(); }
+  function mtPoda(m){ const o=Object.keys(m.it); if(o.length>MT_MAX) o.sort((p,r)=>(m.it[p].tl||0)-(m.it[r].tl||0)).slice(0,o.length-MT_MAX).forEach(k=>delete m.it[k]);
+    const q=Object.keys(m.x||{}); if(q.length>200) q.sort((p,r)=>m.x[p]-m.x[r]).slice(0,q.length-200).forEach(k=>delete m.x[k]); }
+  setTimeout(()=>{ if(!teacher()&&mtLoad().p) mtPush(); },7000);   // lo que quedó sin subir la última vez
+  /* ☁️ llegó avance de otro aparato (lqe-nube.js): se vuelve a pintar el inicio */
+  let nubeT=null; window.addEventListener('lqe-nube',()=>{ clearTimeout(nubeT); nubeT=setTimeout(()=>{ if(location.hash.replace(/^#\/?/,'')===''&&typeof initLanding==='function'){ const y=window.scrollY; try{ initLanding(); window.scrollTo(0,y); }catch(e){} } },400); });
   const mtTxt=s=>String(s==null?'':s).replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
   function mtClean(x){ const o={q:mtTxt(x.q).slice(0,220),a:mtTxt(x.a).slice(0,80),t0:+x.t0||Date.now(),tl:+x.tl||Date.now(),n:+x.n||1,ok:Array.isArray(x.ok)?x.ok.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).slice(0,3):[]};
     if(Array.isArray(x.o)) o.o=x.o.map(mtTxt).filter(Boolean).slice(0,5); if(x.w) o.w=mtTxt(x.w).slice(0,80); if(x.y) o.y=mtTxt(x.y).slice(0,220); o.s=['clase','calendario','posada','reto','gym','taller','acel','juego'].includes(x.s)?x.s:'clase'; if(x.tp) o.tp=mtTxt(x.tp).slice(0,60); if(x.c) o.c=1; return o; }
@@ -28138,7 +28157,7 @@ window.LQENav=(function(){
     if(o.w!=null && mtTxt(o.w)) x.w=mtTxt(o.w).slice(0,80); if(o.why) x.y=mtTxt(o.why).slice(0,220);
     if(o.cue || /rt-cue|\)<\/i>\s*$/.test(String(o.q))) x.c=1; x.s=o.src||x.s||'clase'; if(o.tp) x.tp=String(o.tp).slice(0,60); x.tl=now; x.n=(x.n||0)+1; x.ok=[];
     m.it[id]=x;
-    const ids=Object.keys(m.it); if(ids.length>MT_MAX) ids.sort((p,r)=>(m.it[p].tl||0)-(m.it[r].tl||0)).slice(0,ids.length-MT_MAX).forEach(k=>delete m.it[k]);
+    mtPoda(m);
     mtStore(m); mtBdg();
   }catch(e){} }
   /* punto verde en el botón de la barra: hay combustible para un viaje */
@@ -28342,7 +28361,7 @@ window.LQENav=(function(){
         <div class="pnt-card mt-card"><div class="mt-when">${{clase:'📚 De tus clases',calendario:'🎄 Del calendario',posada:'🪅 De las posadas',reto:'⚔️ De un reto',gym:'🏋️ Del Gimnasio',taller:'🖐️ Del Taller',acel:'🚀 Del Acelerador',juego:'🎮 De Juegos'}[x.s]||'📚'} · te equivocaste ${x.n>1?x.n+' veces':'una vez'}${(x.ok||[]).length?' · ✅ ya lo contestaste bien otro día':''}</div>${ui}<div class="pnt-fb" data-mt-fb aria-live="polite"></div><div data-mt-ia></div><div class="mt-nx" data-mt-nx></div></div>`;
       const fb=body.querySelector('[data-mt-fb]'), nx=body.querySelector('[data-mt-nx]');
       const judge=(ok,w,casi)=>{ const m=mtLoad(), it=m.it[x.id]; let fixed=false;
-        if(it){ if(ok){ it.ok=(it.ok||[]).filter(d=>d!==dayStr()).concat(dayStr()); if(it.ok.length>=2){ delete m.it[x.id]; m.rep=(m.rep||0)+1; m.far=Math.max(m.far||0,Math.floor((nowMX()-(x.t0||nowMX()))/864e5)); fixed=true; } }
+        if(it){ if(ok){ it.ok=(it.ok||[]).filter(d=>d!==dayStr()).concat(dayStr()); if(it.ok.length>=2){ delete m.it[x.id]; m.x=m.x||{}; m.x[x.id]=nowMX(); m.rep=(m.rep||0)+1; m.far=Math.max(m.far||0,Math.floor((nowMX()-(x.t0||nowMX()))/864e5)); fixed=true; } }
           else { it.ok=[]; it.n=(it.n||0)+1; it.w=w||it.w; } mtStore(m); }
         if(ok){ bien++; if(fixed) rep++; try{ const a=azAudio(); azTambor(a,a.currentTime+.02,.4,true); }catch(e){} }
         fb.innerHTML=ok?(fixed?'✨ <b>¡Error reparado!</b> Ya no vuelve a la máquina.':casi?`✅ ¡Bien! Ojo con el acento: <b>${h(x.a)}</b>`:'✅ ¡Correcto! Vuelve otro día para repararlo del todo.')
@@ -28473,7 +28492,7 @@ window.LQENav=(function(){
       <div class="ry-rg" aria-hidden="true"><div class="ry-g" data-g1>${ryCaja('#d9264d','#ff5470','#ffd66b')}</div><div class="ry-g" data-g2>${ryCaja('#1f8f86','#37b9ae','#ffd66b')}</div></div>
       <div class="ry-ca" aria-hidden="true">${ryRey('#3a62c9','#e2b48c','#a8326e')}${ryRey('#1fa37a','#6b3f26','#3a62c9')}${ryRey('#c22a64','#d59a6c','#1f8f86')}</div>
       <section class="ry-in" data-e="1"><div class="ry-lz" aria-hidden="true"><i></i></div><h2 tabindex="-1">¡Tu Regalo de Reyes!</h2><div class="ry-pj" role="img" aria-label="Los personajes del juego">${Array.from({length:7},(_,i)=>`<i style="--i:${i};background-image:url(${LQQ_CAST});background-position:${(i/6*100).toFixed(2)}% 0"></i>`).join('')}</div>
-        <div class="ry-lt">${juegoNombre()==='Language Quest: Español'?'Language Quest<b>Español</b>':h(juegoNombre())}</div><p class="ry-tx">Un viaje de inmersión a México. Ya está abierto en tu inicio.</p>
+        <div class="ry-lt">${juegoNombre()===LQ_NOMBRE?'LANGUAGE QUEST<b>ESPAÑOL</b>':h(juegoNombre())}</div><p class="ry-tx">Un viaje de inmersión a México. Ya está abierto en tu inicio.</p>
         <div class="ry-otro">${ryCaja('#1f8f86','#37b9ae','#ffd66b')}<button type="button" class="nav-btn nav-btn-big" data-ry-otro>Abrir el otro regalo</button></div></section>
       <section class="ry-in" data-e="2"><div class="ry-lz" aria-hidden="true"><i></i></div><div class="ry-ar" aria-hidden="true"><div class="ry-g2">${ryCaja('#1f8f86','#37b9ae','#ffd66b')}</div><div class="ry-ct">${RY_PAD}</div>${RY_PZ.map(x=>`<div class="ry-pz">${x}</div>`).join('')}</div>
         <div class="ry-fi"><h2 tabindex="-1">¡Sorpresa! Se abrió Juegos</h2><p>Practica español jugando: reta en vivo a tus compañeros o juega contra la computadora. Y vienen más juegos.</p><button type="button" class="nav-btn nav-btn-big" data-ry-ver>Ver mi botón nuevo</button></div></section>
@@ -29846,7 +29865,7 @@ window.LQENav=(function(){
        «Inicio» (o el botón Atrás del teléfono) lo regresa deslizando. */
   const APPS={gy:{t:'Gimnasio gramatical',ico:'gy',url:()=>gimUrl(),hito:12},ta:{t:'Taller de conjugación',ico:'ta',url:()=>tallerUrl(),hito:12},ac:{t:'Acelerador de vocabulario',ico:'ac',url:()=>vocabUrl(),hito:ADV},
     ju:{t:'Juegos',ico:'ju',url:()=>'juegos.html'+(jvIr?'#'+jvIr:''),hito:37,solo:1},
-    lq:{t:'Language Quest: Español',ico:'ju',url:()=>lqUrl(),hito:37,solo:1}};   // solo: ocupa toda la pantalla, sin la barra
+    lq:{t:'LANGUAGE QUEST ESPAÑOL',ico:'ju',url:()=>lqUrl(),hito:37,solo:1}};   // solo: ocupa toda la pantalla, sin la barra
   const NAV_ORDER=['home','cl','gy','ta','ac','ju'];
   const sameOrigin=u=>{ try{ return new URL(u,location.href).origin===location.origin; }catch(e){ return false; } };
   const pathOf=u=>{ try{ return new URL(u,location.href).pathname.replace(/\/+$/,''); }catch(e){ return ''; } };

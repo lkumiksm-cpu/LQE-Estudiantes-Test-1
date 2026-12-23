@@ -180,6 +180,7 @@ input.wide{width:12em}
 <main id="deck"></main>
 <div id="coach" role="status" aria-live="polite"><span class="cav">📣</span><div><b>Coach LQE</b><span id="ctext"></span></div></div>
 <nav><button class="btn" id="prev">← Anterior</button><span id="count"></span><button class="btn acc" id="next">Siguiente →</button></nav>
+<script src="lqe-nube.js"></script>
 <script>
 {
 /* ===== DATOS ===== */
@@ -583,13 +584,11 @@ const yo=(()=>{ try{ const a=JSON.parse(localStorage.getItem('lqe_access_token')
   return {code:c, name:nm, key:c?(sl?c+'__'+sl:c):''}; }catch(e){ return {code:'',name:'',key:''}; } })();   // key = CÓDIGO__nombre: identifica al alumno aunque todos usen el mismo código del mes
 let ASIG=null, rutModo='ver';
 function hist(){ try{ return JSON.parse(localStorage.getItem('lqe_gym_hist')||'{}')||{}; }catch(e){ return {}; } }
-let pushT=null;
+if(window.LQENube) LQENube.usa('gym',()=>true);   // ☁️ une el historial de este aparato con el de la nube (antes lo reemplazaba)
 function guardaHist(sk,ok){
   const h=hist(), x=h[sk]||(h[sk]={n:0,ok:0}); x.n++; if(ok)x.ok++; x.t=Date.now();
   try{ localStorage.setItem('lqe_gym_hist',JSON.stringify(h)); }catch(e){}
-  if(!yo.code) return; clearTimeout(pushT);
-  pushT=setTimeout(()=>{ fetch(`${FBG}/gym/historial/${encodeURIComponent(yo.key)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({nombre:yo.name, maquinas:hist(), act:{'.sv':'timestamp'}})}).catch(()=>{}); },2500);
+  if(window.LQENube) LQENube.marca('gym');
 }
 function sugerida(){
   let open=null; try{ const v=JSON.parse(localStorage.getItem('lqe_ws_open')||'null'); if(Array.isArray(v)) open=v; }catch(e){}

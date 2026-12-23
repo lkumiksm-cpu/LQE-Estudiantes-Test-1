@@ -191,6 +191,7 @@
 <div class="stars" aria-hidden="true"></div><div class="stars s2" aria-hidden="true"></div>
 <header><div class="bar"><div class="brand" id="home">LQE · <em>Vocabulary boost</em></div><a class="pill back" href="index.html">← Mi portal</a><div class="pill" id="hud"></div></div></header>
 <main id="app"></main>
+<script src="lqe-nube.js"></script>
 <script>
 /* ══════════ CONTENIDO ══════════
    Cada categoría tiene familias; cada familia, sus significados (8 o más). Campos de cada significado:
@@ -1251,8 +1252,8 @@ const TOT_PAL=CATS.reduce((n,c)=>n+c.fams.reduce((m,f)=>m+f.items.filter(it=>!it
 const META_SEM=Math.round(TOT_PAL/SEMANAS)*KM_PAL;
 Object.values(DB.w).forEach(r=>{ if(r && r.st>=MEM_ST && !r.mem) r.mem=r.last||Date.now(); });   // avance de antes: ya cuenta
 DB.tot=TOT_PAL; DB.kmp=KM_PAL; DB.meta=META_SEM;
-const save=()=>{ try{ localStorage.setItem(LS,JSON.stringify(DB)); }catch(e){} };
-save();
+const save=()=>{ try{ localStorage.setItem(LS,JSON.stringify(DB)); }catch(e){} if(window.LQENube) LQENube.marca('acel'); };
+try{ localStorage.setItem(LS,JSON.stringify(DB)); }catch(e){}
 function lunes(){ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.getTime(); }
 const memAll=()=>Object.values(DB.w).filter(r=>r&&r.mem).length;
 const kmSemana=()=>{ const l=lunes(); return Object.values(DB.w).filter(r=>r&&r.mem>=l).length*KM_PAL; };
@@ -1604,6 +1605,8 @@ function lockScreen(){
 }
 document.getElementById('home').addEventListener('click',()=>VB_OK?home():lockScreen());
 VB_OK?home():lockScreen();
+/* ☁️ avance de otros aparatos. DB es el mismo objeto en toda la página: se actualiza por dentro */
+if(window.LQENube) LQENube.usa('acel',d=>{ Object.assign(DB,d,{tot:TOT_PAL,kmp:KM_PAL,meta:META_SEM}); DB.fam=DB.fam||{}; DB.w=DB.w||{}; DB.best=DB.best||{}; if(VB_OK && app.querySelector('.cats4')) home(); return true; });
 </script>
 <script>
 /* ⏱️ LQE · tiempo de práctica (para la Liga): cuenta los segundos con la pestaña visible y actividad

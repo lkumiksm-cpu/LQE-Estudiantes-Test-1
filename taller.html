@@ -194,8 +194,9 @@ footer button{border:1px dashed var(--line);background:transparent;color:var(--m
     <section class="stage" id="stage"></section>
   </main>
 </div>
-<footer><span>Prototipo LQE · el avance se guarda en este navegador.</span><button id="unlock" hidden>Modo maestro: desbloquear todo</button><button id="reset">Reiniciar avance</button></footer>
+<footer><span>Prototipo LQE · tu avance se guarda en la nube.</span><button id="unlock" hidden>Modo maestro: desbloquear todo</button><button id="reset">Reiniciar avance</button></footer>
 
+<script src="lqe-nube.js"></script>
 <script>
 /* ======================= DATOS ======================= */
 const PRON=['yo','tú','él / ella','nosotros','ellos'];
@@ -278,7 +279,7 @@ function html(f,i,extra=''){return `<span class="rt">${f.r}</span><span class="e
 const LS='lqe_taller_v2';
 let ST={passed:[],steps:{}};
 try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.passed)ST=s}catch(e){}
-function save(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}if(window.LQENube)LQENube.marca('taller')}
 const unlocked=k=>k===0||ST.passed.includes(TENSES[k-1].id);
 const passed=k=>ST.passed.includes(TENSES[k].id);
 const stepsOf=k=>ST.steps[TENSES[k].id]||(ST.steps[TENSES[k].id]=[false,false,false,false]);
@@ -643,7 +644,11 @@ function s6(){
 /* solo con la vista de maestro verificada en el portal (sesión de maestro) */
 if(localStorage.getItem('lqe_teacher_preview')==='1')$('#unlock').hidden=false;
 $('#unlock').onclick=()=>{if(localStorage.getItem('lqe_teacher_preview')!=='1')return;TENSES.forEach((t,k)=>{if(k<TENSES.length-1&&!ST.passed.includes(t.id))ST.passed.push(t.id);ST.steps[t.id]=[true,true,true,true]});save();go(step)};
-$('#reset').onclick=()=>{ST={passed:[],steps:{},irr:{},best:{}};save();cur=0;go(0)};
+/* ☁️ avance de otros aparatos: si llega antes de empezar, se coloca en el guante que sigue; si no, solo se actualizan los guantes */
+if(window.LQENube){let tocado=false;document.querySelector('main').addEventListener('pointerdown',()=>{tocado=true},{once:true,capture:true});
+  LQENube.usa('taller',d=>{ST=d;ST.passed=ST.passed||[];ST.steps=ST.steps||{};if(tocado){renderRoute();renderSteps();return true}
+    cur=Math.max(0,TENSES.findIndex((t,k)=>unlocked(k)&&!passed(k)));if(TENSES.every((t,k)=>passed(k)))cur=TENSES.length-1;go(0);return true})}
+$('#reset').onclick=()=>{ST={passed:[],steps:{},irr:{},best:{},r:Date.now()};save();cur=0;go(0)};
 buildHand();go(0);
 </script>
 <script>

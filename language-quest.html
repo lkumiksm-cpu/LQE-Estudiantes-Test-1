@@ -1,10 +1,10 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Language Quest: Español · LQE</title><link rel="icon" href="lqe-icon-192.png">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>LANGUAGE QUEST ESPAÑOL</title><link rel="icon" href="lqe-icon-192.png">
 <script>
 /* LQE · Regalo de Reyes. Lo abre index.html (localStorage "lqe_lq_open"); el modo maestro solo existe en el navegador del maestro. */
 var LQ_PROFE=false, LQ_OK=true; try{ LQ_PROFE=localStorage.getItem("lqe_teacher_preview")==="1"||!!localStorage.getItem("lqe_admin_auth"); LQ_OK=LQ_PROFE||/[?&]maestro/.test(location.search)||localStorage.getItem("lqe_lq_open")==="1"; }catch(e){}
 if(!LQ_OK) location.replace("index.html");
 function lqSale(){ try{ if(window.parent!==window&&window.parent.LQEApp) return window.parent.LQEApp.close(""); }catch(e){} location.href="index.html"; }
-</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+</script><script src="lqe-nube.js"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -544,8 +544,9 @@ function lqSale(){ try{ if(window.parent!==window&&window.parent.LQEApp) return 
   #cineTap{background:linear-gradient(#FFD05A,#FFB400);color:var(--ink)}
   #cineTitle{background:linear-gradient(to bottom,rgba(31,42,68,.12),rgba(31,42,68,.42) 45%,rgba(31,42,68,.62));overflow:auto}
   #cineTitle .inner{position:relative;padding-top:36px;gap:16px}
-  #cineTitle .logo{display:grid;gap:0;font-size:clamp(54px,11vw,128px);line-height:.88;letter-spacing:-.02em;text-shadow:none;transform:rotate(-2deg)}
+  #cineTitle .logo{display:grid;gap:0;font-size:clamp(46px,8vw,100px);line-height:.9;letter-spacing:-.02em;text-shadow:none;transform:rotate(-2deg)}
   #cineTitle .logo span{font-size:inherit;font-weight:inherit;display:block;text-shadow:none;white-space:nowrap}
+  #cineTitle .logo br{display:none}#cineTitle .logo .es{font-size:.86em;margin-top:.12em}
   #cineTitle .logo u{text-decoration:none;display:inline-block;color:var(--c);-webkit-text-stroke:.13em #FFFDF6;paint-order:stroke fill;filter:drop-shadow(0 .055em 0 #1F2A44) drop-shadow(0 .05em .06em #0005);animation:letra .6s cubic-bezier(.2,1.7,.4,1) both;animation-delay:calc(var(--k)*.045s)}
   @keyframes letra{from{opacity:0;transform:translateY(-60px) rotate(-14deg)}}
   #cineTitle .cinta{position:relative;background:var(--rosa);color:#fff;font-family:var(--display);font-size:clamp(18px,3vw,28px);font-weight:700;text-shadow:0 2px 0 #8A0049;padding:7px 30px;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 50%,100% 100%,0 100%,13px 50%)}
@@ -566,8 +567,9 @@ function lqSale(){ try{ if(window.parent!==window&&window.parent.LQEApp) return 
   #cineItin small{font-size:13.5px;font-weight:700;line-height:1.15}
   #cineItin .sello{width:56px;height:56px}
   #cineItin .sello.cae{animation:cae .45s cubic-bezier(.5,0,.9,.6) both;animation-delay:calc(var(--k)*.17s + .5s)}
-  @media (max-width:560px){.guirnalda i{height:44px}.guirnalda i:nth-child(n+9){display:none}#cineTap{left:16px;transform:none}#cineRuta{gap:7px}#cineTitle .logo{font-size:min(19vw,84px)}#cineTitle .inner{gap:13px;padding-top:48px}#sndWarn p{font-size:15px}}
-  @media (max-height:640px){#cineItin{top:calc(7vh + 24px);padding:9px 14px}#cineItin .sello{width:44px;height:44px}#cineItin h3{margin-bottom:4px;font-size:19px}#cineItin .ci-g{gap:5px}#cineTitle .logo{font-size:min(17vh,11vw)}}
+  @media (max-width:560px){.guirnalda i{height:44px}.guirnalda i:nth-child(n+9){display:none}#cineTap{left:16px;transform:none}#cineRuta{gap:7px}#cineTitle .logo{font-size:min(15.5vw,72px)}#cineTitle .inner{gap:13px;padding-top:48px}#sndWarn p{font-size:15px}}
+  @media (min-width:561px){#cineTitle .logo{display:block}#cineTitle .logo br{display:inline}#cineTitle .logo span{display:inline-block;margin:0 .11em}#cineTitle .logo .es{margin-top:.1em}}
+  @media (max-height:640px){#cineItin{top:calc(7vh + 24px);padding:9px 14px}#cineItin .sello{width:44px;height:44px}#cineItin h3{margin-bottom:4px;font-size:19px}#cineItin .ci-g{gap:5px}#cineTitle .logo{font-size:min(15.5vh,8vw)}#cineTitle .inner{padding-top:52px;gap:10px}.guirnalda i{height:44px}}
   #intro:has(#cineTitle:not([hidden])) .cineBar,#intro:has(#cineTitle:not([hidden])) #cineScrim{display:none}
   #cineTitle #sndWarn p b{font-family:inherit;font-size:inherit;line-height:inherit}
   /* tarjeta del nombre */
@@ -575,7 +577,7 @@ function lqSale(){ try{ if(window.parent!==window&&window.parent.LQEApp) return 
   .overlay>.card{max-width:min(520px,100%);box-sizing:border-box;border-radius:24px}
   body:has(#start:not([hidden])) :is(#hud,#mapWrap,#prompt,#hint,#joy,#jumpBtn),body:has(#dress:not([hidden])) :is(#hud,#mapWrap,#prompt,#hint,#joy,#jumpBtn){display:none!important}
   #start .card{text-align:center}
-  #start .logo2{margin:2px 0 0;font-family:var(--display);font-size:clamp(38px,9vw,56px);line-height:.95;letter-spacing:-.02em}
+  #start .logo2{margin:2px 0 0;font-family:var(--display);font-size:clamp(30px,8vw,46px);line-height:1.02;letter-spacing:-.02em}
   #start .logo2 u{text-decoration:none;color:var(--c);display:inline-block}
   #start .logo2 span{display:inline-block;margin:0 .1em}
   #start label{font-family:var(--display);font-size:22px}
@@ -738,7 +740,7 @@ function lqSale(){ try{ if(window.parent!==window&&window.parent.LQEApp) return 
 <div id="intro">
   <div class="cineBar top"></div><div class="cineBar bot"></div><div id="cineScrim"></div>
   <div id="cineTitle" hidden><div class="guirnalda" aria-hidden="true"><i style="--c:#E4007C;--k:0;--y:1"></i><i style="--c:#FFB400;--k:1;--y:3"></i><i style="--c:#1FA37A;--k:2;--y:4"></i><i style="--c:#3A7BD5;--k:3;--y:6"></i><i style="--c:#FF6B35;--k:4;--y:7"></i><i style="--c:#8E44AD;--k:5;--y:8"></i><i style="--c:#E4007C;--k:6;--y:9"></i><i style="--c:#FFB400;--k:7;--y:9"></i><i style="--c:#1FA37A;--k:8;--y:9"></i><i style="--c:#3A7BD5;--k:9;--y:9"></i><i style="--c:#FF6B35;--k:10;--y:8"></i><i style="--c:#8E44AD;--k:11;--y:7"></i><i style="--c:#E4007C;--k:12;--y:6"></i><i style="--c:#FFB400;--k:13;--y:4"></i><i style="--c:#1FA37A;--k:14;--y:3"></i><i style="--c:#3A7BD5;--k:15;--y:1"></i></div><div class="inner">
-    <b class="logo" role="img" aria-label="Language Quest"><span aria-hidden="true"><u style="--c:#E4007C;--k:0">L</u><u style="--c:#FF8A1F;--k:1">a</u><u style="--c:#1FA37A;--k:2">n</u><u style="--c:#2F6FD0;--k:3">g</u><u style="--c:#E4007C;--k:4">u</u><u style="--c:#FF8A1F;--k:5">a</u><u style="--c:#1FA37A;--k:6">g</u><u style="--c:#2F6FD0;--k:7">e</u></span><span aria-hidden="true"><u style="--c:#E4007C;--k:8">Q</u><u style="--c:#FF8A1F;--k:9">u</u><u style="--c:#1FA37A;--k:10">e</u><u style="--c:#2F6FD0;--k:11">s</u><u style="--c:#E4007C;--k:12">t</u></span></b><span class="cinta">Viaje de inmersión a México</span>
+    <b class="logo" role="img" aria-label="LANGUAGE QUEST ESPAÑOL"><span aria-hidden="true"><u style="--c:#E4007C;--k:0">L</u><u style="--c:#FF8A1F;--k:1">A</u><u style="--c:#1FA37A;--k:2">N</u><u style="--c:#2F6FD0;--k:3">G</u><u style="--c:#E4007C;--k:4">U</u><u style="--c:#FF8A1F;--k:5">A</u><u style="--c:#1FA37A;--k:6">G</u><u style="--c:#2F6FD0;--k:7">E</u></span><span aria-hidden="true"><u style="--c:#E4007C;--k:8">Q</u><u style="--c:#FF8A1F;--k:9">U</u><u style="--c:#1FA37A;--k:10">E</u><u style="--c:#2F6FD0;--k:11">S</u><u style="--c:#E4007C;--k:12">T</u></span><br><span class="es" aria-hidden="true"><u style="--c:#FF8A1F;--k:13">E</u><u style="--c:#1FA37A;--k:14">S</u><u style="--c:#2F6FD0;--k:15">P</u><u style="--c:#E4007C;--k:16">A</u><u style="--c:#FF8A1F;--k:17">Ñ</u><u style="--c:#1FA37A;--k:18">O</u><u style="--c:#2F6FD0;--k:19">L</u></span></b><span class="cinta">Viaje de inmersión a México</span>
     <button class="btn" id="cineGo">▶ Comenzar</button>
     <button class="iconbtn" onclick="lqSale()">🏠 Mi portal</button>
     <em id="cineSnd">🔊 Sube el volumen · el juego tiene música y voces</em>
@@ -759,7 +761,7 @@ function lqSale(){ try{ if(window.parent!==window&&window.parent.LQEApp) return 
 <div id="start" class="overlay" hidden>
   <div class="card panel">
     <div class="papel" aria-hidden="true"></div>
-    <h1 class="logo2" aria-label="Language Quest"><span aria-hidden="true"><u style="--c:#E4007C;--k:0">L</u><u style="--c:#FF8A1F;--k:1">a</u><u style="--c:#1FA37A;--k:2">n</u><u style="--c:#2F6FD0;--k:3">g</u><u style="--c:#E4007C;--k:4">u</u><u style="--c:#FF8A1F;--k:5">a</u><u style="--c:#1FA37A;--k:6">g</u><u style="--c:#2F6FD0;--k:7">e</u></span><span aria-hidden="true"><u style="--c:#E4007C;--k:8">Q</u><u style="--c:#FF8A1F;--k:9">u</u><u style="--c:#1FA37A;--k:10">e</u><u style="--c:#2F6FD0;--k:11">s</u><u style="--c:#E4007C;--k:12">t</u></span></h1>
+    <h1 class="logo2" aria-label="LANGUAGE QUEST ESPAÑOL"><span aria-hidden="true"><u style="--c:#E4007C;--k:0">L</u><u style="--c:#FF8A1F;--k:1">A</u><u style="--c:#1FA37A;--k:2">N</u><u style="--c:#2F6FD0;--k:3">G</u><u style="--c:#E4007C;--k:4">U</u><u style="--c:#FF8A1F;--k:5">A</u><u style="--c:#1FA37A;--k:6">G</u><u style="--c:#2F6FD0;--k:7">E</u></span><span aria-hidden="true"><u style="--c:#E4007C;--k:8">Q</u><u style="--c:#FF8A1F;--k:9">U</u><u style="--c:#1FA37A;--k:10">E</u><u style="--c:#2F6FD0;--k:11">S</u><u style="--c:#E4007C;--k:12">T</u></span><span class="es" aria-hidden="true"><u style="--c:#FF8A1F;--k:13">E</u><u style="--c:#1FA37A;--k:14">S</u><u style="--c:#2F6FD0;--k:15">P</u><u style="--c:#E4007C;--k:16">A</u><u style="--c:#FF8A1F;--k:17">Ñ</u><u style="--c:#1FA37A;--k:18">O</u><u style="--c:#2F6FD0;--k:19">L</u></span></h1>
     <p>Llegaste a la plaza. Aquí hablamos español.</p>
     <label for="startName">Escribe tu nombre.</label>
     <input id="startName" maxlength="16" placeholder="Luis" autocomplete="off">
@@ -1083,7 +1085,8 @@ const selloHTML=(i,on)=> on ? `<span class="sello puesto" style="--c:${ITIN[i].c
 const SAVE_KEY='plaza_lqe_v1';
 const DEFAULT_SAVE={name:'', color:null, look:null, coins:0, m0:false, ficha:null, v2:0, done:[], done2:[], p1:false, m1:false, m2:false, cities:[], chats:[], m3:false, agenda:[], day:[], m4:false, party:null, bought:[], fiesta:0, chest:null, chests:[], described:'', m5:false, gusta:[], mesa:0, m6:false, m6p1:false, camara:false, fotos:[], hay:0, m7:false, m7p1:false, receta:false, compras:[], faltamasa:false, cuenta:[], masa:false, cocina:0, m8:false, tajinGo:0, tjs:null, equinoccio:false, ritual:0, vaiIntro:0, vaiGame:0, free:false, owned:[], hat:null, pet:false, badges:[]};
 let save=(()=>{ try{ return {...DEFAULT_SAVE, ...JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')}; }catch(e){ return {...DEFAULT_SAVE}; } })();
-function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
+let nubeFuera=false;   // se está recargando con el avance de la nube: ya no se guarda encima
+function persist(){ if(nubeFuera) return; save.mx=Math.max(save.mx||0,['m0','m1','m2','m3','m4','m5','m6','m7','m8'].filter(k=>save[k]).length); try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} if(window.LQENube) LQENube.marca('quest'); }
 if(!save.tjs || typeof save.tjs!=='object') save.tjs={biv:0,mapa:0,cal:0,nic:0,ser:0,mer:0,fot:0,tur:0,vai:0};
 ['biv','mapa','cal','nic','ser','mer','fot','tur','vai'].forEach(k=>{ if(typeof save.tjs[k]!=='number') save.tjs[k]=0; });
 // las partidas viejas ya habían llegado: se les da el check-in por hecho
@@ -1134,7 +1137,7 @@ const BORRA=[ ()=>{ save.m0=false; save.ficha=null; },
 function resetMission(i){
   const clear=BORRA;
   for(let k=i;k<clear.length;k++) clear[k]();
-  save.chests=save.chests.filter(c=>c<i); save.chest=null;
+  save.chests=save.chests.filter(c=>c<i); save.chest=null; save.r=Date.now();   // repetir a propósito: manda sobre lo que hay en la nube
   persist(); location.reload();
 }
 function jumpToMission(i){
@@ -1171,7 +1174,7 @@ $('missionList').addEventListener('click',e=>{
   toast(st==='done'?'Parada completada ✅':st==='open'?'Estás en esta parada del viaje. 📍':st==='soon'?'¡Desbloqueada! Muy pronto.':pendingChest()!==null?`Primero busca ${ITIN[pendingChest()].n}: ahí está tu sello 🔖`:'Completa la parada anterior 🔒'); });
 $('missionsBtn').onclick = () => { const m=$('missions'); m.hidden=!m.hidden; if(!m.hidden) renderMissions(); $('missionsBtn').setAttribute('aria-expanded', String(!m.hidden)); };
 $('misX').onclick=()=>$('missionsBtn').click();
-$('resetBtn').onclick = () => { if($('resetBtn').dataset.sure){ try{localStorage.removeItem(SAVE_KEY)}catch(e){} location.reload(); } else { $('resetBtn').dataset.sure='1'; $('resetBtn').textContent='¿Seguro? Toca otra vez'; } };
+$('resetBtn').onclick = () => { if($('resetBtn').dataset.sure){ try{localStorage.setItem(SAVE_KEY,JSON.stringify({r:Date.now(),mx:save.mx||0}))}catch(e){} if(window.LQENube) LQENube.marca('quest'); nubeFuera=true; location.reload(); } else { $('resetBtn').dataset.sure='1'; $('resetBtn').textContent='¿Seguro? Toca otra vez'; } };
 
 /* ---------- Sound + voice ---------- */
 let actx; let voiceOn = true; let audioReady=false, spokeOnce=false;
@@ -7233,6 +7236,9 @@ if(save.bought && save.bought.length>=4) buildParty();
   if(pc!==null && !save.chest) spawnChest(pc);
   else if(save.chest) buildChest();
 })();
+/* ☁️ partida de otro aparato: si todavía no empieza a jugar, se carga; si ya empezó, espera a la próxima vez (en la nube siempre queda la más adelantada) */
+if(window.LQENube) LQENube.usa('quest',d=>{ if(started||dressing) return false; try{ if(Date.now()-(+sessionStorage.getItem('lq_nube')||0)<20000) return true; sessionStorage.setItem('lq_nube',Date.now()); }catch(e){} if(!d.name){ try{ d.name=String((JSON.parse(localStorage.getItem('lqe_progress')||'{}')||{}).name||'').split(' ')[0].slice(0,16); }catch(e){} }
+  nubeFuera=true; try{ localStorage.setItem(SAVE_KEY,JSON.stringify(d)); }catch(e){} setTimeout(()=>location.reload(),60); return true; });
 refreshSpots();
 requestAnimationFrame(frame);
 addEventListener('resize',()=>{ renderer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); });

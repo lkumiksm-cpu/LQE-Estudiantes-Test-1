@@ -16191,7 +16191,7 @@ async function lqeSyncFechas(){
 
 /* ── Reglas de Firebase ── */
 const LSG_OPEN=['chats','sessions','presence','gato','batalla_naval'];      // chat, gato y batalla naval: se quedan como estaban
-const LSG_KNOWN=['admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif','reto','reto_buzon','combate','combate_buzon','arena','muro','muro_r','errores','afinador','futuro','futuro_rep','uso_ia','vivo'].concat(LSG_OPEN);
+const LSG_KNOWN=['avance','admins','access','progress','adviento','adviento_config','adviento_fechas','juego','mimica','maestro_online','experiencias_interes','terminos','gym','notas','liga','rocola','rocola_votos','rocola_pend','rocola_pub','actividad','avisos','notif','reto','reto_buzon','combate','combate_buzon','arena','muro','muro_r','errores','afinador','futuro','futuro_rep','uso_ia','vivo'].concat(LSG_OPEN);
 function lsgRules(extra){
   const A="auth != null && root.child('admins').child(auth.uid).val() === true";
   const r={
@@ -16233,6 +16233,9 @@ function lsgRules(extra){
     "muro_r": { ".read": true, "$o": { "$k": { ".write": true, ".validate": "newData.val() === 'c' || newData.val() === 'a'" } } },
     "errores": { "$k": { ".read": true, ".write": true } },
     "afinador": { "$k": { ".read": true, ".write": true } },
+    "avance": { "$k": { ".read": true, "$h": {      // ☁️ avance del Taller, el Acelerador y el Language Quest: se puede guardar, no borrar
+      ".write": "newData.exists() && ($h === 'taller' || $h === 'acel' || $h === 'quest')",
+      ".validate": "newData.child('d').isString() && newData.child('d').val().length <= 300000 && newData.child('t').isNumber()" } } },
     "futuro": { "$k": { ".read": true, ".write": true } },
     "futuro_rep": { ".write": A, "$k": { "$id": { ".write": "!data.exists()", ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 80 && newData.child('n').isString() && newData.child('n').val().length <= 60" } } },
     "uso_ia": { "cfg": { ".write": A } },      // 📟 la cuenta solo la escribe el servidor de la IA
@@ -16263,6 +16266,8 @@ async function lsgRulesApplied(){
     if(!n.ok) return 'old';
     // …y dejar que cada alumno lea los temas que le abre el maestro (reglas del 23 de dic. 2026 en adelante)
     const te=await LQEAdmin.raw(`${LQE_DB}/access/temas/__prueba.json`); if(!te.ok) return 'old';
+    // …y guardar en la nube el avance del Taller, el Acelerador y el Language Quest
+    const av=await LQEAdmin.raw(`${LQE_DB}/avance/__prueba.json`); if(!av.ok) return 'old';
     // …y dejar que los alumnos entren a la sala de Juegos (reglas del 23 de dic. 2026 en adelante)
     const v=await LQEAdmin.raw(`${LQE_DB}/vivo/sala/__prueba.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:'null'});
     if(!v.ok) return 'old';
@@ -16770,7 +16775,10 @@ function lqeReporteHTML(R,o){
   evs.forEach(e=>{ const d=fmtD(e.t); if(d!==lastD){ tl+=`<li class="rp-day">${d}</li>`; lastD=d; } const g=A[e.a]||A.otro;
     tl+=`<li><span class="rp-dot" style="background:${g.c}"></span><span class="rp-h">${fmtH(e.t)}</span><span class="rp-x"><b style="color:${g.c}">${g.i} ${g.n}</b> ${e.x}</span></li>`; });
   const line=`<div class="rp-card"><div class="rp-t">Actividad reciente</div>${tl?`<ul class="rp-tl">${tl}</ul>`:'<div class="rp-empty sm">Sin actividad reciente.</div>'}</div>`;
-  return chips+chart+`<div class="rp-2">${where}${line}</div>`;
+  /* 🎮 Language Quest: hasta dónde ha llegado */
+  const LQM=['Check-in','Preséntate','Viaje meteorológico','Detective de planes','Operación fiesta','El gusto es mío','Ojo de halcón','Chef de la plaza','El despertar del Tajín'], lq=res.quest;
+  const quest=!lq?'':`<div class="rp-card"><div class="rp-t">🎮 LANGUAGE QUEST ESPAÑOL</div><div class="rp-ar-d">${lq.n} de ${lq.of} misiones completadas · ${lq.va>=lq.of?'terminó todas':`va en la misión ${lq.va+1}, «${LQM[lq.va]}»`}${lq.va<lq.n?' (la está repitiendo)':''}</div></div>`;
+  return chips+chart+quest+`<div class="rp-2">${where}${line}</div>`;
 }
 const LQE_REP_CSS=`.rp-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .rp-chip{background:var(--panel,#1a2030);border:1px solid var(--line,#252e40);border-radius:12px;padding:10px 12px}
@@ -17048,7 +17056,7 @@ const LQEDash=(function(){
     d.gym.forEach(x=>it.push({ico:'🏋️',t:`<b>${h(x.nombre||x.name||nameOf(x.code))}</b> pidió una rutina nueva del gimnasio`,a:'Asignar',href:'#/gimnasio'}));
     d.texts.slice(0,6).forEach(x=>it.push({ico:'✍️',t:`<b>${h(x.name)}</b> te envió un texto (${h(x.nodo.replace(/^texto-/,''))}) ${hace(x.updated)} — lo ves en la clase de ese tema`}));
     d.exp.slice(0,6).forEach(x=>it.push({ico:'✈️',t:`<b>${h(x.name||x.code||'Alguien')}</b> se interesó en los viajes 2027${x.date?' · '+fecha(Date.parse(x.date)):''}`,a:'Visto',seen:'exp:'+x.key}));
-    if(d.rulesOld) it.unshift({ico:'🛡️',t:'<b>Publica las reglas nuevas de Firebase</b> para que tus alumnos reciban los temas que les abras.',a:'Ir',href:'#/seguridad'});
+    if(d.rulesOld) it.unshift({ico:'🛡️',t:'<b>Publica las reglas nuevas de Firebase</b> para que tus alumnos reciban los temas que les abras y su avance se guarde en la nube.',a:'Ir',href:'#/seguridad'});
     if(d.idle.length) it.push({ico:'💤',t:`${d.idle.length===1?'1 alumno activo no ha':d.idle.length+' alumnos activos no han'} practicado en 2 semanas: ${d.idle.slice(0,5).map(x=>'<b>'+h(x.name||x.code)+'</b>').join(', ')}${d.idle.length>5?'…':''}`});
     if(!it.length) return `<div class="lcp-empty ok">✅ Todo al día. No hay nada pendiente.</div>`;
     return `<ul class="lcp-att">${it.map(x=>`<li><span class="lcp-ai">${x.ico}</span><span class="lcp-at">${x.t}</span>${x.a?(x.seen?`<button class="lcp-btn sm" data-seen="${h(x.seen)}">${x.a}</button>`:`<a class="lcp-btn sm" href="${x.href}"${x.f?` data-focus="${x.f}"`:''}>${x.a} →</a>`):''}</li>`).join('')}</ul>`;
@@ -17284,7 +17292,7 @@ const LQEDash=(function(){
   const jvAbierto=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>='2027-01-06';
   const jvEsta=a=>!!(JV.portal[a.id]||JV.sala[a.id]), jvCorto=n=>String(n||'').split(' ')[0];
   function jvPinta(){ const b=document.getElementById('jvBody'); if(!b) return;
-    if(JV.pronto){ b.innerHTML=`<div class="lcp-card jv-ab"><h2>Se abre el 6 de enero</h2><p>Juegos es una sorpresa que llega con Language Quest, el Regalo de Reyes: tus alumnos todavía no ven ningún anuncio. Desde ese día puedes invitar a cualquiera desde aquí.</p><p class="jv-st">Quien complete el calendario abre su regalo el 6. El 10 de enero se abre para todos. Mientras no lo tengan, sus lecciones conservan los tableros de siempre.</p>${JV.sin?'<p class="jv-st">Falta publicar las reglas nuevas de Firebase: están en 🛡️ Seguridad.</p>':''}<div class="jv-bs"><a class="lcp-btn" href="/?maestro&fecha=2027-01-10#/" target="_blank" rel="noopener">Ver cómo quedará →</a>${JV.sin?'<a class="lcp-btn ghost" href="#/seguridad">Ir a Seguridad →</a>':''}</div></div>`; return; }
+    if(JV.pronto){ b.innerHTML=`<div class="lcp-card jv-ab"><h2>Se abre el 6 de enero</h2><p>Juegos es una sorpresa que llega con LANGUAGE QUEST ESPAÑOL, el Regalo de Reyes: tus alumnos todavía no ven ningún anuncio. Desde ese día puedes invitar a cualquiera desde aquí.</p><p class="jv-st">Quien complete el calendario abre su regalo el 6. El 10 de enero se abre para todos. Mientras no lo tengan, sus lecciones conservan los tableros de siempre.</p>${JV.sin?'<p class="jv-st">Falta publicar las reglas nuevas de Firebase: están en 🛡️ Seguridad.</p>':''}<div class="jv-bs"><a class="lcp-btn" href="/?maestro&fecha=2027-01-10#/" target="_blank" rel="noopener">Ver cómo quedará →</a>${JV.sin?'<a class="lcp-btn ghost" href="#/seguridad">Ir a Seguridad →</a>':''}</div></div>`; return; }
     if(JV.err){ b.innerHTML=`<div class="lcp-card"><b>Falta un paso para poder invitar</b><p class="lcp-note">Firebase todavía no tiene las reglas de los juegos. Ve a 🛡️ Seguridad, abre «Reglas de Firebase», cópialas y publícalas en Firebase.</p><a class="lcp-btn" href="#/seguridad">Ir a Seguridad →</a></div>`; return; }
     if(JV.abierta){ const x=JV.abierta, a=JV.al.find(y=>y.id===x.id)||{n:(JV.room&&JV.room.b&&JV.room.b.n)||'Tu alumno',id:x.id}, on=(JV.room&&JV.room.on)||[], min=Math.max(1,Math.ceil((36e5-(Date.now()-x.ts))/6e4)), st=on[1]?['ok',`${jvCorto(a.n)} ya está en la partida.`]:jvEsta(a)?['ok',`${jvCorto(a.n)} tiene el portal abierto y ya le llegó el aviso.`]:['',`${jvCorto(a.n)} no tiene abierto el portal. El aviso le aparece en cuanto entre.`];
       b.innerHTML=`<div class="lcp-card jv-ab"><h2>${h(a.n)} tiene tu invitación</h2><p>${jvNom(x.j,x.t)}. Nadie más la ve.</p><p class="jv-st ${st[0]}">${h(st[1])}</p><div class="jv-bs"><a class="lcp-btn" href="juegos.html#maestro=${encodeURIComponent(x.p)}" target="_blank" rel="noopener">Entrar a la partida →</a><button class="lcp-btn ghost" id="jvCierra">Cerrar invitación</button></div><p class="lcp-note">Si se te olvida cerrarla, se cierra sola en ${min} min.</p></div>`;
@@ -22017,7 +22025,7 @@ window.LQESeason=(function(){
     {id:'gimnasio',  ico:'🏋️', name:'Gimnasio',                sub:'Gimnasio gramatical (premio del 12 de diciembre)'},
     {id:'vocab',     ico:'🎁', name:'Gran Premio',             sub:'Premio del 25 de diciembre'},
     {id:'worksheets',ico:'🖨️', name:'Worksheets',              sub:'Hojas para imprimir de cada clase'},
-    {id:'quest',     ico:'🎮', name:'Language Quest: Español', sub:'El juego de LQE (regalo de Reyes)'}
+    {id:'quest',     ico:'🎮', name:'LANGUAGE QUEST ESPAÑOL', sub:'El juego de LQE (regalo de Reyes)'}
   ];
   function href(id){
     if(id==='gimnasio') return config.gimnasio_url || (STUDENT_SITE+'gimnasio.html');
@@ -22028,7 +22036,7 @@ window.LQESeason=(function(){
   }
   function homeHTML(){
     const tiles=TILES.map(tl=>{
-      const u=href(tl.id), nm=tl.id==='quest'?(config.juego_nombre||tl.name):tl.name;
+      const u=href(tl.id), nm=tl.id==='quest'?(config.juego_nombre&&!/^language quest:? español$/i.test(config.juego_nombre.trim())?config.juego_nombre:tl.name):tl.name;
       const inner=`<div class="ic">${tl.ico}</div><div class="nm">${h(nm)}</div><div class="sb">${tl.sub}</div>`;
       return u?`<a class="hm-tile" href="${h(u)}" target="_blank" rel="noopener">${inner}</a>`:`<button class="hm-tile" data-ss-tile="${tl.id}">${inner}</button>`;
     }).join('');

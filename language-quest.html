@@ -1334,7 +1334,8 @@ function pickVoice(who){
    spId identifica la frase en curso: un aviso atrasado de una frase cortada ya no mueve la fila. */
 let spQ=[], spBusy=false, spWatch=0, spId=0, spCut=0, spMala=null, spFallas=0, spU=null, spAvisa=false;
 function spCancel(){ spCut=Date.now(); try{ speechSynthesis.cancel(); }catch(e){} }
-function speakStop(){ spQ=[]; spBusy=false; spId++; clearTimeout(spWatch); spCancel(); }
+let puVoz={g:'f',vi:2}, spReply=0;                                    // la respuesta del personaje que está por decirse
+function speakStop(){ clearTimeout(spReply); spQ=[]; spBusy=false; spId++; clearTimeout(spWatch); spCancel(); }
 function spPartes(t){   // frases largas en tramos: algunas voces se callan a los 15 segundos
   if(t.length<=140) return [t];
   const out=[]; let a='';
@@ -1352,6 +1353,16 @@ function speak(t, who){
   }catch(e){}
 }
 function speakNow(t, who){ speakStop(); speak(t, who); }
+/* pasar a la siguiente pregunta: espera al menos ms y a que termine la voz (máximo 4 segundos más),
+   para que en pantalla no salga una pregunta mientras se oye la anterior */
+function trasVoz(sigue, ms, id){
+  const tope=Date.now()+ms+4000;
+  const ver=()=>{ if(spBusy && voiceOn && Date.now()<tope) setTimeout(ver,120); else { const cerrada=id && $(id).hidden; sigue(); if(cerrada && !dialogOpen) speakStop(); } };   // si ya cerró la ventana, no se oye la siguiente
+  setTimeout(ver,ms);
+}
+/* Enter en una caja de texto solo contesta: sin esto, la misma tecla también pulsaba «Siguiente».
+   Y dejar Enter apretado no va pulsando botones. */
+addEventListener('keydown',e=>{ if(e.key==='Enter' && (e.repeat || (e.target && e.target.tagName==='INPUT'))) e.preventDefault(); },true);
 function spGo(){
   if(!spQ.length){ spBusy=false; return; }
   spBusy=true;
@@ -1808,7 +1819,7 @@ const INTRO = [
     { say:'¡Mucho gusto!', instr:'Elige la respuesta.', pic:'🤝', type:'choice', options:[
       {t:'Igualmente.', i:'🤝', ok:true},
       {t:'De nada.', i:'🎁', why:'«De nada» responde a «Gracias».'},
-      {t:'Lo siento.', i:'😔', why:'«Lo siento» es para pedir perdón.'} ], reply:'¿Y de dónde eres?' },
+      {t:'Lo siento.', i:'😔', why:'«Lo siento» es para pedir perdón.'} ], reply:'¡Qué gusto tenerte aquí!' },
     { say:'¿De dónde eres?', instr:'Escribe tu respuesta.', pic:'🌎', type:'text', kind:'from', hint:'Soy de…',
       reply:()=>`¡${me.place}! Yo soy de México 🇲🇽.` },
     { say:'¿Dónde vives?', instr:'Escribe tu respuesta.', pic:'🏠', type:'text', kind:'live', hint:'Vivo en…',
@@ -1895,7 +1906,7 @@ function askSteps(p){
       [['¿De dónde estás?','El origen va con ser: ¿De dónde eres?'],['¿Dónde eres de?','La pregunta empieza con «De»: ¿De dónde eres?']],
       'country', `${c.flag} ${c.country}`, `Soy de ${c.country} ${c.flag}.`),
     q('¿Y sabes dónde vivo?','Pregunta en qué ciudad vive.','🏙️','¿Dónde vives?',
-      [['¿Dónde vivo?','Pregúntale a él: ¿Dónde vives?'],['¿Dónde eres?','Para la ciudad: ¿Dónde vives?']],
+      [['¿Dónde vivo?',`Pregúntale a ${c.g==='f'?'ella':'él'}: ¿Dónde vives?`],['¿Dónde eres?','Para la ciudad: ¿Dónde vives?']],
       'city', c.city, `Vivo en ${c.city}, la capital de ${c.country}.`),
     q('¿Algo más?','Pregunta su edad.','🎂','¿Cuántos años tienes?',
       [['¿Cuántos años eres?','La edad va con tener: ¿Cuántos años tienes?'],['¿Cuántos anos tienes?','Revisa la ñ: años.']],
@@ -3066,17 +3077,17 @@ function openDialog(n){
   if(save.m1 && !save.m2){
     if(save.cities.length>=6){
       if(!n.chat2){ toast('Pregúntale a los personajes con ❓'); return; }
-      if(save.chats.includes(n.id)){ toast(`Ya hablaste con ${n.name}. ✓`); speak('¡Ya platicamos!', n.voice); return; }
+      if(save.chats.includes(n.id)){ toast(`Ya hablaste con ${n.name}. ✓`); speakNow('¡Ya platicamos!', n.voice); return; }
       if(!plazaWx){ plazaWx=newPlazaWeather(null); applyPlazaWeather(true); }
       return startChat2(n);
     }
-    if(save.cities.includes(n.id)){ toast(`Ya visitaste ${charById(n.id).city}. ✓`); speak('¡Gracias por venir!', n.voice); return; }
+    if(save.cities.includes(n.id)){ toast(`Ya visitaste ${charById(n.id).city}. ✓`); speakNow('¡Gracias por venir!', n.voice); return; }
     return startTravel(n);
   }
   if(save.m2 && !save.m3){
     if(save.agenda.length>=5){ toast('Ve al tablero 📋 junto al kiosco.'); return; }
     if(!n.plan3){ toast('Pregúntale a los personajes con 3️⃣'); return; }
-    if(save.agenda.includes(n.id)){ toast(`Ya sabes el plan de ${n.name}. ✓`); speak('¡Nos vemos más tarde!', n.voice); return; }
+    if(save.agenda.includes(n.id)){ toast(`Ya sabes el plan de ${n.name}. ✓`); speakNow('¡Nos vemos más tarde!', n.voice); return; }
     return startPlan(n);
   }
   if(save.m3 && !save.m4){
@@ -3086,7 +3097,7 @@ function openDialog(n){
   }
   if(save.m4 && !save.m5){
     if(!n.gusta5){ toast('Pregúntale a los personajes con ❤️'); return; }
-    if(save.gusta.includes(n.id)){ toast(`Ya platicaste con ${n.name}. ✓`); speak('¡Qué buena fiesta!', n.voice); return; }
+    if(save.gusta.includes(n.id)){ toast(`Ya platicaste con ${n.name}. ✓`); speakNow('¡Qué buena fiesta!', n.voice); return; }
     return startGusta(n);
   }
   if(save.m5 && !save.m6){
@@ -3127,7 +3138,7 @@ function openDialog(n){
   }
   if(save.m7){ toast('¡Ya completaste las misiones abiertas! 🎉'); return; }
   const useP2 = !!(save.p1 && n.steps2 && !n.done2);
-  if(!useP2 && n.done){ toast(`Ya hablaste con ${n.name}. ✓`); speak('¡Hola otra vez!', n.voice); return; }
+  if(!useP2 && n.done){ toast(`Ya hablaste con ${n.name}. ✓`); speakNow('¡Hola otra vez!', n.voice); return; }
   cur=n; curP2=useP2; curSteps = useP2 ? n.steps2 : n.steps; stepIdx=0; fichaData={}; dialogOpen=true;
   $('prompt').hidden=true; $('dialog').hidden=false; setMini(false);
   $('dFace').textContent=n.face; $('dFace').style.background='#'+n.shirt.toString(16).padStart(6,'0');
@@ -3168,7 +3179,7 @@ function renderFicha(){
 function renderSteps(){ $('dSteps').innerHTML=curSteps.map((_,i)=>`<i class="${i<stepIdx?'on':''}"></i>`).join(''); }
 function renderStep(){
   const s=curSteps[stepIdx];
-  $('dSay').textContent=s.say; speak(s.say, cur.voice);
+  $('dSay').textContent=s.say; speakNow(s.say, cur.voice);
   $('dPic').textContent=s.pic; $('dInstr').textContent=s.instr;
   $('dFeedback').textContent=''; $('dFeedback').className='feedback';
   renderFicha(); renderSteps();
@@ -3183,7 +3194,7 @@ function renderStep(){
     body.innerHTML=`<div class="choices">${opts.map((o,i)=>`<button class="choice" data-i="${i}">${o.i?`<span class="ci">${o.i}</span>`:''}<span>${o.t}</span></button>`).join('')}</div>`;
     body.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
       const o=opts[+b.dataset.i];
-      if(o.ok){ b.classList.add('right'); body.querySelectorAll('.choice').forEach(x=>x.disabled=true); success(s); }
+      if(o.ok){ b.classList.add('right'); body.querySelectorAll('.choice').forEach(x=>x.disabled=true); success(o.reply?{...s,reply:o.reply}:s); }
       else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); fail(o.why); }
     });
     body.querySelector('.choice').focus();
@@ -3239,7 +3250,7 @@ function success(s, pts, firstTry){
   const reply = typeof s.reply==='function' ? s.reply() : s.reply;
   $('dFeedback').className='feedback good';
   $('dFeedback').innerHTML=`✅ ${cur.name}: «${reply}» <span class="coinpill">+${gain} 🪙${firstTry?' ⭐':''}</span>`;
-  setTimeout(()=>speak(reply, cur&&cur.voice),350);
+  const voz=cur.voice; clearTimeout(spReply); spReply=setTimeout(()=>speakNow(reply, voz),350);
   const last = stepIdx>=curSteps.length;
   const btn=document.createElement('button'); btn.className='btn alt'; btn.style.marginTop='10px';
   btn.textContent = last ? (cur.travel ? '🌀 Volver a la plaza' : '¡Listo!') : 'Siguiente';
@@ -3521,18 +3532,18 @@ function renderCard(){
       <div class="side back"><div class="ic">${ic}</div><div class="w">${art} ${w}</div><div class="enw">${en}</div><div id="fcMsg" class="enw"></div></div>
     </div></div>
     <div class="artbtns" id="artbtns"><button class="btn" data-a="el">el</button><button class="btn" data-a="la">la</button></div>`;
-  speak(w);
+  speakNow(w);
   $('artbtns').onclick=e=>{
     const b=e.target.closest('button'); if(!b) return;
     const ok=b.dataset.a===art; if(ok){ dRight++; sGood(); } else sBad();
     $('fcMsg').textContent= ok ? '✅ ¡Correcto!' : `❌ Es «${art}»`;
     $('fcMsg').style.color= ok ? 'var(--jade)' : 'var(--bad)';
-    $('fc').classList.add('flipped'); speak(`${art} ${w}`);
+    $('fc').classList.add('flipped'); speakNow(`${art} ${w}`);
     $('artbtns').innerHTML=`<button class="btn alt" id="fcNext">Siguiente</button>`;
     $('fcNext').onclick=()=>{ di++; renderCard(); }; $('fcNext').focus();
   };
 }
-$('bonusClose').onclick=()=>{ $('bonus').hidden=true; };
+$('bonusClose').onclick=()=>{ $('bonus').hidden=true; speakStop(); };
 if(typeof refreshMarkersLater!=='undefined' && refreshMarkersLater) refreshMarkers();
 if(/[?&]debug/.test(location.search)) window.__plaza={openDialog,NPCS,startGame,market:openMarket,hay:checkHay,spots:fotoSpots,actual:fotoActual,aim:()=>aimed&&aimed.id,shoot:tomarFoto,look:(x,z,y)=>{player.x=x;player.z=z;yaw=y;},joy:()=>[+joy.x.toFixed(2),+joy.y.toFixed(2)],key:(c,v)=>{keys[c]=v;},chestScreen:()=>{ if(!chestObj) return null; const v=new THREE.Vector3(save.chest.x,1,save.chest.z); v.project(camera); return [(v.x+1)/2, (1-v.y)/2]; },zoom:()=>camZoom,pos:()=>[Math.round(player.x),Math.round(player.z)],near:()=>nearBoard&&nearBoard.label,mesa:openMesa,mesaStep:()=>mesaSteps&&mesaSteps[save.mesa],globos:()=>glo,tp:(x,z)=>{player.x=x;player.z=z;},chest:()=>save.chest,openChest,race:()=>race,pad:()=>padGroup.visible,spot:()=>{const s=activeSpot();return s&&s.label;},go:()=>{const s=activeSpot(); if(s) s.act(); return s&&s.label;},tj:()=>({act:tjActive,anc:tjAncient,eq:save.equinoccio,st:tjSt,tjs:save.tjs,rit:save.ritual,it:(tjSt&&TJ_ST[tjSt]?(TJ_ST[tjSt].list[save.tjs[TJ_ST[tjSt].k]]||null):null)}),cur:()=>cur,idx:()=>stepIdx,step:()=>curSteps&&curSteps[stepIdx],p2:()=>curP2,visit:()=>cur&&cur.visit,plaza:()=>plazaWx,checkin:openCheckin,mercado:entrarMercado,torti:entrarTortilleria,cocina:openCocina,mucho:checkMucho,compra:checkCompra2,COMPRAS:()=>COMPRAS,ck:ckCheck,wxSet:(part,wx)=>{ plazaWx=Object.assign(nicePlazaWeather(),{part,wx,h:part==='noche'?9:4}); applyPlazaWeather(true); },hora:checkHora,plan:checkPlan,tercera:checkTercera,clima:checkClima,reporte:checkReporte,plazaWx:()=>newPlazaWeather(null),visita:(id)=>makeVisit({id}),board:openBoard,num:(t,n)=>checkNumTxt(t,n),seh:(t,it)=>checkSEH(t,it),BOARD:()=>BOARD,esc:()=>esc,vai:()=>vai,fotos:()=>tjFotos,capt:(t)=>capturaTajin(t),
 mini:{pin:()=>pin, pinTop:()=>pinTop(), pinHit:()=>pinHit(), oid:()=>oid, oidAns:k=>oidAnswer(k), cd:()=>cd, cdCols:()=>CD_COL, cdSet:v=>{cd.sel=v.map((x,i)=>CD_COL[i].indexOf(x)); cdPaint();}, cdTry:()=>cdTry()}};
@@ -3685,7 +3696,8 @@ function renderDescribe(w){
     if(f.includes('grado')) { prize+=5; extra.push('la temperatura'); }
     if(/(son las|es la)\s/.test(f)) { prize+=5; extra.push('la hora'); }
     if(!CAP.test(v)){ $('chDescFb').className='fb bad'; $('chDescFb').textContent='❌ Empieza con mayúscula.'; sBad(); return; }
-    sGood(); addCoins(prize); save.described=wxSig(w); persist(); speak(v);
+    if(inp.disabled) return; inp.disabled=true; $('chDescBtn').disabled=true;
+    sGood(); addCoins(prize); save.described=wxSig(w); persist(); speakNow(v);
     $('chDescFb').className='fb good';
     $('chDescFb').textContent=`✅ +${prize} 🪙${extra.length?' · ¡y dijiste '+extra.join(' y ')+'!':''}`;
     setTimeout(()=>renderDescribe(w),1200);
@@ -4018,10 +4030,10 @@ function chatSteps(n){
       reply:`Estamos a ${numWord(w.temp)} grados.` },
     { say:'¿Te gusta este clima?', instr:'Elige la respuesta.', pic:'❤️', type:'choice', options:[
         {t:'Sí, me gusta mucho.', i:'😍', ok:true},
-        {t:'No, no me gusta.', i:'🙅', ok:true},
+        {t:'No, no me gusta.', i:'🙅', ok:true, reply: W.grp==='frio' ? '¡A mí sí! Me gusta el frío.' : '¡A mí tampoco!'},
         {t:'Sí, me gusto mucho.', i:'😍', why:'Es «me gusta»: Sí, me gusta mucho.'},
         {t:'Sí, gusta mucho.', i:'😍', why:'Falta «me»: Me gusta mucho.'} ],
-      reply: W.grp==='frio' ? '¡A mí me gusta el frío!' : '¡A mí también!' },
+      reply:'¡A mí también!' },
     { say:'Mira el termómetro. ¿A cuántos grados estamos?', instr:'Elige la temperatura.', pic:'🌡️', type:'choice', options:[
         {t:`Estamos a ${numWord(w.temp)} grados.`, i:'🌡️', ok:true},
         ...tWrong.map(t=>({t:`Estamos a ${numWord(t)} grados.`, i:'🌡️', why:`El termómetro marca ${w.temp}°.`}))],
@@ -4144,11 +4156,11 @@ function boardWrite(a){
   const inp=$('bans');
   const go=()=>{
     const r=checkDia(inp.value, a);
-    if(r.ok){ sGood(); addCoins(20);
+    if(r.ok){ if(inp.disabled) return; inp.disabled=true; $('bansBtn').disabled=true; sGood(); addCoins(20);
       save.day.push({h:a.h, txt:clean(inp.value)}); persist();
       $('bfb').className='feedback good'; $('bfb').textContent='✅ ¡Anotado en tu día!';
-      speak(clean(inp.value));
-      setTimeout(()=>{ if(save.day.length>=5){ $('board').hidden=true;
+      speakNow(clean(inp.value));
+      trasVoz(()=>{ if(save.day.length>=5){ $('board').hidden=true;
           cutscene('luis', ['¡Tu día está listo! Yo también tengo un plan…',
             '¡Vamos a hacer una fiesta en la plaza! 🎉',
             'Cada quien va a traer algo de su país. Tú vas a traer cuatro cosas del mercado 🛒.'], completeMission3);
@@ -4161,7 +4173,7 @@ function boardWrite(a){
   setTimeout(()=>inp.focus(),30);
 }
 $('boardBody').addEventListener('click',e=>{ const b=e.target.closest('.act'); if(!b||b.disabled) return; boardWrite(BOARD[+b.dataset.i]); });
-$('boardClose').onclick=()=>{ $('board').hidden=true; };
+$('boardClose').onclick=()=>{ $('board').hidden=true; speakStop(); };
 function completeMission3(){
   save.m3=true; addCoins(150); persist(); $('board').hidden=true; refreshSpots();
   renderMissions(); refreshMarkers(); updateHud();
@@ -4209,8 +4221,8 @@ function marketBuy(k){
     if(b.dataset.a===A.ind){ sGood(); b.classList.add('right');
       $('mArts').querySelectorAll('.choice').forEach(x=>x.disabled=true);
       $('mfb').className='feedback good'; $('mfb').textContent=`✅ ${A.ind} ${it.w}`;
-      speak(`${A.ind} ${it.w}`);
-      setTimeout(()=>marketWrite(k),700);
+      speakNow(`${A.ind} ${it.w}`);
+      trasVoz(()=>marketWrite(k),700);
     } else { sBad(); b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
       const g = k==='ms'||k==='mp' ? 'masculino':'femenino', n = k==='mp'||k==='fp' ? 'plural':'singular';
       $('mfb').className='feedback bad'; $('mfb').textContent=`❌ «${it.w}» es ${g} y ${n}.`; }
@@ -4227,10 +4239,10 @@ function marketWrite(k){
   const inp=$('mans');
   const go=()=>{
     const r=checkCompra(inp.value, A.ind, it.w);
-    if(r.ok){ sGood(); addCoins(-PRICE); save.bought.push(k); persist();
+    if(r.ok){ if(inp.disabled) return; inp.disabled=true; $('mansBtn').disabled=true; $('mback').disabled=true; sGood(); addCoins(-PRICE); save.bought.push(k); persist();
       $('mfb').className='feedback good'; $('mfb').textContent=`✅ ¡Compraste ${A.ind} ${it.w}! −${PRICE} 🪙`;
-      speak(clean(inp.value));
-      setTimeout(()=>{ if(save.bought.length>=4) startM4Part2(); else renderMarket(); },900);
+      speakNow(clean(inp.value));
+      trasVoz(()=>{ if(save.bought.length>=4) startM4Part2(); else renderMarket(); },900);
     } else { sBad(); inp.classList.remove('wrong'); void inp.offsetWidth; inp.classList.add('wrong');
       $('mfb').className='feedback bad'; $('mfb').textContent='❌ '+r.why; }
   };
@@ -4238,7 +4250,7 @@ function marketWrite(k){
   setTimeout(()=>inp.focus(),30);
 }
 $('marketBody').addEventListener('click',e=>{ const b=e.target.closest('.act'); if(!b||b.disabled) return; marketBuy(b.dataset.k); });
-$('marketClose').onclick=()=>{ $('market').hidden=true; };
+$('marketClose').onclick=()=>{ $('market').hidden=true; speakStop(); };
 function startM4Part2(){
   $('market').hidden=true;
   buildParty(); refreshMarkers(); updateHud(); persist();
@@ -4297,9 +4309,9 @@ function cutscene(npcId, lines, cb){
   $('dialog').hidden=false;
   let i=0;
   const show=()=>{
-    $('dSay').textContent=lines[i]; speak(lines[i], n.voice);
+    $('dSay').textContent=lines[i]; speakNow(lines[i], n.voice);
     $('dBody').innerHTML=`<button class="btn alt big-go" id="csBtn">${i<lines.length-1?'Siguiente ▶':'¡Vamos! 🎉'}</button>`;
-    $('csBtn').onclick=()=>{ i++; if(i<lines.length) show(); else { $('dialog').hidden=true; dialogOpen=false; cb&&cb(); } };
+    $('csBtn').onclick=()=>{ i++; if(i<lines.length) show(); else { speakStop(); $('dialog').hidden=true; dialogOpen=false; cb&&cb(); } };
     $('csBtn').focus();
   };
   show();
@@ -4427,11 +4439,11 @@ function renderMesa(){
   const good=()=>{ const gain = mErr===0?20:mErr===1?10:5;
     sGood(); addCoins(gain); save.mesa++; persist(); updateHud();
     $('mesaFb').className='feedback good'; $('mesaFb').textContent=`✅ ¡Correcto! +${gain} 🪙${mErr===0?' ⭐':''}`;
-    setTimeout(renderMesa,900); };
+    trasVoz(renderMesa,900); };
   if(st.type==='choice'){
     $('mesaOpts').onclick=e=>{ const b=e.target.closest('.choice'); if(!b||b.disabled) return;
       const o=st.options[+b.dataset.k];
-      if(o.ok){ b.classList.add('right'); $('mesaOpts').querySelectorAll('.choice').forEach(x=>x.disabled=true); speak(o.t); good(); }
+      if(o.ok){ b.classList.add('right'); $('mesaOpts').querySelectorAll('.choice').forEach(x=>x.disabled=true); speakNow(o.t); good(); }
       else { sBad(); mErr++; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
         $('mesaFb').className='feedback bad'; $('mesaFb').textContent='❌ '+o.why; } };
   } else {
@@ -4439,7 +4451,7 @@ function renderMesa(){
     const go=()=>{ const r = st.enc && !/gusta/i.test(inp.value) ? checkGusta3(inp.value.replace(/encant/i,'encant'), st.item, st.pron, st.who)
                                                                 : checkGusta3(inp.value, st.item, st.pron, st.who);
       if(r.ok){ if(st.enc && !/encant/i.test(inp.value)){ sBad(); $('mesaFb').className='feedback bad'; $('mesaFb').textContent='❌ Aquí usa encantar: les encantan…'; return; }
-        inp.disabled=true; $('mesaBtn').disabled=true; speak(clean(inp.value)); good(); }
+        inp.disabled=true; $('mesaBtn').disabled=true; speakNow(clean(inp.value)); good(); }
       else { sBad(); mErr++; inp.classList.remove('wrong'); void inp.offsetWidth; inp.classList.add('wrong');
         $('mesaFb').className='feedback bad'; $('mesaFb').textContent='❌ '+r.why;
         if(mErr===1) $('mesaModel').innerHTML=`<div class="modelbox">✍️ Así se escribe: <b>${st.hint}</b></div>`; } };
@@ -4447,7 +4459,7 @@ function renderMesa(){
     setTimeout(()=>inp.focus(),30);
   }
 }
-$('mesaClose').onclick=()=>{ $('mesa').hidden=true; };
+$('mesaClose').onclick=()=>{ $('mesa').hidden=true; speakStop(); };
 function startM5Part2(){
   addCoins(60); persist(); refreshSpots(); refreshMarkers(); updateHud();
   sWin(); confetti();
@@ -4535,7 +4547,7 @@ function abrirFoto(t,url){
     const r=checkHay(inp.value, t);
     if(r.ok){
       const gain = err===0?20:err===1?10:5;
-      sGood(); addCoins(gain); speak(clean(inp.value));
+      sGood(); addCoins(gain); speakNow(clean(inp.value));
       if(!save.fotos.includes(t.id)) save.fotos.push(t.id);
       fotoAlbum.push({icon:t.icon, txt:clean(inp.value), url});
       persist(); updateHud(); refreshSpots();
@@ -4739,7 +4751,7 @@ function renderPuesto(){
   const pregunta = save.compras.length===0
     ? `¡Pásele, joven! ¿Qué va a llevar? ${c.i} ¿Cuánto le doy de ${c.w}?`
     : `¿Y de ${c.w}? ${c.i} ¿Cuánto le doy?`;
-  $('puSay').textContent=pregunta; speak(pregunta,{g:c.puesto?'m':'f', vi:c.puesto?3:2});
+  $('puSay').textContent=pregunta; puVoz={g:c.puesto?'m':'f', vi:c.puesto?3:2}; speakNow(pregunta,puVoz);
   const escrita=ESCRITAS.includes(c.k);
   $('puInstr').textContent = escrita ? 'Escribe cuánto quieres.' : 'Elige cuánto pedir.';
   let body=`<div class="bcard"><div class="big">${c.i}</div><div><b>${c.w}</b><br>${c.p} 🪙</div></div>`;
@@ -4755,11 +4767,11 @@ function renderPuesto(){
   const good=()=>{ const gain = err===0?20:err===1?10:5;
     sGood(); addCoins(gain - c.p); save.compras.push(c.k); persist(); updateHud();
     $('puFb').className='feedback good'; $('puFb').textContent=`✅ «Aquí tiene» · +${gain} 🪙 − ${c.p} 🪙`;
-    setTimeout(renderPuesto, 950); };
+    trasVoz(renderPuesto,950); };
   if(escrita){
     const inp=$('puAns');
     const go=()=>{ const r=checkCompra2(inp.value,c);
-      if(r.ok){ inp.disabled=true; $('puBtn').disabled=true; speak(clean(inp.value)); good(); }
+      if(r.ok){ inp.disabled=true; $('puBtn').disabled=true; speakNow(clean(inp.value)); good(); }
       else { sBad(); err++; inp.classList.remove('wrong'); void inp.offsetWidth; inp.classList.add('wrong');
         $('puFb').className='feedback bad'; $('puFb').textContent='❌ '+r.why;
         if(err===1) $('puModel').innerHTML=`<div class="modelbox">✍️ Así se pide: <b>${c.ok}.</b></div>`; } };
@@ -4768,12 +4780,12 @@ function renderPuesto(){
   } else {
     $('puOpts').onclick=e=>{ const b=e.target.closest('.choice'); if(!b||b.disabled) return;
       const o=window.__puOpts[+b.dataset.k];
-      if(o.ok){ b.classList.add('right'); $('puOpts').querySelectorAll('.choice').forEach(x=>x.disabled=true); speak(o.t); good(); }
+      if(o.ok){ b.classList.add('right'); $('puOpts').querySelectorAll('.choice').forEach(x=>x.disabled=true); speakNow(o.t); good(); }
       else { sBad(); err++; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
         $('puFb').className='feedback bad'; $('puFb').textContent='❌ '+o.why; } };
   }
 }
-$('puSpeak').onclick=()=>speak($('puSay').textContent,{g:'f',vi:2});
+$('puSpeak').onclick=()=>speakNow($('puSay').textContent,puVoz);
 function finMercado(){
   if(!COMPRAS.every(x=>save.compras.includes(x.k))){ toast('Todavía te falta algo de la lista 📝'); return; }
   mercActive=false; save.m7p1=true; addCoins(100); persist();
@@ -4916,7 +4928,7 @@ function renderTorti(){
   $('puesto').hidden=false;
   $('puTitle').textContent='Tortillería'; $('puWho').textContent='Doña Tere'; $('puFace').textContent='👩🏽';
   $('puCount').textContent=`${tIdx+1}/${TORTI.length}`; $('puCoins').textContent=save.coins;
-  $('puSay').textContent=st.say; speak(st.say,{g:'f',vi:4});
+  $('puSay').textContent=st.say; puVoz={g:'f',vi:4}; speakNow(st.say,puVoz);
   $('puInstr').textContent=st.instr;
   let body=`<div class="bcard"><div class="big">${st.pic}</div><div><b>${st.lab||''}</b></div></div>`;
   if(st.t==='text') body+=`<div id="puModel"></div><div class="textrow"><input id="puAns" placeholder="Deme…" autocomplete="off" spellcheck="false"><button class="btn" id="puBtn">Pedir</button></div>`;
@@ -4929,7 +4941,7 @@ function renderTorti(){
   const good=()=>{ const gain=err===0?20:err===1?10:5; sGood(); addCoins(gain);
     tIdx++; save.cocina=save.cocina; persist(); updateHud();
     $('puFb').className='feedback good'; $('puFb').textContent=`✅ ¡Gracias! +${gain} 🪙`;
-    setTimeout(renderTorti, 900); };
+    trasVoz(renderTorti,900); };
   if(st.t==='text'){
     const inp=$('puAns');
     const go=()=>{ let f=fold(clean(inp.value)).replace(/[.,!¡?¿]/g,'')
@@ -4939,13 +4951,13 @@ function renderTorti(){
         $('puFb').className='feedback bad'; $('puFb').textContent='❌ Así se pide: '+st.ok+'.';
         if(err===1) $('puModel').innerHTML=`<div class="modelbox">✍️ Así se pide: <b>${st.ok}.</b></div>`; return; }
       if(!CAP.test(clean(inp.value))){ sBad(); err++; $('puFb').className='feedback bad'; $('puFb').textContent='❌ Empieza con mayúscula.'; return; }
-      inp.disabled=true; $('puBtn').disabled=true; speak(clean(inp.value)); good(); };
+      inp.disabled=true; $('puBtn').disabled=true; speakNow(clean(inp.value)); good(); };
     $('puBtn').onclick=go; inp.onkeydown=e=>{ if(e.key==='Enter') go(); };
     setTimeout(()=>inp.focus(),40);
   } else {
     $('puOpts').onclick=e=>{ const b=e.target.closest('.choice'); if(!b||b.disabled) return;
       const o=window.__puOpts[+b.dataset.k];
-      if(o.ok){ b.classList.add('right'); $('puOpts').querySelectorAll('.choice').forEach(x=>x.disabled=true); speak(o.t); good(); }
+      if(o.ok){ b.classList.add('right'); $('puOpts').querySelectorAll('.choice').forEach(x=>x.disabled=true); speakNow(o.t); good(); }
       else { sBad(); err++; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
         $('puFb').className='feedback bad'; $('puFb').textContent='❌ '+o.why; } };
   }
@@ -4964,7 +4976,7 @@ function renderCocina(){
   let err=0;
   const good=()=>{ const gain=err===0?20:err===1?10:5; sGood(); addCoins(gain); save.cocina++; persist(); updateHud();
     $('coFb').className='feedback good'; $('coFb').textContent=`✅ ¡Correcto! +${gain} 🪙${err===0?' ⭐':''}`;
-    setTimeout(renderCocina, 900); };
+    trasVoz(renderCocina,900); };
   if(i<COCINA.length){
     const c=COCINA[i];
     $('coInstr').textContent='¿Se cuenta o se mide?';
@@ -4984,7 +4996,7 @@ function renderCocina(){
     $('coFb').textContent=''; $('coFb').className='feedback';
     const inp=$('coAns');
     const go=()=>{ const res=checkMucho(inp.value,r);
-      if(res.ok){ inp.disabled=true; $('coBtn').disabled=true; speak(clean(inp.value)); good(); }
+      if(res.ok){ inp.disabled=true; $('coBtn').disabled=true; speakNow(clean(inp.value)); good(); }
       else { sBad(); err++; inp.classList.remove('wrong'); void inp.offsetWidth; inp.classList.add('wrong');
         $('coFb').className='feedback bad'; $('coFb').textContent='❌ '+res.why;
         if(err===1) $('coModel').innerHTML=`<div class="modelbox">✍️ Así se escribe: <b>${r.model}</b></div>`; } };
@@ -5712,21 +5724,21 @@ function renderTajin(){
   const good=()=>{ const gain=err===0?20:err===1?10:5; sGood(); addCoins(gain);
     save.tjs[S.k]=(save.tjs[S.k]||0)+1; persist(); updateHud();
     $('tjFb').className='feedback good'; $('tjFb').textContent=`✅ ¡Correcto! +${gain} 🪙${err===0?' ⭐':''}`;
-    setTimeout(renderTajin, 1100); };
+    trasVoz(renderTajin,1100,'tajin'); };
   const fail=(why)=>{ sBad(); err++; $('tjFb').className='feedback bad'; $('tjFb').textContent='❌ '+why; };
   $('tjFb').textContent=''; $('tjFb').className='feedback';
 
   if(S.k==='mer'){                      // el mercado: escribe lo que hay
     const f=list[i];
     $('tjSay').textContent = i===0 ? 'Mira lo que trajeron hoy al mercado.' : '¿Y qué más hay?';
-    if(i===0) speak('Mira lo que trajeron hoy al mercado.',{g:'f',vi:1});
+    speakNow($('tjSay').textContent,{g:'f',vi:1});
     $('tjInstr').textContent='Escribe qué hay en el puesto.';
     $('tjBody').innerHTML = tjMercHTML(i) +
       `<div class="bcard"><div class="big">${f.i}</div><div><b>¿qué hay?</b></div></div>
        <div id="tjModel"></div><div class="textrow"><input id="tjAns" placeholder="Hay…" autocomplete="off" spellcheck="false"><button class="btn" id="tjBtn">Responder</button></div>`;
     const inp=$('tjAns');
     const go=()=>{ const res=checkSEH(inp.value, {verb:'hay', ok:[f.w], miss:'Mira bien el dibujo: ¿qué es? 👀'});
-      if(res.ok){ inp.disabled=true; $('tjBtn').disabled=true; speak(clean(inp.value)); good(); }
+      if(res.ok){ inp.disabled=true; $('tjBtn').disabled=true; speakNow(clean(inp.value)); good(); }
       else { fail(res.why); inp.classList.remove('wrong'); void inp.offsetWidth; inp.classList.add('wrong');
         if(err===1) $('tjModel').innerHTML=`<div class="modelbox">✍️ Por ejemplo: <b>Hay ${f.w}.</b></div>`; } };
     $('tjBtn').onclick=go; inp.onkeydown=e=>{ if(e.key==='Enter') go(); };
@@ -5736,7 +5748,7 @@ function renderTajin(){
 
   const it=list[i];
   $('tjSay').textContent = (S.art==='tur'||S.k==='vai') ? (it.bub||'Mira esta vitrina. 🌼') : (it.say||'');
-  if(it.say) speak(it.say, S.who||{g:'f',vi:1});
+  if(it.say) speakNow(it.say, S.who||{g:'f',vi:1});
   $('tjInstr').textContent=it.q;
   const art = S.art==='mapa' ? tjMapaHTML() : S.art==='cal' ? tjCalHTML() : S.art==='fot' ? tjFotoHTML(it)
     : S.art==='tur' ? tjTourHTML(it) : S.k==='vai' ? `<div class="letreroinfo vitrina"><b>🌼 Vitrina</b><span>${it.say||''}</span></div>` : '';
@@ -5747,7 +5759,7 @@ function renderTajin(){
     $('tjOpts').onclick=e=>{ const b=e.target.closest('.choice'); if(!b||b.disabled) return;
       const o=opts[+b.dataset.k];
       if(o.ok){ b.classList.add('right'); $('tjOpts').querySelectorAll('.choice').forEach(x=>x.disabled=true);
-        speak(it.q.includes('___') ? it.q.replace('___',o.t) : o.t); good(); }
+        speakNow(it.q.includes('___') ? it.q.replace('___',o.t) : o.t); good(); }
       else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); fail(it.why); } };
     return;
   }
@@ -5761,7 +5773,7 @@ function renderTajin(){
     $('tjBody').querySelectorAll('.nicho').forEach(b=>b.onclick=()=>{ b.classList.toggle('on'); tone([660],.04,'square'); });
     const inp=$('tjAns');
     const go=()=>{ const res=checkNumTxt(inp.value, it.n);
-      if(res.ok){ inp.disabled=true; $('tjBtn').disabled=true; speak(clean(inp.value));
+      if(res.ok){ inp.disabled=true; $('tjBtn').disabled=true; speakNow(clean(inp.value));
         if(it.n===365){ $('tjSay').textContent='¡Trescientos sesenta y cinco! Uno por cada día del año. Por eso la pirámide es nuestro calendario. ☀️';
           speak('¡Trescientos sesenta y cinco! Uno por cada día del año.',{g:'f',vi:1}); }
         good(); }
@@ -5774,7 +5786,7 @@ function renderTajin(){
   $('tjBody').innerHTML = art + `<div id="tjModel"></div><div class="textrow"><input id="tjAns" placeholder="${it.hint}" autocomplete="off" spellcheck="false"><button class="btn" id="tjBtn">Responder</button></div>`;
   const inp=$('tjAns');
   const go=()=>{ const res = it.t==='wx' ? checkClimaAny(inp.value, it.wxk) : checkSEH(inp.value, it);
-    if(res.ok){ inp.disabled=true; $('tjBtn').disabled=true; speak(clean(inp.value)); good(); }
+    if(res.ok){ inp.disabled=true; $('tjBtn').disabled=true; speakNow(clean(inp.value)); good(); }
     else { fail(res.why); inp.classList.remove('wrong'); void inp.offsetWidth; inp.classList.add('wrong');
       if(err===1) $('tjModel').innerHTML=`<div class="modelbox">✍️ Por ejemplo: <b>${it.model}</b></div>`; } };
   $('tjBtn').onclick=go; inp.onkeydown=e=>{ if(e.key==='Enter') go(); };
@@ -5905,7 +5917,7 @@ function openCheckin(){
 function renderCk(){
   const f=FICHA[ckIdx];
   $('ckCount').textContent=`${ckIdx+1}/${FICHA.length}`;
-  $('ckSay').textContent=f.q; speak(f.q,{g:'f',vi:2});
+  $('ckSay').textContent=f.q; speakNow(f.q,{g:'f',vi:2});
   $('ckInstr').textContent = f.t==='firma' ? 'Escribe tu nombre completo.' : 'Escribe tu respuesta.';
   $('ckHoja').innerHTML=FICHA.map((x,i)=>`<div class="fr ${i===ckIdx?'now':''} ${x.k==='firma'?'firma':''}"><b>${x.lab}</b><span>${ckData[x.k]||''}</span></div>`).join('');
   const inp=$('ckAns'); inp.value=''; inp.placeholder=f.ph; inp.disabled=false; $('ckBtn').disabled=false;
@@ -5928,7 +5940,7 @@ function renderCk(){
   $('ckBtn').onclick=go; inp.onkeydown=e=>{ if(e.key==='Enter') go(); };
   setTimeout(()=>inp.focus(),40);
 }
-$('ckSpeak').onclick=()=>speak($('ckSay').textContent,{g:'f',vi:2});
+$('ckSpeak').onclick=()=>speakNow($('ckSay').textContent,{g:'f',vi:2});
 function finCheckin(){
   $('checkin').hidden=true;
   save.m0=true; save.ficha={...ckData}; addCoins(120); persist();
@@ -6002,17 +6014,17 @@ function renderHay(){
   const good=()=>{ const gain = err===0?20:err===1?10:5;
     sGood(); addCoins(gain); save.hay++; persist(); updateHud();
     $('hayFb').className='feedback good'; $('hayFb').textContent=`✅ ¡Correcto! +${gain} 🪙${err===0?' ⭐':''}`;
-    setTimeout(renderHay, 900); };
+    trasVoz(renderHay,900); };
   if(st.type==='choice'){
     $('hayOpts').onclick=e=>{ const b=e.target.closest('.choice'); if(!b||b.disabled) return;
       const o=st.options[+b.dataset.k];
-      if(o.ok){ b.classList.add('right'); $('hayOpts').querySelectorAll('.choice').forEach(x=>x.disabled=true); speak(st.say.replace('___',o.t)); good(); }
+      if(o.ok){ b.classList.add('right'); $('hayOpts').querySelectorAll('.choice').forEach(x=>x.disabled=true); speakNow(st.say.replace('___',o.t)); good(); }
       else { sBad(); err++; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
         $('hayFb').className='feedback bad'; $('hayFb').textContent='❌ '+o.why; } };
   } else {
     const inp=$('hayAns');
     const go=()=>{ const r=checkHayTiene(inp.value, st.chk);
-      if(r.ok){ inp.disabled=true; $('hayBtn').disabled=true; speak(clean(inp.value)); good(); }
+      if(r.ok){ inp.disabled=true; $('hayBtn').disabled=true; speakNow(clean(inp.value)); good(); }
       else { sBad(); err++; inp.classList.remove('wrong'); void inp.offsetWidth; inp.classList.add('wrong');
         $('hayFb').className='feedback bad'; $('hayFb').textContent='❌ '+r.why;
         if(err===1) $('hayModel').innerHTML=`<div class="modelbox">✍️ Así se escribe: <b>${st.hint}</b></div>`; } };
@@ -6020,7 +6032,7 @@ function renderHay(){
     setTimeout(()=>inp.focus(),30);
   }
 }
-$('hayClose').onclick=()=>{ $('mochila').hidden=true; };
+$('hayClose').onclick=()=>{ $('mochila').hidden=true; speakStop(); };
 function completeMission6(){
   save.m6=true; addCoins(220); persist();
   $('winTitle').textContent='¡Misión 7 completa!';

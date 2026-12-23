@@ -2327,6 +2327,16 @@
   .ac-clean ul{margin:8px 0 10px;padding-left:18px;font-family:"Space Mono",monospace;font-size:12.5px;color:var(--bone-dim);max-height:220px;overflow:auto}
   .ac-clean li b{color:var(--accent)}
   .ac-clean .ac-btn.danger{border-color:#f472b6;color:#f472b6;font-weight:700}
+  .ac-gr{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .ac-gr button{min-height:40px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--bone-dim);font:600 14px "Instrument Sans",sans-serif;cursor:pointer}
+  .ac-gr button b{margin-left:4px;font-family:"Space Mono",monospace;font-size:13px}
+  .ac-gr button:hover{color:var(--bone);border-color:var(--bone-dim)}
+  .ac-gr button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#1a1206}
+  .ac-gr button[data-ac-g=ren]:not([aria-pressed=true]){border-color:rgba(226,162,76,.6);color:var(--accent)}
+  .ac-gr button:focus-visible,.ac-mas:focus-visible{outline:2px solid var(--pres);outline-offset:2px}
+  .ac-nota{font-size:14px;color:var(--bone-dim);margin:8px 2px 0;line-height:1.5}
+  .ac-mas{margin-top:12px;align-self:flex-start;min-height:40px}
+  .ac-ren{display:grid;gap:4px;margin:10px 0;max-height:260px;overflow:auto}.ac-ren label{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}.ac-ren input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
   .ac-tablewrap{overflow-x:auto;margin-top:14px}
   .ac-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}
   .ac-table th{font-family:"Space Mono";font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;
@@ -16434,13 +16444,15 @@ function navPanelHTML(){
 function nvpRulesMsg(where){
   return `⚠️ Firebase no deja ${where}. Inicia tu sesión de maestro en 🛡️ Seguridad (arriba) y revisa que los 5 pasos estén en ✅.`;
 }
+let NVP_INA=false;
 function nvpRowsHTML(data){
   const list=Object.entries(data||{}).map(([k,v])=>Object.assign({key:k},v||{}));
   if(!list.length) return '<div class="nvp-empty">Todavía ningún alumno ha abierto una puerta.</div>';
   const done=(v,n)=>!!(v.doors&&v.doors[n]) || v.comodin===n;
   list.forEach(v=>{ v._n=0; for(let n=1;n<=37;n++) if(done(v,n)) v._n++; });
   list.sort((a,b)=>b._n-a._n || String(a.name).localeCompare(String(b.name)));
-  return list.map(v=>{
+  const ina=list.filter(v=>acGrupoDe(v.code||v.key)==='ina').length, L=NVP_INA?list:list.filter(v=>acGrupoDe(v.code||v.key)!=='ina');
+  return (L.length?'':'<div class="nvp-empty">Ningún alumno activo ha abierto una puerta.</div>')+L.map(v=>{
     let adv=0, mar=0, sq='';
     for(let n=1;n<=37;n++){
       const d=done(v,n), sk=v.comodin===n && !(v.doors&&v.doors[n]);
@@ -16457,7 +16469,7 @@ function nvpRowsHTML(data){
       <div class="nvp-cup">${v.cupon?`<code>${nvpEsc(v.cupon)}</code>`:'<span>sin cupón</span>'}</div>
       <div class="nvp-when">${when}</div>
     </div>`;
-  }).join('');
+  }).join('')+acMas(ina,NVP_INA);
 }
 async function nvpLoadRows(){
   const box=document.getElementById('nvpRows'); if(!box) return;
@@ -16468,7 +16480,7 @@ async function nvpLoadRows(){
     if(!r.ok) throw 0;
     const d=await r.json();
     if(d && d.error){ box.innerHTML=`<div class="nvp-empty bad">${nvpRulesMsg('leer el progreso')}</div>`; return; }
-    box.innerHTML=nvpRowsHTML(d);
+    const pinta=()=>{ box.innerHTML=nvpRowsHTML(d); box.querySelector('[data-ac-mas]')?.addEventListener('click',()=>{ NVP_INA=!NVP_INA; pinta(); }); }; pinta();
   }catch(e){ box.innerHTML='<div class="nvp-empty bad">⚠️ Sin conexión con la nube.</div>'; }
 }
 async function navPanelInit(){
@@ -16591,9 +16603,9 @@ async function rkLoadWho(){
     Object.values(pr).forEach(p=>{ if(!p||!p.code||!p.name||!codes.has(String(p.code).toUpperCase())) return; const k=K(p.code,p.name); if(!who[k]) who[k]={n:p.name,r:null}; });
     const st=r=>!r?3:(r.of&&r.ok>=r.of)?0:r.ok>0?1:2;
     const L=[['✅','completó la letra','good'],['🎧','a medias',''],['👀','solo la abrió',''],['⏳','no ha entrado','bad']];
-    const list=Object.values(who).map(x=>Object.assign(x,{s:st(x.r)})).sort((a,b)=>a.s-b.s||String(a.n).localeCompare(b.n,'es'));
+    const list=Object.entries(who).filter(([k])=>acGrupoDe(k)!=='ina').map(([k,x])=>Object.assign(x,{s:st(x.r)})).sort((a,b)=>a.s-b.s||String(a.n).localeCompare(b.n,'es'));
     tt.textContent=cur?'· '+(ti||cur):'';
-    if(!list.length){ sum.innerHTML=''; box.innerHTML='<div class="nvp-empty">Todavía no hay alumnos registrados en el portal.</div>'; return; }
+    if(!list.length){ sum.innerHTML=''; box.innerHTML='<div class="nvp-empty">Todavía no hay alumnos activos registrados en el portal.</div>'; return; }
     const cnt=[0,0,0,0]; list.forEach(x=>cnt[x.s]++);
     sum.innerHTML=L.map((l,i)=>`<span class="rkw-chip s${i}">${l[0]} <b>${cnt[i]}</b> ${l[1]}</span>`).join('');
     box.innerHTML=list.map(x=>{ const r=x.r, l=L[x.s];
@@ -16862,6 +16874,19 @@ const LQEDash=(function(){
     try{ const r=await fetch(`${LQE_DB}/${path}.json`); const v=await r.json().catch(()=>null);
       if(!r.ok||(v&&v.error)) return {err:r.status||'x'}; return {v:v||{}}; }catch(e){ return {err:'net'}; }
   }
+  /* todo lo que sale de la lista de accesos (también se recalcula al guardar en Alumnos) */
+  function codigos(d,C){ const now=Date.now(), M=Object.fromEntries(Object.entries(C).map(([c,r])=>[c.toUpperCase(),r||{}])); d.grupo=p=>acGrupoDe(p.code||p.key,M);
+    d.codes=Object.entries(C).map(([c,r])=>Object.assign({code:c},r||{}));
+    d.active=d.codes.filter(x=>x.active && (!x.expires||x.expires>now) && !x.trial);
+    d.trials=d.codes.filter(x=>x.trial && x.active && (!x.expires||x.expires>now));
+    d.soon=d.codes.filter(x=>!x.trial && x.active && x.expires && x.expires>now && x.expires-now<7*DAY);
+    d.expired=d.codes.filter(x=>!x.trial && x.active && x.expires && x.expires<=now && now-x.expires<21*DAY);
+    d.week=d.prog.filter(p=>p.updated && now-p.updated<7*DAY && d.grupo(p)!=='ina');
+    const lastBy={}; d.prog.forEach(p=>{ const c=(p.code||'').toUpperCase(); lastBy[c]=Math.max(lastBy[c]||0,p.updated||0); });
+    d.idle=d.active.filter(x=>!lastBy[x.code] || now-lastBy[x.code]>14*DAY);
+  }
+  /* a quién se ve: los activos (o, si no hay ninguno, los que están por renovar) */
+  const visibles=(d,L)=>{ if(!d.grupo) return L; const g=acAuto(acCuenta(L.map(d.grupo))); return L.filter(p=>d.grupo(p)===g); };
   async function load(force){
     if(data && !force) return data;
     if(loading) return loading;
@@ -16869,16 +16894,8 @@ const LQEDash=(function(){
       const [codes,prog,gym,juego,exp,notas,rules,temas]=await Promise.all([get('access/codes'),get('progress'),get('gym/solicitudes'),get('juego'),get('experiencias_interes'),get('notas'),
         (typeof lsgRulesApplied==='function'?lsgRulesApplied():Promise.resolve(true)),get('access/temas')]);
       const now=Date.now(), d={now, denied:!!(codes.err||prog.err)};
-      const C=codes.v||{};
-      d.codes=Object.entries(C).map(([c,r])=>Object.assign({code:c},r||{}));
-      d.active=d.codes.filter(x=>x.active && (!x.expires||x.expires>now) && !x.trial);
-      d.trials=d.codes.filter(x=>x.trial && x.active && (!x.expires||x.expires>now));
-      d.soon=d.codes.filter(x=>!x.trial && x.active && x.expires && x.expires>now && x.expires-now<7*DAY);
-      d.expired=d.codes.filter(x=>!x.trial && x.active && x.expires && x.expires<=now && now-x.expires<21*DAY);
       d.prog=Object.entries(prog.v||{}).map(([k,v])=>Object.assign({key:k},v||{})).sort((a,b)=>(b.updated||0)-(a.updated||0));
-      d.week=d.prog.filter(p=>p.updated && now-p.updated<7*DAY);
-      const lastBy={}; d.prog.forEach(p=>{ const c=(p.code||'').toUpperCase(); lastBy[c]=Math.max(lastBy[c]||0,p.updated||0); });
-      d.idle=d.active.filter(x=>!lastBy[x.code] || now-lastBy[x.code]>14*DAY);
+      codigos(d,codes.v||{});
       d.gym=Object.entries(gym.v||{}).map(([c,v])=>Object.assign({code:c},v||{}));
       d.texts=[];
       Object.entries(juego.v||{}).forEach(([nodo,ent])=>{ Object.entries(ent||{}).forEach(([k,v])=>{ if(v&&v.updated&&now-v.updated<12*3600e3) d.texts.push({nodo,key:k,name:v.name||v.code||k,updated:v.updated}); }); });
@@ -16941,8 +16958,8 @@ const LQEDash=(function(){
   }
   /* abrir el mismo tema a varios alumnos (sección Alumnos) */
   function tmVarios(box,d){
-    const P=d.prog.filter(p=>p.name&&!p.full), ord=keysOrder(), el=new Set(); let ver=8;
-    box.innerHTML=`<div class="lcp-card-t">🔓 Abrir un tema</div>${tmAviso()}${!P.length?'<div class="lcp-empty">Aquí aparecen tus alumnos después de entrar al portal por primera vez.</div>':`
+    const P=visibles(d,d.prog.filter(p=>p.name&&!p.full)), ord=keysOrder(), el=new Set(); let ver=8;
+    box.innerHTML=`<div class="lcp-card-t">🔓 Abrir un tema</div>${tmAviso()}${!P.length?'<div class="lcp-empty">Aquí aparecen tus alumnos activos después de entrar al portal por primera vez.</div>':`
       <div class="tm-f"><label>Tema<select id="tmQ"><option value="">Elige un tema</option>${ord.map(t=>`<option value="${h(t.id)}">${h(t.name)}</option>`).join('')}</select></label>
       <fieldset><legend>Qué abrir</legend><label><input type="radio" name="tmM" value="abrir" checked> Solo este tema</label><label><input type="radio" name="tmM" value="hasta"> Este y todos los anteriores</label></fieldset></div>
       <div class="tm-al" id="tmAl"></div><div class="tm-pie"><button class="lcp-btn" id="tmGo" disabled>Elige tema y alumnos</button><span class="tm-msg" id="tmMs" role="status"></span></div>`}`;
@@ -17040,7 +17057,7 @@ const LQEDash=(function(){
         const done=(p.completed||[]).length, tot=p.total||keysOrder().length||1, pct=Math.round(done/tot*100);
         const old=!p.updated||Date.now()-p.updated>14*DAY;
         const bo=boletaOf(p.key);
-        return `<tr class="${old?'old':''} lcp-row" data-key="${h(p.key)}" data-name="${h(p.name||'')}" title="Ver reporte de actividad y boleta"><td><b>${h(p.name||'(sin nombre)')}</b><span>${h(p.code||p.key)}${p.full?' · 🔓 total':''}</span></td>
+        return `<tr class="${old?'old':''} lcp-row" data-key="${h(p.key)}" data-name="${h(p.name||'')}" title="Ver reporte de actividad y boleta"><td><b>${h(p.name||'(sin nombre)')}</b><span>${h(p.code||p.key)}${p.full?' · 🔓 total':''}${data&&data.grupo&&data.grupo(p)!=='act'?` · ${data.grupo(p)==='ren'?'por renovar':'inactivo'}`:''}</span></td>
           <td>${!bo?'<span>—</span>':bo.avg==null?'<span>En progreso</span>':badge(bo.avg)+` <span>${Math.round(bo.avg)}%</span>`}</td>
           <td><div class="lcp-bar"><i style="width:${pct}%"></i></div><span>${done}/${tot} temas</span></td>
           <td>${h(p.full?'Acceso total':(tmUlt(p)||{name:'—'}).name)}</td>
@@ -17050,7 +17067,7 @@ const LQEDash=(function(){
   }
   function attention(d){
     const it=[];
-    d.expired.forEach(x=>it.push({ico:'⛔',t:`<b>${h(x.name||x.code)}</b> — su acceso venció ${hace(x.expires)}`,a:'Renovar',href:'#/alumnos',f:'acRows'}));
+    d.expired.forEach(x=>it.push({ico:'⛔',t:`<b>${h(x.name||x.code)}</b> — su acceso venció ${hace(x.expires)}`,a:'Renovar',href:'#/alumnos',f:'acRen'}));
     d.soon.forEach(x=>it.push({ico:'⏳',t:`<b>${h(x.name||x.code)}</b> — su acceso vence ${enDias(x.expires)} (${fecha(x.expires)})`,a:'Renovar',href:'#/alumnos',f:'acRows'}));
     d.trials.forEach(x=>it.push({ico:'🧪',t:`Clase de prueba: <b>${h(x.name||x.code)}</b> — vence ${enDias(x.expires)}. ¿Se inscribió?`,a:'Ver',href:'#/alumnos',f:'acRows'}));
     d.gym.forEach(x=>it.push({ico:'🏋️',t:`<b>${h(x.nombre||x.name||nameOf(x.code))}</b> pidió una rutina nueva del gimnasio`,a:'Asignar',href:'#/gimnasio'}));
@@ -17103,14 +17120,14 @@ const LQEDash=(function(){
   function fillHome(d){
     const t=(n,l,s,href,cls,f)=>`<a class="lcp-tile ${cls||''}" href="${href}"${f?` data-focus="${f}"`:''}><b>${n}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</a>`;
     document.getElementById('lcpTiles').innerHTML=
-       t(d.active.length,'alumnos activos',d.codes.length?d.codes.length+' códigos en total':'','#/alumnos')
-      +t(d.soon.length+d.expired.length,'accesos por renovar',d.expired.length?d.expired.length+' ya vencidos':'próximos 7 días','#/alumnos',(d.soon.length+d.expired.length)?'warn':'','acRows')
+       t(d.active.length,'alumnos activos','','#/alumnos')
+      +t(d.soon.length+d.expired.length,'accesos por renovar',d.expired.length?d.expired.length+' ya vencidos':'próximos 7 días','#/alumnos',(d.soon.length+d.expired.length)?'warn':'',d.expired.length?'acRen':'acRows')
       +t(d.trials.length,'clases de prueba','activas','#/alumnos','','acTrCode')
       +t(d.week.length,'practicaron esta semana',d.idle.length?d.idle.length+' sin practicar 2+ semanas':'','#/alumnos','','lcpProg')
       +t(d.pend,'pendientes',`${d.gym.length} gimnasio · ${d.texts.length} textos · ${d.exp.length} viajes`,'#/panel',d.pend?'warn':'');
     document.getElementById('lcpAtt').innerHTML = d.denied&&LQEAdmin.user()
       ? `<div class="lcp-empty bad">⚠️ Firebase no aceptó tu sesión. Ve a <a href="#/seguridad">🛡️ Seguridad</a>, cierra sesión y vuelve a entrar.</div>` : attention(d);
-    document.getElementById('lcpProgHome').innerHTML=progRows(d.prog,8);
+    document.getElementById('lcpProgHome').innerHTML=progRows(visibles(d,d.prog),8);
     wireRows(document.getElementById('lcpProgHome'));
     wireFocus(app);
     app.querySelectorAll('[data-seen]').forEach(b=>b.addEventListener('click',()=>{ markSeen(b.dataset.seen); b.closest('li').remove(); data=null; }));
@@ -17128,6 +17145,9 @@ const LQEDash=(function(){
     seguridad:['Panel del maestro','Seguridad','Tu sesión de maestro, las reglas de Firebase y el servidor de la IA.'],
     claves:   null
   };
+  let repinta=null;
+  /* se guardó la lista de accesos: Progreso y Abrir un tema se ponen al día */
+  function codigosNuevos(M){ if(!data) return; codigos(data,M); badges.alumnos=(data.soon.length+data.expired.length)?{n:data.soon.length+data.expired.length}:null; if(repinta) repinta(); }
   function keysSection(sec){
     const root=document.getElementById('app'); if(!root) return;
     const tag=(sel,s)=>root.querySelectorAll('section.les > '+sel).forEach(el=>el.dataset.lcpSec=s);
@@ -17144,8 +17164,13 @@ const LQEDash=(function(){
           <input class="lcp-search" id="lcpSearch" placeholder="Buscar alumno…"></div><div id="lcpProgAll"><div class="lcp-empty">Cargando…</div></div></div>`);
         load(true).then(d=>{
           const box=document.getElementById('lcpProgAll'); if(!box) return;
-          tmVarios(document.getElementById('tmBox'),d);
-          const paint=q=>{ q=(q||'').toLowerCase(); box.innerHTML=progRows(d.prog.filter(p=>!q||(String(p.name)+' '+String(p.code)).toLowerCase().includes(q))); wireRows(box); };
+          let ver=null; const caja=document.getElementById('tmBox');
+          tmVarios(caja,d);
+          /* sin buscar: un grupo a la vez. Al buscar, se busca en todos. */
+          const paint=q=>{ q=(q||'').trim().toLowerCase(); const n=acCuenta(d.prog.map(d.grupo)), g=ver||acAuto(n), L=q?d.prog.filter(p=>(String(p.name)+' '+String(p.code)).toLowerCase().includes(q)):d.prog.filter(p=>d.grupo(p)===g);
+            box.innerHTML=(q||!d.prog.length?'':acChips(n,g))+(L.length||!d.prog.length?progRows(L):`<div class="lcp-empty">${q?'No encontré a nadie con ese nombre o código.':g==='act'?'Tus alumnos activos aparecen aquí cuando entran al portal.':'Nadie en este grupo.'}</div>`); wireRows(box);
+            box.querySelectorAll('[data-ac-g]').forEach(b=>b.addEventListener('click',()=>{ ver=b.dataset.acG; paint(''); box.querySelector(`[data-ac-g="${ver}"]`)?.focus(); })); };
+          repinta=()=>{ if(!box.isConnected) return; tmVarios(caja,d); paint(document.getElementById('lcpSearch').value); paintNav('alumnos'); };
           paint(''); document.getElementById('lcpSearch').addEventListener('input',e=>paint(e.target.value));
           paintNav('alumnos');
         });
@@ -17154,6 +17179,7 @@ const LQEDash=(function(){
     document.body.classList.remove('view-landing','view-catalog','in-lesson','view-lesson','show-back');
     paintNav(sec);
     let f=null; try{ f=sessionStorage.getItem('lcp_focus'); sessionStorage.removeItem('lcp_focus'); }catch(e){}
+    if(f==='acRen'){ f='acRows'; setTimeout(()=>document.querySelector('#acRows [data-ac-g="ren"]')?.click(),300); }
     if(f) setTimeout(()=>{ const el=document.getElementById(f); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); if(el.focus) el.focus({preventScroll:true}); el.classList.add('lcp-flash'); setTimeout(()=>el.classList.remove('lcp-flash'),1600); } },350);
   }
 
@@ -17321,7 +17347,7 @@ const LQEDash=(function(){
     JV.tm=setInterval(async()=>{ if(location.hash!=='#/juegos'){ clearInterval(JV.tm); return; } if(document.hidden) return; const f=()=>JSON.stringify([JV.abierta,JV.room&&JV.room.on,JV.al.map(jvEsta),JV.err]), a=f(); await jvLee(); if(f()!==a&&location.hash==='#/juegos'&&document.activeElement?.id!=='jvT'){ const s=document.activeElement?.id; jvPinta(); if(s) document.getElementById(s)?.focus(); } },4000);
     get('vivo/partidas').then(x=>Object.entries(x.v||{}).forEach(([p,v])=>{ if(!v||!(v.ts>Date.now()-DAY)) jvPut('partidas/'+p,null).catch(()=>{}); }));   // partidas olvidadas de más de un día
   }
-  return {onRoute, home, tools, uso, juegos, juegoPre, keysSection, load, SECTIONS, openBoleta};
+  return {onRoute, home, tools, uso, juegos, juegoPre, keysSection, codigos:codigosNuevos, load, SECTIONS, openBoleta};
 })();
 
 /* ══ PANEL DE CONTRASEÑAS DE PRÁCTICAS ══════════════════════════
@@ -17433,13 +17459,30 @@ function acLimpiaCodigo(s){
     .replace(/[^A-Z0-9_-]/g,'')
     .slice(0,24);
 }
+/* 👥 ACTIVOS · POR RENOVAR · INACTIVOS (solo cambia lo que se ve en el panel: no borra ni modifica nada)
+   act = encendido y vigente (también la clase de prueba vigente) · ren = encendido y venció hace 3 semanas o menos · ina = apagado, vencido hace más o prueba terminada */
+const AC_GRACIA=21;
+function acGrupo(r){ if(!r||!r.active) return 'ina'; if(r.trial&&!r.expires) return 'ina'; if(!r.expires||r.expires>Date.now()) return 'act';
+  return !r.trial&&Date.now()-r.expires<AC_GRACIA*864e5?'ren':'ina'; }
+/* grupo de una clave CÓDIGO__nombre (o de un código) según la lista M. Sin lista (no se pudo leer) no se esconde a nadie. */
+function acGrupoDe(k,M){ M=M||CODES_MAP; const n=Object.keys(M); if(!n.length) return 'act'; const c=String(k||'').split('__')[0].toUpperCase(); return acGrupo(M[c]||M[n.find(x=>x.toUpperCase()===c)]); }
+const AC_GN={act:'Activos',ren:'Por renovar',ina:'Inactivos'};
+/* si nadie está activo (p. ej. el día 1, cuando todos vencieron) se abre sola «Por renovar» */
+const acAuto=n=>n.act||!n.ren?'act':'ren';
+const acCuenta=L=>L.reduce((o,g)=>(o[g]++,o),{act:0,ren:0,ina:0});
+const acChips=(n,sel)=>`<div class="ac-gr" role="group" aria-label="Qué alumnos ver">${['act','ren','ina'].filter(g=>g==='act'||n[g]||g===sel).map(g=>`<button type="button" data-ac-g="${g}" aria-pressed="${g===sel}">${AC_GN[g]} <b>${n[g]}</b></button>`).join('')}</div>`;
+const acMas=(n,on)=>n?`<button type="button" class="ac-btn ac-mas" data-ac-mas>${on?'Ocultar inactivos':`Ver inactivos (${n})`}</button>`:'';
+let AC_VER=null;
 function acFilasHTML(){
-  const cods=Object.keys(CODES_MAP).sort();
+  const todos=Object.keys(CODES_MAP).sort(), G={}; todos.forEach(c=>{ G[c]=acGrupo(CODES_MAP[c]); });
+  const cu=acCuenta(Object.values(G)), ver=AC_VER||acAuto(cu), cods=todos.filter(c=>G[c]===ver);
+  if(ver!=='act') cods.sort((a,b)=>(CODES_MAP[b].expires||0)-(CODES_MAP[a].expires||0));   // los más recientes primero
+  if(todos.length&&!cods.length) return acChips(cu,ver)+`<div class="ac-empty">${ver==='act'?'No hay alumnos activos.':ver==='ren'?'Nadie está por renovar.':'No hay alumnos inactivos.'}</div>`;
   if(!cods.length) return `<div class="ac-empty">Todavía no hay ningún código. Crea el primero abajo.</div>`;
   const filas=cods.map(c=>{
     const reg=CODES_MAP[c]||{};
     const e=acEstado(reg);
-    return `<tr data-code="${c}" class="${reg.active?'':'off'}">
+    return `<tr data-code="${c}" data-g="${G[c]}" class="${reg.active?'':'off'}">
       <td class="ac-code">${c}</td>
       <td><input class="ac-in ac-nom" data-code="${c}" value="${(reg.name||'').replace(/"/g,'&quot;')}" placeholder="nombre del alumno" autocomplete="off"></td>
       <td><input class="ac-in date ac-fec" data-code="${c}" type="date" value="${acAInput(reg.expires)}"></td>
@@ -17447,13 +17490,14 @@ function acFilasHTML(){
       <td><div class="ac-acts">
         ${reg.trial?`<button class="ac-mini ac-ins" data-code="${c}" title="Se inscribió: queda como alumno normal hasta fin de mes">✅ Se inscribió</button>`:''}
         <button class="ac-mini ac-mes" data-code="${c}" title="Renovar un mes más">📅 +1 mes</button>
-        <button class="ac-mini ac-on" data-code="${c}" title="${reg.active?'Apagar el acceso':'Encender el acceso'}">${reg.active?'🔕':'🔔'}</button>
+        <button class="ac-mini ac-on" data-code="${c}" title="${reg.active?'Apagar el acceso: pasa a Inactivos y no pierde su avance':'Encender el acceso'}">${reg.active?'🔕':'🔔'}</button>
         <button class="ac-mini ac-cp" data-code="${c}" title="Copiar el código">📋</button>
         <button class="ac-mini del ac-del" data-code="${c}" title="Borrar este alumno">🗑️</button>
       </div></td>
     </tr>`;
   }).join('');
-  return `<div class="ac-tablewrap"><table class="ac-table">
+  const nota={ren:'Su acceso ya venció. Renuévalos o apágalos si ya no toman clases.',ina:'Aquí quedan guardados. Si renuevas a alguien, regresa a Activos con todo su avance.'}[ver];
+  return acChips(cu,ver)+(nota?`<div class="ac-nota">${nota}</div>`:'')+`<div class="ac-tablewrap"><table class="ac-table">
     <thead><tr><th>Código</th><th>Alumno</th><th>Vence el</th><th>Estado</th><th></th></tr></thead>
     <tbody>${filas}</tbody></table></div>`;
 }
@@ -17508,8 +17552,8 @@ function acBoxHTML(){
     <div class="ac-s">Esto es lo que tu alumno escribe para entrar al portal. Cambia la fecha o toca
       «+1 mes» para renovarle, y apágalo cuando deje de tomar clases. No olvides guardar.</div>
     <div class="ac-tools">
-      <button class="ac-btn" id="acAllMes">📅 Renovar a todos +1 mes</button>
-      <button class="ac-btn" id="acAllFin">🗓️ Todos hasta fin de mes</button>
+      <button class="ac-btn" id="acAllMes" title="Solo alumnos activos y por renovar. No toca a los inactivos">📅 Renovar activos +1 mes</button>
+      <button class="ac-btn" id="acAllFin" title="Solo alumnos activos y por renovar. No toca a los inactivos">🗓️ Activos hasta fin de mes</button>
       <button class="ac-btn" id="acClean" title="Borra los códigos cuyo acceso venció hace más de 2 meses">🧹 Borrar vencidos hace +2 meses</button>
       <button class="ac-btn save" id="acSave">💾 Guardar en la nube</button>
       <span class="ac-st" id="acSt">Cargando…</span>
@@ -17578,12 +17622,15 @@ function grLimpia(v){ v=String(v||'').trim(); const opt=[...document.querySelect
   const sl=v.slice(i+2).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,40); return acLimpiaCodigo(v.slice(0,i))+(sl?'__'+sl:''); }
 /* lista de alumnos para elegir: los que tienen actividad en el portal + los que ya usaron el gimnasio */
 async function grAlumnos(){ let ks=[]; try{ const r=await fetch(`${KEYS_DB}/actividad.json?shallow=true`); if(r.ok){ const d=await r.json(); if(d&&!d.error) ks=Object.keys(d); } }catch(e){}
-  ks=[...new Set(ks.concat(Object.keys(GYM.historial||{}),Object.keys(GYM.solicitudes||{}),Object.keys(GYM.rutinas||{})))].filter(k=>k&&k.indexOf('__prueba')<0);
+  ks=[...new Set(ks.concat(Object.keys(GYM.historial||{}),Object.keys(GYM.solicitudes||{}),Object.keys(GYM.rutinas||{})))].filter(k=>k&&k.indexOf('__prueba')<0&&!grIna(k));
   const dl=document.getElementById('grStuList'); if(!dl) return; dl.innerHTML=ks.sort((a,b)=>grNom(a).localeCompare(grNom(b))).map(k=>`<option value="${grEsc(k)}" label="${grEsc(grNom(k))}"></option>`).join(''); }
 function grFecha(ms){ if(!ms) return ''; const d=new Date(ms); return d.toLocaleDateString('es-MX',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}); }
 function grChip(id,h){ const m=grMaq(id); if(!m) return ''; const x=h&&h[id];
   const pc=x&&x.n?Math.round(x.ok/x.n*100):null, cls=pc==null?'':pc>=85?'ok':pc>=60?'mid':'bad';
   return `<span class="gr-chip">${m[1]} ${grEsc(m[2])}${pc==null?'':`<em class="${cls}">${pc}% · ${x.n}</em>`}</span>`; }
+let GR_INA=false;
+/* las rutinas de grupo usan un código que no es de un alumno: esas siempre se ven */
+const grIna=c=>(c.indexOf('__')>=0||!!CODES_MAP[c])&&acGrupoDe(c)==='ina';
 function grPinta(){
   const sol=document.getElementById('grSol'), list=document.getElementById('grList'); if(!sol||!list) return;
   const ss=Object.entries(GYM.solicitudes||{}).sort((a,b)=>(b[1].fecha||0)-(a[1].fecha||0));
@@ -17593,9 +17640,9 @@ function grPinta(){
       ${(r.sugerida||[]).length?`<div class="gr-chips">${r.sugerida.map(id=>grChip(id,(GYM.historial[c]||{}).maquinas)).join('')}</div>`:''}
       <div class="gr-acts"><button class="ac-mini" data-gr-armar="${c}">📋 Armar rutina</button><button class="ac-mini del" data-gr-desc="${c}">✕ Descartar</button></div></div>`).join('')
     :'No hay solicitudes pendientes.';
-  const codes=[...new Set(Object.keys(GYM.rutinas||{}).concat(Object.keys(GYM.historial||{})))].sort((a,b)=>grNom(a).localeCompare(grNom(b)));
+  const todas=[...new Set(Object.keys(GYM.rutinas||{}).concat(Object.keys(GYM.historial||{})))].sort((a,b)=>grNom(a).localeCompare(grNom(b))), nIna=todas.filter(grIna).length, codes=GR_INA?todas:todas.filter(c=>!grIna(c));
   list.className=codes.length?'':'gr-empty';
-  list.innerHTML=codes.length?codes.map(c=>{ const r=(GYM.rutinas||{})[c], h=(GYM.historial||{})[c]||{}, hm=h.maquinas||{};
+  list.innerHTML=(codes.length?codes.map(c=>{ const r=(GYM.rutinas||{})[c], h=(GYM.historial||{})[c]||{}, hm=h.maquinas||{};
       const ses=Object.values(h.sesiones||{}), sem=ses.filter(x=>x.fecha>Date.now()-7*864e5).length;
       const otras=Object.keys(hm).filter(id=>!(r&&r.maquinas||[]).includes(id));
       return `<div class="gr-card"><div class="gr-card-h"><b>${grEsc(grNom(c))}</b><i>${c} · ${sem} ${sem===1?'sesión':'sesiones'} en 7 días${h.act?' · activo '+grFecha(h.act):''}</i></div>
@@ -17603,7 +17650,8 @@ function grPinta(){
           :'<p>🎯 Usa la rutina sugerida por su clase.</p>'}
         ${otras.length?`<div class="gr-chips" title="Otras máquinas que ha entrenado">${otras.map(id=>grChip(id,hm)).join('')}</div>`:''}
         <div class="gr-acts"><button class="ac-mini" data-gr-armar="${c}">✏️ ${r?'Cambiar':'Asignar'} rutina</button>${r?`<button class="ac-mini del" data-gr-quitar="${c}">✕ Quitar rutina</button>`:''}</div></div>`; }).join('')
-    :'Todavía ningún alumno ha entrenado ni tiene rutina.';
+    :todas.length?'Ningún alumno activo ha entrenado ni tiene rutina.':'Todavía ningún alumno ha entrenado ni tiene rutina.')+acMas(nIna,GR_INA);
+  list.querySelector('[data-ac-mas]')?.addEventListener('click',()=>{ GR_INA=!GR_INA; grPinta(); });
 }
 function grForm(c){
   const r=(GYM.rutinas||{})[c], q=(GYM.solicitudes||{})[c];
@@ -17648,11 +17696,12 @@ async function fetchCodes(){
   try{ const r=await fetch(`${KEYS_DB}/access/codes.json`); if(r.ok) return (await r.json())||{}; }catch(e){}
   return null;
 }
-let FULL_MAP={}, CODE_NAMES={};
+let FULL_MAP={}, CODE_NAMES={}, KP_INA=false;
 function fullChipsHTML(){
   const codes=Object.keys(FULL_MAP).filter(c=>FULL_MAP[c]);
   if(!codes.length) return `<div class="kp-empty">Ningún alumno tiene acceso total todavía.</div>`;
-  return codes.map(c=>`<span class="kp-chip"><b>${c}</b>${CODE_NAMES[c]?`<i>${CODE_NAMES[c]}</i>`:''}<button class="kp-chip-x" data-code="${c}" title="Quitar acceso total">✕</button></span>`).join('');
+  const ina=c=>!!CODES_MAP[c]&&acGrupo(CODES_MAP[c])==='ina', L=KP_INA?codes:codes.filter(c=>!ina(c));
+  return L.map(c=>`<span class="kp-chip"><b>${c}</b>${CODE_NAMES[c]?`<i>${CODE_NAMES[c]}</i>`:''}<button class="kp-chip-x" data-code="${c}" title="Quitar acceso total">✕</button></span>`).join('')+acMas(codes.filter(ina).length,KP_INA);
 }
 function keysHTML(){
   const rows=keysOrder().map((t,i)=>`
@@ -17783,7 +17832,7 @@ async function initKeys(sec){
   const codeInp=document.getElementById('kpCode');
   const mstInp=document.getElementById('kpMaster');
   const paintChips=()=>{
-    chips.innerHTML=fullChipsHTML();
+    chips.innerHTML=fullChipsHTML(); chips.querySelector('[data-ac-mas]')?.addEventListener('click',()=>{ KP_INA=!KP_INA; paintChips(); });
     chips.querySelectorAll('.kp-chip-x').forEach(x=>x.addEventListener('click',async()=>{
       const c=x.dataset.code;
       if(!confirm('¿Quitarle el acceso total a '+(CODE_NAMES[c]||c)+'?\n\nVolverá a depender de las contraseñas de cada práctica.')) return;
@@ -17798,7 +17847,7 @@ async function initKeys(sec){
   const codes=codesPre;
   CODE_NAMES=Object.fromEntries(Object.entries(CODES_MAP).map(([k,v])=>[k,(v&&v.name)||'']));
   document.getElementById('kpCodeList').innerHTML=
-    Object.keys(CODES_MAP).sort().map(c=>`<option value="${c}">${CODE_NAMES[c]||''}</option>`).join('');
+    Object.keys(CODES_MAP).filter(c=>acGrupo(CODES_MAP[c])!=='ina').sort().map(c=>`<option value="${c}">${CODE_NAMES[c]||''}</option>`).join('');
   paintChips();
   const mv=await fetchMaster();
   if(mv) mstInp.value=mv;
@@ -17837,10 +17886,11 @@ async function initKeys(sec){
     const refrescarDatalist=()=>{
       CODE_NAMES=Object.fromEntries(Object.entries(CODES_MAP).map(([k,v])=>[k,(v&&v.name)||'']));
       const dl=document.getElementById('kpCodeList');
-      if(dl) dl.innerHTML=Object.keys(CODES_MAP).sort()
+      if(dl) dl.innerHTML=Object.keys(CODES_MAP).filter(c=>acGrupo(CODES_MAP[c])!=='ina').sort()
         .map(c=>`<option value="${c}">${CODE_NAMES[c]||''}</option>`).join('');
     };
     function enlazar(){
+      rows.querySelectorAll('[data-ac-g]').forEach(b=>b.addEventListener('click',()=>{ AC_VER=b.dataset.acG; pintar(); rows.querySelector(`[data-ac-g="${AC_VER}"]`)?.focus(); }));
       rows.querySelectorAll('.ac-nom').forEach(i=>i.addEventListener('input',()=>{
         CODES_MAP[i.dataset.code].name=i.value; marcarSucio();
       }));
@@ -17850,7 +17900,7 @@ async function initKeys(sec){
       rows.querySelectorAll('.ac-mes').forEach(b=>b.addEventListener('click',()=>{
         const r=CODES_MAP[b.dataset.code];
         r.expires=acMasUnMes(r.expires && r.expires>Date.now() ? r.expires : 0);
-        marcarSucio(); pintar();
+        const g=b.closest('tr').dataset.g; marcarSucio(); pintar(); if(g!=='act') di('✅ '+(r.name||b.dataset.code)+' vuelve a Activos — recuerda guardar');
       }));
       rows.querySelectorAll('.ac-ins').forEach(b=>b.addEventListener('click',()=>{
         const r=CODES_MAP[b.dataset.code];
@@ -17860,6 +17910,7 @@ async function initKeys(sec){
       rows.querySelectorAll('.ac-on').forEach(b=>b.addEventListener('click',()=>{
         const r=CODES_MAP[b.dataset.code];
         r.active=!r.active; marcarSucio(); pintar();
+        if(!r.active) di((r.name||b.dataset.code)+' pasó a Inactivos — recuerda guardar'); else di((r.name||b.dataset.code)+' quedó encendido'+(acGrupo(r)==='act'?' y vuelve a Activos':', pero su acceso está vencido: renuévalo')+' — recuerda guardar');
       }));
       rows.querySelectorAll('.ac-cp').forEach(b=>b.addEventListener('click',()=>{
         navigator.clipboard?.writeText(b.dataset.code);
@@ -17871,12 +17922,19 @@ async function initKeys(sec){
         delete CODES_MAP[c]; marcarSucio(); pintar();
       }));
     }
+    /* renovar a todos = solo activos + los recién vencidos que tú confirmes. Los inactivos y las clases de prueba no se tocan. */
     const todos=(fn)=>{
-      const cods=Object.keys(CODES_MAP);
-      if(!cods.length){ di('Todavía no hay códigos','bad'); return; }
-      cods.forEach(c=>{ CODES_MAP[c].expires=fn(CODES_MAP[c]); });
-      marcarSucio(); pintar();
-      di(cods.length+' renovados — recuerda guardar');
+      const L=Object.keys(CODES_MAP).filter(c=>!CODES_MAP[c].trial).sort(), A=L.filter(c=>acGrupo(CODES_MAP[c])==='act'), R=L.filter(c=>acGrupo(CODES_MAP[c])==='ren'), box=document.getElementById('acCleanBox');
+      if(!A.length&&!R.length){ di('No hay alumnos activos ni por renovar','bad'); return; }
+      const haz=X=>{ X.forEach(c=>{ CODES_MAP[c].expires=fn(CODES_MAP[c]); }); box.hidden=true; AC_VER=null; marcarSucio(); pintar(); di(X.length+(X.length===1?' renovado':' renovados')+' — recuerda guardar'); };
+      if(!R.length) return haz(A);
+      const f=ms=>new Date(ms).toLocaleDateString('es-MX',{day:'numeric',month:'short'}), esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      box.hidden=false; box.innerHTML=`<b>${R.length===1?'1 alumno ya venció':R.length+' alumnos ya vencieron'}.</b> Desmarca a quien ya no tome clases.
+        <div class="ac-ren">${R.map(c=>`<label><input type="checkbox" value="${c}" checked> <span><b>${esc(CODES_MAP[c].name||'(sin nombre)')}</b> · ${c} · venció el ${f(CODES_MAP[c].expires)}</span></label>`).join('')}</div>
+        <div class="ac-tools" style="margin:10px 0 0"><button class="ac-btn save" data-cl="ok"></button><button class="ac-btn" data-cl="x">Cancelar</button></div>`;
+      const ok=box.querySelector('[data-cl="ok"]'), M=()=>[...box.querySelectorAll('input:checked')].map(i=>i.value), pinta=()=>{ const n=A.length+M().length; ok.textContent=`Renovar ${n}`; ok.disabled=!n; };
+      box.querySelectorAll('input').forEach(i=>i.addEventListener('change',pinta)); pinta();
+      ok.onclick=()=>haz(A.concat(M())); box.querySelector('[data-cl="x"]').onclick=()=>{ box.hidden=true; };
     };
     document.getElementById('acAllMes').addEventListener('click',()=>
       todos(r=>acMasUnMes(r.expires && r.expires>Date.now() ? r.expires : 0)));
@@ -17889,7 +17947,7 @@ async function initKeys(sec){
       if(!c){ di('Escribe un código (letras y números)','bad'); ci.focus(); return; }
       if(CODES_MAP[c]){ di('El código '+c+' ya existe','bad'); ci.focus(); return; }
       CODES_MAP[c]={active:true, name:(ni.value||'').trim(), expires:acDeInput(fi.value)||acFinDeMes()};
-      ci.value=''; ni.value=''; fi.value='';
+      ci.value=''; ni.value=''; fi.value=''; AC_VER=null;
       pintar(); marcarSucio();
       di('Alta de '+c+' — recuerda guardar');
     };
@@ -17922,7 +17980,7 @@ async function initKeys(sec){
       if(CODES_MAP[c]){ di('El código '+c+' ya existe','bad'); ci.focus(); return; }
       const dias=Math.min(30,Math.max(1,parseInt(dd.value,10)||AC_PRUEBA_DIAS));
       CODES_MAP[c]={active:true, trial:true, name:(ni.value||'').trim(), expires:acPrueba(dias)};
-      ci.value=''; ni.value=''; dd.value=AC_PRUEBA_DIAS;
+      ci.value=''; ni.value=''; dd.value=AC_PRUEBA_DIAS; AC_VER=null;
       pintar(); marcarSucio();
       navigator.clipboard?.writeText(c);
       di('🧪 Prueba '+c+' ('+dias+(dias===1?' día':' días')+', copiado) — recuerda guardar');
@@ -17943,12 +18001,12 @@ async function initKeys(sec){
         if(!limpio[c].trial) delete limpio[c].trial;
       });
       const ok=await saveCodes(limpio);
-      if(ok){ sucio=false; CODES_MAP=limpio; di('✅ Guardado','good'); refrescarDatalist(); }
+      if(ok){ sucio=false; CODES_MAP=limpio; di('✅ Guardado','good'); refrescarDatalist(); LQEDash.codigos(limpio); }
       else di('⚠️ Firebase rechazó la escritura en /access/codes','bad');
     });
     window.addEventListener('beforeunload',e=>{ if(sucio){ e.preventDefault(); e.returnValue=''; } });
     enlazar(); resumen();
-    di(Object.keys(CODES_MAP).length+' alumnos con acceso');
+    { const n=acCuenta(Object.values(CODES_MAP).map(acGrupo)); const p=Object.values(CODES_MAP).filter(r=>r.trial&&acGrupo(r)==='act').length; di((n.act-p)+(n.act-p===1?' alumno activo':' alumnos activos')+(p?` · ${p} de prueba`:'')+(n.ren?` · ${n.ren} por renovar`:'')); }
   })();
   grInit();
 

@@ -2315,6 +2315,9 @@
   .lcp-bt summary span{font-family:"Space Mono",monospace;font-size:11px;color:var(--bone-dim)}
   .lcp-bt ul{list-style:none;margin:0;padding:6px 12px 12px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line)}
   .lcp-bt li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--bone)}
+  .lcp-gb.gris{--c:#9aa7bd;border-style:dashed}
+  .lcp-bc{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 12px;border-top:1px solid var(--line);font-size:14px;color:var(--bone-dim)}.lcp-bc b{color:var(--bone)}
+  .lcp-bh{margin:4px 12px 0;font-size:13.5px;font-weight:700;color:var(--bone)}.lcp-bh+ul{border-top:0}
   .lcp-bn{flex:1;min-width:0}
   .lcp-bp{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--bone-dim)}
   .lcp-bx{flex-basis:100%;font-size:13px;color:var(--bone-dim);background:var(--ink);border-radius:8px;padding:7px 10px;margin-left:44px;line-height:1.5}
@@ -16950,18 +16953,36 @@ const LQEDash=(function(){
   const letter=p=>{ for(const [m,l] of SCALE) if(p>=m) return l; return 'F'; };
   const gcolor=p=>p>=90?'#4ade80':p>=80?'#67e8f9':p>=70?'#e2a24c':p>=60?'#fb923c':'#f472b6';
   const badge=p=>`<span class="lcp-gb" style="--c:${gcolor(p)}">${letter(p)}</span>`;
+  /* ⚖️ Regla de la boleta (la MISMA en el portal del alumno y en el panel del maestro).
+     L = calificaciones del tema [{r:registro, q:¿es quiz?}] · m = [quizzes, ejercicios, actividades que revisa el tutor] que tiene el tema.
+     Quiz 40% · ejercicios 30% · escribir y hablar (revisado por el tutor) 30%. Si un tema no tiene de una clase, o el alumno todavía no la hace, se reparte entre las otras.
+     Hay letra con el quiz del tema + la mitad de los ejercicios. Explorar y participar es esfuerzo: se cuenta aparte y no sube la calificación.
+     Los quizzes de antes (v<4) no guardaban los intentos: no cuentan; se enseñan como «calificación anterior» hasta que se repite el quiz. */
+  const LQE_PESO={q:40,p:30,t:30};
+  const lqeIntentos=r=>String(r.h||'').split(' ').filter(Boolean).map(x=>x.split(':')[1]+'%');   // «2026-12-01:79 2026-12-08:92» → 79%, 92%
+  function lqeBoletaTema(L,m){
+    const A=a=>a.length?a.reduce((s,x)=>s+x.r.p,0)/a.length:null, cl=x=>x.q?'q':x.r.k==='ia'?'t':x.r.k==='auto'?'p':'e', de=c=>L.filter(x=>cl(x)===c);
+    const Q=de('q'), q=Q.filter(x=>x.r.v>=4), p=de('p'), t=de('t'), e=de('e');
+    m=m||String((q.sort((a,b)=>(b.r.t||0)-(a.r.t||0))[0]||{r:{}}).r.m||'1,0,0').split(',').map(Number);
+    const min=Math.ceil(m[1]/2), C={q:A(q),p:A(p),t:A(t)}, hay=['q','p','t'].filter(c=>C[c]!=null), w=hay.reduce((s,c)=>s+LQE_PESO[c],0);
+    const ok=q.length>=m[0]&&p.length>=min, ant=!ok&&!q.length&&Q.length>0;
+    return {st:ok?'ok':ant?'ant':'prog', avg:ok?hay.reduce((s,c)=>s+C[c]*LQE_PESO[c],0)/w:null, C, m, q, p, t, e, Q, fq:Math.max(0,m[0]-q.length), fp:Math.max(0,min-p.length), ap:ant?A(L):null};
+  }
+  const badgeT=t=>t.st==='ok'?badge(t.avg):`<span class="lcp-gb gris" title="${t.st==='ant'?'Calificación anterior':'En progreso'}">${t.st==='ant'?letter(t.ap):'···'}</span>`;
+  const faltaT=t=>[t.fq?(t.st==='ant'?'repetir el quiz':t.fq===1?'hacer el quiz':`hacer ${t.fq} quizzes`):'', t.fp?(t.fp===1?'1 ejercicio más':t.fp+' ejercicios más'):''].filter(Boolean).join(' y ');
   function boletaOf(key){
     const n=(data&&data.notas||{})[key]; if(!n) return null;
     const names={}; try{ keysOrder().forEach(t=>names[t.id]=t.name); }catch(e){}
     const topics=Object.entries(n).map(([t,acts])=>{
       const recs=Object.entries(acts||{}).filter(([i,r])=>r&&typeof r.p==='number'&&!(r.k==='part'&&!r.v)).map(([i,r])=>Object.assign({i:+i},r)).sort((a,b)=>a.i-b.i);
       if(!recs.length) return null;
-      return {id:t, name:names[t]||t, avg:recs.reduce((a,r)=>a+r.p,0)/recs.length, recs};
+      return Object.assign(lqeBoletaTema(recs.map(r=>({r,q:!!r.q||/^\s*(quiz final|practica\s*$)/i.test(r.n||'')}))),{id:t, name:names[t]||t, recs});
     }).filter(Boolean);
     if(!topics.length) return null;
     let ord=[]; try{ ord=keysOrder().map(t=>t.id); }catch(e){}
     topics.sort((a,b)=>(ord.indexOf(a.id)+1||999)-(ord.indexOf(b.id)+1||999));
-    return {topics, avg:topics.reduce((a,t)=>a+t.avg,0)/topics.length};
+    const con=topics.filter(t=>t.st==='ok');
+    return {topics, con:con.length, avg:con.length?con.reduce((a,t)=>a+t.avg,0)/con.length:null};
   }
   function openBoleta(key,name,tab){
     const b=boletaOf(key);
@@ -16970,15 +16991,17 @@ const LQEDash=(function(){
     const m=document.createElement('div'); m.id='lcpModal'; m.className='lcp-modal';
     m.innerHTML=`<div class="lcp-modal-box rp-wide" role="dialog" aria-modal="true">
       <div class="lcp-modal-head"><div><div class="lcp-eyebrow">Reporte del alumno</div><h2>${h(name||key)}</h2><div class="lcp-date">${h(key)}</div></div>
-        ${b?`<div class="lcp-modal-avg">${badge(b.avg)}<span>${Math.round(b.avg)}%<br><small>promedio general</small></span></div>`:''}</div>
+        ${b?`<div class="lcp-modal-avg">${b.avg==null?'<span class="lcp-gb gris">···</span><span><small>en progreso</small></span>':`${badge(b.avg)}<span>${Math.round(b.avg)}%<br><small>${b.con===1?'1 tema calificado':b.con+' temas calificados'}</small></span>`}</div>`:''}</div>
       <div class="rp-tabs-w"><div class="rp-tabs"><button data-rp-tab="act" class="on">📊 Actividad</button><button data-rp-tab="bol">📝 Boleta</button><button data-rp-tab="tem">🔓 Temas</button></div></div>
       <div class="lcp-modal-body" data-rp-pane="act"><div class="rp-empty">Cargando la actividad…</div></div>
       <div class="lcp-modal-body" data-rp-pane="bol" hidden>${!b?'<div class="lcp-empty">Este alumno todavía no tiene calificaciones.</div>'
-        :b.topics.map(t=>`<details class="lcp-bt"><summary>${badge(t.avg)}<b>${h(t.name)}</b><span>${Math.round(t.avg)}% · ${t.recs.length} actividades</span></summary>
-          <ul>${t.recs.map(r=>`<li>${badge(r.p)}<span class="lcp-bn">${h(r.n||'Actividad '+(r.i+1))}</span><span class="lcp-bp">${r.k==='part'?'participación':r.k==='exp'?(r.p>=100?'exploración completa':r.p+'% · exploración'):r.k==='ia'?r.p+'% · revisión del tutor':r.p+'%'} · ${fecha(r.t)}</span>
-            ${r.x?`<div class="lcp-bx">✍️ ${h(r.x)}</div>`:''}</li>`).join('')}</ul></details>`).join('')}</div>
+        :b.topics.map(t=>{ const G=[['q','Quiz',t.Q],['p','Ejercicios',t.p],['t','Escribir y hablar',t.t],['e','Esfuerzo (no cambia la calificación)',t.e]];
+          return `<details class="lcp-bt"><summary>${badgeT(t)}<b>${h(t.name)}</b><span>${t.st==='ok'?Math.round(t.avg)+'%':(t.st==='ant'?'anterior · falta ':'falta ')+faltaT(t)}</span></summary>
+          <div class="lcp-bc">${G.slice(0,3).map(([k,n])=>`<span>${n} <b>${t.C[k]==null?'—':Math.round(t.C[k])+'%'}</b></span>`).join('')}</div>
+          ${G.filter(g=>g[2].length).map(([k,n,L])=>`<h4 class="lcp-bh">${n}</h4><ul>${L.map(({r})=>`<li>${k==='e'?'':k==='q'&&!(r.v>=4)?`<span class="lcp-gb gris">${letter(r.p)}</span>`:badge(r.p)}<span class="lcp-bn">${h(r.n||'Actividad '+(r.i+1))}</span><span class="lcp-bp">${k==='e'?(r.k==='exp'?'exploración':'participación'):k==='q'?(r.v>=4?`${r.a} de ${r.n2} a la primera${lqeIntentos(r).length>1?' · primer intento: '+lqeIntentos(r)[0]+' · después: '+lqeIntentos(r).slice(1).join(' → '):''}`:'anterior, sin intentos guardados'):r.p+'%'} · ${fecha(r.t)}</span>
+            ${r.x?`<div class="lcp-bx">✍️ ${h(r.x)}</div>`:''}</li>`).join('')}</ul>`).join('')}</details>`; }).join('')}</div>
       <div class="lcp-modal-body" data-rp-pane="tem" hidden></div>
-      <div class="lcp-modal-foot"><span class="lcp-note">Escala A+ … F · cuenta el último intento · escribir y hablar = participación</span><button class="lcp-btn" data-close>Cerrar</button></div></div>`;
+      <div class="lcp-modal-foot"><span class="lcp-note">Quiz 40% (primera respuesta) · ejercicios 30% · escribir y hablar 30% · letra con el quiz y la mitad de los ejercicios</span><button class="lcp-btn" data-close>Cerrar</button></div></div>`;
     document.body.appendChild(m);
     m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('[data-close]')) m.remove(); });
     m.querySelectorAll('[data-rp-tab]').forEach(bt=>bt.addEventListener('click',()=>{ m.querySelectorAll('[data-rp-tab]').forEach(x=>x.classList.toggle('on',x===bt));
@@ -17010,7 +17033,7 @@ const LQEDash=(function(){
         const old=!p.updated||Date.now()-p.updated>14*DAY;
         const bo=boletaOf(p.key);
         return `<tr class="${old?'old':''} lcp-row" data-key="${h(p.key)}" data-name="${h(p.name||'')}" title="Ver reporte de actividad y boleta"><td><b>${h(p.name||'(sin nombre)')}</b><span>${h(p.code||p.key)}${p.full?' · 🔓 total':''}</span></td>
-          <td>${bo?badge(bo.avg)+` <span>${Math.round(bo.avg)}%</span>`:'<span>—</span>'}</td>
+          <td>${!bo?'<span>—</span>':bo.avg==null?'<span>En progreso</span>':badge(bo.avg)+` <span>${Math.round(bo.avg)}%</span>`}</td>
           <td><div class="lcp-bar"><i style="width:${pct}%"></i></div><span>${done}/${tot} temas</span></td>
           <td>${h(p.full?'Acceso total':(tmUlt(p)||{name:'—'}).name)}</td>
           <td>${(p.streak&&p.streak.days)?'🔥 '+p.streak.days:'—'}</td>

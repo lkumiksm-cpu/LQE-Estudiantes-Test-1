@@ -5844,7 +5844,29 @@ body.ss-nuevo #app{position:relative;z-index:1}
 .lgr-topic li{display:flex;align-items:center;gap:10px;padding-top:6px;font-size:14px;color:var(--bone)}
 .lgr-topic li .lgr-badge{min-width:36px;height:26px;font-size:13.5px}
 .lgr-an{flex:1;min-width:0}
+.lgr-qz.fin{margin:16px 0}
+.lgr-otra{margin-top:10px;min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--pres);color:#10131f;font:inherit;font-weight:700;cursor:pointer}.lgr-otra:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 .lgr-ap{font-family:"Space Mono",monospace;font-size:11px;color:var(--bone-dim)}
+.lgr-avg{flex-wrap:wrap}.lgr-avg-t{flex:1;min-width:200px}.lgr-avg>.lgr-bs{flex:1 1 100%;padding-top:14px;border-top:1px solid var(--line)}
+.lgr-no{color:var(--bone-dim);opacity:.6}
+.lgr-gris{--c:#9aa7bd!important;border-style:dashed!important}
+.lgr-h2{font-family:"Bricolage Grotesque",sans-serif;font-size:18px;font-weight:800;color:var(--bone);margin:24px 0 10px}
+.lgr-tn small{display:block;font-family:"Instrument Sans",sans-serif;font-weight:400;font-size:13px;color:var(--bone-dim);margin-top:2px}
+.lgr-topic .lgr-tp{display:block;font-size:14px;color:var(--bone)}
+.lgr-in{padding:14px 16px 16px;border-top:1px solid var(--line)}
+.lgr-bs{display:grid;gap:9px}
+.lgr-b{display:grid;grid-template-columns:128px 1fr 44px;align-items:center;gap:12px;font-size:14px;color:var(--bone)}
+.lgr-bt{display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--bone) 12%,transparent);overflow:hidden}.lgr-bt b{display:block;height:100%;border-radius:99px}
+.lgr-bv{font-variant-numeric:tabular-nums;text-align:right;color:var(--bone-dim)}
+.lgr-gr{margin-top:18px}.lgr-gr h4{margin:0 0 2px;font-size:14px;font-weight:700;color:var(--bone)}.lgr-gr h4 span{font-weight:400;color:var(--bone-dim);margin-left:6px}
+.lgr-gr p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--bone-dim)}
+.lgr-topic .lgr-gr ul{border-top:0;padding:0}.lgr-an small{display:block;font-size:12.5px;color:var(--bone-dim)}
+.lgr-ir{display:inline-block;margin-top:16px;padding:6px 0;color:var(--pres);font-weight:600;text-decoration:none}
+.lgr-av{padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--pres) 45%,transparent);background:color-mix(in srgb,var(--pres) 9%,transparent);font-size:14.5px;line-height:1.5;color:var(--bone)}
+.lgr-esf{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--bone-dim);font-size:14px;line-height:1.45}.lgr-esf b{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;color:var(--bone)}
+.lgr-scale summary{cursor:pointer;font-weight:700;color:var(--bone);font-size:14px}.lgr-scale p{margin:10px 0 0}
+.lgr-qz{margin:0 0 16px;padding:12px 15px;border-radius:12px;background:color-mix(in srgb,var(--pres) 9%,transparent);border:1px solid color-mix(in srgb,var(--pres) 35%,transparent);font-size:14.5px;line-height:1.5;color:var(--bone)}
+@media (max-width:560px){.lgr-avg{gap:14px 12px;padding:18px}.lgr-avg-t{min-width:0;flex:1 1 0}.lgr-avg .lgr-avg-l{min-width:58px}.lgr-topic li{flex-wrap:wrap}.lgr-b{grid-template-columns:112px 1fr 40px;gap:9px;font-size:13.5px}}
 .lgr-scale{margin-top:16px;font-size:12.5px;color:var(--bone-dim);line-height:1.6;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .lgr-scale b{color:var(--bone)}
 .lgr-back{margin-top:20px;text-align:center}
@@ -14861,6 +14883,15 @@ function lqeQuizCheck(raw, q, topicId){
       return {kind:'near', ans:a, reason}; } }
   return {kind:'no'};
 }
+/* Errores de la vuelta que está haciendo en cada quiz (este aparato): recargar la página no los borra; al terminar la vuelta se limpian. */
+function lqeHoy(){ return new Date().toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'}); }
+function lqeQuizDia(k,v){
+  try{ if(LQEProgress.isTeacher()) return null; let a=''; try{ a=(loadAccess()||{}).code||''; }catch(e){}
+    let d=JSON.parse(localStorage.getItem('lqe_quiz_dia')||'null'); if(!d||d.d!==lqeHoy()||d.a!==a) d={d:lqeHoy(),a,c:{}};
+    if(v){ d.c[k]=v; localStorage.setItem('lqe_quiz_dia',JSON.stringify(d)); } return d.c[k]||null; }catch(e){ return null; }
+}
+function lqeQuizLimpia(pre){ try{ const d=JSON.parse(localStorage.getItem('lqe_quiz_dia')||'null'); if(!d||!d.c) return; Object.keys(d.c).forEach(k=>{ if(k.startsWith(pre)) delete d.c[k]; }); localStorage.setItem('lqe_quiz_dia',JSON.stringify(d)); }catch(e){} }
+/* 🕰️ A la Máquina del tiempo solo van los errores del PRIMER intento del quiz (LQEGrades.primera); al repetirlo no se agregan. */
 /* Cablea un renglón de quiz (.pr). Las tildes y mayúsculas cuentan.
    "Ver respuesta" aparece solo después del primer error. */
 function lqeWireQuizRow(pr, q, topicId, upd){
@@ -14869,22 +14900,27 @@ function lqeWireQuizRow(pr, q, topicId, upd){
   input.setAttribute('autocapitalize','off'); input.setAttribute('autocomplete','off'); input.setAttribute('spellcheck','false');
   if(rev) rev.hidden=true;
   const mark=(cls,msg)=>{fb.className='fb show '+cls;fb.innerHTML=msg;};
-  const miss=()=>{ pr.dataset.tries=(+(pr.dataset.tries||0))+1; if(rev) rev.hidden=false; };
+  /* calificación de la pregunta: a la primera 1 · solo tilde o mayúscula .75 · segundo intento .5 · más .25 · ver la respuesta 0.
+     Se queda guardada hasta terminar la vuelta: volver a cargar la página no borra los errores. */
+  const K=topicId+'|'+(pr.dataset.sec||'')+'|'+pr.dataset.i, I=lqeQuizDia(K)||{n:0,c:0}; if(I.f!=null) pr.dataset.cr=I.f;
+  const anota=()=>lqeQuizDia(K,I), fija=v=>{ if(I.f==null){ I.f=v; anota(); } pr.dataset.cr=I.f; };
+  const miss=k=>{ pr.dataset.tries=(+(pr.dataset.tries||0))+1; if(rev) rev.hidden=false; if(I.f==null){ I[k]++; anota(); } };
   const grade=()=>{
     if(pr.dataset.done && pr.dataset.perfect) return;
     const r=lqeQuizCheck(input.value, q, topicId);
     if(r.kind==='empty'){ mark('near','Escribe algo 🙂'); return; }
     if(r.kind==='ok'){
       mark('ok','¡Correcto! → <b>'+r.ans+'</b> ✓');
+      fija(I.n>1?.25:I.n?.5:I.c?.75:1);
       pr.dataset.done='1'; pr.dataset.perfect='1'; delete pr.dataset.revealed; upd(); return;
     }
-    miss();
+    miss(r.kind==='near'?'c':'n');
     if(r.kind==='near') mark('near','¡Casi! '+r.reason+'. Corrígela y vuelve a comprobar.');
-    else{ mark('no','Inténtalo de nuevo.'); try{window.LQEMT&&LQEMT.log({src:'clase',tp:topicId,q:(q.before||'')+' ___'+(q.verb?' ('+q.verb+')':'')+' '+(q.after||''),a:q.answer,o:q.options,w:input.value});}catch(e){} }
+    else{ mark('no','Inténtalo de nuevo.'); try{if(window.LQEMT&&(!window.LQEGrades||LQEGrades.primera(topicId,pr.dataset.sec))) LQEMT.log({src:'clase',tp:topicId,q:(q.before||'')+' ___'+(q.verb?' ('+q.verb+')':'')+' '+(q.after||''),a:q.answer,o:q.options,w:input.value});}catch(e){} }
   };
   pr.querySelector('.check').addEventListener('click',grade);
   input.addEventListener('keydown',e=>{if(e.key==='Enter')grade();});
-  if(rev) rev.addEventListener('click',()=>{input.value=q.answer;mark('near','Respuesta → <b>'+q.answer+'</b>');pr.dataset.done='1';pr.dataset.revealed='1';delete pr.dataset.perfect;upd();});
+  if(rev) rev.addEventListener('click',()=>{input.value=q.answer;mark('near','Respuesta → <b>'+q.answer+'</b>');fija(0);pr.dataset.done='1';pr.dataset.revealed='1';delete pr.dataset.perfect;upd();});
 }
 
 function renderHayTener(sec){
@@ -18259,8 +18295,8 @@ function sectionBlock(sec,idx){
     :sec.type==='modales'?renderModales(sec)
     :sec.type==='match'?`${sec.hint?`<p class="est-hint">${sec.hint}</p>`:''}`+renderMatch(sec.pairs,'estM'+sec.id)
     :sec.type==='match3'?`${sec.hint?`<p class="est-hint">${sec.hint}</p>`:''}`+renderMatch3(sec)
-    :sec.type==='quiz'?renderQuizItems(sec.quiz,sec.id)+`<div class="score">Aciertos: 0 / ${sec.quiz.length}</div><div class="quiz-unlock-hint">Responde todo correctamente para desbloquear la siguiente práctica. 🔒</div>`
-    :sec.type==='quizmarkers'?renderQuizMarkers(sec.quiz,sec.id)+`<div class="score">Aciertos: 0 / ${sec.quiz.length}</div><div class="quiz-unlock-hint">Responde todo correctamente para desbloquear la siguiente práctica. 🔒</div>`
+    :sec.type==='quiz'?renderQuizItems(sec.quiz,sec.id)+`<div class="score">Contestadas: 0 / ${sec.quiz.length}</div><div class="quiz-unlock-hint">Responde todo correctamente para desbloquear la siguiente práctica. 🔒</div>`
+    :sec.type==='quizmarkers'?renderQuizMarkers(sec.quiz,sec.id)+`<div class="score">Contestadas: 0 / ${sec.quiz.length}</div><div class="quiz-unlock-hint">Responde todo correctamente para desbloquear la siguiente práctica. 🔒</div>`
     :sec.type==='summary'?renderSummary(sec)
     :sec.type==='modquiz'?renderModQuiz(sec)
     :sec.type==='artadj'?renderArtAdj(sec)
@@ -18807,8 +18843,7 @@ function initTopic(id){
   if(ex.sections){
     // quiz de verbos — múltiples secciones quiz (incluye quizmarkers: mismo comportamiento, sentencia con marcador resaltado)
     ex.sections.filter(s=>s.type==='quiz'||s.type==='quizmarkers').forEach(sec=>{
-      const secEl=app.querySelector(`.est-sec-head .est-num`)?.closest('.est-sec');
-      app.querySelectorAll('.pr[data-sec="'+sec.id+'"]').forEach(pr=>{
+      const rows=()=>app.querySelectorAll('.pr[data-sec="'+sec.id+'"]'), cablea=pr=>{
         const q=sec.quiz[+pr.dataset.i];
         if(!q) return;
         const input=pr.querySelector('input'),fb=pr.querySelector('.fb'),score=pr.closest('.est-sec')?.querySelector('.score');
@@ -18819,13 +18854,17 @@ function initTopic(id){
           const prs=[...secEl2.querySelectorAll('.pr')];
           const done=prs.filter(x=>x.dataset.done).length, tot=sec.quiz.length;
           const perfect=prs.filter(x=>x.dataset.perfect).length;
-          if(score)score.textContent='Aciertos: '+done+' / '+tot+(done===tot?' · ¡Completado! 🎉':'');
+          if(score)score.textContent='Contestadas: '+done+' / '+tot+(done===tot?' · ¡Completado! 🎉':'');
           const hint=secEl2.querySelector('.quiz-unlock-hint');
           if(hint && perfect===tot && tot>0) hint.innerHTML='✅ ¡Quiz completo! Desbloqueando la siguiente práctica…';
           if(perfect===tot && tot>0) celebrateQuiz(secEl2, id);
         };
         lqeWireQuizRow(pr, q, id, upd);
-      });
+      };
+      rows().forEach(cablea);
+      const caja=rows()[0]?.closest('.est-sec');
+      if(caja) caja.lqeOtra=()=>{ rows().forEach(pr=>{ const n=pr.cloneNode(true); ['done','perfect','revealed','tries','cr'].forEach(k=>delete n.dataset[k]); n.querySelector('input').value=''; const fb=n.querySelector('.fb'); fb.className='fb'; fb.innerHTML=''; pr.replaceWith(n); cablea(n); });
+        const sc=caja.querySelector('.score'); if(sc) sc.textContent='Contestadas: 0 / '+sec.quiz.length; rows()[0].querySelector('input').focus(); };
     });
     // match simple — buscar todos los wrappers con ID que empieza por estM
     ex.sections.filter(s=>s.type==='match').forEach(sec=>{
@@ -26245,7 +26284,7 @@ window.LQENav=(function(){
     const gloves=TALLER_T.map((g,i)=>`<i style="${i<ts.done?`background:${g[2]}`:i===ts.cur?'border:2px solid #34E0B0':'background:#1C4A44'}"></i>`).join('');
     const tiles=[
       posadaTileHTML(), muroTileHTML(), roscaTileHTML(),
-      pnTile({cls:'pn-bo',href:'#/boleta',deco:DECO.bo,ico:ICO.bo,label:E('bo','Mi ticket','Mi boleta'),big:letter,sub:gsum.all==null?'tu calificación aparecerá aquí':`${Math.round(gsum.all)}% · tu calificación`}),   // «Clases» ya está en «Continúa donde te quedaste» y en la barra: aquí va la boleta
+      pnTile({cls:'pn-bo',href:'#/boleta',deco:DECO.bo,ico:ICO.bo,label:E('bo','Mi ticket','Mi boleta'),big:letter,sub:gsum.all==null?((gsum.topics||[]).length?'en progreso':'tu calificación aparecerá aquí'):`${Math.round(gsum.all)}% · tu calificación`}),   // «Clases» ya está en «Continúa donde te quedaste» y en la barra: aquí va la boleta
       gymOk?''
            :pnTile({cls:'pn-gp pn-sx',lock:12,ico:ICO.gift,label:E('gym','Surprise-a','Sorpresa'),vis:'<span class="pn-gift" aria-hidden="true">🎁</span>',big:'Sorpresa',sub:lockSub(12)}),   // los premios no se anuncian antes de tiempo
       talOk?''
@@ -26811,6 +26850,7 @@ window.LQENav=(function(){
   function bellLigaSnap(r){ try{ if(teacher()||!r||!r.m||!(r.m.sem>0)) return; localStorage.setItem('lqe_liga_snap',JSON.stringify({w:r.m.w,pos:r.pos,n:r.rows.length,min:r.m.sem})); }catch(e){} }
   const BELL_HITOS=[['gimnasio','🎁','¡Se abrió tu primera sorpresa!','El Gimnasio gramatical y el Taller de conjugación ya son tuyos.'],
     ['cupon','🎁','¡Se abrió tu Gran Premio!','Entra a verlo: es tuyo.'],['maleta','🕰️','¡Se activó la Máquina del tiempo!','Ya puedes viajar al pasado y al futuro.'],['juego','👑','¡Se abrió tu Regalo de Reyes!','Language Quest ya es tuyo… y hay una sorpresa más.']];
+  const BOL_EN='It now shows what you get right on the first try, not just what you finish. Your grade may go down at first, and that’s normal. Retake each topic’s quiz without notes. If you don’t get the top grade, you can try again right away. Your best score counts.';
   function bellExtra(out,seen){
     if(jvClase) out.push({k:'jv',ic:'🎮',t:'Tu maestro te invita a jugar',s:jvNom(jvClase),n:1});
     rtBellItems(out,seen);
@@ -26819,6 +26859,8 @@ window.LQENav=(function(){
     try{ if(slDay() && pnRead('lqe_solsticio')!==dayStr() && seen.sol!==dayStr()) out.push({k:'sol',ic:'🌄',t:'Hoy es el solsticio de invierno',s:'La noche más larga del año… y faltan 3 meses para el viaje.',n:1,sol:dayStr()}); }catch(e){}
     try{ if(rcDay() && !rcDone() && seen.rca!==dayStr()) out.push({k:'rca',ic:'👑',t:'¡Hoy partimos la rosca!',s:'Toma tu turno con tus compañeros… ¡cuidado con el muñequito!',n:1,rca:dayStr()}); }catch(e){}
     try{ const d=pnDay(); if(d && !(pnState()[d.date]||{}).b && seen.pnt!==d.date) out.push(d.n===9?{k:'pnt',ic:'🌟',t:'¡La gran piñata de Nochebuena!',s:'La última posada: 20 golpes y cae una sorpresa.',n:1,pnt:d.date}:{k:'pnt',ic:'🪅',t:`¡Hoy hay posada! (${d.n} de 9)`,s:'Rompe la piñata de hoy: cada golpe es una pregunta.',n:1,pnt:d.date}); }catch(e){}
+    // 📊 la boleta cambió: un solo aviso, en inglés, a quien ya tenía calificaciones
+    try{ if(!seen.bol && LQEGrades.summary().topics.some(t=>t.st==='ant')) out.push({k:'bol',ic:'📊',t:'Your report card has changed',s:BOL_EN,n:1,bol:1}); }catch(e){}
     // 🕰️ máquina del tiempo con el tanque lleno (máximo un aviso al día)
     try{ if(mtOpen() && seen.mt!==dayStr() && mtListos().length>=MT_VIAJE) out.push({k:'mt',ic:'🕰️',t:'La Máquina del tiempo está lista',s:'Ya juntaste suficientes errores para hacer un viaje al pasado.',n:1,mt:dayStr()}); }catch(e){}
     // 🎵 canción nueva (la primera vez solo se guarda la actual)
@@ -26898,6 +26940,7 @@ window.LQENav=(function(){
       else if(x.cb){ bellSave({cbk:Object.assign({},sn.cbk||{},{[x.k]:1})}); cbGo(x.cb); }
       else if(x.rt){ if(x.pend) bellSave({rtp:Object.assign({},sn.rtp||{},{[x.rt]:1})}); rtGo(x.rt); }
       else if(x.rca){ bellSave({rca:x.rca}); location.hash='#/rosca'; }
+      else if(x.bol){ bellSave({bol:1}); location.hash='#/boleta'; }
       else if(x.mt){ bellSave({mt:x.mt}); location.hash='#/maquina'; }
       else if(x.sk){ bellSave({song:x.sk}); location.hash='#/cancion'; }
       else if(x.nid){ bellSave({n:Object.assign({},sn.n||{},{[x.nid]:1})}); if(x.go) location.hash=x.go; }
@@ -26913,7 +26956,7 @@ window.LQENav=(function(){
   }
   function bellMarkAll(){
     const it=bellItems(), sn=bellSeen(), o={viaje:tripSig(), n:Object.assign({},sn.n||{}), av:Object.assign({},sn.av||{})};
-    it.forEach(x=>{ if(x.k==='gym') o.gym=x.f; if(x.sk) o.song=x.sk; if(x.pnt) o.pnt=x.pnt; if(x.rca) o.rca=x.rca; if(x.mt) o.mt=x.mt; if(x.sol) o.sol=x.sol; if(x.cb){ o.cbk=Object.assign({},o.cbk||sn.cbk||{},{[x.k]:1}); } if(x.rt){ if(x.pend){ o.rtp=Object.assign({},o.rtp||sn.rtp||{},{[x.rt]:1}); } else { const v=rtVisto(); v[x.rt]=1; try{ localStorage.setItem('lqe_reto_visto',JSON.stringify(v)); }catch(e){} } } if(x.cb){ o.cbk=Object.assign({},o.cbk||sn.cbk||{},{[x.k]:1}); } if(x.rt){ if(x.pend){ o.rtp=Object.assign({},o.rtp||sn.rtp||{},{[x.rt]:1}); } else { const v=rtVisto(); v[x.rt]=1; try{ localStorage.setItem('lqe_reto_visto',JSON.stringify(v)); }catch(e){} } } if(x.nid) o.n[x.nid]=1; if(x.aid) o.av[x.aid]=1; if(x.w) o.liga=x.w; if(x.ex) o.exp=x.ex; if(x.hito) o.hitos=(sn.hitos||[]).concat(o.hitos||[],[x.hito]); });
+    it.forEach(x=>{ if(x.k==='gym') o.gym=x.f; if(x.sk) o.song=x.sk; if(x.pnt) o.pnt=x.pnt; if(x.rca) o.rca=x.rca; if(x.mt) o.mt=x.mt; if(x.bol) o.bol=1; if(x.sol) o.sol=x.sol; if(x.cb){ o.cbk=Object.assign({},o.cbk||sn.cbk||{},{[x.k]:1}); } if(x.rt){ if(x.pend){ o.rtp=Object.assign({},o.rtp||sn.rtp||{},{[x.rt]:1}); } else { const v=rtVisto(); v[x.rt]=1; try{ localStorage.setItem('lqe_reto_visto',JSON.stringify(v)); }catch(e){} } } if(x.cb){ o.cbk=Object.assign({},o.cbk||sn.cbk||{},{[x.k]:1}); } if(x.rt){ if(x.pend){ o.rtp=Object.assign({},o.rtp||sn.rtp||{},{[x.rt]:1}); } else { const v=rtVisto(); v[x.rt]=1; try{ localStorage.setItem('lqe_reto_visto',JSON.stringify(v)); }catch(e){} } } if(x.nid) o.n[x.nid]=1; if(x.aid) o.av[x.aid]=1; if(x.w) o.liga=x.w; if(x.ex) o.exp=x.ex; if(x.hito) o.hitos=(sn.hitos||[]).concat(o.hitos||[],[x.hito]); });
     bellSave(o);
     try{ const s=JSON.parse(localStorage.getItem('lqe_new_seen')||'{}')||{}; it.forEach(x=>(x.secs||[]).forEach(sec=>{ s[x.id+'/'+sec.id]=Date.now(); })); localStorage.setItem('lqe_new_seen',JSON.stringify(s)); }catch(e){}
     try{ window.LQENew&&LQENew.decorate(); }catch(e){}
@@ -28069,7 +28112,7 @@ window.LQENav=(function(){
      Viajes: Hace 3 meses (60 días o más) · Hace un mes (8–59) · La semana pasada (2–7) · Ayer. Los errores de hoy solo
      salen en el viaje sorpresa o corto. Un error se repara cuando
      el alumno lo contesta bien en DOS días distintos. Botón opcional «🤖 Explícame» (IA, máximo 5 al día por alumno).
-     También lista las actividades de clase con calificación menor a 90 para volver a hacerlas.
+     También lista las actividades de clase con calificación menor a 90 para volver a hacerlas. De los quizzes cuenta el PRIMER intento, y sale de la lista al sacar 90 o más otro día.
      Avance: localStorage «lqe_mt» = {it:{id:{q,a,o,w,y,s,tp,t0,tl,n,ok:[días]}}, rep, v: viajes, far: días del viaje más lejano} → Firebase /errores/<código__nombre>. */
   const MT_IA_MAX=5, MT_MAX=220, MT_VIAJE=8;
   const mtKey=()=>teacher()?'lqe_mt_prev':'lqe_mt';
@@ -28116,8 +28159,9 @@ window.LQENav=(function(){
   function mtPend(){ const m=mtLoad(), hoy=dayStr(); return Object.entries(m.it).map(([id,x])=>Object.assign({id},x)).filter(x=>!(x.ok||[]).includes(hoy)); }
   function mtFormats(x){ const blank=x.q.indexOf('___')>=0, wr=(x.o||[]).filter(o=>mtNorm(o)!==mtNorm(x.a)), f=[];
     if(x.o&&x.o.length>1&&x.o.some(o=>mtNorm(o)===mtNorm(x.a))) f.push('elige'); if(blank) f.push('escribe'); if(blank&&!x.c&&(wr.length||(x.w&&mtNorm(x.w)!==mtNorm(x.a)))) f.push('cual'); return f; }
+  function mtPrimer(r){ if(!(r.v>=4&&r.f!=null)) return r.p; const H=String(r.h||'').split(' ').map(x=>x.split(':')); return H.some(x=>x[0]>H[0][0]&&+x[1]>=90)?100:r.f; }
   function mtNotas(){ let d={}; try{ d=JSON.parse(localStorage.getItem(teacher()?'lqe_notas_prev':'lqe_notas')||'{}')||{}; }catch(e){}
-    const out=[]; Object.keys(d).forEach(tp=>{ const ex=EXERCISES[tp]; if(!ex) return; Object.keys(d[tp]||{}).forEach(si=>{ const r=d[tp][si]; if(r&&(r.k==='auto'||r.k==='ia')&&r.p<90) out.push({tp,si:+si,p:r.p,l:r.l,n:r.n||'Actividad',tt:mtTxt(ex.title||tp),t:r.t||0}); }); });
+    const out=[]; Object.keys(d).forEach(tp=>{ const ex=EXERCISES[tp]; if(!ex) return; Object.keys(d[tp]||{}).forEach(si=>{ const r=d[tp][si]; if(!r||(r.k!=='auto'&&r.k!=='ia')) return; const p=mtPrimer(r); if(p<90) out.push({tp,si:+si,p,l:window.LQEGrades?LQEGrades.letter(p):r.l,n:r.n||'Actividad',tt:mtTxt(ex.title||tp),t:r.t||0}); }); });
     return out.sort((a,b)=>a.p-b.p||b.t-a.t).slice(0,10); }
   const MT_RELOJ=`
     <circle cx="60" cy="60" r="56" fill="#3a2a12" stroke="#f2c14e" stroke-width="4"/><circle cx="60" cy="60" r="47" fill="#f6e3ab"/>
@@ -30293,8 +30337,10 @@ window.LQENav=(function(){
   return {init, onRoute, juOpen, decorateLanding, renderHome, newHome, page:pnPage, canPage, _reveal:portalReveal, _guide:startGuide, applyDecor, season, campaignOpen:open, expClick, teaser, today, label, _state:load, _hitos:HITOS, _fanfare:()=>fanfare(EVENTOS.filter(e=>e.n<=Math.max(1,today())).pop()), _reward:showReward};
 })();
 
-/* ══════════ 🎓 CALIFICACIONES Y BOLETA (v3) ══════════
+/* ══════════ 🎓 CALIFICACIONES Y BOLETA (v4) ══════════
    Cada actividad recibe una calificación (0–100 → letra con + y −). Cuenta el ÚLTIMO intento completo.
+   · Quiz: en cada vuelta cuenta la primera respuesta de cada pregunta. Se puede repetir en seguida, sin límite, y vale la mejor vuelta (lqeWireQuizRow, quizListo).
+   · La calificación del tema sale de lqeBoletaTema; explorar y participar es esfuerzo y va aparte.
    Una actividad cuenta solo cuando está COMPLETA:
    · Práctica y juegos con respuesta: al contestar todos los reactivos → precisión (aciertos / intentos).
    · Explorar (tocar botones para ver ejemplos, vocabulario o gramática): al pasar por TODOS los botones.
@@ -30305,6 +30351,21 @@ window.LQENav=(function(){
    · Escribir/hablar sin revisión (se envía al maestro o se dice en voz alta): participación al completarla → A+.
    · Explicaciones sin botones (solo leer): no se califican.
    Se guarda en este aparato (lqe_notas) y en Firebase /notas/<CODIGO>__<nombre>/<tema>/<actividad>. */
+/* ⚖️ Regla de la boleta (la MISMA en el portal del alumno y en el panel del maestro).
+   L = calificaciones del tema [{r:registro, q:¿es quiz?}] · m = [quizzes, ejercicios, actividades que revisa el tutor] que tiene el tema.
+   Quiz 40% · ejercicios 30% · escribir y hablar (revisado por el tutor) 30%. Si un tema no tiene de una clase, o el alumno todavía no la hace, se reparte entre las otras.
+   Hay letra con el quiz del tema + la mitad de los ejercicios. Explorar y participar es esfuerzo: se cuenta aparte y no sube la calificación.
+   Los quizzes de antes (v<4) no guardaban los intentos: no cuentan; se enseñan como «calificación anterior» hasta que se repite el quiz. */
+const LQE_PESO={q:40,p:30,t:30};
+const lqeIntentos=r=>String(r.h||'').split(' ').filter(Boolean).map(x=>x.split(':')[1]+'%');   // «2026-12-01:79 2026-12-08:92» → 79%, 92%
+function lqeBoletaTema(L,m){
+  const A=a=>a.length?a.reduce((s,x)=>s+x.r.p,0)/a.length:null, cl=x=>x.q?'q':x.r.k==='ia'?'t':x.r.k==='auto'?'p':'e', de=c=>L.filter(x=>cl(x)===c);
+  const Q=de('q'), q=Q.filter(x=>x.r.v>=4), p=de('p'), t=de('t'), e=de('e');
+  m=m||String((q.sort((a,b)=>(b.r.t||0)-(a.r.t||0))[0]||{r:{}}).r.m||'1,0,0').split(',').map(Number);
+  const min=Math.ceil(m[1]/2), C={q:A(q),p:A(p),t:A(t)}, hay=['q','p','t'].filter(c=>C[c]!=null), w=hay.reduce((s,c)=>s+LQE_PESO[c],0);
+  const ok=q.length>=m[0]&&p.length>=min, ant=!ok&&!q.length&&Q.length>0;
+  return {st:ok?'ok':ant?'ant':'prog', avg:ok?hay.reduce((s,c)=>s+C[c]*LQE_PESO[c],0)/w:null, C, m, q, p, t, e, Q, fq:Math.max(0,m[0]-q.length), fp:Math.max(0,min-p.length), ap:ant?A(L):null};
+}
 const LQEGrades=(function(){
   const LS='lqe_notas', LS_PREV='lqe_notas_prev';
   const SCALE=[[97,'A+'],[93,'A'],[90,'A−'],[87,'B+'],[83,'B'],[80,'B−'],[77,'C+'],[73,'C'],[70,'C−'],[67,'D+'],[63,'D'],[60,'D−'],[0,'F']];
@@ -30312,12 +30373,16 @@ const LQEGrades=(function(){
   const color=p=>p>=90?'#4ade80':p>=80?'#67e8f9':p>=70?'#e2a24c':p>=60?'#fb923c':'#f472b6';
   const LIVE_CLASS=['mimica','nevergame'];  // se juegan EN VIVO con el maestro: no se califican
   const VS_CPU=['navalbattle','irgame'];     // Gato y Batalla naval (juegos.html): participación al terminar una partida
+  const TARJETAS=['difer','mxes','flashq','yaqa'];   // solo se voltean o se leen: explorar
+  /* un solo toque por reactivo (al fallar enseña la respuesta y sigue): termina cuando aciertos + errores = reactivos.
+     Antes se esperaba que todo fuera acierto y, con un solo error, no se guardaba ninguna calificación. */
+  const UN_TOQUE=['artpick','chartquiz','countsort','gendersort','gustarconj','haytener','imperuse','prepanim','signfix','simondice','verbtype'];
   const FREECHAT=['aichat','chat'];          // conversación libre con el tutor: participación
   const SPEAK=['timecards','aparatos'];      // decirlo en voz alta: participación
   // actividades de escribir sin botón de revisión: se les agrega «✨ Revisar con el tutor» (el tutor las califica)
   const TEXT_AI=['ficha','ficha3','gustos','gustos5','modales','speaking','escenario','roomreel','housetour','guesshouse'];
   const OKC=['bien','ok','matched','right','correct','perfect','got','hit','found','placed','gs-ok','fv-found','tw-correct','sp-correct','pl-correct','iu-correct','is-correct','ap-correct'];
-  const NOC=['mal','no','wrong','bad','miss','error','gs-bad','fv-wrong','tw-wrong','sp-wrong','pl-wrong','iu-wrong','ap-wrong'];
+  const NOC=['mal','no','wrong','bad','miss','error','gs-bad','fv-wrong','tw-wrong','sp-wrong','pl-wrong','iu-wrong','ap-wrong','picked-bad'];
   const VISIT=['on','active','sel','selected','show','open','flipped','flip','seen','revealed','done','ok','matched','correct','right','picked','chosen','current'];
   const UTIL_CLS=/(^|[-_])(reset|clear|check|save|send|add|all|flipall|next|prev|arrow|nav|more|go|new|reveal|hint|audio|say|speak|build|usar|otra|pasar|none|toggle|deck|stepbtn|lbl|back|close|w)([-_]|$)/;
   const UTIL_TXT=/(revisar|enviar|comprobar|reinici|empezar de nuevo|otra vez|de nuevo|voltear todas|^todos$|^todas$|siguiente|anterior|escuchar|🔊|guardar|agregar|ver todas|ver todos)/i;
@@ -30332,7 +30397,7 @@ const LQEGrades=(function(){
     if(LIVE_CLASS.includes(sec.type)) return null;
     if(VS_CPU.includes(sec.type)||FREECHAT.includes(sec.type)||SPEAK.includes(sec.type)) return 'part';
     const k=lqeKind(sec.type, sec.kind);
-    if(k==='explica'||k==='ref') return 'exp';
+    if(k==='explica'||k==='ref'||TARJETAS.includes(sec.type)) return 'exp';
     if(k==='habla') return 'part';
     return 'auto';
   }
@@ -30388,6 +30453,39 @@ const LQEGrades=(function(){
     const msg=k==='part'?`📝 Actividad completada · <b>${rec.l}</b>`:k==='exp'?`📝 Exploraste todo · <b>${rec.l}</b>`:k==='ia'?`📝 Revisada por el tutor · <b>${rec.l}</b> (${pct}%)`:`📝 Calificación: <b>${rec.l}</b> (${pct}%)`;
     try{ LQEProgress.toast(msg); }catch(e){}
   }
+
+  /* ── quiz: se puede repetir en seguida, sin límite, y cuenta el mejor intento; «h» guarda todos para el maestro ── */
+  const esQuiz=s=>!!s&&(s.type==='quiz'||s.type==='quizmarkers');
+  const quizTxt=r=>`${r.a} de ${r.n2} a la primera`;
+  function quizNota(run){
+    if(isTeacher()) return; let d=run.el.querySelector('.lgr-qz'); const at=run.el.querySelector('.pr'); if(!at) return;
+    if(!d){ d=document.createElement('div'); d.className='lgr-qz'; }
+    const fin=run.qz!=null, ult=[...run.el.querySelectorAll('.pr')].pop();   // antes de empezar va arriba; con el resultado, debajo de la última pregunta
+    fin?ult.after(d):at.before(d); d.classList.toggle('fin',fin);
+    const r=(load()[run.topic]||{})[run.sidx], ya=r&&r.v>=4, mejor=ya?`<b>${letter(r.p)} · ${r.p}%</b> (${quizTxt(r)})`:'';
+    if(run.qz==null||!ya){ d.innerHTML='<b>Cuenta tu primera respuesta a cada pregunta.</b> A la primera vale todo, al segundo intento la mitad, y si ves la respuesta no suma. Hazlo sin apuntes. Puedes repetir el quiz las veces que quieras: vale tu mejor intento.'+(ya?`<br>Tu mejor intento hasta hoy: ${mejor}.`:''); return; }
+    d.innerHTML=r.p>=100?`<b>¡Perfecto! ${letter(r.p)} · 100%.</b> Ya quedó en tu boleta.`
+      :`${run.qz<r.p?`En este intento sacaste ${run.qz}%. En tu boleta queda tu mejor intento: ${mejor}.`:`Tu quiz: ${mejor}. Ya quedó en tu boleta.`} ¿Quieres subirla? Puedes intentarlo otra vez ahora mismo.<br><button type="button" class="lgr-otra">Repetir el quiz</button>`;
+    const b=d.querySelector('.lgr-otra'); if(b) b.addEventListener('click',e=>{ e.stopPropagation(); run.qz=null; run.saved=false; quizNota(run); if(run.el.lqeOtra) run.el.lqeOtra(); });
+  }
+  /* ¿todavía no termina este quiz ni una vez? */
+  function primera(topic,secId){ const ex=EXERCISES[topic], i=((ex&&ex.sections)||[]).findIndex(s=>s.id===secId&&esQuiz(s)), r=i<0?null:(load()[topic]||{})[i]; return !(r&&r.v>=4); }
+  function quizListo(run,cr){
+    if(run.qz!=null) return;   // esta vuelta ya se guardó
+    const p=Math.round(cr.reduce((a,b)=>a+b,0)/cr.length*100); run.qz=p; run.saved=true; lqeQuizLimpia(run.topic+'|'+(run.sec.id||'')+'|');
+    const x=(load()[run.topic]||{})[run.sidx], prev=x&&x.v>=4?x:null; let h=((prev&&prev.h)||'').split(' ').filter(Boolean).concat(lqeHoy()+':'+p); if(h.length>8) h=[h[0],...h.slice(-7)];   // el primero siempre se conserva
+    const rec={p, l:letter(p), k:'auto', v:4, q:1, d:lqeHoy(), a:cr.filter(x=>x===1).length, z:cr.filter(x=>x===0).length, n2:cr.length, h:h.join(' '), m:totales(EXERCISES[run.topic]).join(), n:(run.sec.title||'Quiz').replace(/<[^>]+>/g,'').slice(0,80), t:Date.now()};
+    if(prev&&prev.p>p) ['p','l','a','z','n2'].forEach(k=>{ rec[k]=prev[k]; });   // vale el mejor intento
+    /* primer intento: f = calificación, fe = preguntas que falló «número:valor». No cambia al repetir: es lo que miran la Máquina del tiempo y (después) el plan de práctica */
+    if(prev&&prev.f!=null){ rec.f=prev.f; rec.fe=prev.fe||''; } else { rec.f=p; rec.fe=cr.map((v,i)=>v<1?i+':'+v:'').filter(Boolean).join(' '); }
+    save(run.topic, run.sidx, rec); quizNota(run);
+    try{ LQEProgress.toast(`📝 Quiz: <b>${letter(p)}</b> (${p}%)${p<100?' · puedes repetirlo ahora mismo':''}`); }catch(e){}
+  }
+  // actividades con el botón «✨ Revisar»: las califica el tutor (escribir y hablar)
+  const REVISA=['timecards','aparatos','videoreel','citycard','speaking','escenario','roomreel','housetour','guesshouse','similarverbs','modelpresent','superlative','landmark','superblanks','artwrite','reading','truthwrite','irregstudy',
+    'rutinapreg','familyread','contwrite','reflgerwrite','directwrite','beforeafterwrite','sendwrite','pastmarkers','jeopardy','dualwrite','vida','horoscopo','aiwrite','ficha','ficha3','gustos','gustos5','modales'];
+  const claseDe=s=>esQuiz(s)?'q':!kindOf(s)?null:s.hideWriteCard||s.type==='rutinamodelo'?'e':REVISA.includes(s.type)?'t':(kindOf(s)==='auto'||s.type==='gustos10')?'p':'e';
+  const totales=ex=>{ const c=((ex&&ex.sections)||[]).map(claseDe), n=k=>c.filter(x=>x===k).length; return [n('q'),n('p'),n('t')]; };
 
   /* botones para explorar: grupos de 2 o más elementos tocables que no son de utilidad (revisar, reiniciar, audio…) */
   function clickables(el){
@@ -30632,8 +30730,8 @@ const LQEGrades=(function(){
     }
     // 4) práctica / juegos con respuesta (lectores genéricos)
     if(run.gen){
-      const need=itemsN(run.sec);
-      if(need && run.c>=need && !run.saved) record(run, run.c/(run.c+run.w)*100);
+      const need=run.sec.type==='conjmatch'?6:itemsN(run.sec), va=UN_TOQUE.includes(run.sec.type)?run.c+run.w:run.c;
+      if(need && va>=need && !run.saved) record(run, run.c/(run.c+run.w)*100);
     }
   }
   function partFields(run){
@@ -30646,12 +30744,12 @@ const LQEGrades=(function(){
     // lectores precisos para los tipos más comunes
     if(t==='quiz'||t==='quizmarkers'){
       const prs=()=>[...el.querySelectorAll('.pr')];
-      run.check=()=>{ const all=prs(); if(!all.length||!all.every(x=>x.dataset.done)) return;
-        const ok=all.filter(x=>!x.dataset.revealed).length; record(run, ok/all.length*100); };
+      quizNota(run);
+      run.check=()=>{ const all=prs(); if(!all.length||!all.every(x=>x.dataset.done)) return; quizListo(run, all.map(x=>+(x.dataset.cr||0))); };
     }else if(t==='modquiz'){
       run.check=()=>{ const all=[...el.querySelectorAll('.mq-item')]; if(!all.length||!all.every(x=>x.dataset.done)) return;
         record(run, all.filter(x=>x.dataset.correct).length/all.length*100); };
-    }else if(t==='match'||t==='match3'||t==='conjmatch'){
+    }else if(t==='match'||t==='match3'){
       run.w=0;
       run.onClass=(node,gained)=>{ if(!node.classList.contains('qa-q-card')&&!node.classList.contains('qa-card')) return;
         if(gained.includes('wrong') && node.classList.contains('qa-q-card')) run.w++; };
@@ -30669,8 +30767,9 @@ const LQEGrades=(function(){
     run.onReset=()=>{ run.c=0; run.w=0; run.saved=false; };
   }
   function finalize(run){
+    if(esQuiz(run.sec)) return run.check&&run.check();
     if(run.ai || run.needAI) return evaluate(run);
-    if(run.kind==='auto' && run.gen && !run.viaAct && !itemsN(run.sec) && run.c>=3 && !run.saved) record(run, run.c/(run.c+run.w)*100);
+    if(run.kind==='auto' && run.gen && !run.viaAct && !itemsN(run.sec) && (run.c>=3 || run.c+run.w>=8) && !run.saved) record(run, run.c/(run.c+run.w)*100);
     else evaluate(run);
   }
   // Participación = la actividad COMPLETA, no un solo ejemplo
@@ -30751,28 +30850,45 @@ const LQEGrades=(function(){
       const graded=ex.sections.map((s,i)=>({s,i,k:kindOf(s)})).filter(x=>x.k);
       const recs=graded.map(x=>({...x, r:(d[t]||{})[x.i]})).filter(x=>valid(x.r));
       if(!recs.length) return;
-      const avg=recs.reduce((a,x)=>a+x.r.p,0)/recs.length;
+      const b=lqeBoletaTema(recs.map(x=>({...x,q:esQuiz(x.s)})), totales(ex));
       let name=t; try{ name=LQEProgress.nameOf(t); }catch(e){}
-      const total=graded.filter(x=>x.k!=='exp' || valid((d[t]||{})[x.i])).length;
-      topics.push({id:t, name, avg, n:recs.length, total, recs});
+      topics.push(Object.assign(b,{id:t, name, recs}));
     });
-    const all=topics.length?topics.reduce((a,x)=>a+x.avg,0)/topics.length:null;
-    return {topics, all};
+    const con=topics.filter(x=>x.st==='ok'), all=con.length?con.reduce((a,x)=>a+x.avg,0)/con.length:null;
+    return {topics, all, con:con.length};
   }
-  const kindTxt=r=>r.k==='part'?'participación':r.k==='exp'?(r.p>=100?'exploración completa':r.p+'% · exploración'):r.k==='ia'?r.p+'% · revisión del tutor':r.p+'%';
+  const PARTE=[['q','Quiz','Lo que sabes sin ayuda'],['p','Ejercicios','Tu precisión al practicar'],['t','Escribir y hablar','Lo que revisa el tutor']];
+  const pl=(n,a,b)=>n+' '+(n===1?a:b);
+  function falta(t){ const f=[]; if(t.fq) f.push(t.st==='ant'?'repetir el quiz':t.fq===1?'hacer el quiz':`hacer ${t.fq} quizzes`); if(t.fp) f.push(pl(t.fp,'ejercicio más','ejercicios más')); return f.join(' y '); }
   function pageHTML(){
     const s=summary(); let nm=''; try{ nm=LQEProgress.get().name||''; }catch(e){}
-    const badge=p=>`<span class="lgr-badge" style="--c:${color(p)}">${letter(p)}</span>`;
+    const badge=p=>`<span class="lgr-badge" style="--c:${color(p)}">${letter(p)}</span>`, T=x=>esc(String((x.s.title||x.r.n||'Actividad')).replace(/<[^>]+>/g,''));
+    const barra=(v,lb,n)=>`<div class="lgr-b"><span class="lgr-bl">${lb}</span><i class="lgr-bt"><b style="width:${v==null?0:Math.max(2,Math.round(v))}%;background:${v==null?'transparent':color(v)}"></b></i><span class="lgr-bv">${v==null?n:Math.round(v)+'%'}</span></div>`;
+    const cab=t=>t.st==='ok'?badge(t.avg):t.st==='ant'?`<span class="lgr-badge lgr-gris" title="Calificación anterior">${letter(t.ap)}</span>`:'<span class="lgr-badge lgr-gris">···</span>';
+    const li=(x,q)=>{ const r=x.r, h=lqeIntentos(r); return `<li>${q&&r.v<4?`<span class="lgr-badge lgr-gris">${r.l||letter(r.p)}</span>`:badge(r.p)}<span class="lgr-an">${T(x)}${q&&h.length>1?`<small>Tus intentos: ${h.join(' → ')}</small>`:''}</span><span class="lgr-ap">${q?(r.v>=4?quizTxt(r):'anterior: repítelo'):r.p+'%'}</span></li>`; };
+    const bloque=(t,[c,tt])=>{ const L=c==='q'?t.Q:t[c], n=t.m[c==='q'?0:c==='p'?1:2]; if(!n&&!L.length) return '';
+      return `<div class="lgr-gr"><h4>${tt} <span>${L.length} de ${Math.max(n,L.length)}</span></h4>${L.length?`<ul>${L.map(x=>li(x,c==='q')).join('')}</ul>`:`<p>${c==='q'?'Todavía no lo haces.':c==='t'?'Todavía no tienes ninguna. Haz una para que tu calificación también cuente cómo escribes y hablas.':'Todavía no tienes ninguno.'}</p>`}</div>`; };
+    const tema=t=>`<details class="lgr-topic"${t===abre?' open':''}><summary>${cab(t)}<span class="lgr-tn">${esc(t.name)}<small>${t.st==='ok'?(t.m[2]&&!t.t.length?'Sin escribir ni hablar todavía':t.e.length?'Esfuerzo: '+pl(t.e.length,'actividad','actividades'):''):(t.st==='ant'?'Calificación anterior. Falta: ':'Falta: ')+falta(t)}</small></span><span class="lgr-tp">${t.st==='ok'?Math.round(t.avg)+'%':''}</span></summary>
+        <div class="lgr-in"><div class="lgr-bs">${PARTE.map(([c,tt],i)=>t.m[i]||t.C[c]!=null?barra(t.C[c],tt,'falta'):'').join('')}</div>
+        ${PARTE.map(p=>bloque(t,p)).join('')}
+        ${t.e.length?`<div class="lgr-gr"><h4>Esfuerzo <span>no cambia tu calificación</span></h4><p>${t.e.map(T).join(' · ')}</p></div>`:''}
+        <a class="lgr-ir" href="#/${esc(t.id)}">Ir a la lección →</a></div></details>`;
+    const con=s.topics.filter(t=>t.st==='ok'), otros=s.topics.filter(t=>t.st!=='ok'), ant=otros.some(t=>t.st==='ant'), abre=con[0]||otros[0], esf=s.topics.reduce((a,t)=>a+t.e.length,0);
+    const prom=PARTE.map(([c,tt,d])=>{ const v=con.map(t=>t.C[c]).filter(x=>x!=null); return {tt,d,v:v.length?v.reduce((a,b)=>a+b,0)/v.length:null}; });
     return `<div class="lgr wrap">
       <div class="lgr-head"><div class="lgr-k">Boleta de calificaciones</div><h1 class="lgr-h">${nm?esc(nm):'Mi boleta'}</h1>
       <div class="lgr-sub">LQE Immersive Spanish · ${new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}</div></div>
-      <div class="lgr-avg">${s.all==null?`<div class="lgr-avg-l">—</div><div class="lgr-avg-t">Todavía no tienes calificaciones. Haz las actividades de tus prácticas y aquí aparecerá tu promedio.</div>`
-        :`<div class="lgr-avg-l" style="color:${color(s.all)}">${letter(s.all)}</div><div class="lgr-avg-t"><b>Promedio general: ${Math.round(s.all)}%</b><br>${s.topics.length} ${s.topics.length===1?'tema calificado':'temas calificados'}</div>`}</div>
-      <div class="lgr-list">${s.topics.map(t=>`<details class="lgr-topic"><summary>${badge(t.avg)}<span class="lgr-tn">${esc(t.name)}</span><span class="lgr-tp">${Math.round(t.avg)}% · ${t.n}/${t.total} actividades</span></summary>
-        <ul>${t.recs.map(x=>`<li>${badge(x.r.p)}<span class="lgr-an">${esc(String(x.s.num||x.i+1).padStart(2,'0'))} · ${esc((x.s.title||x.r.n||'Actividad').replace(/<[^>]+>/g,''))}</span><span class="lgr-ap">${kindTxt(x.r)}</span></li>`).join('')}</ul></details>`).join('')}</div>
-      <div class="lgr-scale"><b>Escala:</b> A+ 97–100 · A 93–96 · A− 90–92 · B+ 87–89 · B 83–86 · B− 80–82 · C+ 77–79 · C 73–76 · C− 70–72 · D+ 67–69 · D 63–66 · D− 60–62 · F &lt;60.<br>
-        Cada actividad cuenta cuando la <b>completas</b> (pasas por todos sus botones o contestas todo) y vale tu <b>último intento</b>.
-        Se califica por tus aciertos e intentos; en las que revisa el tutor (✨ Revisar), cada ❌ es una corrección. Las de escribir o hablar que se envían al maestro cuentan por participación.</div>
+      <div class="lgr-avg">${s.all==null?`<div class="lgr-avg-l lgr-no">···</div><div class="lgr-avg-t"><b>${s.topics.length?'Tu calificación está en progreso':'Todavía no tienes calificaciones'}</b><br>Un tema recibe su letra cuando haces el quiz y la mitad de sus ejercicios.</div>`
+        :`<div class="lgr-avg-l" style="color:${color(s.all)}">${letter(s.all)}</div><div class="lgr-avg-t"><b>Promedio general: ${Math.round(s.all)}%</b><br>${pl(con.length,'tema calificado','temas calificados')}${otros.length?` · ${otros.length} en progreso`:''}</div>`}
+        ${s.all==null?'':`<div class="lgr-bs">${prom.map(x=>barra(x.v,x.tt,'falta')).join('')}</div>`}</div>
+      ${ant?'<div class="lgr-av"><b>Your report card has changed.</b> It now shows what you get right on the first try, not just what you finish. Gray letters are your old grades: retake that topic’s quiz to get your new one.</div>':''}
+      ${con.length?`<h2 class="lgr-h2">Temas calificados</h2><div class="lgr-list">${con.map(tema).join('')}</div>`:''}
+      ${otros.length?`<h2 class="lgr-h2">En progreso</h2><div class="lgr-list">${otros.map(tema).join('')}</div>`:''}
+      ${esf?`<div class="lgr-esf"><b>${esf}</b><span>${esf===1?'actividad explorada o conversada':'actividades exploradas o conversadas'}. Es tu esfuerzo: te prepara para el quiz, pero no sube la letra.</span></div>`:''}
+      <details class="lgr-scale"><summary>¿Cómo se calcula?</summary><p><b>Cada tema:</b> quiz 40%, ejercicios 30%, escribir y hablar 30%. Si te falta escribir y hablar, o el tema no lo tiene, cuentan las otras dos partes.</p>
+        <p><b>Quiz:</b> a la primera vale 100%; si solo falló una tilde o mayúscula, 75%; al segundo intento, 50%; después, 25%; ver la respuesta, 0. Puedes repetirlo en seguida, las veces que quieras: vale tu mejor intento.</p>
+        <p><b>Ejercicios:</b> tus aciertos entre tus intentos, en la última vez que lo hiciste. <b>Escribir y hablar:</b> cada error que marca el tutor en tu primer intento baja un poco la calificación.</p>
+        <p><b>Escala:</b> A+ 97–100 · A 93–96 · A− 90–92 · B+ 87–89 · B 83–86 · B− 80–82 · C+ 77–79 · C 73–76 · C− 70–72 · D+ 67–69 · D 63–66 · D− 60–62 · F menos de 60.</p></details>
       <div class="lgr-back"><a href="#" class="lgr-btn">← Volver al menú</a></div>
     </div>`;
   }
@@ -30784,9 +30900,9 @@ const LQEGrades=(function(){
   }
   function landingButton(){
     const s=summary();
-    return `<a class="lgr-land" href="#/boleta"><span class="lgr-land-i">🎓</span><span><b>Mi boleta</b><small>${s.all==null?'Tus calificaciones aparecerán aquí':'Promedio: '+letter(s.all)+' ('+Math.round(s.all)+'%)'}</small></span><span class="lgr-land-go">→</span></a>`;
+    return `<a class="lgr-land" href="#/boleta"><span class="lgr-land-i">🎓</span><span><b>Mi boleta</b><small>${s.all!=null?'Promedio: '+letter(s.all)+' ('+Math.round(s.all)+'%)':s.topics.length?'En progreso: mira qué te falta':'Tus calificaciones aparecerán aquí'}</small></span><span class="lgr-land-go">→</span></a>`;
   }
-  return {attach, detach, juego, page, landingButton, letter, summary, _load:load, _runs:()=>runs, _explore:r=>exploreState(r), _items:r=>exploreItems(r).map(i=>({x:i.x,key:i.key,seen:visited(r,i)})), _next:r=>navNext(r), _need:r=>itemsN(r.sec)};
+  return {primera, _clase:claseDe, attach, detach, juego, page, landingButton, letter, summary, _load:load, _runs:()=>runs, _explore:r=>exploreState(r), _items:r=>exploreItems(r).map(i=>({x:i.x,key:i.key,seen:visited(r,i)})), _next:r=>navNext(r), _need:r=>itemsN(r.sec)};
 })();
 
 window.LQEGrades=LQEGrades;

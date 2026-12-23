@@ -4325,6 +4325,7 @@ html.pn-app-open,html.pn-app-open body{overflow:hidden}
 .pn-app-top{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--ss-card2,#1b1830);border-bottom:1px solid var(--ss-line,#2e2a48);color:var(--ss-text,#fff)}
 .pn-app-home{flex:none;white-space:nowrap;min-height:40px;border-radius:999px;border:1px solid var(--ss-line,#2e2a48);background:transparent;color:inherit;font:inherit;font-weight:700;padding:6px 14px;cursor:pointer}
 .pn-app-t{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn-pg-top{display:none}body.pn-pg-app .pn-pg-top{display:flex}body.pn-pg-app header.bar .bar-in{display:none}   /* Máquina del tiempo y Afinador: la misma franja «← Inicio» de las demás apps */
 .pn-app-stage{position:relative;flex:1;min-height:0;overflow:hidden}
 .pn-app-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .38s}
 .pn-app-nav-wrap .pn-app-nav{margin:0}
@@ -5970,6 +5971,7 @@ window.LQENY=(function(){
 
 
 <header class="bar">
+  <div class="pn-app-top pn-pg-top"><button type="button" class="pn-app-home" id="backApp">← Inicio</button><b class="pn-app-t" id="backAppT"></b></div>
   <div class="bar-in">
     <button class="back" id="back">← Volver al menú</button>
     <div class="brand" id="brand"><svg class="lqe-lg" width="30" height="30" viewBox="0 0 120 120" role="img" aria-label="LQE"><defs><linearGradient id="lqeLgBar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset=".55" stop-color="#e4007c"/><stop offset="1" stop-color="#7b2cbf"/></linearGradient></defs><rect x="10" y="10" width="100" height="100" rx="24" fill="url(#lqeLgBar)"/><path d="M22 34 q0 -12 12 -12 h40 q-30 6 -52 30z" fill="#fff" opacity=".33"/><text x="60" y="74" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="40" fill="#ffe08a">LQE</text></svg>LQE <em>· Estudiantes</em></div>
@@ -24735,6 +24737,7 @@ window.addEventListener('hashchange',e=>{
   t.finished.finally(()=>{ delete document.documentElement.dataset.vt; });
 });
 document.getElementById('back').addEventListener('click',()=>{location.hash=BACK_TO;});
+document.getElementById('backApp').addEventListener('click',()=>{location.hash='';});
 document.getElementById('brand').addEventListener('click',()=>location.hash='');
 window.addEventListener('scroll',()=>{
   const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)||0;
@@ -29571,7 +29574,25 @@ window.LQENav=(function(){
   /*</COMBATE>*/
   /* ── páginas #/liga y #/cancion ── */
   const canPage=()=>newHome()||teacher();
+  /* 🕰️🎧 la Máquina del tiempo y el Afinador son páginas, no paneles: llevan la misma franja «← Inicio» que las demás apps
+     y, al regresar, el inicio queda donde estaba (altura de la página, tarjetas de «Tu avance» y barra de botones). */
+  let pgApp='', hmLugar=null;
+  const pgAppDe=raw=>raw==='maquina'&&mtOpen()?'mt':raw==='cancion'&&AFIN.ok()?'af':'';
+  function hmGuarda(){ const n=app.querySelector('.pn-base-nav'); if(!n||!app.querySelector('.pn-head')) return null; const w=app.querySelector('.pn-ms-w'); return {y:window.scrollY,t:w?w.getBoundingClientRect().top:0,w:w?w.scrollLeft:0,n:n.scrollLeft}; }
+  function hmRegresa(){ const k=pgApp, L=hmLugar; pgApp=''; hmLugar=null; if(!k) return false;
+    const w=app.querySelector('.pn-ms-w'), c=app.querySelector('.pn-ms-'+k), n=app.querySelector('.pn-base-nav'); if(!L&&!c) return false; navFit();
+    if(w) w.scrollLeft=L?L.w:c?c.offsetLeft-w.offsetLeft:0;
+    if(n&&L) n.scrollLeft=L.n;
+    /* se alinea con las tarjetas y no con la altura: la Liga termina de cargar después y empuja lo de abajo. Se corrige hasta 4 s o hasta que el alumno toque algo.
+       Si entró sin pasar por el inicio, se ve la tarjeta de esa app. */
+    const va=()=>{ if(L&&!w) return window.scrollTo({top:L.y,behavior:'instant'}); const e=L?w:c, r=e.getBoundingClientRect(), t=L?L.t:(window.innerHeight-r.height)/2; if(Math.abs(r.top-t)>1) window.scrollTo({top:Math.max(0,window.scrollY+r.top-t),behavior:'instant'}); };
+    va(); const pn=app.querySelector('.pn'), EV=['touchstart','wheel','keydown','pointerdown']; let ro=null;
+    const fin=()=>{ if(ro) ro.disconnect(); ro=null; EV.forEach(x=>window.removeEventListener(x,fin,true)); };
+    try{ ro=new ResizeObserver(()=>{ if(!pn.isConnected) return fin(); va(); }); [...pn.children].forEach(x=>ro.observe(x)); EV.forEach(x=>window.addEventListener(x,fin,{capture:true,passive:true})); setTimeout(fin,4000); }catch(e){}
+    return true; }
   function pnPage(raw){
+    const ap=pgAppDe(raw); if(!ap) hmLugar=null; else if(!pgApp) hmLugar=hmGuarda(); pgApp=ap;
+    document.body.classList.toggle('pn-pg-app',!!ap); if(ap) document.getElementById('backAppT').textContent=ap==='mt'?'Máquina del tiempo':'Afinador de oído';
     document.body.classList.add('in-topic','show-back'); BACK_TO=''; setBack('← Volver al inicio');
     document.documentElement.style.setProperty('--accent','#e2a24c'); applyDecor();
     if(raw==='liga') ligaPage(); else if(raw==='pinata') pinataPage(); else if(raw==='rosca') roscaPage(); else if(raw==='retos') rtPage(); else if(raw==='arena') cbPage(); else if(raw==='muro') muroPage(); else if(raw==='maquina') mtPage(); else songPage();
@@ -29964,7 +29985,7 @@ window.LQENav=(function(){
     if(!teacher()&&juOpen()&&!load().vistos.juegosBtn&&!document.querySelector('.ry')) setTimeout(function ve(){ if(document.querySelector('.ry:not(.nb)')||load().vistos.juegosBtn||(location.hash.replace(/^#\/?/,'')||'')!=='') return; if(nbOn||document.querySelector('.nav-ovl,.ry,.ry-gl,.pn-rv,.br,.pn-app-wrap')) return setTimeout(ve,1500); reyesFx({solo:!hitoOk(load(),'juego')}); },900);
     naceCorre();
     pnTick(); pnWire(root); inoWire(root); if(!teacher()){ markSeen('panel'); if(!load().vistos.guia && !document.querySelector('.pn-rv')) setTimeout(startGuide,900); }
-    window.scrollTo(0,0);
+    if(!hmRegresa()) window.scrollTo(0,0);
     setTimeout(maybeFanfare,700);
     return true;
   }
@@ -30216,6 +30237,7 @@ window.LQENav=(function(){
     else if(raw===''){ const c=app.querySelector('.nav-card'); if(c){ c.remove(); decorateLanding(app); } else if(document.querySelector('.landing')) decorateLanding(app); }
   }
   function onRoute(){
+    const r=location.hash.replace(/^#\/?/,''); document.body.classList.remove('pn-pg-app'); if(r&&r!=='maquina'&&r!=='cancion'){ pgApp=''; hmLugar=null; }
     applyDecor();
     if(!booted){ booted=true; syncClock(); pull(); }
   }

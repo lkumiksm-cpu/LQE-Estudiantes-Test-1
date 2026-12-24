@@ -16587,13 +16587,15 @@ function fuPaint(){
   }));
 }
 /* ── 📌 Muro navideño: /muro/<código__nombre> = {n, av, t, m, p, s, ts, oc} (oc = oculta por el maestro) ── */
+/* en el muro sale el nickname; el nombre real (de la clave) solo lo ve el maestro aquí */
+const muReal=k=>String(k||'').split('__').slice(1).join(' ').split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
 async function muLoad(){
   const box=document.getElementById('muRows'); if(!box) return; box.innerHTML='<div class="nvp-empty">Cargando…</div>';
   try{ const r=await fetch(`${KEYS_DB}/muro.json`); if(r.status===401||r.status===403){ box.innerHTML=`<div class="nvp-empty bad">${nvpRulesMsg('leer el muro')}</div>`; return; }
     const d=(await r.json())||{}; if(d.error){ box.innerHTML=`<div class="nvp-empty bad">${nvpRulesMsg('leer el muro')}</div>`; return; }
     const L=Object.entries(d).filter(([k,v])=>v&&typeof v==='object').map(([k,v])=>Object.assign({k},v)).sort((a,b)=>(b.ts||0)-(a.ts||0));
     box.innerHTML=L.length?L.map(x=>`<div class="nvp-row" data-mu="${nvpEsc(x.k)}"${x.oc?' style="opacity:.6"':''}>
-      <div class="nvp-who"><b>${nvpEsc(x.n||'Alumno')}</b><span>${nvpEsc(x.p||'')}${x.oc?' · 🙈 oculta':''}</span></div>
+      <div class="nvp-who"><b>${nvpEsc(x.n||'Alumno')}</b><span>${nvpEsc(muReal(x.k))}</span><span>${nvpEsc(x.p||'')}${x.oc?' · 🙈 oculta':''}</span></div>
       <div style="flex:1;min-width:200px">${nvpEsc(x.m||'')}</div>
       <div class="ac-tools" style="margin:0"><button class="ac-btn" data-mu-oc>${x.oc?'👁️ Mostrar':'🙈 Ocultar'}</button><button class="ac-btn" data-mu-del>🗑️ Borrar</button></div></div>`).join('')
       :'<div class="nvp-empty">Todavía no hay tarjetas en el muro.</div>';

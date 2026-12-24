@@ -27924,7 +27924,7 @@ window.LQENav=(function(){
       ready,
       set(o){ const avc='av' in o || 'firma' in o; Object.assign(st,o); if(avc) loadAv(); revAt=performance.now()-60000; },
       stop(){ alive=false; cancelAnimationFrame(raf); },
-      still(){ return ready.then(()=>{ rev=true; parts=[]; draw(performance.now(),5.2); }); },
+      still(tapada){ return ready.then(()=>{ rev=!tapada; parts=[]; draw(performance.now(),5.2); }); },
       png(){ return ready.then(()=>new Promise(r=>{ const k=rev; rev=true; revAt=performance.now()-60000; parts=[]; draw(performance.now(),5.2); cv.toBlob(b=>{ rev=k; r(b); },'image/png'); })); },
       video(onStart,onEnd){ return new Promise((res,rej)=>{
         if(!cv.captureStream || !window.MediaRecorder) return rej(new Error('sin video'));
@@ -27946,12 +27946,12 @@ window.LQENav=(function(){
   function xcOpen(mode,data){
     document.querySelectorAll('.xc-ov').forEach(x=>x.remove()); if(xcCur){ xcCur.stop(); xcCur=null; }
     const yo=shortName()||'Estudiante LQE', d=xcDraft();
-    const view=mode==='view', dueño=view?data:null;
+    const view=mode==='view', dueño=view?data:null, tapada=view&&!muroRota(dueño);
     const st=view?{t:+dueño.t||0,msg:dueño.m||'',para:dueño.p||'',stk:dueño.s||'🪅',av:dueño.av||'',firma:dueño.n||'',lqe:false}
       :{t:0,msg:xcLqeMsg(),para:'Para ti'+(xcFirst()?', '+xcFirst():''),stk:'🪅',av:myAvatar(),firma:yo,lqe:true};
     const o=document.createElement('div'); o.className='xc-ov';
     const chips=XC_CHIPS.map(c=>`<button type="button" data-xc-chip>${h(c)}</button>`).join('');
-    const side=view?`<h3 class="xc-h">🎄 La tarjeta de ${h(dueño.n||'un compañero')}</h3><p class="xc-p">Rompe su piñata (3 golpes) para leer su mensaje.</p>
+    const side=view?`<h3 class="xc-h">🎄 La tarjeta de ${h(dueño.n||'un compañero')}</h3><p class="xc-p">${tapada?'Rompe su piñata (3 golpes) para leer su mensaje.':'Ya rompiste su piñata. Toca la piñata, las luces o la estrella.'}</p>
         <div class="xc-reac" data-xc-reac></div>`
       :`<h3 class="xc-h">🎄 Tu tarjeta de Navidad</h3><p class="xc-p" data-xc-sub>De parte de LQE, solo para ti. Toca la piñata, las luces o la estrella.</p>
         <button type="button" class="xc-main" data-xc-edit>✏️ Hacer mi propia tarjeta</button>
@@ -27970,12 +27970,12 @@ window.LQENav=(function(){
         </div>
         <p class="xc-note" data-xc-note>El video (7 s) es el que mejor se ve en WhatsApp y en historias: la piñata se rompe sola y aparece el mensaje.</p>`;
     o.innerHTML=`<div class="xc-box" role="dialog" aria-modal="true" aria-label="Tarjeta de Navidad"><button type="button" class="xc-x" data-xc-x aria-label="Cerrar">✕</button>
-      <div class="xc-stage"><canvas class="xc-cv" aria-label="Tarjeta de Navidad animada"></canvas><div class="xc-hint" data-xc-hint>${view?'🪅 Pégale 3 veces a la piñata':'👆 Toca la piñata, las luces o la estrella'}</div><div class="xc-rec" data-xc-rec>● Grabando el video…</div></div>
+      <div class="xc-stage"><canvas class="xc-cv" aria-label="Tarjeta de Navidad animada"></canvas><div class="xc-hint" data-xc-hint>${tapada?'🪅 Pégale 3 veces a la piñata':'👆 Toca la piñata, las luces o la estrella'}</div><div class="xc-rec" data-xc-rec>● Grabando el video…</div></div>
       <div class="xc-side">${side}</div></div>`;
     document.body.appendChild(o); document.documentElement.classList.add('xc-open');
     const $=s=>o.querySelector(s), cv=$('.xc-cv');
     const hint=()=>{ const x=$('[data-xc-hint]'); if(x) x.style.opacity=0; };
-    const card=xcCard(cv,st,{live:true,hidden:view,onTap:hint,onToast:m=>toast(m),onReveal:()=>{ if(view) toast('🎉 ¡Rompiste su piñata!'); }});
+    const card=xcCard(cv,st,{live:true,hidden:tapada,onTap:hint,onToast:m=>toast(m),onReveal:()=>{ if(tapada){ toast('🎉 ¡Rompiste su piñata!'); muroRompe(dueño); muroMini(dueño); } }});
     xcCur=card;
     const close=()=>{ card.stop(); if(xcCur===card) xcCur=null; o.remove(); document.documentElement.classList.remove('xc-open'); };
     o.addEventListener('click',e=>{ if(e.target===o || e.target.closest('[data-xc-x]')) close(); });
@@ -28070,6 +28070,10 @@ window.LQENav=(function(){
 
   /* ── 📌 Muro navideño (24–26 dic) ── */
   let muroData=null, muroReac=null;
+  /* la miniatura esconde el mensaje hasta que el alumno rompe esa piñata; si el dueño cambia su tarjeta (ts), se vuelve a esconder */
+  const muroRota=c=>(xcRead().rotas||{})[c.k]===(c.ts||1);
+  const muroRompe=c=>xcSave({rotas:Object.assign({},xcRead().rotas,{[c.k]:c.ts||1})});
+  function muroMini(c){ const cv=app.querySelector(`[data-muro-k="${CSS.escape(c.k)}"] canvas`); if(cv) xcCard(cv,{t:+c.t||0,msg:c.m,para:c.p||'',stk:c.s||'🪅',av:c.av||'',firma:c.n||''},{scale:.5}).still(!muroRota(c)); }
   async function muroFetch(){
     try{ const [a,b]=await Promise.all([fetch(`${FB}/muro.json`),fetch(`${FB}/muro_r.json`)]);
       muroData=a.ok?((await a.json())||{}):{}; muroReac=b.ok?((await b.json())||{}):{}; if(muroData.error) muroData={}; if(muroReac.error) muroReac={}; }
@@ -28121,7 +28125,7 @@ window.LQENav=(function(){
     g.innerHTML=L.map(c=>{ const r=muroReacCount(c.k); return `<button type="button" class="muro-c${c.k===me?' yo':''}" data-muro-k="${h(c.k)}"><canvas class="muro-cv" aria-hidden="true"></canvas>
       <span class="muro-f"><span class="muro-n">${NAH[c.av]?avatarSVG(c.av,24):''}<b>${h(c.k===me?'Tú':c.n||'Alumno')}</b></span><span class="muro-r"><span class="${r.mine==='c'?'on':''}">❤️ ${r.c}</span><span class="${r.mine==='a'?'on':''}">🎄 ${r.a}</span></span></span></button>`; }).join('');
     L.forEach(c=>{ const el=g.querySelector(`[data-muro-k="${CSS.escape(c.k)}"]`); if(!el) return;
-      const cv=el.querySelector('canvas'); xcCard(cv,{t:+c.t||0,msg:c.m,para:c.p||'',stk:c.s||'🪅',av:c.av||'',firma:c.n||''},{scale:.5}).still();
+      muroMini(c);
       el.addEventListener('click',()=>xcOpen('view',c)); });
   }
 

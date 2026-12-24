@@ -25763,7 +25763,7 @@ window.LQENav=(function(){
   async function xmasCanvas(){
     try{ await document.fonts.load('800 80px Fraunces'); }catch(e){}
     const W=1600, H=1000, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
-    const name=pubName(), SERIF='"Fraunces", Georgia, serif', SANS='"Instrument Sans", system-ui, sans-serif';
+    const name=studentName()||'Estudiante LQE', SERIF='"Fraunces", Georgia, serif', SANS='"Instrument Sans", system-ui, sans-serif';
     // fondo rojo navideño
     const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#7a1020'); g.addColorStop(1,'#3a0610'); x.fillStyle=g; x.fillRect(0,0,W,H);
     // nieve (dibujo fijo, el mismo para todos)
@@ -25802,7 +25802,7 @@ window.LQENav=(function(){
   async function wireXmas(o){
     const img=o.querySelector('[data-xm-img]'); if(!img || img.dataset.done) return; img.dataset.done='1';
     const c=await xmasCanvas(); const url=c.toDataURL('image/png'); img.src=url;
-    const fname='Tarjeta-Navidad-LQE-'+(slug(pubName())||'estudiante')+'.png';
+    const fname='Tarjeta-Navidad-LQE-'+(slug(studentName())||'estudiante')+'.png';
     o.querySelector('[data-xm-dl]')?.addEventListener('click',()=>{ const a=document.createElement('a'); a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove(); });
     const sh=o.querySelector('[data-xm-share]');
     c.toBlob(b=>{ if(!b||!sh) return; const f=new File([b],fname,{type:'image/png'});
@@ -27006,8 +27006,8 @@ window.LQENav=(function(){
   function myTime(){ const d=(pnRead('lqe_tiempo')||{}).d||{}, t=dayStr(), w=weekStart(t), ot=pnRead('lqe_tiempo_otros')||{}, od=ot.w===w?(ot.d||{}):{}; let wk=0; const dias={}, tot=k=>(d[k]||0)+(od[k]||0);
     weekDays(w).forEach(k=>{ const v=tot(k); if(k<=t && v){ wk+=v; dias[k]=Math.floor(v/60); } }); return {hoy:Math.floor(tot(t)/60), sem:Math.floor(wk/60), w, t, dias}; }
   const ligaOf=m=>{ const i=ligaIdx(m), L=LIGAS[i], nx=LIGAS[i+1]; return {n:L.n,c:L.c,d:L.d,i,sig:nx?[nx.n,nx.min]:null}; };
-  /* Todo lo que ven los compañeros o se comparte (Liga, retos, juegos, comentarios, Muro navideño, tarjetas, premios) lleva
-     el NICKNAME. Si todavía no elige uno, dice «Estudiante»: nunca el nombre real. shortName() es solo para el maestro. */
+  /* Lo que ven los compañeros DENTRO del portal (Muro navideño, Liga, retos, juegos, comentarios) lleva el NICKNAME; si no elige
+     uno, «Estudiante». Lo que el alumno comparte por su cuenta (WhatsApp, descargas: tarjetas y premios) lleva su NOMBRE. */
   function shortName(){ const w=(studentName()||'').trim().split(/\s+/).filter(Boolean); if(!w.length) return '';
     const cap=s=>s.charAt(0).toUpperCase()+s.slice(1); return cap(w[0])+(w.length>1?' '+w[w.length-1].charAt(0).toUpperCase()+'.':''); }
   function myApodo(){ try{ return (LQEProgress.get().apodo||'').trim(); }catch(e){ return ''; } }
@@ -27389,7 +27389,7 @@ window.LQENav=(function(){
       const close=()=>{ o.classList.remove('on'); setTimeout(()=>o.remove(),300); }; o.querySelector('.afx-nom-ok').onclick=close; o.addEventListener('click',e=>{ if(e.target===o) close(); }); }
     const YEAR=()=>Math.max(2027,new Date().getFullYear());
     function gala(res,onClose){
-      T.forEach(clearTimeout); T=[]; const me=myApodo()||'Tú', av=myAvatar();
+      T.forEach(clearTimeout); T=[]; const me=shortName()||'Tú', av=myAvatar();
       const g=document.createElement('div'); g.className='afx-gala';
       g.innerHTML=`<button type="button" class="afx-x" aria-label="Saltar la gala">✕</button><div class="afx-spot"></div><div class="afx-floor"></div><div class="afx-cur l"></div><div class="afx-cur r"></div>
         <div class="afx-gbox"><div class="afx-gk">🎬 DIAPASÓN AWARDS ${YEAR()} · GALA</div><div class="afx-gt"></div><div class="afx-genv"></div><div class="afx-gwin"></div><div class="afx-gbtns"></div></div><div class="afx-conf"></div>`;
@@ -27426,7 +27426,7 @@ window.LQENav=(function(){
       x.textAlign='center'; x.fillStyle='#ffd36b'; x.font='800 34px "Instrument Sans", sans-serif'; x.fillText('🎬  DIAPASÓN AWARDS '+YEAR(),W/2,150);
       const svg=troSVG(CATIC[cats[0]]).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="360" height="600" ');
       await new Promise(r=>{ const im=new Image(); im.onload=()=>{ x.drawImage(im,W/2-180,190,360,600); r(); }; im.onerror=r; im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); });
-      x.fillStyle='#fff'; x.font='800 76px "Bricolage Grotesque", sans-serif'; x.fillText(pubName(),W/2,890);
+      x.fillStyle='#fff'; x.font='800 76px "Bricolage Grotesque", sans-serif'; x.fillText(shortName()||'Estudiante LQE',W/2,890);
       x.fillStyle='#f3e2bf'; x.font='500 34px "Instrument Sans", sans-serif'; x.fillText(cats.length>1?'Ganador de los premios':'Ganador del premio',W/2,950);
       x.fillStyle='#ffd36b'; x.font='800 46px "Bricolage Grotesque", sans-serif'; cats.slice(0,3).forEach((k,i)=>x.fillText(k,W/2,1020+i*60));
       x.fillStyle='#c9b8e6'; x.font='500 28px "Instrument Sans", sans-serif'; x.fillText('Afinador de oído · '+songCfg().titulo,W/2,1230);
@@ -27810,14 +27810,15 @@ window.LQENav=(function(){
   function xcSave(o){ const s=Object.assign(xcRead(),o); try{ localStorage.setItem(xcKey(),JSON.stringify(s)); }catch(e){} return s; }
   function xcGot(){ return !!xcRead().got || !!(pnState()[GP_DATE]||{}).b; }   // también en la vista previa: como un alumno
   function muroOpen(){ const t=today(); return t>=24 && t<=26; }
-  function xcFirst(){ return myApodo(); }   // el nickname: esta tarjeta también se comparte
+  function xcFirst(){ return (shortName()||'').split(' ')[0] || ''; }
   function xcLqeMsg(){ const n=xcFirst(); return `¡Feliz Navidad${n?', '+n:''}! Que pases unas fiestas llenas de alegría con tu familia. Espero que en este nuevo año aprendas muchísimo español.`; }
   const XC_THEMES=[
     {n:'Noche de posadas',bg:['#1b2a6b','#0d1236'],acc:'#f2b632',box:'rgba(255,255,255,.94)',ink:'#1b1f4a',flags:['#e0533b','#f2b632','#2fbf8f','#ff5fa0','#7cc4f0','#8e5bd6']},
     {n:'Nochebuena',bg:['#a3241b','#4a0b0b'],acc:'#ffd36b',box:'rgba(255,248,236,.95)',ink:'#5c0f0f',flags:['#f2b632','#2fbf8f','#ffffff','#ff9e2c','#7cc4f0','#ff5fa0']},
     {n:'Pino y oro',bg:['#0f5a43','#04241a'],acc:'#f2c14e',box:'rgba(255,253,240,.95)',ink:'#0b3b2c',flags:['#e0533b','#f2b632','#ffffff','#ff5fa0','#7cc4f0','#ff9e2c']}];
   const XC_STK=['🪅','⭐','🔔','🕯️','🎁'];
-  const XC_PARA=['Para ti','Para mi familia','Para mis amigos','Para mi clase de español'];
+  const XC_PARA=['Para ti','Para mi familia','Para mis amigos','Para la LQE league'];
+  const xcPara=p=>p==='Para mi clase de español'?'Para la LQE league':p;   // así decía antes (tarjetas y borradores ya guardados)
   const XC_CHIPS=['Que pases una feliz Navidad.','Te deseo un próspero año nuevo.','Que se cumplan todos tus deseos.','¡Felices fiestas!','Te quiero mucho.','Espero que aprendas mucho español.'];
   const XC_MAX=140;
   const XC_FUENTE_T='800 74px Fraunces, Georgia, serif', XC_FUENTE='"Instrument Sans", system-ui, sans-serif';
@@ -27939,14 +27940,14 @@ window.LQENav=(function(){
     };
   }
   function xcDownload(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); }
-  function xcDraft(){ const d=xcRead().d||{}; return {t:+d.t||0, m:d.m||'¡Que pases una feliz Navidad con tu familia! Te deseo un año lleno de aventuras.', p:XC_PARA.includes(d.p)?d.p:XC_PARA[0], s:XC_STK.includes(d.s)?d.s:XC_STK[0]}; }
+  function xcDraft(){ const d=xcRead().d||{}; return {t:+d.t||0, m:d.m||'¡Que pases una feliz Navidad con tu familia! Te deseo un año lleno de aventuras.', p:XC_PARA.includes(xcPara(d.p))?xcPara(d.p):XC_PARA[0], s:XC_STK.includes(d.s)?d.s:XC_STK[0]}; }
 
   /* 🎄 la tarjeta en pantalla completa.
      mode: 'lqe' (la que manda LQE) · 'edit' (directo al editor) · 'view' (la tarjeta de un compañero en el muro: data) */
   let xcCur=null;
   function xcOpen(mode,data){
     document.querySelectorAll('.xc-ov').forEach(x=>x.remove()); if(xcCur){ xcCur.stop(); xcCur=null; }
-    const yo=pubName(), d=xcDraft();
+    const yo=shortName()||'Estudiante LQE', d=xcDraft();
     const view=mode==='view', dueño=view?data:null, tapada=view&&!muroRota(dueño);
     const st=view?{t:+dueño.t||0,msg:dueño.m||'',para:dueño.p||'',stk:dueño.s||'🪅',av:dueño.av||'',firma:dueño.n||'',lqe:false}
       :{t:0,msg:xcLqeMsg(),para:'Para ti'+(xcFirst()?', '+xcFirst():''),stk:'🪅',av:myAvatar(),firma:yo,lqe:true};
@@ -27988,7 +27989,7 @@ window.LQENav=(function(){
     const persist=()=>xcSave({d:{t:st.t,m:ta.value.trim(),p:para.value,s:st.stk}});
     const mark=()=>{ o.querySelectorAll('[data-xc-t]').forEach(b=>b.classList.toggle('on',+b.dataset.xcT===st.t)); o.querySelectorAll('[data-xc-s]').forEach(b=>b.classList.toggle('on',b.dataset.xcS===st.stk)); };
     const toMine=()=>{ mine=true; $('[data-xc-ed]').hidden=false; $('[data-xc-edit]').hidden=true; const m=$('[data-xc-muro]'); if(m) m.hidden=false;
-      $('[data-xc-sub]').textContent='Escríbela, elige su estilo y compártela con quien quieras.';
+      $('[data-xc-sub]').textContent='Escríbela, elige su estilo y compártela con quien quieras.'+(m?` Al compartirla lleva tu nombre; en el Muro navideño sale con tu nickname${myApodo()?` (${myApodo()})`:''}.`:'');
       ta.value=d.m; para.value=d.p; cnt.textContent=ta.value.length;
       card.set({lqe:false,t:d.t,msg:d.m,para:d.p,stk:d.s,av:myAvatar(),firma:yo}); mark(); };
     const toLqe=()=>{ mine=false; $('[data-xc-ed]').hidden=true; $('[data-xc-edit]').hidden=false; const m=$('[data-xc-muro]'); if(m) m.hidden=true;
@@ -28014,7 +28015,7 @@ window.LQENav=(function(){
     $('[data-xc-muro]')?.addEventListener('click',async()=>{ const m=ta.value.trim();
       if(m.length<3){ toast('✏️ Escribe tu mensaje primero'); ta.focus(); return; }
       if(!xcLimpio(m)){ toast('🙊 Tu mensaje tiene palabras que no se pueden publicar. Cámbialo, por favor.'); ta.focus(); return; }
-      persist(); if(!teacher()&&!myApodo()){ close(); profileDialog(false); toast('👤 Primero elige tu nickname: es el que va a salir en tu tarjeta'); return; }
+      persist(); if(!teacher()&&!myApodo()){ close(); profileDialog(false); toast('👤 Primero elige tu nickname: es el que va a salir en el muro'); return; }
       const okk=await muroPublish({t:st.t,m,p:para.value,s:st.stk}); if(okk){ close(); location.hash='#/muro'; muroIfHere(); } });
     if(mode==='edit') toMine();
   }
@@ -28086,7 +28087,7 @@ window.LQENav=(function(){
   /* el muro solo enseña nicknames. Las primeras tarjetas se publicaron con el nombre (sin a:1): cada alumno corrige la suya al
      entrar y, mientras tanto, los demás ven el nickname que tiene en la Liga (o «Estudiante»). No cambia ts: no se vuelve a cerrar. */
   function muroNicks(){ const me=teacher()?null:fbKey(), yo=myApodo(), L=ligaData||{};
-    Object.entries(muroData||{}).forEach(([k,c])=>{ if(!c||typeof c!=='object'||!c.m) return;
+    Object.entries(muroData||{}).forEach(([k,c])=>{ if(!c||typeof c!=='object'||!c.m) return; c.p=xcPara(c.p);
       if(k===me&&yo){ if(c.n!==yo||!c.a){ c.n=yo; c.a=1; fetch(`${FB}/muro/${encodeURIComponent(k)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:yo,a:1})}).catch(()=>{}); } return; }
       const l=L['a'+lqeSha256('lqe-liga:'+k).slice(0,24)], n=l&&l.n; c.n=n&&(c.a||n!==c.n)?n:c.a?c.n:'Estudiante'; }); }
   async function muroPublish(c){

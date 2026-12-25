@@ -171,16 +171,19 @@ input.wide{width:12em}
 #top .back{color:#fff;text-decoration:none;font:800 15px Barlow,sans-serif;border:2px solid #ffffff55;border-radius:999px;padding:4px 12px;white-space:nowrap}#top .back i{font-style:normal}
 @media(max-width:760px){#top .back i{display:none}#top{gap:10px}}
 #coachTg{border:2px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font:800 14px Barlow,sans-serif;cursor:pointer;white-space:nowrap}
+#sonTg{border:2px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:4px 9px;font:800 14px Barlow,sans-serif;cursor:pointer}
 #coachTg i{font-style:normal}#coachTg.off{opacity:.55;text-decoration:line-through}
-@media (max-width:520px){#coachTg i{display:none}}
+@media (max-width:520px){#coachTg i{display:none}#top{gap:7px;padding:0 10px}#top .logo{font-size:19px;white-space:nowrap}.hud{gap:5px}.hud>span{font-size:17px;padding:3px 6px}#coachTg,#sonTg{padding:4px 7px}#top .back{padding:4px 9px}}
 </style>
 </head>
 <body>
-<header id="top"><a class="back" href="index.html" title="Regresar a mi portal">← <i>Mi portal</i></a><b class="logo">GYM <span>LQE</span></b><div id="dots"></div><div class="hud"><span id="wtime" title="Tiempo de rutina">⏱ 00:00</span><span id="streak" title="Racha">🔥 0</span><span id="score" title="Peso levantado">🏋️ 0 kg</span><button id="coachTg" type="button" aria-pressed="true" title="Encender o apagar al coach">📣 <i>Coach</i></button></div></header>
+<header id="top"><a class="back" href="index.html" title="Regresar a mi portal">← <i>Mi portal</i></a><b class="logo">GYM <span>LQE</span></b><div id="dots"></div><div class="hud"><span id="wtime" title="Tiempo de rutina">⏱ 00:00</span><span id="streak" title="Racha">🔥 0</span><span id="score" title="Peso levantado">🏋️ 0 kg</span><button id="coachTg" type="button" aria-pressed="true" title="Encender o apagar al coach">📣 <i>Coach</i></button><button id="sonTg" type="button" data-lqe-son aria-label="Encender o apagar el sonido" title="Encender o apagar el sonido"></button></div></header>
 <main id="deck"></main>
 <div id="coach" role="status" aria-live="polite"><span class="cav">📣</span><div><b>Coach LQE</b><span id="ctext"></span></div></div>
 <nav><button class="btn" id="prev">← Anterior</button><span id="count"></span><button class="btn acc" id="next">Siguiente →</button></nav>
 <script src="lqe-nube.js"></script>
+<script src="lqe-sonidos.js" data-tema="gym"></script>
+<script>const son=f=>{ try{ LQESon.fx(f); }catch(e){} };</script>
 <script>
 {
 /* ===== DATOS ===== */
@@ -664,12 +667,12 @@ const C={
 function coachOn(){ try{ return localStorage.getItem('lqe_gym_coach')!=='0'; }catch(e){ return true; } }
 function coach(t){if(!coachOn()) return;clearTimeout(ctm);$('#ctext').textContent=t;$('#coach').classList.add('on');ctm=setTimeout(()=>$('#coach').classList.remove('on'),3800)}
 function paintStreak(){const e=$('#streak');e.textContent='🔥 '+streak;e.classList.toggle('hot',streak>=3)}
-function hit(first){if(first){streak++;best=Math.max(best,streak);paintStreak();coach(C.streak[streak]||pick(C.hit))}else{coach(pick(C.help))}}
-function miss(){streak=0;paintStreak();coach(pick(C.miss))}
+function hit(first){son(first?'ok':'casi');if(first){streak++;best=Math.max(best,streak);paintStreak();coach(C.streak[streak]||pick(C.hit))}else{coach(pick(C.help))}}
+function miss(){son('no');streak=0;paintStreak();coach(pick(C.miss))}
 const fmt=ms=>{const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 function seriesCheck(k){const card=document.querySelector(`.sec.on [data-k="${k}"]`);const sec=card&&card.closest('.sec');if(!sec||sec._done||sec.querySelector('#rv'))return;
  const ks=[...sec.querySelectorAll('[data-k]')].map(e=>e.dataset.k);if(!ks.every(x=>st[x]&&st[x].done))return;sec._done=1;
- setTimeout(()=>coach(pick(C.done).replace('{kg}',score-(sec._kg0||0))),900)}
+ setTimeout(()=>son('serie'),650);setTimeout(()=>coach(pick(C.done).replace('{kg}',score-(sec._kg0||0))),900)}
 function stat(sk,ok){if(!TOPICS.some(t=>t.id===sk))return;guardaHist(sk,ok);const x=stats[sk]||(stats[sk]={ok:0,n:0});x.n++;if(ok)x.ok++}
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';const vs=speechSynthesis.getVoices();const v=vs.find(v=>/es[-_]MX/i.test(v.lang))||vs.find(v=>/es[-_](US|419)/i.test(v.lang))||vs.find(v=>/^es[-_](?!ES)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Escuchar">🔊</button>`;
@@ -799,8 +802,8 @@ function checkWrite(card){const k=card.dataset.k,s=st[k];if(!s||s.done)return;co
   fb.className='fb ok';fb.innerHTML=`✓ ¡Correcto! +${p} kg ${s.show?`<span class="ans">${s.show}</span>`:''} ${sayBtn(s.full)}`;card.querySelector('[data-chk]').remove();say(s.full);hit(s.t===0);finishCheck(k);return}
  s.t++;card.className='card bad';fb.className='fb bad';
  if(s.t===1){stat(s.sk,0);missed.push(k);miss();mtGym(s,v);const n=near(v,alts);fb.innerHTML=`${n||'✗ No es correcto.'}<br><span class="ans">Respuesta: ${s.show||esc(s.a[0])}</span> — escríbela para levantar 5 kg`;inp.select()}
- else if(s.t>=3){s.done=1;inp.disabled=true;fb.innerHTML=`Respuesta: <span class="ans">${s.show||esc(s.a[0])}</span> ${sayBtn(s.full)}`;card.querySelector('[data-chk]').remove();finishCheck(k)}
- else{const n=near(v,alts);fb.innerHTML=`${n||'✗ Todavía no.'}<br><span class="ans">Respuesta: ${s.show||esc(s.a[0])}</span>`}}
+ else if(s.t>=3){son('no');s.done=1;inp.disabled=true;fb.innerHTML=`Respuesta: <span class="ans">${s.show||esc(s.a[0])}</span> ${sayBtn(s.full)}`;card.querySelector('[data-chk]').remove();finishCheck(k)}
+ else{son('no');const n=near(v,alts);fb.innerHTML=`${n||'✗ Todavía no.'}<br><span class="ans">Respuesta: ${s.show||esc(s.a[0])}</span>`}}
 function chipsDone(card){if([...card.querySelectorAll('.chip')].every(c=>st[c.dataset.k].done)){card.querySelector('.why').hidden=false;return true}}
 function pickMC(btn){const box=btn.closest('[data-k]'),k=box.dataset.k,s=st[k];if(!s||s.done||btn.classList.contains('wrong'))return;
  const card=btn.closest('.card'),fb=card.querySelector('.fb'),chip=box.classList.contains('chip'),ok=btn.dataset.mc===s.a;
@@ -817,13 +820,13 @@ function pickMC(btn){const box=btn.closest('[data-k]'),k=box.dataset.k,s=st[k];i
  else if(fb){fb.className='fb bad';fb.textContent='✗ Intenta otra vez (5 kg).'}}
 function pickMean(btn){const card=btn.closest('.card'),k=card.dataset.k,s=st[k];if(!s||s.md||btn.classList.contains('wrong'))return;
  const fb=card.querySelector('.fb');
- if(btn.dataset.mean===s.m){btn.classList.add('right');s.md=1;const p=s.mt===0?5:0;if(p)add(p);fb.className='fb ok';fb.textContent=p?'✓ Significado correcto +5 kg. Ahora escribe en español.':'Ahora escribe en español.'}
+ if(btn.dataset.mean===s.m){son('ok');btn.classList.add('right');s.md=1;const p=s.mt===0?5:0;if(p)add(p);fb.className='fb ok';fb.textContent=p?'✓ Significado correcto +5 kg. Ahora escribe en español.':'Ahora escribe en español.'}
  else{btn.classList.add('wrong');s.mt++;[...card.querySelectorAll('.mean')].find(b=>b.dataset.mean===s.m).classList.add('right');s.md=1;if(!k.startsWith('rep'))missed.push(k);miss();fb.className='fb bad';fb.textContent=`✗ Aquí significa: ${s.m}. Ahora escríbelo en español.`}
  card.classList.remove('locked');card.querySelectorAll('input,[data-chk]').forEach(e=>e.disabled=false);card.querySelector('input').focus()}
 function ppDone(){clearInterval(sp.iv);const t=(performance.now()-sp.t0)/1000;let b=t;try{const o=+localStorage.getItem('lqe_pp_best')||0;b=o&&o<t?o:t;localStorage.setItem('lqe_pp_best',b.toFixed(1))}catch(e){}
  $('#clock').textContent='⏱ '+t.toFixed(1)+' s ✓';$('#best').textContent='🏅 Mejor tiempo: '+b.toFixed(1)+' s'}
 function finishCheck(k){seriesCheck(k);if(!k.startsWith('rep'))return;const ks=Object.keys(st).filter(x=>x.startsWith('rep'));if(!ks.every(x=>st[x].done))return;
- $('#fin').hidden=false;clearInterval(wiv);const tt=fmt(Date.now()-wt0);$('#ftot').textContent=score+' kg';$('#fstats').innerHTML=`<span>⏱ ${tt}</span><span>🔥 Mejor racha: ${best}</span>`;setTimeout(()=>coach(`¡Rutina terminada! ${score} kg en ${tt}. ¡Orgulloso de ti!`),700);
+ $('#fin').hidden=false;setTimeout(()=>son('fin'),700);clearInterval(wiv);const tt=fmt(Date.now()-wt0);$('#ftot').textContent=score+' kg';$('#fstats').innerHTML=`<span>⏱ ${tt}</span><span>🔥 Mejor racha: ${best}</span>`;setTimeout(()=>coach(`¡Rutina terminada! ${score} kg en ${tt}. ¡Orgulloso de ti!`),700);
  const done=TOPICS.filter(t=>stats[t.id]);
  $('#fbars').innerHTML=done.map(t=>{const x=stats[t.id],p=Math.round(100*x.ok/x.n);return `<div class="r"><div class="t"><span>${esc(t.tag)}</span><span>${p}%</span></div><div class="b"><i style="width:${p}%"></i></div></div>`}).join('')||'<p>Completa las estaciones para ver tus resultados.</p>';
  const weak=done.slice().sort((a,b)=>stats[a.id].ok/stats[a.id].n-stats[b.id].ok/stats[b.id].n)[0];
@@ -844,7 +847,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,i[data-go
  if(t.hasAttribute('data-timer')){const c=t.closest('.card');if(c._iv)return;let n=30;t.textContent='⏱ '+n+' s';c._iv=setInterval(()=>{n--;t.textContent=n>0?'⏱ '+n+' s':'✓ ¡Tiempo!';if(n===10)coach('¡Últimos 10 segundos! No pares de hablar.');if(n<=0)clearInterval(c._iv)},1000);return}
  if(t.hasAttribute('data-mic')){const c=t.closest('.card');vzDictate(c.querySelector('.vz-in'),t,c.querySelector('.vz-out'));return}
  if(t.hasAttribute('data-rev')){vzReview(t.closest('.card'),t);return}
- if(t.hasAttribute('data-said')){const c=t.closest('.card');if(c.classList.contains('done'))return;c.classList.add('done','ok');clearInterval(c._iv);add(5);t.textContent='+5 kg';t.disabled=true;say(c.dataset.m);coach(pick(C.speak));return}
+ if(t.hasAttribute('data-said')){const c=t.closest('.card');if(c.classList.contains('done'))return;c.classList.add('done','ok');clearInterval(c._iv);add(5);son('ok');t.textContent='+5 kg';t.disabled=true;say(c.dataset.m);coach(pick(C.speak));return}
 });
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.key==='Enter')checkWrite(e.target.closest('.card'));return}
  if(e.key==='ArrowRight')nextStep();if(e.key==='ArrowLeft')show(cur-1)});

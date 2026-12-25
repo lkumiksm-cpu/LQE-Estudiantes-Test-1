@@ -184,7 +184,7 @@ footer button{border:1px dashed var(--line);background:transparent;color:var(--m
     <h1>Taller de conjugación</h1>
     <span class="dots" aria-hidden="true"><i style="background:var(--f0)"></i><i style="background:var(--f1)"></i><i style="background:var(--f2)"></i><i style="background:var(--f3)"></i><i style="background:var(--f4)"></i></span>
     <span class="sp"></span>
-    <button class="icon-btn" id="mute" aria-label="Sonido">🔊</button>
+    <button class="icon-btn" type="button" data-lqe-son aria-label="Encender o apagar el sonido" title="Encender o apagar el sonido"></button>
   </header>
   <div class="score" id="score" aria-live="polite"></div>
   <div class="route" id="route" aria-label="Tus guantes"></div>
@@ -197,6 +197,7 @@ footer button{border:1px dashed var(--line);background:transparent;color:var(--m
 <footer><span>Prototipo LQE · tu avance se guarda en la nube.</span><button id="unlock" hidden>Modo maestro: desbloquear todo</button><button id="reset">Reiniciar avance</button></footer>
 
 <script src="lqe-nube.js"></script>
+<script src="lqe-sonidos.js" data-tema="taller"></script>
 <script>
 /* ======================= DATOS ======================= */
 const PRON=['yo','tú','él / ella','nosotros','ellos'];
@@ -264,11 +265,9 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const dot=i=>`<span class="dot" style="--fc:${fc(i)}">${i+1}</span>`;
 const cls=c=>c==='ar'?'ar':'er';
-let SOUND=true,AC=null,RUN=0;
-function tone(f,d,type='sine',v=.07){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
-const sOk=()=>{tone(660,.12);setTimeout(()=>tone(990,.2),90)},sBad=()=>tone(170,.28,'square',.04),sSnap=()=>tone(1300,.05,'triangle',.05),sWin=()=>[523,659,784,1046].forEach((f,k)=>setTimeout(()=>tone(f,.22),k*110));
-function say(t){if(!SOUND)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';const vs=speechSynthesis.getVoices(),v=vs.find(v=>/es[-_]MX/i.test(v.lang))||vs.find(v=>/es[-_](US|419)/i.test(v.lang))||vs.find(v=>/^es[-_](?!ES)/i.test(v.lang))||null;if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-$('#mute').onclick=()=>{SOUND=!SOUND;$('#mute').textContent=SOUND?'🔊':'🔇'};
+const son=f=>{try{LQESon.fx(f)}catch(e){}},oye=()=>!window.LQESon||LQESon.on();let RUN=0;
+const sOk=()=>son('ok'),sBad=()=>son('no'),sSnap=()=>son('pon'),sWin=()=>son('fin');
+function say(t){if(!oye())return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';const vs=speechSynthesis.getVoices(),v=vs.find(v=>/es[-_]MX/i.test(v.lang))||vs.find(v=>/es[-_](US|419)/i.test(v.lang))||vs.find(v=>/^es[-_](?!ES)/i.test(v.lang))||null;if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 /* forma: raíz + guante + punta */
 function F(T,root,inf,c,i){const e=T.end[cls(c)][i];let r=T.inf?inf:root;if(!T.inf&&/^[eé]/.test(e[0]))r=r.replace(/c$/,'qu').replace(/g$/,'gu').replace(/z$/,'c');return {r,g:e[0],t:e[1]}}
@@ -340,7 +339,9 @@ function renderSteps(){
     return `<button class="step${k===step?' on':''}${done?' done':''}${lock?' lock':''}${k===4?' final':''}" data-k="${k}"><span class="n">${k===4?'🔒 '.repeat(lock?1:0)+'final':'estación '+x[1]}</span>${x[0]}</button>`}).join('');
   document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===4&&!stepsOf(cur).every(Boolean))return;go(k)});
 }
-function go(k){step=k;RUN++;hint(0,false);try{speechSynthesis.cancel()}catch(e){}renderRoute();renderSteps();paintHand('ar');const hd=document.getElementById('hand');hd.classList.remove('rb');hd.classList.toggle('rb-got',ringOk(cur));if(T().rev)flipHand();[s1,s2,s3,s4,s5,s6][k]();if(innerWidth<780)scrollTo({top:0,behavior:'smooth'})}
+/* mientras el portal muestra el intro, la estación espera (si no, su animación se pierde detrás) */
+const tapada=()=>{try{return window.parent!==window&&window.parent.LQESon.enIntro()}catch(e){return false}};
+function go(k){step=k;RUN++;if(tapada()){const r=RUN;renderRoute();renderSteps();setTimeout(()=>{if(r===RUN)go(k)},120);return}hint(0,false);try{speechSynthesis.cancel()}catch(e){}renderRoute();renderSteps();paintHand('ar');const hd=document.getElementById('hand');hd.classList.remove('rb');hd.classList.toggle('rb-got',ringOk(cur));if(T().rev)flipHand();[s1,s2,s3,s4,s5,s6][k]();if(innerWidth<780)scrollTo({top:0,behavior:'smooth'})}
 const hecho=()=>{ST.vez=ST.vez||{};ST.vez[TENSES[cur].id]=Date.now()};   // 🧭 lo mira el plan de práctica
 function doneStep(k){const s=stepsOf(cur);s[k]=true;hecho();save();renderSteps()}
 function nextBtn(k){return k<3?`<button class="cta" id="nx">Siguiente estación →</button>`:(stepsOf(cur).every(Boolean)?`<button class="cta" id="nx">¡A la prueba final! →</button>`:'')}

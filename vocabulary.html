@@ -189,9 +189,11 @@
 </head>
 <body>
 <div class="stars" aria-hidden="true"></div><div class="stars s2" aria-hidden="true"></div>
-<header><div class="bar"><div class="brand" id="home">LQE · <em>Vocabulary boost</em></div><a class="pill back" href="index.html">← Mi portal</a><div class="pill" id="hud"></div></div></header>
+<header><div class="bar"><div class="brand" id="home">LQE · <em>Vocabulary boost</em></div><a class="pill back" href="index.html">← Mi portal</a><div class="pill" id="hud"></div><button class="pill son" type="button" data-lqe-son aria-label="Encender o apagar el sonido" title="Encender o apagar el sonido"></button></div></header>
 <main id="app"></main>
 <script src="lqe-nube.js"></script>
+<script src="lqe-sonidos.js" data-tema="acel"></script>
+<script>const son=f=>{ try{ LQESon.fx(f); }catch(e){} };</script>
 <script>
 /* ══════════ CONTENIDO ══════════
    Cada categoría tiene familias; cada familia, sus significados (8 o más). Campos de cada significado:
@@ -1497,10 +1499,11 @@ function typed(){
   if(r.ok){ Q.cur.done=true; const p=Q.cur.tries===0?2:1; Q.pts+=p; if(Q.cur.tries===0){ Q.ok++; mark(true); }
     inp.disabled=true; app.querySelector('.wrow .btn').disabled=true; const g=app.querySelector('.gap'); if(g) g.textContent=clean(inp.value); return fb(true, (Q.cur.tries===0?'¡Perfecto! +2':'¡Bien! +1')+(r.alt?' · También se dice así.':'')); }
   Q.cur.tries++; if(Q.cur.tries===1){ mark(false); if(noAcc(clean(inp.value).toLowerCase())!==noAcc(it.blank.toLowerCase())) mtVoc(clean(inp.value)); }
-  box.className='fb no'; box.innerHTML=`${r.why?r.why+' ':''}${Q.cur.tries===1?'Respuesta':'Compara con'}: <span class="ans">${esc(it.blank)}</span>${Q.cur.tries===1?'. Escríbela tú.':''}${sjHTML(it)}<span class="rule">💡 ${esc(ruleOf(it))}</span>`;
+  son('no'); box.className='fb no'; box.innerHTML=`${r.why?r.why+' ':''}${Q.cur.tries===1?'Respuesta':'Compara con'}: <span class="ans">${esc(it.blank)}</span>${Q.cur.tries===1?'. Escríbela tú.':''}${sjHTML(it)}<span class="rule">💡 ${esc(ruleOf(it))}</span>`;
   inp.select();
 }
 function fb(ok,msg){
+  son(ok?(Q.memNow?'serie':'ok'):'no');
   const {it,t}=Q.cur, box=document.getElementById('fb'); box.className='fb '+(ok?'ok':'no');
   const tr=TR[t]==='es'?`<span class="tr">En español: «${esc(it.ejPlain)}»</span>`:TR[t]==='en'?`<span class="tr">En inglés: «${esc(it.enPlain)}»</span>`:'';
   if(Q.memNow){ Q.memNow=false; msg+=` <span class="kmup">🚀 +${KM_PAL} km · ¡palabra memorizada!</span>`; }
@@ -1526,6 +1529,7 @@ function end(){
   document.getElementById('back').addEventListener('click',()=>catHome(q.c));
   document.getElementById('nextStep')?.addEventListener('click',q.next);
   setHud(`${q.c.ic} Completadas: <b>${doneFams(q.c).length}</b> / ${q.c.fams.length}`);
+  setTimeout(()=>son(q.clock||pc>=97?'fin':'serie'),120);
   if(!q.clock&&pc>=97){ const r=document.createElement('div'); r.className='launch'; r.textContent='🚀'; document.body.appendChild(r); setTimeout(()=>r.remove(),2800); }
   window.scrollTo(0,0);
 }

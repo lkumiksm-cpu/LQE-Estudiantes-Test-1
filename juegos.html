@@ -238,6 +238,7 @@ button.carta:active{translate:0 2px}
 </main>
 <div class="hoja" id="hoja" hidden></div><div class="fin" id="fin" hidden></div>
 <div class="toque" id="toque" role="status" hidden></div><div class="aviso" id="aviso" role="status" hidden></div>
+<script src="lqe-sonidos.js" data-tema="juegos"></script>
 <script>
 /* Juegos de LQE. Sin inteligencia artificial: el rival «Computadora» es código y las partidas entre personas viajan por Firebase (/vivo). */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], az=n=>Math.floor(Math.random()*n);
@@ -347,7 +348,7 @@ function casillas9(t,z){ const T=TEMAS[t]; if(T.uno) return G9.map((p,i)=>({p,v:
   const L=[]; T.v.forEach(v=>v.f.forEach((f,i)=>L.push({p:PER[i],v:v.inf,f,alt:v.alt&&[v.alt[i]],otras:v.f}))); return mez(L,z).slice(0,9); }
 
 /* ── sonido ── */
-let AC=null, mudo=!!saca('lqe_juegos_mudo'); const SON='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>',ic=()=>SON+(mudo?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8.5a5 5 0 010 7M19.5 6a9 9 0 010 12"/>')+'</svg>';
+let AC=null, mudo=window.LQESon?!LQESon.on():!!saca('lqe_juegos_mudo'); const SON='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>',ic=()=>SON+(mudo?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8.5a5 5 0 010 7M19.5 6a9 9 0 010 12"/>')+'</svg>';
 const ac=()=>{ if(mudo||veloz) return null; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} return AC; };
 function ruido(d,tipo,f0,f1,vol){ const c=ac(); if(!c) return; const n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0); for(let i=0;i<n;i++)x[i]=Math.random()*2-1; const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime; s.buffer=b;f.type=tipo;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(g).connect(c.destination);s.start(); }
 function tono(fs,d,tipo,vol){ const c=ac(); if(!c) return; fs.forEach((f,i)=>{ const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*d; o.type=tipo||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol||.14,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*1.7);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d*1.8); }); }
@@ -610,7 +611,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b
   else if(d.nop!==undefined) acepta(0);
   else if(d.volver!==undefined){ if(P) P.close(''); else location.href='index.html'; }
   else if(d.salir!==undefined) sal();
-  else if(d.son!==undefined){ mudo=!mudo; guarda('lqe_juegos_mudo',mudo?1:0); sonp(); }
+  else if(d.son!==undefined){ mudo=!mudo; if(window.LQESon) LQESon.pon(!mudo); else guarda('lqe_juegos_mudo',mudo?1:0); sonp(); }
   else if(d.dice&&R){ dice('yo',DICHOS[d.dice]); R.dice(+d.dice); const L=[...b.parentNode.querySelectorAll('button')]; L.forEach(x=>x.disabled=true); setTimeout(()=>L.forEach(x=>x.disabled=false),1500); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#hoja').dataset.t==='prep') $('#hoja').hidden=true; });
 

@@ -4668,6 +4668,7 @@ html[data-vt="back"]::view-transition-new(root){animation:vtInL .3s cubic-bezier
 .bell-btn{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line,#2a4a42);background:transparent;color:inherit;font-size:17px;cursor:pointer;padding:0}
 .bell-btn.on{border-color:#f472b6}
 .bell-btn:hover{background:rgba(255,255,255,.06)}
+.son-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line,#2a4a42);background:transparent;color:inherit;font-size:16px;cursor:pointer;padding:0}
 .bell-n{position:absolute;top:-6px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#f472b6;color:#1d1330;font:800 11.5px/19px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--ss-bar,#0b1b17)}
 .bell-btn.on{animation:bellWig 1.4s ease 1}
 @keyframes bellWig{10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}50%{transform:none}}
@@ -5924,6 +5925,7 @@ body.ss-nuevo #app{position:relative;z-index:1}
 @media (max-width:720px){ .g10-cols{grid-template-columns:1fr} .g10-col{min-height:0} .g10-top{flex-direction:column} .g10-add{padding:12px} }
 </style>
 <script src="lqe-nube.js"></script>
+<script src="lqe-sonidos.js" data-tema="portal" data-vigila="#app"></script>
 <script>
 /* ══════════ 🎆 AÑO NUEVO (26 dic – 3 ene): cuenta regresiva + fuegos artificiales ══════════
    Lo usan LQENav (estudiantes) y LQESeason (maestro). La hora es la de la Ciudad de México. */
@@ -6033,6 +6035,7 @@ window.LQENY=(function(){
   <div class="bar-in">
     <button class="back" id="back">← Volver al menú</button>
     <div class="brand" id="brand"><svg class="lqe-lg" width="30" height="30" viewBox="0 0 120 120" role="img" aria-label="LQE"><defs><linearGradient id="lqeLgBar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset=".55" stop-color="#e4007c"/><stop offset="1" stop-color="#7b2cbf"/></linearGradient></defs><rect x="10" y="10" width="100" height="100" rx="24" fill="url(#lqeLgBar)"/><path d="M22 34 q0 -12 12 -12 h40 q-30 6 -52 30z" fill="#fff" opacity=".33"/><text x="60" y="74" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="40" fill="#ffe08a">LQE</text></svg>LQE <em>· Estudiantes</em></div>
+    <button class="son-btn" type="button" data-lqe-son aria-label="Encender o apagar el sonido" title="Encender o apagar el sonido"></button>
     <!-- 1 dic–6 ene: calendario de adviento. Fuera de esa ventana: modal con el enlace al sitio -->
     <a class="exp-btn" href="#" id="expLinkHeader" rel="noopener">✨ Experiencias</a>
     <button class="logout-btn" id="logoutBtn" title="Cerrar tu sesión en este dispositivo">🚪 Cerrar sesión</button>
@@ -26245,7 +26248,7 @@ window.LQENav=(function(){
       let plates=''; P.forEach((p,i)=>{ const on=i<full; plates+=plate(p[0],p[1],p[2],on)+plate(250-p[0]-p[1],p[1],p[2],on); });
       const msg=pct==null?'Entra al gimnasio y levanta tus primeros kilos.':pct<GYM_META?`Te faltan <b>${GYM_META-pct} puntos</b>: ${miss>0?`${miss} ${miss===1?'disco':'discos'} más 🏋️.`:'¡ya casi!'}`:'¡Fuerza de atleta! Mantén tus respuestas al primer intento.';
       ms.push(`<a class="pn-ms pn-ms-gy" href="${h(gimUrl())}" target="_blank" rel="noopener" data-hm-tile="gimnasio">
-        <span class="pn-ms-k">Misión · ${E('gym','Gym-nasio gramatical','Gimnasio gramatical')}</span><b class="pn-ms-t">${pct==null?'Haz tu primera rutina':pct>=GYM_META?'¡Fuerza de atleta!':`Llega a ${GYM_META}% de fuerza`}</b>
+        <span class="pn-ms-k">${E('gym','Gym-nasio gramatical','Gimnasio gramatical')}</span><b class="pn-ms-t">${pct==null?'Haz tu primera rutina':pct>=GYM_META?'¡Fuerza de atleta!':`Llega a ${GYM_META}% de fuerza`}</b>
         <span class="pn-ms-art"><svg width="250" height="104" viewBox="0 0 250 104" aria-hidden="true"><rect x="18" y="48" width="214" height="8" rx="4" fill="#cfd3da"/>${plates}<text x="125" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#ffb08a">${gs.kg.toLocaleString('es-MX')} kg levantados</text></svg></span>
         <span class="pn-ms-sc"><span class="pn-ms-row"><span class="pn-ms-chip">${pct==null?'🆕 NUEVO':pct>=GYM_META?'💪 ATLETA':pct>=60?'💪 EN FORMA':'🏋️ ENTRENANDO'}</span><b>${pct==null?0:pct}% / ${GYM_META}%</b></span>
         <span class="pn-ms-bar"><i style="width:${Math.min(100,pct||0)}%"></i><em style="left:${GYM_META}%"></em></span>
@@ -26262,7 +26265,7 @@ window.LQENav=(function(){
       const st=cur<0?'':STATION_N.map((n,i)=>`<i class="${i<ts.station-1?'on':i===ts.station-1?'now':''}" title="${n}"></i>`).join('');
       const msg=cur<0?`Dominaste los 7 tiempos. Te faltan <b>${7-ts.rings}</b> anillos de rebeldes 💍.`:`Vas en la estación <b>${ts.station} de 5</b> (${STATION_N[ts.station-1]}). En la prueba final necesitas <b>9 de 10</b>${ts.best?` · tu mejor: ${ts.best}`:''}.`;
       ms.push(`<a class="pn-ms pn-ms-ta" href="${h(tallerUrl())}" target="_blank" rel="noopener" data-hm-tile="taller">
-        <span class="pn-ms-k">Misión · Taller de conjugación</span><b class="pn-ms-t">${cur<0?'Gana los anillos de rebeldes':`Gana el guante ${GLOVE_N[cur]}`}</b>
+        <span class="pn-ms-k">Taller de conjugación</span><b class="pn-ms-t">${cur<0?'Gana los anillos de rebeldes':`Gana el guante ${GLOVE_N[cur]}`}</b>
         <span class="pn-ms-art"><svg width="250" height="104" viewBox="0 0 250 104" aria-hidden="true">${arc}</svg></span>
         <span class="pn-ms-sc">${st?`<span class="pn-ms-st">${st}</span>`:''}<span class="pn-ms-msg">${msg}</span>
         <span class="pn-ms-go"><small>💍 ${ts.rings} de 7 anillos</small><span class="pn-ms-btn">Seguir →</span></span></span></a>`); }
@@ -26271,7 +26274,7 @@ window.LQENav=(function(){
       const rx=B(f,38,100,150,214), ry=B(f,80,70,40,22), nx=vocNext();
       const msg=vs.km>=vs.meta?`¡Meta de la semana cumplida! Cada palabra más suma ${vs.kmp} km.`:!vs.mem&&!vs.c?`Despega: cada palabra que memorizas (3 aciertos seguidos) suma <b>${vs.kmp} km</b>.`:`Te faltan <b>${kmF(vs.meta-vs.km)} km</b> esta semana.${nx?` Sigue con <b>${h(nx.name)}</b>${nx.cat?` (${h(nx.cat)})`:''}${nx.rev?': te falta el repaso':''}.`:''}`;
       ms.push(`<a class="pn-ms pn-ms-ac" href="${h(vocabUrl())}" target="_blank" rel="noopener" data-hm-tile="vocab">
-        <span class="pn-ms-k">Misión · Acelerador de vocabulario</span><b class="pn-ms-t">${vs.km>=vs.meta?'¡Sigue sumando kilómetros!':`Recorre ${kmF(vs.meta)} km esta semana`}</b>
+        <span class="pn-ms-k">Acelerador de vocabulario</span><b class="pn-ms-t">${vs.km>=vs.meta?'¡Sigue sumando kilómetros!':`Recorre ${kmF(vs.meta)} km esta semana`}</b>
         <span class="pn-ms-art"><svg width="250" height="104" viewBox="0 0 250 104" aria-hidden="true"><defs><linearGradient id="pnmsac" x1="0" x2="1"><stop offset="0" stop-color="#7ee8fa"/><stop offset="1" stop-color="#ff5fd2"/></linearGradient></defs>
           <g fill="#fff" opacity=".7"><circle cx="30" cy="16" r="1.2"/><circle cx="120" cy="10" r="1"/><circle cx="200" cy="52" r="1.3"/><circle cx="160" cy="78" r="1"/></g>
           <circle cx="26" cy="92" r="20" fill="#2f7fbf"/><path d="M12 86q8-6 14 0t14-2" stroke="#3fb58a" stroke-width="5" fill="none"/>
@@ -26340,7 +26343,7 @@ window.LQENav=(function(){
         <div class="pn-side">${(t>=26 && t<=34 && window.LQENY)?LQENY.cardHTML(t,simFecha()):''}${pnEventHTML(s,t)}</div>
       </div>
       ${ligaSecHTML()}
-      <h2 class="pn-h2">${E('av','Tu advance','Tu avance')} <small>toca una misión o una tarjeta para entrar</small></h2>
+      <h2 class="pn-h2">${E('av','Tu advance','Tu avance')} <small>toca una tarjeta para entrar</small></h2>
       ${avanceHTML({c,gs,ts,vs,gymOk,talOk,vocOk,streak,E})}
       <div class="pn-grid">${tiles}</div>
     </div>
@@ -27344,7 +27347,7 @@ window.LQENav=(function(){
     /* misión de «Tu avance» (junto al Gimnasio, el Taller y el Acelerador) */
     function msHTML(){ const s=sync(), c=songCfg(), so=s.songs[songKey(c)]||{r:1}, hz=s.dtn?s.dtn.from:s.hz, n=noteOf(hz), goal=nextLa(hz), tt=troTotal(s), R=['Ronda 1','Ronda 2','Ronda 3'];
       return `<a class="pn-ms pn-ms-af" href="#/cancion" data-af${so.r<=3?' data-roc-guia':''}>
-        <span class="pn-ms-k">Misión · Afinador de oído</span><b class="pn-ms-t">Afina tu oído hasta La ${goal}</b>
+        <span class="pn-ms-k">Afinador de oído</span><b class="pn-ms-t">Afina tu oído hasta La ${goal}</b>
         <span class="pn-ms-art afx-r">${forkSVG('afFkMs')}${devSVG('afDvMs',hz,'afx-idle')}</span>
         <span class="pn-ms-sc"><span class="pn-ms-row"><span class="pn-ms-chip">🎵 ${h(c.titulo)}</span><b class="afx-big">${n[0]}<small>${Math.round(hz)} Hz</small></b></span>
           <span class="afx-rd">${R.map((r,i)=>`<span class="${so.r>i+1?'ok':so.r===i+1?'cur':''}">${so.r>i+1?'✓ ':''}${r}</span>`).join('')}</span>
@@ -28246,7 +28249,7 @@ window.LQENav=(function(){
   const mtSoon=()=>upTo(load(),ADV);
   const mtListos=()=>mtPend().filter(x=>mtFormats(x).length);   // errores que ya se pueden practicar: son el combustible (8 = un viaje)
   function mtMsHTML(){ const m=mtLoad(), n=mtListos().length, s=futLoad(), d=futDone(s).length, q=FUT_N-d, v=(m.v||0)+d, full=n>=MT_VIAJE;
-    return `<a class="pn-ms pn-ms-mt" href="#/maquina"><span class="pn-ms-k">Misión · Máquina del tiempo</span><b class="pn-ms-t">Viaja al pasado y al futuro</b>
+    return `<a class="pn-ms pn-ms-mt" href="#/maquina"><span class="pn-ms-k">Máquina del tiempo</span><b class="pn-ms-t">Viaja al pasado y al futuro</b>
       <span class="pn-ms-art">${MT_MAQ}</span>
       <span class="pn-ms-sc"><span class="pn-ms-row"><span class="pn-ms-chip">${full?'⛽ TANQUE LLENO':`⛽ ${n} DE ${MT_VIAJE}`}</span><b>🍇 ${d} / ${FUT_N}</b></span>${mtTank(n)}
       <span class="pn-ms-msg">${full?`Tienes <b>${n} errores</b> para reparar en el pasado.`:s.c.length<FUT_N?'Elige tus <b>12 propósitos</b> para viajar al futuro.':q?`Te ${q===1?'falta <b>1 propósito':`faltan <b>${q} propósitos`}</b> por cumplir en el futuro.`:'¡Cumpliste tus <b>12 propósitos</b>! 🥂'}</span>
@@ -28399,7 +28402,7 @@ window.LQENav=(function(){
       const judge=(ok,w,casi)=>{ const m=mtLoad(), it=m.it[x.id]; let fixed=false;
         if(it){ if(ok){ it.ok=(it.ok||[]).filter(d=>d!==dayStr()).concat(dayStr()); if(it.ok.length>=2){ delete m.it[x.id]; m.x=m.x||{}; m.x[x.id]=nowMX(); m.rep=(m.rep||0)+1; m.far=Math.max(m.far||0,Math.floor((nowMX()-(x.t0||nowMX()))/864e5)); fixed=true; } }
           else { it.ok=[]; it.n=(it.n||0)+1; it.w=w||it.w; } mtStore(m); }
-        if(ok){ bien++; if(fixed) rep++; try{ const a=azAudio(); azTambor(a,a.currentTime+.02,.4,true); }catch(e){} }
+        if(ok){ bien++; if(fixed) rep++; } son('fx',ok?(fixed?'serie':'ok'):'no','mt');
         fb.innerHTML=ok?(fixed?'✨ <b>¡Error reparado!</b> Ya no vuelve a la máquina.':casi?`✅ ¡Bien! Ojo con el acento: <b>${h(x.a)}</b>`:'✅ ¡Correcto! Vuelve otro día para repararlo del todo.')
           :`❌ Era <b>${h(x.a)}</b>.`+(x.y?` <span class="mt-why">${h(x.y)}</span>`:'');
         nx.innerHTML=`${ok?'':`<button type="button" class="nav-btn-ghost" data-mt-ex>🤖 Explícame (${Math.max(0,MT_IA_MAX-mtIA().n)} hoy)</button>`}<button type="button" class="nav-btn" data-mt-next>${i+1<items.length?'Siguiente →':'Terminar viaje'}</button>`;
@@ -28413,7 +28416,7 @@ window.LQENav=(function(){
           inp.disabled=true; body.querySelector('[data-mt-chk]').remove(); const ok=mtNorm(v)===mtNorm(x.a); inp.classList.add(ok?'ok':'no'); judge(ok,v,ok&&mtExact(v)!==mtExact(x.a)); };
         body.querySelector('[data-mt-chk]').addEventListener('click',chk); inp.addEventListener('keydown',e=>{ if(e.key==='Enter') chk(); }); }
     };
-    const fin=()=>{ const mv=mtLoad(); mv.v=(mv.v||0)+1; mtStore(mv); body.innerHTML=`<div class="pnt-card mt-fin">${MT_MAQ}<h2>¡De regreso al presente!</h2><p>Contestaste bien <b>${bien} de ${items.length}</b>${rep?` y reparaste <b>${rep} ${rep===1?'error':'errores'}</b> ✨`:''}.</p>
+    const fin=()=>{ son('fx','fin','mt'); const mv=mtLoad(); mv.v=(mv.v||0)+1; mtStore(mv); body.innerHTML=`<div class="pnt-card mt-fin">${MT_MAQ}<h2>¡De regreso al presente!</h2><p>Contestaste bien <b>${bien} de ${items.length}</b>${rep?` y reparaste <b>${rep} ${rep===1?'error':'errores'}</b> ✨`:''}.</p>
         <p class="mt-note">${bien>rep?'Los que contestaste bien hoy vuelven otro día: si los contestas bien otra vez, quedan reparados.':''}</p>
         <button type="button" class="nav-btn nav-btn-big" data-mt-home>🕰️ Volver a la máquina</button></div>`; try{ if(bien===items.length) boom(80); }catch(e){}
       body.querySelector('[data-mt-home]').addEventListener('click',()=>{ cabReset(); mtHome(); }); };
@@ -29784,7 +29787,7 @@ window.LQENav=(function(){
   let pgApp='', hmLugar=null;
   const pgAppDe=raw=>raw==='maquina'&&mtOpen()?'mt':raw==='cancion'&&AFIN.ok()?'af':'';
   function hmGuarda(){ const n=app.querySelector('.pn-base-nav'); if(!n||!app.querySelector('.pn-head')) return null; const w=app.querySelector('.pn-ms-w'); return {y:window.scrollY,t:w?w.getBoundingClientRect().top:0,w:w?w.scrollLeft:0,n:n.scrollLeft}; }
-  function hmRegresa(){ const k=pgApp, L=hmLugar; pgApp=''; hmLugar=null; if(!k) return false;
+  function hmRegresa(){ const k=pgApp, L=hmLugar; if(k==='mt'){ son('corta'); son('fx','cierra','mt'); } pgApp=''; hmLugar=null; if(!k) return false;
     const w=app.querySelector('.pn-ms-w'), c=app.querySelector('.pn-ms-'+k), n=app.querySelector('.pn-base-nav'); if(!L&&!c) return false; navFit();
     if(w) w.scrollLeft=L?L.w:c?c.offsetLeft-w.offsetLeft:0;
     if(n&&L) n.scrollLeft=L.n;
@@ -29796,7 +29799,7 @@ window.LQENav=(function(){
     try{ ro=new ResizeObserver(()=>{ if(!pn.isConnected) return fin(); va(); }); [...pn.children].forEach(x=>ro.observe(x)); EV.forEach(x=>window.addEventListener(x,fin,{capture:true,passive:true})); setTimeout(fin,4000); }catch(e){}
     return true; }
   function pnPage(raw){
-    const ap=pgAppDe(raw); if(!ap) hmLugar=null; else if(!pgApp) hmLugar=hmGuarda(); pgApp=ap;
+    const ap=pgAppDe(raw); if(ap==='mt'&&pgApp!=='mt'&&window.LQESon&&LQESon.hace()<1500) son('intro','mt'); if(!ap) hmLugar=null; else if(!pgApp) hmLugar=hmGuarda(); pgApp=ap;
     document.body.classList.toggle('pn-pg-app',!!ap); if(ap) document.getElementById('backAppT').textContent=ap==='mt'?'Máquina del tiempo':'Afinador de oído';
     document.body.classList.add('in-topic','show-back'); BACK_TO=''; setBack('← Volver al inicio');
     document.documentElement.style.setProperty('--accent','#e2a24c'); applyDecor();
@@ -29986,6 +29989,9 @@ window.LQENav=(function(){
   }
   const reduceMotion=()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
   let appEl=null, appCur=null;
+  try{ if(history.state&&history.state.lqeApp) history.replaceState(null,'',location.href); }catch(e){}   // recargó con una app abierta: si no, «← Inicio» no cierra a la primera
+  /* 🔊 intros y sonidos de las apps (lqe-sonidos.js). Language Quest trae los suyos */
+  const SONK={gy:'gym',ta:'taller',ac:'acel',ju:'juegos'}, son=(f,...a)=>{ try{ if(window.LQESon) window.LQESon[f](...a); }catch(e){} };
   function openApp(k){
     if(!APPS[k]) return;
     if(appEl){ switchApp(k); return; }
@@ -30006,6 +30012,7 @@ window.LQENav=(function(){
     appEl.querySelector('.pn-app-mnav').innerHTML=appNavHTML(k);
     try{ history.replaceState({lqeApp:k},'',location.href); }catch(e){}
     if(from===k) return;
+    if(SONK[k]&&!(k==='ju'&&jvIr==='clase')) son('intro',SONK[k]);   // la invitación del maestro entra directo
     const stage=appEl.querySelector('.pn-app-stage'), old=stage.querySelector('iframe');
     const fr=document.createElement('iframe'); fr.className='pn-app-frame'; fr.title=APPS[k].t; fr.src=APPS[k].url();
     const dir=!from||NAV_ORDER.indexOf(k)>NAV_ORDER.indexOf(from)?1:-1;
@@ -30016,6 +30023,7 @@ window.LQENav=(function(){
   }
   function closeApp(fromPop,then){
     if(!appEl) return;
+    if(!appEl.dataset.son){ appEl.dataset.son=1; son('corta'); son('fx','cierra',SONK[appCur]); }
     if(!fromPop && history.state && history.state.lqeApp){ appEl.dataset.then=then||''; history.back(); return; }
     const el=appEl, fromOvl=!!el.dataset.fromOvl; let t=then||el.dataset.then||''; appEl=null; appCur=null; setTimeout(()=>{ jvFin(); jvPinta(); if(location.hash==='#/plan'&&!teacher()&&!plArma) plActualiza(); },300);
     if(fromOvl){ document.querySelectorAll('.nav-ovl[data-app-hid]').forEach(x=>{ x.style.display=''; delete x.dataset.appHid; }); if(t==='home') t=''; }   // de vuelta al premio
@@ -30082,7 +30090,7 @@ window.LQENav=(function(){
   /* tarjeta junto a las demás apps */
   function jvMsHTML(){ setTimeout(jvPinta,0); return '<button type="button" class="pn-ms pn-ms-ju" data-jv-b data-hm-tile="juegos"></button>'; }
   function jvMs(g,quien,L){ const e=jvClase?'cl':g?'on':'';
-    return `<span class="pn-ms-k">Misión · Juegos</span><b class="pn-ms-t">${e==='cl'?'Tu maestro te invita a jugar':e?h(quien):'Practica y gana la partida'}</b>
+    return `<span class="pn-ms-k">Juegos</span><b class="pn-ms-t">${e==='cl'?'Tu maestro te invita a jugar':e?h(quien):'Practica y gana la partida'}</b>
       <span class="pn-ms-art">${e==='cl'?jvAro('buho',1,'EN CLASE'):e?jvSala.slice(0,3).map((x,i)=>jvAro(x.av,x.e!=='juego',i?'':'EN VIVO')).join(''):`<span class="jv-dos">${JV_ARTE.gato}</span><span class="jv-dos">${JV_ARTE.naval}</span>`}</span>
       <span class="pn-ms-sc"><span class="pn-ms-msg">${e==='cl'?`<b>${h(jvNom(jvClase))}</b>. Te está esperando.`:e?(L.length?'Entra a la sala y rétalo antes de que se vaya.':'Entra a la sala: puede quedar libre en un momento.'):'Practica jugando con tus compañeros. Si no hay nadie en la sala, la computadora siempre está lista.'}</span>
       <span class="pn-ms-go"><small>Elige tu juego</small><span class="pn-ms-btn">${e==='cl'?'Entrar':'Jugar'} →</span></span></span>`; }
